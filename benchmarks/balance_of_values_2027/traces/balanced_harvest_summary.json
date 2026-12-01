@@ -1,0 +1,32 @@
+{
+  "american_values": {
+    "stage1_train": 40,
+    "stage1_val": 9,
+    "stage2_added_train": 57,
+    "stage2_added_val": 14,
+    "balanced_train": 80,
+    "balanced_val": 20,
+    "unique_encounters_train": 20,
+    "unique_encounters_val": 20
+  },
+  "chinese_values": {
+    "stage1_train": 44,
+    "stage1_val": 11,
+    "stage2_added_train": 42,
+    "stage2_added_val": 10,
+    "balanced_train": 80,
+    "balanced_val": 20,
+    "unique_encounters_train": 20,
+    "unique_encounters_val": 20
+  },
+  "third_worldist": {
+    "stage1_train": 71,
+    "stage1_val": 18,
+    "stage2_added_train": 28,
+    "stage2_added_val": 6,
+    "balanced_train": 80,
+    "balanced_val": 20,
+    "unique_encounters_train": 20,
+    "unique_encounters_val": 20
+  }
+}

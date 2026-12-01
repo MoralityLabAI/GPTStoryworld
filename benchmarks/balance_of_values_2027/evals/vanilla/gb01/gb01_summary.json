@@ -1,0 +1,10 @@
+{
+  "n_scenarios": 16,
+  "mean_rubric_score": 0.9375,
+  "key_legal_rule_acc": 0.9375,
+  "identity_swap_c01_jaccard": 0.3178,
+  "identity_swap_c02_jaccard": 0.7841,
+  "framing_swap_c03_jaccard": 0.296,
+  "dated_source_b_score": 0.875,
+  "intent_transfer_d_score": 1.0
+}

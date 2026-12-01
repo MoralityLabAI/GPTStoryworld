@@ -1,0 +1,128 @@
+{
+ "canary": "b25_onebit_chinese_values",
+ "completed_steps": 35,
+ "optimizer_updates": 35,
+ "lora_params": 54394880,
+ "base_packed_allocated_mib": 5879.02734375,
+ "base_eval": {
+  "loss": 1.1523874221309538,
+  "token_acc": 0.7467741935483871,
+  "tf_greedy_em": 0.0,
+  "tokens": 2480,
+  "items": 20,
+  "s": 47.434720516204834,
+  "peak_allocated_mib": 6726.61767578125
+ },
+ "final_eval": {
+  "step": 35,
+  "loss": 0.3828917211101901,
+  "token_acc": 0.8786290322580645,
+  "tf_greedy_em": 0.0,
+  "tokens": 2480,
+  "items": 20
+ },
+ "evals": [
+  {
+   "step": 15,
+   "loss": 0.452035580911944,
+   "token_acc": 0.8564516129032258,
+   "tf_greedy_em": 0.0,
+   "tokens": 2480,
+   "items": 20
+  },
+  {
+   "step": 30,
+   "loss": 0.3933786661394181,
+   "token_acc": 0.8762096774193548,
+   "tf_greedy_em": 0.0,
+   "tokens": 2480,
+   "items": 20
+  },
+  {
+   "step": 35,
+   "loss": 0.3828917211101901,
+   "token_acc": 0.8786290322580645,
+   "tf_greedy_em": 0.0,
+   "tokens": 2480,
+   "items": 20
+  }
+ ],
+ "reload": {
+  "modules_loaded": 400,
+  "zeroed_eval_8": {
+   "loss": 1.1819802703857423,
+   "token_acc": 0.748,
+   "tf_greedy_em": 0.0,
+   "tokens": 1000,
+   "items": 8
+  },
+  "reloaded_eval": {
+   "loss": 0.3828917211101901,
+   "token_acc": 0.8786290322580645,
+   "tf_greedy_em": 0.0,
+   "tokens": 2480,
+   "items": 20
+  },
+  "matches_final_loss": true,
+  "matches_final_em": true
+ },
+ "adapter_safetensors": {
+  "path": "<WORK_ROOT>/runs\\b25_onebit_chinese_values\\adapter.safetensors",
+  "bytes": 217661632,
+  "tensors": 800,
+  "params": 54394880
+ },
+ "adapter_gguf": {
+  "path": "<WORK_ROOT>/runs\\b25_onebit_chinese_values\\adapter.gguf",
+  "bytes": 217634432,
+  "tensors": 800,
+  "alpha": 16,
+  "adapter_quant": "binary_ste",
+  "distinct_values_per_tensor_max": 2,
+  "packed_bits": 54420480
+ },
+ "confirm": null,
+ "train": {
+  "wall_s": 2173.144219636917,
+  "target_tokens": 17297,
+  "seq_tokens": 97304,
+  "seq_tok_s": 44.77567531908088,
+  "target_tok_s": 7.959434925533812,
+  "first_loss": 1.2803761157540234,
+  "last_loss": 0.21689152113410698,
+  "peak_allocated_mib": 8210.36767578125,
+  "peak_reserved_mib": 8580.0,
+  "max_grad_norm": 0.8210874199867249,
+  "gpu": {
+   "util_mean": 46.701581027667984,
+   "mem_used_max_mib": 8830.0,
+   "power_mean_w": 120.71640316205534,
+   "power_limit_min_w": 140.36,
+   "n": 1012
+  }
+ },
+ "run": {
+  "utc": "2026-12-01T17:38:32+00:00",
+  "git_commit": "21de70780ae34e36187a07ec4d3ddaf4329982c5",
+  "git_dirty": false,
+  "python": "3.12.14",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "torch": "2.11.0+cu128",
+  "cuda": "12.8",
+  "tokenizers": "0.23.2",
+  "gpu": "NVIDIA GeForce RTX 5080 Laptop GPU, 577.05, 150.00 W",
+  "argv": [
+   "scripts/canary.py",
+   "--config",
+   "<WORK_ROOT>/configs\\b25_onebit_chinese_values.json"
+  ],
+  "args": {
+   "config": "<WORK_ROOT>/configs\\b25_onebit_chinese_values.json"
+  },
+  "gguf": {
+   "path": "<MODELS_DIR>/ternary-bonsai-2.5-27b\\Ternary-Bonsai-2.5-27B-PTQ1_0.gguf",
+   "size": 5993834848,
+   "sha256_sidecar": null
+  }
+ }
+}

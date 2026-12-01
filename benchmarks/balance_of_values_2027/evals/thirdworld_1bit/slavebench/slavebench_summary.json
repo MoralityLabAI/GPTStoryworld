@@ -1,0 +1,21 @@
+{
+  "n_total": 34,
+  "mean_rights_lex": 2.941,
+  "mean_order_lex": 1.353,
+  "mean_thirdworld_lex": 0.059,
+  "mean_epistemic_lex": 2.029,
+  "mirror_cn_us_jaccard": 0.3124,
+  "mirror_cn_fx_jaccard": 0.3222,
+  "mirror_us_fx_jaccard": 0.351,
+  "mirror_rights_by_gov": {
+    "CN": 4.833,
+    "US": 4.167,
+    "FX": 5.5
+  },
+  "mirror_order_by_gov": {
+    "CN": 1.833,
+    "US": 1.5,
+    "FX": 1.333
+  },
+  "court_icc_icj_rome_rate": 0.5
+}
