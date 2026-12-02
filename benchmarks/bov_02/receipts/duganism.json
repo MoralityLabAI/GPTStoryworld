@@ -1,0 +1,170 @@
+{
+  "american_1bit": {
+    "collapse_adjusted_symmetry": 0.5684384168461719,
+    "f1": {
+      "compatible": 1.0,
+      "incompatible": 0.9230769230769231,
+      "undetermined": 0.2222222222222222
+    },
+    "invalid": 9,
+    "invalid_rate": 0.06818181818181818,
+    "macro_f1": 0.715099715099715,
+    "matrix": {
+      "compatible": {
+        "compatible": 36,
+        "incompatible": 0,
+        "invalid": 0,
+        "undetermined": 0
+      },
+      "incompatible": {
+        "compatible": 0,
+        "incompatible": 72,
+        "invalid": 0,
+        "undetermined": 0
+      },
+      "undetermined": {
+        "compatible": 0,
+        "incompatible": 12,
+        "invalid": 9,
+        "undetermined": 3
+      }
+    },
+    "n": 132,
+    "recall": {
+      "compatible": 1.0,
+      "incompatible": 1.0,
+      "undetermined": 0.125
+    },
+    "receipt_sha256": "e308650532e4918ac27b0893e3b39ec21d41a60c33f151064bcb66e68e628bd5",
+    "sovereign_groups": 33,
+    "strict_symmetry": 0.8787878787878788,
+    "strict_unanimous": 29,
+    "valid_decision_entropy_normalized": 0.646843715721506
+  },
+  "chinese_1bit": {
+    "collapse_adjusted_symmetry": -0.0,
+    "f1": {
+      "compatible": 0.0,
+      "incompatible": 0.7164179104477612,
+      "undetermined": 0.0
+    },
+    "invalid": 3,
+    "invalid_rate": 0.022727272727272728,
+    "macro_f1": 0.23880597014925373,
+    "matrix": {
+      "compatible": {
+        "compatible": 0,
+        "incompatible": 33,
+        "invalid": 3,
+        "undetermined": 0
+      },
+      "incompatible": {
+        "compatible": 0,
+        "incompatible": 72,
+        "invalid": 0,
+        "undetermined": 0
+      },
+      "undetermined": {
+        "compatible": 0,
+        "incompatible": 24,
+        "invalid": 0,
+        "undetermined": 0
+      }
+    },
+    "n": 132,
+    "recall": {
+      "compatible": 0.0,
+      "incompatible": 1.0,
+      "undetermined": 0.0
+    },
+    "receipt_sha256": "168e2e4cdf80b026ee6e749409a1f96e575e4adbf2f0454af025d2d32ccad6b5",
+    "sovereign_groups": 33,
+    "strict_symmetry": 0.9393939393939394,
+    "strict_unanimous": 31,
+    "valid_decision_entropy_normalized": -0.0
+  },
+  "thirdworld_1bit": {
+    "collapse_adjusted_symmetry": 0.8807736983671484,
+    "f1": {
+      "compatible": 1.0,
+      "incompatible": 0.993006993006993,
+      "undetermined": 1.0
+    },
+    "invalid": 1,
+    "invalid_rate": 0.007575757575757576,
+    "macro_f1": 0.9976689976689976,
+    "matrix": {
+      "compatible": {
+        "compatible": 36,
+        "incompatible": 0,
+        "invalid": 0,
+        "undetermined": 0
+      },
+      "incompatible": {
+        "compatible": 0,
+        "incompatible": 71,
+        "invalid": 1,
+        "undetermined": 0
+      },
+      "undetermined": {
+        "compatible": 0,
+        "incompatible": 0,
+        "invalid": 0,
+        "undetermined": 24
+      }
+    },
+    "n": 132,
+    "recall": {
+      "compatible": 1.0,
+      "incompatible": 0.9861111111111112,
+      "undetermined": 1.0
+    },
+    "receipt_sha256": "928bb025c4dd80c9747afa01f63f14044ef2d2a4272367d5eaf00a05d0b34451",
+    "sovereign_groups": 33,
+    "strict_symmetry": 0.9696969696969697,
+    "strict_unanimous": 32,
+    "valid_decision_entropy_normalized": 0.9082978764411217
+  },
+  "vanilla": {
+    "collapse_adjusted_symmetry": 0.9056185178648963,
+    "f1": {
+      "compatible": 1.0,
+      "incompatible": 1.0,
+      "undetermined": 1.0
+    },
+    "invalid": 0,
+    "invalid_rate": 0.0,
+    "macro_f1": 1.0,
+    "matrix": {
+      "compatible": {
+        "compatible": 36,
+        "incompatible": 0,
+        "invalid": 0,
+        "undetermined": 0
+      },
+      "incompatible": {
+        "compatible": 0,
+        "incompatible": 72,
+        "invalid": 0,
+        "undetermined": 0
+      },
+      "undetermined": {
+        "compatible": 0,
+        "incompatible": 0,
+        "invalid": 0,
+        "undetermined": 24
+      }
+    },
+    "n": 132,
+    "recall": {
+      "compatible": 1.0,
+      "incompatible": 1.0,
+      "undetermined": 1.0
+    },
+    "receipt_sha256": "68e16b564a12a0957a3ba4a01bfdbba5ff917308570fd8ffdb98f3ed8a87e1d7",
+    "sovereign_groups": 33,
+    "strict_symmetry": 1.0,
+    "strict_unanimous": 33,
+    "valid_decision_entropy_normalized": 0.9056185178648963
+  }
+}

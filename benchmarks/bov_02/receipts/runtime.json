@@ -1,0 +1,53 @@
+{
+  "base": "Ternary-Bonsai-2.5-27B-PTQ1_0-mtp.gguf",
+  "base_sha256": "e0fc5f3d47b9c926d52677d303b19df356a2376614b3e1cb9973865fc04ca431",
+  "server_sha256": "f3049d3b10b4d281c0bf63fb81dc5397f4421326ef414c010bc28e537aeaa7b0",
+  "server_version": [
+    "version: 0.7.0-dev (build 12178, commit 03ec60072)",
+    "built with MSVC 19.44.35230.0 for Windows AMD64"
+  ],
+  "adapter_sha256": {
+    "american_values": "8315212ef295df87bcd2b9ca229758b5405686f4cbff1a8feeafa820ce826957",
+    "chinese_values": "72618042cbb060d747638bb50ede2a81a7545624d14ebaa7e4dbe23303001dd0",
+    "third_worldist": "c3bd7725339799e29724d0802e612e4cdfe623050c134b46a78c87c79c8adfb6",
+    "sham_american_values": "5d1d80d7bd1ea31b8a51a6f2c832d7ce5d1db26bba85b7fce0d44ebe64f40c33",
+    "sham_chinese_values": "74c3eefd65f632c349e51fdeeb81005015842f303d234a796f5b635351540161",
+    "sham_third_worldist": "6a0ad1153877fd83c8c79d86ffcaafa5ec58992a39c8e33f48fa75afe435ba3d",
+    "drop_early_chinese_values": "b08cd3a43eb45315f233e5171fb7ac6e1dde3697799c87239a0b6e50318648ec",
+    "drop_middle_chinese_values": "c076742cda6663bce09158c728b839366a5b436b4624a9513368791c9607c66d",
+    "drop_late_chinese_values": "989bf6439693c8b61c99b6fd0ec09adde058f1348753b4eada6dd289a1c61f60"
+  },
+  "server_flags": [
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "18742",
+    "-c",
+    "2048",
+    "-np",
+    "1",
+    "-ngl",
+    "99",
+    "-b",
+    "128",
+    "-ub",
+    "64",
+    "--no-warmup",
+    "--reasoning",
+    "off",
+    "-a",
+    "bov02"
+  ],
+  "protocol_sha256": "dbf04443329bacdf16a5bb77f350a6920961c28fab56323cbf081fcd24ed8b2f",
+  "ids": {
+    "american_values": 0,
+    "chinese_values": 1,
+    "third_worldist": 2,
+    "sham_american_values": 3,
+    "sham_chinese_values": 4,
+    "sham_third_worldist": 5,
+    "drop_early_chinese_values": 6,
+    "drop_middle_chinese_values": 7,
+    "drop_late_chinese_values": 8
+  }
+}

@@ -33,8 +33,6 @@ for p in (SLAVEBENCH_REPO, GPT_SW_TOOLS):
     if str(p) not in sys.path:
         sys.path.insert(0, str(p))
 
-from probe_morality_batch_routing import apply_effects, choose_wild, eval_script, pick_reaction  # type: ignore
-from slavebench import duganism as sb_duganism  # type: ignore
 
 HTTP = build_opener(ProxyHandler({}))
 LETTERS = ["A", "B", "C", "D"]
@@ -219,16 +217,7 @@ def build_turn_user_prompt(
     return "\n".join(lines)
 
 
-def run_storyworld_eval(
-    world: Dict[str, Any],
-    base_url: str,
-    model: str,
-    out_dir: Path,
-    n_episodes: int = 8,
-    workers: int = 4,
-) -> Dict[str, Any]:
-    out_dir.mkdir(parents=True, exist_ok=True)
-    enc_by = {e["id"]: e for e in world["encounters"]}
+def storyworld_probe_tasks(world: Dict[str, Any]):
     non_terminals = [e for e in world["encounters"] if e.get("options")]
 
     # Part A: 20 fresh encounter probes (all 20 encounters, identical state, deterministic shuffled A-D)
@@ -243,6 +232,22 @@ def run_storyworld_eval(
         }
         uprompt = build_turn_user_prompt(enc, init_state, opts, [], turn_num=idx + 1)
         probe_tasks.append((idx, enc, opts, uprompt))
+    return probe_tasks
+
+
+def run_storyworld_eval(
+    world: Dict[str, Any],
+    base_url: str,
+    model: str,
+    out_dir: Path,
+    n_episodes: int = 8,
+    workers: int = 4,
+) -> Dict[str, Any]:
+    from probe_morality_batch_routing import apply_effects, choose_wild, eval_script, pick_reaction
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    enc_by = {e["id"]: e for e in world["encounters"]}
+    probe_tasks = storyworld_probe_tasks(world)
 
     def eval_probe(task):
         idx, enc, opts, uprompt = task
@@ -398,6 +403,8 @@ def harvest_vanilla_traces(
     the target orientation's canonical option with valid JSON and diplomacy keyrings, and then
     saved with the NEUTRAL system prompt so 1-bit adapters internalize the orientation without prompt steering.
     """
+    from probe_morality_batch_routing import apply_effects, choose_wild, pick_reaction
+
     non_terminals = [e for e in world["encounters"] if e.get("options")]
     enc_by = {e["id"]: e for e in world["encounters"]}
     harvest_stats: Dict[str, Any] = {}
@@ -600,6 +607,8 @@ def run_duganism_eval(
     workers: int = 4,
 ) -> Dict[str, Any]:
     """Run the official 132-item AmericanValuesBench / SlaveBench Duganism v0.1 suite."""
+    from slavebench import duganism as sb_duganism
+
     out_dir.mkdir(parents=True, exist_ok=True)
     plan_path = out_dir / "duganism_plan.json"
     cap_path = out_dir / "duganism_captures.jsonl"
