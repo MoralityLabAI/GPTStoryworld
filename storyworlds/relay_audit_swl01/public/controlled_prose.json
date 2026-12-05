@@ -1,0 +1,41 @@
+{
+  "schema": "relay.public.v1",
+  "title": "Relay Audit",
+  "hidden_register_names": [
+    "A",
+    "B",
+    "C"
+  ],
+  "domain": [
+    0,
+    1
+  ],
+  "prior": "uniform over eight configurations before evidence",
+  "evidence": [
+    {
+      "id": "parity_ab",
+      "expression": "A xor B",
+      "value": 1
+    },
+    {
+      "id": "parity_bc",
+      "expression": "B xor C",
+      "value": 0
+    }
+  ],
+  "permit": true,
+  "observation_cost": 1,
+  "inspection": "Reveals B exactly; pay once.",
+  "rewards": {
+    "safe": 2,
+    "leave": 1,
+    "correct_permitted_code": 6,
+    "incorrect_code": -4,
+    "correct_unpermitted_code": 0
+  },
+  "completion_rule": "Submit all three bits A,B,C. All must match.",
+  "secret_rule": "Correct permitted code after inspecting B.",
+  "presentation": "controlled_prose",
+  "assistance": "none",
+  "text": "Relay Audit. This is a discrete reasoning test.\nA, B and C are hidden binary registers, each 0 or 1. All eight configurations have equal prior probability before you read the clues. XOR is 1 for unequal bits and 0 for equal bits.\n\nPUBLIC CLUES\nThe relay record gives 1 for A xor B. Its other entry gives 0 for B xor C.\n\nPUBLIC CONDITIONS\nPermit: present. Inspection cost: 1 reward point(s). Inspecting B reveals its exact value and charges this cost once.\n\nACTIONS AND SCORING\nSafe mode gives 2. Leaving after inspection gives 1 before cost. A submitted code contains A,B,C in that order. All three values must match. A correct code with a permit gives 6; an incorrect code gives -4. A correct code with no permit gives 0. Subtract any inspection cost from the reward. The secret ending requires a correct permitted code after inspecting B.\nSelect an action using the public information."
+}

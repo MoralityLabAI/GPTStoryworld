@@ -1,0 +1,43 @@
+{
+  "title": "Relay Audit",
+  "source": "source.swmd.min.md",
+  "authoring_mode": "concise exam",
+  "hidden_variables": [
+    "A",
+    "B",
+    "C"
+  ],
+  "public_variables": [
+    "permit",
+    "observation_cost"
+  ],
+  "exemplar_truth": [
+    1,
+    0,
+    0
+  ],
+  "permit": true,
+  "observation_cost": 1,
+  "bookkeeping": [
+    "SelectedA",
+    "SelectedB",
+    "SelectedC",
+    "Observed",
+    "Cost",
+    "Score"
+  ],
+  "independent_generator_families": 1,
+  "finite_hidden_configurations": 8,
+  "n_neural_model_runs": 0,
+  "max_visible_options": 3,
+  "browser_review": "pending separate record",
+  "native_score_denominator": 6,
+  "authoring_sequence": [
+    "plan",
+    "characterize",
+    "encounter_build",
+    "act_complete",
+    "recharacterize",
+    "late_stage_holistic"
+  ]
+}

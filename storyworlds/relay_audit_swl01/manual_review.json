@@ -1,0 +1,10 @@
+{
+  "schema": "swl01/manual-browser-review/v1",
+  "status": "PENDING_BROWSER_PLAYTHROUGH",
+  "attempted_url": "http://127.0.0.1:8765/swl01/storyworld_export/preview/relay_audit.html",
+  "observation": "The cloud browser could not connect to the local HTTP server; its follow-up URL policy prevented page control.",
+  "completed_routes": [],
+  "native_engine_tests": "Recorded separately in audit.json and reader.test.mjs",
+  "requirement_source": "GPTStoryworld AGENTS.md: authored JSON requires native-reader validation and manual browser play",
+  "next_step": "Open preview/relay_audit.html locally and execute the README manual review checklist."
+}
