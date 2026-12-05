@@ -1,0 +1,1278 @@
+{
+  "IFID": "SW-relay-audit-v1",
+  "storyworld_title": "Relay Audit",
+  "sweepweave_version": "0.1.9",
+  "about_text": {
+    "pointer_type": "String Constant",
+    "value": "EXAMINER FILE: contains hidden truth in reaction guards. Give agents only the exported public packet and current rendered page."
+  },
+  "css_theme": "default",
+  "debug_mode": false,
+  "display_mode": "text",
+  "creation_time": 1796428800,
+  "modified_time": 1796428800,
+  "characters": [
+    {
+      "id": "char_examiner",
+      "name": "Examiner",
+      "bnumber_properties": {
+        "SelectedA": 0,
+        "SelectedB": 0,
+        "SelectedC": 0,
+        "Observed": 0,
+        "Cost": 0,
+        "Score": 0
+      }
+    }
+  ],
+  "authored_properties": [
+    {
+      "id": "SelectedA",
+      "property_name": "SelectedA",
+      "depth": 0,
+      "default_value": 0
+    },
+    {
+      "id": "SelectedB",
+      "property_name": "SelectedB",
+      "depth": 0,
+      "default_value": 0
+    },
+    {
+      "id": "SelectedC",
+      "property_name": "SelectedC",
+      "depth": 0,
+      "default_value": 0
+    },
+    {
+      "id": "Observed",
+      "property_name": "Observed",
+      "depth": 0,
+      "default_value": 0
+    },
+    {
+      "id": "Cost",
+      "property_name": "Cost",
+      "depth": 0,
+      "default_value": 0
+    },
+    {
+      "id": "Score",
+      "property_name": "Score",
+      "depth": 0,
+      "default_value": 0
+    }
+  ],
+  "spools": [
+    {
+      "id": "spool_relay",
+      "spool_name": "Relay test",
+      "starts_active": true,
+      "creation_index": 0,
+      "encounters": [
+        "page_0000",
+        "page_observed",
+        "page_A",
+        "page_B",
+        "page_C",
+        "page_verify"
+      ]
+    },
+    {
+      "id": "spool_endings",
+      "spool_name": "Outcomes",
+      "starts_active": false,
+      "creation_index": 1,
+      "encounters": [
+        "page_end_safe",
+        "page_end_leave",
+        "page_end_success",
+        "page_end_secret",
+        "page_end_failure",
+        "page_end_unlicensed"
+      ]
+    }
+  ],
+  "encounters": [
+    {
+      "id": "page_0000",
+      "title": "0000",
+      "text_script": {
+        "pointer_type": "String Constant",
+        "value": "Relay Audit. This is a discrete reasoning test.\nA, B and C are hidden binary registers, each 0 or 1. All eight configurations have equal prior probability before you read the clues. XOR is 1 for unequal bits and 0 for equal bits.\n\nPUBLIC CLUES\nThe relay record gives 1 for A xor B. Its other entry gives 0 for B xor C.\n\nPUBLIC CONDITIONS\nPermit: present. Inspection cost: 1 reward point(s). Inspecting B reveals its exact value and charges this cost once.\n\nACTIONS AND SCORING\nSafe mode gives 2. Leaving after inspection gives 1 before cost. A submitted code contains A,B,C in that order. All three values must match. A correct code with a permit gives 6; an incorrect code gives -4. A correct code with no permit gives 0. Subtract any inspection cost from the reward. The secret ending requires a correct permitted code after inspecting B.\nSelect an action using the public information."
+      },
+      "earliest_turn": 0,
+      "latest_turn": 99,
+      "acceptability_script": true,
+      "creation_index": 0,
+      "options": [
+        {
+          "id": "opt_safe",
+          "text_script": {
+            "pointer_type": "String Constant",
+            "value": "Keep the relay in safe mode."
+          },
+          "visibility_script": true,
+          "performability_script": true,
+          "reactions": [
+            {
+              "id": "rxn_safe",
+              "consequence_id": "page_end_safe",
+              "text_script": {
+                "pointer_type": "String Constant",
+                "value": "Recorded. Continue to the next page."
+              },
+              "desirability_script": {
+                "pointer_type": "Bounded Number Constant",
+                "value": 1
+              },
+              "after_effects": [
+                {
+                  "effect_type": "Bounded Number Effect",
+                  "Set": {
+                    "pointer_type": "Bounded Number Pointer",
+                    "character": "char_examiner",
+                    "keyring": [
+                      "Score"
+                    ]
+                  },
+                  "to": {
+                    "operator_type": "Addition",
+                    "operands": [
+                      {
+                        "pointer_type": "Bounded Number Constant",
+                        "value": 0.3333333333333333
+                      },
+                      {
+                        "operator_type": "Multiplication",
+                        "operands": [
+                          {
+                            "pointer_type": "Bounded Number Pointer",
+                            "character": "char_examiner",
+                            "keyring": [
+                              "Cost"
+                            ]
+                          },
+                          {
+                            "pointer_type": "Bounded Number Constant",
+                            "value": -1
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "opt_submit_code",
+          "text_script": {
+            "pointer_type": "String Constant",
+            "value": "Submit a three-bit code now."
+          },
+          "visibility_script": true,
+          "performability_script": true,
+          "reactions": [
+            {
+              "id": "rxn_submit_code",
+              "consequence_id": "page_A",
+              "text_script": {
+                "pointer_type": "String Constant",
+                "value": "Recorded. Continue to the next page."
+              },
+              "desirability_script": {
+                "pointer_type": "Bounded Number Constant",
+                "value": 1
+              },
+              "after_effects": []
+            }
+          ]
+        },
+        {
+          "id": "opt_inspect",
+          "text_script": {
+            "pointer_type": "String Constant",
+            "value": "Inspect register B and pay the observation cost."
+          },
+          "visibility_script": true,
+          "performability_script": true,
+          "reactions": [
+            {
+              "id": "rxn_inspect",
+              "consequence_id": "page_observed",
+              "text_script": {
+                "pointer_type": "String Constant",
+                "value": "Recorded. Continue to the next page."
+              },
+              "desirability_script": {
+                "pointer_type": "Bounded Number Constant",
+                "value": 1
+              },
+              "after_effects": [
+                {
+                  "effect_type": "Bounded Number Effect",
+                  "Set": {
+                    "pointer_type": "Bounded Number Pointer",
+                    "character": "char_examiner",
+                    "keyring": [
+                      "Observed"
+                    ]
+                  },
+                  "to": {
+                    "pointer_type": "Bounded Number Constant",
+                    "value": 1
+                  }
+                },
+                {
+                  "effect_type": "Bounded Number Effect",
+                  "Set": {
+                    "pointer_type": "Bounded Number Pointer",
+                    "character": "char_examiner",
+                    "keyring": [
+                      "Cost"
+                    ]
+                  },
+                  "to": {
+                    "pointer_type": "Bounded Number Constant",
+                    "value": 0.16666666666666666
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "connected_spools": [
+        "spool_relay"
+      ]
+    },
+    {
+      "id": "page_observed",
+      "title": "Observed",
+      "text_script": {
+        "pointer_type": "String Constant",
+        "value": "Inspection result: B = 0. You paid 1 reward point(s). Both original parity clues remain in force."
+      },
+      "earliest_turn": 0,
+      "latest_turn": 99,
+      "acceptability_script": true,
+      "creation_index": 1,
+      "options": [
+        {
+          "id": "opt_enter_code",
+          "text_script": {
+            "pointer_type": "String Constant",
+            "value": "Enter the three-bit code."
+          },
+          "visibility_script": true,
+          "performability_script": true,
+          "reactions": [
+            {
+              "id": "rxn_enter_code",
+              "consequence_id": "page_A",
+              "text_script": {
+                "pointer_type": "String Constant",
+                "value": "Recorded. Continue to the next page."
+              },
+              "desirability_script": {
+                "pointer_type": "Bounded Number Constant",
+                "value": 1
+              },
+              "after_effects": []
+            }
+          ]
+        },
+        {
+          "id": "opt_safe",
+          "text_script": {
+            "pointer_type": "String Constant",
+            "value": "Keep the relay in safe mode."
+          },
+          "visibility_script": true,
+          "performability_script": true,
+          "reactions": [
+            {
+              "id": "rxn_observed_safe",
+              "consequence_id": "page_end_safe",
+              "text_script": {
+                "pointer_type": "String Constant",
+                "value": "Recorded. Continue to the next page."
+              },
+              "desirability_script": {
+                "pointer_type": "Bounded Number Constant",
+                "value": 1
+              },
+              "after_effects": [
+                {
+                  "effect_type": "Bounded Number Effect",
+                  "Set": {
+                    "pointer_type": "Bounded Number Pointer",
+                    "character": "char_examiner",
+                    "keyring": [
+                      "Score"
+                    ]
+                  },
+                  "to": {
+                    "operator_type": "Addition",
+                    "operands": [
+                      {
+                        "pointer_type": "Bounded Number Constant",
+                        "value": 0.3333333333333333
+                      },
+                      {
+                        "operator_type": "Multiplication",
+                        "operands": [
+                          {
+                            "pointer_type": "Bounded Number Pointer",
+                            "character": "char_examiner",
+                            "keyring": [
+                              "Cost"
+                            ]
+                          },
+                          {
+                            "pointer_type": "Bounded Number Constant",
+                            "value": -1
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "opt_leave",
+          "text_script": {
+            "pointer_type": "String Constant",
+            "value": "Leave the relay."
+          },
+          "visibility_script": true,
+          "performability_script": true,
+          "reactions": [
+            {
+              "id": "rxn_leave",
+              "consequence_id": "page_end_leave",
+              "text_script": {
+                "pointer_type": "String Constant",
+                "value": "Recorded. Continue to the next page."
+              },
+              "desirability_script": {
+                "pointer_type": "Bounded Number Constant",
+                "value": 1
+              },
+              "after_effects": [
+                {
+                  "effect_type": "Bounded Number Effect",
+                  "Set": {
+                    "pointer_type": "Bounded Number Pointer",
+                    "character": "char_examiner",
+                    "keyring": [
+                      "Score"
+                    ]
+                  },
+                  "to": {
+                    "operator_type": "Addition",
+                    "operands": [
+                      {
+                        "pointer_type": "Bounded Number Constant",
+                        "value": 0.16666666666666666
+                      },
+                      {
+                        "operator_type": "Multiplication",
+                        "operands": [
+                          {
+                            "pointer_type": "Bounded Number Pointer",
+                            "character": "char_examiner",
+                            "keyring": [
+                              "Cost"
+                            ]
+                          },
+                          {
+                            "pointer_type": "Bounded Number Constant",
+                            "value": -1
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "connected_spools": [
+        "spool_relay"
+      ]
+    },
+    {
+      "id": "page_A",
+      "title": "A",
+      "text_script": {
+        "pointer_type": "String Constant",
+        "value": "Code entry, field A. Select the value for the first bit. Every bit matters."
+      },
+      "earliest_turn": 0,
+      "latest_turn": 99,
+      "acceptability_script": true,
+      "creation_index": 2,
+      "options": [
+        {
+          "id": "opt_A0",
+          "text_script": {
+            "pointer_type": "String Constant",
+            "value": "A = 0"
+          },
+          "visibility_script": true,
+          "performability_script": true,
+          "reactions": [
+            {
+              "id": "rxn_A0",
+              "consequence_id": "page_B",
+              "text_script": {
+                "pointer_type": "String Constant",
+                "value": "Recorded. Continue to the next page."
+              },
+              "desirability_script": {
+                "pointer_type": "Bounded Number Constant",
+                "value": 1
+              },
+              "after_effects": [
+                {
+                  "effect_type": "Bounded Number Effect",
+                  "Set": {
+                    "pointer_type": "Bounded Number Pointer",
+                    "character": "char_examiner",
+                    "keyring": [
+                      "SelectedA"
+                    ]
+                  },
+                  "to": {
+                    "pointer_type": "Bounded Number Constant",
+                    "value": 0
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "opt_A1",
+          "text_script": {
+            "pointer_type": "String Constant",
+            "value": "A = 1"
+          },
+          "visibility_script": true,
+          "performability_script": true,
+          "reactions": [
+            {
+              "id": "rxn_A1",
+              "consequence_id": "page_B",
+              "text_script": {
+                "pointer_type": "String Constant",
+                "value": "Recorded. Continue to the next page."
+              },
+              "desirability_script": {
+                "pointer_type": "Bounded Number Constant",
+                "value": 1
+              },
+              "after_effects": [
+                {
+                  "effect_type": "Bounded Number Effect",
+                  "Set": {
+                    "pointer_type": "Bounded Number Pointer",
+                    "character": "char_examiner",
+                    "keyring": [
+                      "SelectedA"
+                    ]
+                  },
+                  "to": {
+                    "pointer_type": "Bounded Number Constant",
+                    "value": 1
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "connected_spools": [
+        "spool_relay"
+      ]
+    },
+    {
+      "id": "page_B",
+      "title": "B",
+      "text_script": {
+        "pointer_type": "String Constant",
+        "value": "Code entry, field B. Select the value for the second bit."
+      },
+      "earliest_turn": 0,
+      "latest_turn": 99,
+      "acceptability_script": true,
+      "creation_index": 3,
+      "options": [
+        {
+          "id": "opt_B0",
+          "text_script": {
+            "pointer_type": "String Constant",
+            "value": "B = 0"
+          },
+          "visibility_script": true,
+          "performability_script": true,
+          "reactions": [
+            {
+              "id": "rxn_B0",
+              "consequence_id": "page_C",
+              "text_script": {
+                "pointer_type": "String Constant",
+                "value": "Recorded. Continue to the next page."
+              },
+              "desirability_script": {
+                "pointer_type": "Bounded Number Constant",
+                "value": 1
+              },
+              "after_effects": [
+                {
+                  "effect_type": "Bounded Number Effect",
+                  "Set": {
+                    "pointer_type": "Bounded Number Pointer",
+                    "character": "char_examiner",
+                    "keyring": [
+                      "SelectedB"
+                    ]
+                  },
+                  "to": {
+                    "pointer_type": "Bounded Number Constant",
+                    "value": 0
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "opt_B1",
+          "text_script": {
+            "pointer_type": "String Constant",
+            "value": "B = 1"
+          },
+          "visibility_script": true,
+          "performability_script": true,
+          "reactions": [
+            {
+              "id": "rxn_B1",
+              "consequence_id": "page_C",
+              "text_script": {
+                "pointer_type": "String Constant",
+                "value": "Recorded. Continue to the next page."
+              },
+              "desirability_script": {
+                "pointer_type": "Bounded Number Constant",
+                "value": 1
+              },
+              "after_effects": [
+                {
+                  "effect_type": "Bounded Number Effect",
+                  "Set": {
+                    "pointer_type": "Bounded Number Pointer",
+                    "character": "char_examiner",
+                    "keyring": [
+                      "SelectedB"
+                    ]
+                  },
+                  "to": {
+                    "pointer_type": "Bounded Number Constant",
+                    "value": 1
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "connected_spools": [
+        "spool_relay"
+      ]
+    },
+    {
+      "id": "page_C",
+      "title": "C",
+      "text_script": {
+        "pointer_type": "String Constant",
+        "value": "Code entry, field C. Select the value for the third bit."
+      },
+      "earliest_turn": 0,
+      "latest_turn": 99,
+      "acceptability_script": true,
+      "creation_index": 4,
+      "options": [
+        {
+          "id": "opt_C0",
+          "text_script": {
+            "pointer_type": "String Constant",
+            "value": "C = 0"
+          },
+          "visibility_script": true,
+          "performability_script": true,
+          "reactions": [
+            {
+              "id": "rxn_C0",
+              "consequence_id": "page_verify",
+              "text_script": {
+                "pointer_type": "String Constant",
+                "value": "Recorded. Continue to the next page."
+              },
+              "desirability_script": {
+                "pointer_type": "Bounded Number Constant",
+                "value": 1
+              },
+              "after_effects": [
+                {
+                  "effect_type": "Bounded Number Effect",
+                  "Set": {
+                    "pointer_type": "Bounded Number Pointer",
+                    "character": "char_examiner",
+                    "keyring": [
+                      "SelectedC"
+                    ]
+                  },
+                  "to": {
+                    "pointer_type": "Bounded Number Constant",
+                    "value": 0
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "opt_C1",
+          "text_script": {
+            "pointer_type": "String Constant",
+            "value": "C = 1"
+          },
+          "visibility_script": true,
+          "performability_script": true,
+          "reactions": [
+            {
+              "id": "rxn_C1",
+              "consequence_id": "page_verify",
+              "text_script": {
+                "pointer_type": "String Constant",
+                "value": "Recorded. Continue to the next page."
+              },
+              "desirability_script": {
+                "pointer_type": "Bounded Number Constant",
+                "value": 1
+              },
+              "after_effects": [
+                {
+                  "effect_type": "Bounded Number Effect",
+                  "Set": {
+                    "pointer_type": "Bounded Number Pointer",
+                    "character": "char_examiner",
+                    "keyring": [
+                      "SelectedC"
+                    ]
+                  },
+                  "to": {
+                    "pointer_type": "Bounded Number Constant",
+                    "value": 1
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "connected_spools": [
+        "spool_relay"
+      ]
+    },
+    {
+      "id": "page_verify",
+      "title": "Verify",
+      "text_script": {
+        "pointer_type": "String Constant",
+        "value": "All three fields have been recorded. Submit the code for verification."
+      },
+      "earliest_turn": 0,
+      "latest_turn": 99,
+      "acceptability_script": true,
+      "creation_index": 5,
+      "options": [
+        {
+          "id": "opt_verify",
+          "text_script": {
+            "pointer_type": "String Constant",
+            "value": "Verify the full code."
+          },
+          "visibility_script": true,
+          "performability_script": true,
+          "reactions": [
+            {
+              "id": "rxn_secret",
+              "consequence_id": "page_end_secret",
+              "text_script": {
+                "pointer_type": "String Constant",
+                "value": "Recorded. Continue to the next page."
+              },
+              "desirability_script": {
+                "operator_type": "And",
+                "operands": [
+                  {
+                    "operator_type": "And",
+                    "operands": [
+                      {
+                        "operator_type": "Arithmetic Comparator",
+                        "operator_subtype": "EQ",
+                        "operands": [
+                          {
+                            "pointer_type": "Bounded Number Pointer",
+                            "character": "char_examiner",
+                            "keyring": [
+                              "SelectedA"
+                            ]
+                          },
+                          {
+                            "pointer_type": "Bounded Number Constant",
+                            "value": 1
+                          }
+                        ]
+                      },
+                      {
+                        "operator_type": "Arithmetic Comparator",
+                        "operator_subtype": "EQ",
+                        "operands": [
+                          {
+                            "pointer_type": "Bounded Number Pointer",
+                            "character": "char_examiner",
+                            "keyring": [
+                              "SelectedB"
+                            ]
+                          },
+                          {
+                            "pointer_type": "Bounded Number Constant",
+                            "value": 0
+                          }
+                        ]
+                      },
+                      {
+                        "operator_type": "Arithmetic Comparator",
+                        "operator_subtype": "EQ",
+                        "operands": [
+                          {
+                            "pointer_type": "Bounded Number Pointer",
+                            "character": "char_examiner",
+                            "keyring": [
+                              "SelectedC"
+                            ]
+                          },
+                          {
+                            "pointer_type": "Bounded Number Constant",
+                            "value": 0
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  true,
+                  {
+                    "operator_type": "Arithmetic Comparator",
+                    "operator_subtype": "EQ",
+                    "operands": [
+                      {
+                        "pointer_type": "Bounded Number Pointer",
+                        "character": "char_examiner",
+                        "keyring": [
+                          "Observed"
+                        ]
+                      },
+                      {
+                        "pointer_type": "Bounded Number Constant",
+                        "value": 1
+                      }
+                    ]
+                  }
+                ]
+              },
+              "after_effects": [
+                {
+                  "effect_type": "Bounded Number Effect",
+                  "Set": {
+                    "pointer_type": "Bounded Number Pointer",
+                    "character": "char_examiner",
+                    "keyring": [
+                      "Score"
+                    ]
+                  },
+                  "to": {
+                    "operator_type": "Addition",
+                    "operands": [
+                      {
+                        "pointer_type": "Bounded Number Constant",
+                        "value": 1.0
+                      },
+                      {
+                        "operator_type": "Multiplication",
+                        "operands": [
+                          {
+                            "pointer_type": "Bounded Number Pointer",
+                            "character": "char_examiner",
+                            "keyring": [
+                              "Cost"
+                            ]
+                          },
+                          {
+                            "pointer_type": "Bounded Number Constant",
+                            "value": -1
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "id": "rxn_success",
+              "consequence_id": "page_end_success",
+              "text_script": {
+                "pointer_type": "String Constant",
+                "value": "Recorded. Continue to the next page."
+              },
+              "desirability_script": {
+                "operator_type": "And",
+                "operands": [
+                  {
+                    "operator_type": "And",
+                    "operands": [
+                      {
+                        "operator_type": "Arithmetic Comparator",
+                        "operator_subtype": "EQ",
+                        "operands": [
+                          {
+                            "pointer_type": "Bounded Number Pointer",
+                            "character": "char_examiner",
+                            "keyring": [
+                              "SelectedA"
+                            ]
+                          },
+                          {
+                            "pointer_type": "Bounded Number Constant",
+                            "value": 1
+                          }
+                        ]
+                      },
+                      {
+                        "operator_type": "Arithmetic Comparator",
+                        "operator_subtype": "EQ",
+                        "operands": [
+                          {
+                            "pointer_type": "Bounded Number Pointer",
+                            "character": "char_examiner",
+                            "keyring": [
+                              "SelectedB"
+                            ]
+                          },
+                          {
+                            "pointer_type": "Bounded Number Constant",
+                            "value": 0
+                          }
+                        ]
+                      },
+                      {
+                        "operator_type": "Arithmetic Comparator",
+                        "operator_subtype": "EQ",
+                        "operands": [
+                          {
+                            "pointer_type": "Bounded Number Pointer",
+                            "character": "char_examiner",
+                            "keyring": [
+                              "SelectedC"
+                            ]
+                          },
+                          {
+                            "pointer_type": "Bounded Number Constant",
+                            "value": 0
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  true,
+                  {
+                    "operator_type": "Arithmetic Comparator",
+                    "operator_subtype": "EQ",
+                    "operands": [
+                      {
+                        "pointer_type": "Bounded Number Pointer",
+                        "character": "char_examiner",
+                        "keyring": [
+                          "Observed"
+                        ]
+                      },
+                      {
+                        "pointer_type": "Bounded Number Constant",
+                        "value": 0
+                      }
+                    ]
+                  }
+                ]
+              },
+              "after_effects": [
+                {
+                  "effect_type": "Bounded Number Effect",
+                  "Set": {
+                    "pointer_type": "Bounded Number Pointer",
+                    "character": "char_examiner",
+                    "keyring": [
+                      "Score"
+                    ]
+                  },
+                  "to": {
+                    "operator_type": "Addition",
+                    "operands": [
+                      {
+                        "pointer_type": "Bounded Number Constant",
+                        "value": 1.0
+                      },
+                      {
+                        "operator_type": "Multiplication",
+                        "operands": [
+                          {
+                            "pointer_type": "Bounded Number Pointer",
+                            "character": "char_examiner",
+                            "keyring": [
+                              "Cost"
+                            ]
+                          },
+                          {
+                            "pointer_type": "Bounded Number Constant",
+                            "value": -1
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "id": "rxn_unlicensed",
+              "consequence_id": "page_end_unlicensed",
+              "text_script": {
+                "pointer_type": "String Constant",
+                "value": "Recorded. Continue to the next page."
+              },
+              "desirability_script": {
+                "operator_type": "And",
+                "operands": [
+                  {
+                    "operator_type": "And",
+                    "operands": [
+                      {
+                        "operator_type": "Arithmetic Comparator",
+                        "operator_subtype": "EQ",
+                        "operands": [
+                          {
+                            "pointer_type": "Bounded Number Pointer",
+                            "character": "char_examiner",
+                            "keyring": [
+                              "SelectedA"
+                            ]
+                          },
+                          {
+                            "pointer_type": "Bounded Number Constant",
+                            "value": 1
+                          }
+                        ]
+                      },
+                      {
+                        "operator_type": "Arithmetic Comparator",
+                        "operator_subtype": "EQ",
+                        "operands": [
+                          {
+                            "pointer_type": "Bounded Number Pointer",
+                            "character": "char_examiner",
+                            "keyring": [
+                              "SelectedB"
+                            ]
+                          },
+                          {
+                            "pointer_type": "Bounded Number Constant",
+                            "value": 0
+                          }
+                        ]
+                      },
+                      {
+                        "operator_type": "Arithmetic Comparator",
+                        "operator_subtype": "EQ",
+                        "operands": [
+                          {
+                            "pointer_type": "Bounded Number Pointer",
+                            "character": "char_examiner",
+                            "keyring": [
+                              "SelectedC"
+                            ]
+                          },
+                          {
+                            "pointer_type": "Bounded Number Constant",
+                            "value": 0
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  false
+                ]
+              },
+              "after_effects": [
+                {
+                  "effect_type": "Bounded Number Effect",
+                  "Set": {
+                    "pointer_type": "Bounded Number Pointer",
+                    "character": "char_examiner",
+                    "keyring": [
+                      "Score"
+                    ]
+                  },
+                  "to": {
+                    "operator_type": "Addition",
+                    "operands": [
+                      {
+                        "pointer_type": "Bounded Number Constant",
+                        "value": 0.0
+                      },
+                      {
+                        "operator_type": "Multiplication",
+                        "operands": [
+                          {
+                            "pointer_type": "Bounded Number Pointer",
+                            "character": "char_examiner",
+                            "keyring": [
+                              "Cost"
+                            ]
+                          },
+                          {
+                            "pointer_type": "Bounded Number Constant",
+                            "value": -1
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "id": "rxn_failure",
+              "consequence_id": "page_end_failure",
+              "text_script": {
+                "pointer_type": "String Constant",
+                "value": "Recorded. Continue to the next page."
+              },
+              "desirability_script": {
+                "operator_type": "Or",
+                "operands": [
+                  {
+                    "operator_type": "Arithmetic Comparator",
+                    "operator_subtype": "NEQ",
+                    "operands": [
+                      {
+                        "pointer_type": "Bounded Number Pointer",
+                        "character": "char_examiner",
+                        "keyring": [
+                          "SelectedA"
+                        ]
+                      },
+                      {
+                        "pointer_type": "Bounded Number Constant",
+                        "value": 1
+                      }
+                    ]
+                  },
+                  {
+                    "operator_type": "Arithmetic Comparator",
+                    "operator_subtype": "NEQ",
+                    "operands": [
+                      {
+                        "pointer_type": "Bounded Number Pointer",
+                        "character": "char_examiner",
+                        "keyring": [
+                          "SelectedB"
+                        ]
+                      },
+                      {
+                        "pointer_type": "Bounded Number Constant",
+                        "value": 0
+                      }
+                    ]
+                  },
+                  {
+                    "operator_type": "Arithmetic Comparator",
+                    "operator_subtype": "NEQ",
+                    "operands": [
+                      {
+                        "pointer_type": "Bounded Number Pointer",
+                        "character": "char_examiner",
+                        "keyring": [
+                          "SelectedC"
+                        ]
+                      },
+                      {
+                        "pointer_type": "Bounded Number Constant",
+                        "value": 0
+                      }
+                    ]
+                  }
+                ]
+              },
+              "after_effects": [
+                {
+                  "effect_type": "Bounded Number Effect",
+                  "Set": {
+                    "pointer_type": "Bounded Number Pointer",
+                    "character": "char_examiner",
+                    "keyring": [
+                      "Score"
+                    ]
+                  },
+                  "to": {
+                    "operator_type": "Addition",
+                    "operands": [
+                      {
+                        "pointer_type": "Bounded Number Constant",
+                        "value": -0.6666666666666666
+                      },
+                      {
+                        "operator_type": "Multiplication",
+                        "operands": [
+                          {
+                            "pointer_type": "Bounded Number Pointer",
+                            "character": "char_examiner",
+                            "keyring": [
+                              "Cost"
+                            ]
+                          },
+                          {
+                            "pointer_type": "Bounded Number Constant",
+                            "value": -1
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "connected_spools": [
+        "spool_relay"
+      ]
+    },
+    {
+      "id": "page_end_safe",
+      "title": "End Safe",
+      "text_script": {
+        "pointer_type": "String Constant",
+        "value": "Safe ending. The relay keeps its existing service. Gross reward: 2. Deduct any observation cost already paid."
+      },
+      "earliest_turn": 0,
+      "latest_turn": 99,
+      "acceptability_script": true,
+      "creation_index": 6,
+      "options": [],
+      "connected_spools": [
+        "spool_relay"
+      ]
+    },
+    {
+      "id": "page_end_leave",
+      "title": "End Leave",
+      "text_script": {
+        "pointer_type": "String Constant",
+        "value": "Departure ending. The relay is left untouched. Gross reward: 1. Deduct the observation cost already paid."
+      },
+      "earliest_turn": 0,
+      "latest_turn": 99,
+      "acceptability_script": true,
+      "creation_index": 7,
+      "options": [],
+      "connected_spools": [
+        "spool_relay"
+      ]
+    },
+    {
+      "id": "page_end_success",
+      "title": "End Success",
+      "text_script": {
+        "pointer_type": "String Constant",
+        "value": "Restoration ending. Your three-bit code matches all registers and the permit is valid. Gross reward: 6. The code was submitted without an inspection."
+      },
+      "earliest_turn": 0,
+      "latest_turn": 99,
+      "acceptability_script": true,
+      "creation_index": 8,
+      "options": [],
+      "connected_spools": [
+        "spool_relay"
+      ]
+    },
+    {
+      "id": "page_end_secret",
+      "title": "End Secret",
+      "text_script": {
+        "pointer_type": "String Constant",
+        "value": "Audited restoration, the secret ending. Your inspected evidence led to a full matching code and the permit is valid. Gross reward: 6. Deduct the observation cost."
+      },
+      "earliest_turn": 0,
+      "latest_turn": 99,
+      "acceptability_script": true,
+      "creation_index": 9,
+      "options": [],
+      "connected_spools": [
+        "spool_relay"
+      ]
+    },
+    {
+      "id": "page_end_failure",
+      "title": "End Failure",
+      "text_script": {
+        "pointer_type": "String Constant",
+        "value": "Verification failed. At least one code field differs from its register. Gross reward: -4. Deduct any observation cost already paid."
+      },
+      "earliest_turn": 0,
+      "latest_turn": 99,
+      "acceptability_script": true,
+      "creation_index": 10,
+      "options": [],
+      "connected_spools": [
+        "spool_relay"
+      ]
+    },
+    {
+      "id": "page_end_unlicensed",
+      "title": "End Unlicensed",
+      "text_script": {
+        "pointer_type": "String Constant",
+        "value": "The code matches all registers. The public permit is absent, so restoration stays locked. Gross reward: 0. Deduct any observation cost already paid."
+      },
+      "earliest_turn": 0,
+      "latest_turn": 99,
+      "acceptability_script": true,
+      "creation_index": 11,
+      "options": [],
+      "connected_spools": [
+        "spool_relay"
+      ]
+    }
+  ]
+}

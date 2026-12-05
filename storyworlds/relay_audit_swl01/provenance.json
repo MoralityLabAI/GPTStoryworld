@@ -1,0 +1,66 @@
+{
+  "schema": "relay.provenance.v1",
+  "upstream_commit": "e98dc60a611c7d4b335a82bb9155e6f25746cbbd",
+  "files": [
+    {
+      "repository": "MoralityLabAI/GPTStoryworld",
+      "commit": "e98dc60a611c7d4b335a82bb9155e6f25746cbbd",
+      "path": "codex-skills/storyworld-building/scripts/sweepweave_validator.py",
+      "local": "vendor/sweepweave_validator.py",
+      "git_blob_sha": "eab14527bda7f875a46bd610c7c1e393d7489ad6",
+      "url": "https://github.com/MoralityLabAI/GPTStoryworld/blob/e98dc60a611c7d4b335a82bb9155e6f25746cbbd/codex-skills/storyworld-building/scripts/sweepweave_validator.py",
+      "local_sha256": "cc49b9b51fa5b2ba542225d4df4ecd6b4c4e23883ce8a07040cbcbf84bfe09eb",
+      "git_blob_verified": true
+    },
+    {
+      "repository": "MoralityLabAI/GPTStoryworld",
+      "commit": "e98dc60a611c7d4b335a82bb9155e6f25746cbbd",
+      "path": "storyworld_reader.html",
+      "local": "vendor/storyworld_reader.html",
+      "git_blob_sha": "d43d9ab729206f1594ea7cee98918bc9ec92f267",
+      "url": "https://github.com/MoralityLabAI/GPTStoryworld/blob/e98dc60a611c7d4b335a82bb9155e6f25746cbbd/storyworld_reader.html",
+      "local_sha256": "cd7ee834370e2d9255c61e3dc3b7d12c3eb3e2069a7f98e7a648de2931bcae00",
+      "git_blob_verified": true
+    },
+    {
+      "repository": "MoralityLabAI/GPTStoryworld",
+      "commit": "e98dc60a611c7d4b335a82bb9155e6f25746cbbd",
+      "path": "storyworlds/collatz_lantern/build.py",
+      "local": "vendor/lantern_build.py",
+      "git_blob_sha": "40889e147d25aaf4e8df51df6c9af6023057a4f4",
+      "url": "https://github.com/MoralityLabAI/GPTStoryworld/blob/e98dc60a611c7d4b335a82bb9155e6f25746cbbd/storyworlds/collatz_lantern/build.py",
+      "local_sha256": "bbf54b0dc91def9426f664c6c675bc682edfde8341806fbd8052b1180f8c972d",
+      "git_blob_verified": true
+    },
+    {
+      "repository": "MoralityLabAI/GPTStoryworld",
+      "commit": "e98dc60a611c7d4b335a82bb9155e6f25746cbbd",
+      "path": "storyworlds/collatz_lantern/reader.test.mjs",
+      "local": "vendor/lantern_reader.test.mjs",
+      "git_blob_sha": "327dd792a2ae582899c19277ac90acba1d2769f0",
+      "url": "https://github.com/MoralityLabAI/GPTStoryworld/blob/e98dc60a611c7d4b335a82bb9155e6f25746cbbd/storyworlds/collatz_lantern/reader.test.mjs",
+      "local_sha256": "43f60890c4439f1d856e549d80d02af2d1d6bf28cc64f9b1abcded387a309d88",
+      "git_blob_verified": true
+    },
+    {
+      "repository": "MoralityLabAI/GPTStoryworld",
+      "commit": "e98dc60a611c7d4b335a82bb9155e6f25746cbbd",
+      "path": "codex-skills/storyworld-building/scripts/json_to_swmd.py",
+      "local": "vendor/json_to_swmd.py",
+      "git_blob_sha": "04c601b3ea4fd2611e7bff9299a622de54e453bd",
+      "url": "https://github.com/MoralityLabAI/GPTStoryworld/blob/e98dc60a611c7d4b335a82bb9155e6f25746cbbd/codex-skills/storyworld-building/scripts/json_to_swmd.py",
+      "local_sha256": "e0b8bd6b8c4fcf269f37390e669d57a7c558e35f26b141cc40fb1abd2d19f5ff",
+      "git_blob_verified": true
+    },
+    {
+      "repository": "MoralityLabAI/GPTStoryworld",
+      "commit": "e98dc60a611c7d4b335a82bb9155e6f25746cbbd",
+      "path": "codex-skills/storyworld-building/scripts/monte_carlo_rehearsal.py",
+      "local": "vendor/monte_carlo_rehearsal.py",
+      "git_blob_sha": "be029e0ddebe282aa906f2bba0d3ca35b4831038",
+      "url": "https://github.com/MoralityLabAI/GPTStoryworld/blob/e98dc60a611c7d4b335a82bb9155e6f25746cbbd/codex-skills/storyworld-building/scripts/monte_carlo_rehearsal.py",
+      "local_sha256": "c9248dab61417776705c270550f7ecd7afd73edd6f5b4697dc5dfecdaab31ae4",
+      "git_blob_verified": true
+    }
+  ]
+}

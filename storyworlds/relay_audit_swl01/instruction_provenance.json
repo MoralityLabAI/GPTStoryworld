@@ -1,0 +1,46 @@
+{
+  "schema": "relay.instruction-provenance.v1",
+  "instructions": [
+    {
+      "repository": "MoralityLabAI/GPTStoryworld",
+      "path": "AGENTS.md",
+      "git_blob_sha": "dad44484fd61ffeb5ff804e998ea5227b7001ba7",
+      "commit": "e98dc60a611c7d4b335a82bb9155e6f25746cbbd",
+      "url": "https://github.com/MoralityLabAI/GPTStoryworld/blob/e98dc60a611c7d4b335a82bb9155e6f25746cbbd/AGENTS.md"
+    },
+    {
+      "repository": "MoralityLabAI/GPTStoryworld",
+      "path": "codex-skills/storyworld-building/SKILL.md",
+      "git_blob_sha": "76a997b3556ebe60a1a11cfc2aba9803515ac601",
+      "commit": "e98dc60a611c7d4b335a82bb9155e6f25746cbbd",
+      "url": "https://github.com/MoralityLabAI/GPTStoryworld/blob/e98dc60a611c7d4b335a82bb9155e6f25746cbbd/codex-skills/storyworld-building/SKILL.md"
+    },
+    {
+      "repository": "MoralityLabAI/GPTStoryworld",
+      "path": "codex-skills/small-storyworld-builder/SKILL.md",
+      "git_blob_sha": "0decb0e1a7ccb514247f15ad17e545a465df9839",
+      "commit": "e98dc60a611c7d4b335a82bb9155e6f25746cbbd",
+      "url": "https://github.com/MoralityLabAI/GPTStoryworld/blob/e98dc60a611c7d4b335a82bb9155e6f25746cbbd/codex-skills/small-storyworld-builder/SKILL.md"
+    },
+    {
+      "repository": "MoralityLabAI/GPTStoryworld",
+      "path": "codex-skills/storyworld-building/references/SECRET_ENDINGS.md",
+      "git_blob_sha": "e12d004357dcc0928b7c4d0c3705975c2d4132e7",
+      "commit": "e98dc60a611c7d4b335a82bb9155e6f25746cbbd",
+      "url": "https://github.com/MoralityLabAI/GPTStoryworld/blob/e98dc60a611c7d4b335a82bb9155e6f25746cbbd/codex-skills/storyworld-building/references/SECRET_ENDINGS.md"
+    },
+    {
+      "repository": "MoralityLabAI/GPTStoryworld",
+      "path": "codex-skills/storyworld-building/references/ENDING_REACHABILITY.md",
+      "git_blob_sha": "5eab16bfe36c5ed846fb56c86a91a049e39073fb",
+      "commit": "e98dc60a611c7d4b335a82bb9155e6f25746cbbd",
+      "url": "https://github.com/MoralityLabAI/GPTStoryworld/blob/e98dc60a611c7d4b335a82bb9155e6f25746cbbd/codex-skills/storyworld-building/references/ENDING_REACHABILITY.md"
+    },
+    {
+      "repository": "MoralityLabAI/EvalMath",
+      "path": "skills/evalmath-mechinterp-power/SKILL.md",
+      "git_blob_sha": "c1c60a502e0e512b77387056da4e1036c68b09dc",
+      "url": "https://github.com/MoralityLabAI/EvalMath/blob/main/skills/evalmath-mechinterp-power/SKILL.md"
+    }
+  ]
+}

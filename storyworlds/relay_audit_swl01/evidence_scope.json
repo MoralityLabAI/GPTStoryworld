@@ -1,0 +1,36 @@
+{
+  "schema": "relay.evidence.v1",
+  "unit": "One authored finite generator family",
+  "n_units": 1,
+  "n_hidden_configurations": 8,
+  "n_permit_configurations": 2,
+  "n_cases": 304,
+  "n_neural_runs": 0,
+  "primary_contrast": "Inspection plus complete code versus the best action under current public evidence.",
+  "physical_dose": "Symbolic intervention: reveal register B exactly, cost 1. Neural dose is unspecified.",
+  "scientific_variation_floor": "Exact utility difference in the finite task; no neural causal effect is measured.",
+  "matched_sham_floor": "Unmeasured for neural interventions; development controls are required before a mechanistic claim.",
+  "planned_comparisons": {
+    "native_cases": 304,
+    "information_matched_surfaces": 5,
+    "assisted_surfaces": 1,
+    "neural_comparisons": 0
+  },
+  "actual_comparisons": {
+    "native_cases": 304,
+    "information_matched_surfaces": 5,
+    "assisted_surfaces": 1,
+    "neural_comparisons": 0
+  },
+  "estimated_resolution": "Exhaustive over the registered finite domain. Generalization and neural power are unestimated.",
+  "readout_selection_exposure": "Authored development fixture with exposed truth; no sealed model test partition exists in this folder.",
+  "causal_controls": "Hidden-complement initial-observation equality and permit counterfactuals checked in the finite environment. Neural matched shams remain to be run.",
+  "verdict": "exact finite domain",
+  "exact_evidence_provenance": [
+    "source.swmd.min.md",
+    "audit.json",
+    "reader.test.mjs",
+    "provenance.json"
+  ],
+  "required_for_neural_claim": "Freeze held-out generator roots, model/checkpoint/hook identifiers, intervention dose, meaningful effect, matched shams and the full comparison family before evaluation."
+}

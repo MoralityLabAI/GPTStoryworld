@@ -1,0 +1,39 @@
+{
+  "mode": "complete compact world",
+  "invariants": [
+    {
+      "name": "world-variable count",
+      "value_before": 5,
+      "value_after": 5,
+      "status": "preserved"
+    },
+    {
+      "name": "maximum visible options",
+      "value_before": 3,
+      "value_after": 3,
+      "status": "preserved"
+    },
+    {
+      "name": "latent clues affect full code",
+      "value_before": "A/B and B/C parity",
+      "value_after": "all three fields verified",
+      "status": "preserved"
+    },
+    {
+      "name": "score encoding",
+      "value_before": "raw rewards -5..6",
+      "value_after": "reward/6 within [-1,1]",
+      "status": "adapted to native bounded properties"
+    },
+    {
+      "name": "native replay agreement",
+      "value_before": null,
+      "value_after": 304,
+      "status": "verified by reader.test.mjs"
+    }
+  ],
+  "minimal_corrections": [
+    "Use full three-bit code so both parity clues affect success.",
+    "Scale rewards by six for bounded native properties."
+  ]
+}
