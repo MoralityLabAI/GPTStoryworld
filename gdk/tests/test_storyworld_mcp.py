@@ -15,6 +15,7 @@ from pathlib import Path
 from storyworld_mcp.hypergames import correct, parse_answer
 from storyworld_mcp.repo import StoryworldError
 from storyworld_mcp.server import Service, handle, serve
+from storyworld_mcp.worlds import nudge, num_ptr
 
 ROOT = Path(__file__).resolve().parents[2]
 CAIRO = "storyworlds/cairo_directorate_hyperworld/storyworld.json"
@@ -109,6 +110,61 @@ class WorldTools(unittest.TestCase):
         with self.assertRaises(StoryworldError) as caught:
             denied.call("world_import", {"world": "cairo", "source": CAIRO})
         self.assertEqual(caught.exception.code, "denied_path")
+
+    def test_oversized_card_refuses_instead_of_returning_an_over_budget_payload(self):
+        tight = Service(ROOT, self.svc.ws.work, "small", 20, 48000, False)
+        with self.assertRaises(StoryworldError) as caught:
+            tight.call("encounter_card", {"world": "lighthouse", "encounter_id": "page_start"})
+        self.assertEqual(caught.exception.code, "budget_exceeded")
+
+
+class PlayTools(unittest.TestCase):
+    def test_play_uses_reaction_state_and_active_spools_without_editing_the_world(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            work = Path(scratch)
+            builder = Service(ROOT, work, "small", 2500, 6000, False)
+            builder.call("world_new", {"world": "test", "title": "Night Watch", "about": "Test", "motif": "A light"})
+            path = builder.ws.path("test")
+            world = builder.ws.load("test")
+            start, *_, ending = world["encounters"]
+            opening_spool, *middle_spools, ending_spool = world["spools"]
+            for spool in [*middle_spools, ending_spool]:
+                spool["starts_active"] = False
+            char = world["characters"][0]
+            char["bnumber_properties"]["Trust::witness"] = -0.5
+            option, hidden, unavailable = start["options"]
+            hidden["visibility_script"] = False
+            unavailable["performability_script"] = False
+            preferred, rejected = option["reactions"]
+            preferred["desirability_script"] = num_ptr(char["id"], "Trust", -1)
+            rejected["desirability_script"] = num_ptr(char["id"], "Trust")
+            for reaction in option["reactions"]:
+                reaction["desirability_script"]["keyring"].append("witness")
+            preferred["consequence_id"] = "wild"
+            preferred["activate_spools"] = [ending_spool["id"]]
+            preferred["deactivate_spools"] = [opening_spool["id"]]
+            preferred["after_effects"] = [nudge(char["id"], "Phase_Clock", 1)]
+            for enc in world["encounters"]:
+                if enc["id"] in ending_spool["encounters"] and enc != ending:
+                    enc["earliest_turn"] = 2
+            path.write_text(json.dumps(world), encoding="utf-8")
+            before = path.read_bytes()
+            ledger = path.with_name("ledger.jsonl").read_bytes()
+
+            player = Service(ROOT, work, "play", 2500, 6000, False)
+            self.assertEqual({tool["name"] for tool in player.tools()}, {"world_list", "play_start", "play_choose"})
+            first = player.call("play_start", {"world": "test"})
+            self.assertEqual((first["encounter_id"], first["turn"]), ("page_start", 0))
+            self.assertEqual([item["id"] for item in first["options"]], [option["id"]])
+            with self.assertRaisesRegex(StoryworldError, "unavailable_option"):
+                player.call("play_choose", {"turn": 0, "option_id": hidden["id"]})
+            finish = player.call("play_choose", {"turn": 0, "option_id": option["id"]})
+            self.assertEqual((finish["status"], finish["encounter_id"], finish["turn"]), ("ending", ending["id"], 1))
+            self.assertEqual(finish["reaction"], preferred["text_script"]["value"])
+            with self.assertRaisesRegex(StoryworldError, "stale_turn"):
+                player.call("play_choose", {"turn": 0, "option_id": option["id"]})
+            self.assertEqual(path.read_bytes(), before)
+            self.assertEqual(path.with_name("ledger.jsonl").read_bytes(), ledger)
 
 
 class Repairs(unittest.TestCase):

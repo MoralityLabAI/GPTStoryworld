@@ -1,6 +1,6 @@
 """MCP stdio server for the Storyworld GDK app (newline-delimited JSON-RPC 2.0, MCP 2025-06-18).
 
-    python -m storyworld_mcp.server --root GPTSTORYWORLD [--work DIR] [--mode builder|small|hypergames|all]
+    python -m storyworld_mcp.server --root GPTSTORYWORLD [--work DIR] [--mode builder|small|play|hypergames|all]
         [--card-budget TOKENS] [--read-budget TOKENS] [--read-only] [--deny PATH]...
 
 ``--mode`` decides which tools are listed: small mode never lists whole-world reads, so a low-context
@@ -17,11 +17,12 @@ from typing import IO, Any, Callable
 
 from . import VERSION
 from .hypergames import KINDS, Hypergames
+from .play import Player
 from .repo import Repo, StoryworldError
 from .worlds import Workspace
 
 PROTOCOL = "2025-06-18"
-MODES = ("builder", "small", "hypergames", "all")
+MODES = ("builder", "small", "play", "hypergames", "all")
 INSTRUCTIONS = {
     "builder": "Storyworld builder tools (large context). Read a whole world with world_read (SWMD is the compact "
                "authoring view), change it with world_patch_swmd, the encounter tools or world_artistry_pass, and "
@@ -31,6 +32,8 @@ INSTRUCTIONS = {
              "for the encounter you edit, then one micro-edit (encounter_edit_text, option_add, reaction_set, "
              "encounter_add). Cards are sized to the session's packet budget. Every write is validated and refused, "
              "with the world unchanged, when it adds a validator error; read the error code and fix the call.",
+    "play": "Play a single-player SweepWeave storyworld. Call play_start then present the returned scene and choices. "
+            "Pass the player's chosen option ID and current turn to play_choose. Playthroughs live in memory.",
     "hypergames": "Hypergame eval tools. hyperworld_view replays the Cairo hyperworld engine from a seed and actions. "
                   "hyperworld_family_build turns seeded engine traces into exact-graded posterior questions and reports "
                   "oracle, naive (relay-counting) and uniform baselines; a family is accepted only when the oracle "
@@ -86,6 +89,7 @@ class Service:
         self.read_only = read_only
         self.ws = Workspace(self.repo, work, card_budget=card_budget, read_budget=read_budget, read_only=read_only)
         self.hg = Hypergames(self.repo, work, read_only=read_only)
+        self.player = Player(self.ws)
         self.registry = self._registry()
 
     def _registry(self) -> list[Tool]:
@@ -95,7 +99,13 @@ class Service:
         hyper = ("hypergames", "all")
         tools = [
             Tool("world_list", "List workspace worlds and importable example worlds from the repository.",
-                 schema({}), ws.world_list, read_only=True, modes=("builder", "small", "hypergames", "all")),
+                 schema({}), ws.world_list, read_only=True, modes=MODES),
+            Tool("play_start", "Start a playthrough from a workspace world or repository JSON. Provide exactly one.",
+                 schema({"world": WORLD, "source": {"type": "string", "description": "Repository JSON path."}}),
+                 self.player.start, read_only=False, modes=("play",)),
+            Tool("play_choose", "Advance the playthrough with a currently available choice.",
+                 schema({"turn": {"type": "integer", "minimum": 0}, "option_id": {"type": "string"}},
+                        ["turn", "option_id"]), self.player.choose, read_only=False, modes=("play",)),
             Tool("world_new", "Create a fresh valid seed world (fresh_storyworld_seed.py): spools, cast, wild routing, endings.",
                  schema({"world": WORLD, "title": {"type": "string"}, "about": {"type": "string"}, "motif": {"type": "string"},
                          "target_encounters": {"type": "integer", "minimum": 16, "maximum": 80},

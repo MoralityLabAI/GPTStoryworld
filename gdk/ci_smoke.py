@@ -7,6 +7,7 @@ the summary, the encounter list and one card, sends the same bad option_add thre
 naming the property, then the app's repeated-failure guard), adds a valid option, validates, and asks for
 world_read, which small mode does not list. Checks the offered tools, the receipt, the ledger, and that older
 long tool results are elided from later requests while the receipt keeps them.
+The terminal player then takes the authored world from opening to ending without calling the model.
 Run 2 (/hypergames, --tool-mode text): the text protocol drives hyperworld_status and hyperworld_family_build,
 and the family is accepted with an oracle of 1.0.
 Run 3 (bench --track builder): one StoryworldBench repair task; importing the task's grading-only file is refused,
@@ -151,6 +152,8 @@ def run(binary: str, python: str, port: int, work: Path, *extra: str) -> dict[st
                "--base-url", f"http://127.0.0.1:{port}/v1", "--model", "scripted-author", "--timeout-secs", "120",
                *extra[1:]]
     done = subprocess.run(command, capture_output=True, text=True, encoding="utf-8", timeout=900, stdin=subprocess.DEVNULL)
+    if done.returncode and done.stdout.strip():
+        raise AssertionError(f"exit {done.returncode}: {json.loads(done.stdout.strip().splitlines()[-1]).get('error')}")
     assert done.returncode == 0, f"exit {done.returncode}\n{done.stdout[-2000:]}\n{done.stderr[-4000:]}"
     return json.loads(done.stdout.strip().splitlines()[-1])
 
@@ -165,7 +168,7 @@ def main() -> int:
         work = Path(tmp) / "work"
 
         # Run 1: small mode, native tools.
-        receipt = run(binary, python, port, work, "run", "--skill", "small-storyworld", "--args", "lighthouse")
+        receipt = run(binary, python, port, work, "run", "--prompt", "/small-storyworld lighthouse")
         first = json.dumps(SEEN[0]["messages"])
         assert "# Loaded Skill: small-storyworld" in first and "/small-storyworld lighthouse" in first, first[:800]
         offered = {t["function"]["name"] for t in SEEN[0]["tools"]}
@@ -191,6 +194,26 @@ def main() -> int:
             "the receipt keeps the full world_summary result"
         ledger = (work / "worlds" / "lighthouse" / "ledger.jsonl").read_text(encoding="utf-8").splitlines()
         assert [json.loads(x)["op"] for x in ledger] == ["world_new", "option_add"], ledger
+        for request in SEEN:
+            wire_bytes = len(json.dumps(request, ensure_ascii=False, separators=(",", ":")).encode())
+            assert (wire_bytes + 3) // 4 + 256 + request["max_tokens"] <= 8192
+
+        model_requests = len(SEEN)
+        path = work / "worlds" / "lighthouse" / "storyworld.json"
+        before_play = path.read_bytes()
+        played = subprocess.run([binary, "play", "--root", str(ROOT), "--work", str(work), "--python", python,
+                                 "--world", "lighthouse"], input="999\n" + "1\n" * 25,
+                                capture_output=True, text=True, encoding="utf-8", timeout=30)
+        assert played.returncode == 0, played.stderr
+        assert "The Lighthouse Ledger" in played.stdout and "Choose a number" in played.stdout, played.stdout
+        assert "The End" in played.stdout, played.stdout
+        assert len(SEEN) == model_requests and path.read_bytes() == before_play
+
+        blocked = subprocess.run([binary, "run", "--root", str(ROOT), "--work", str(work), "--python", python,
+                                  "--skill", "small-storyworld", "--args", "lighthouse", "--context", "1300"],
+                                 capture_output=True, text=True, encoding="utf-8", timeout=30)
+        assert blocked.returncode == 1, blocked.stdout
+        assert "1300-token window" in json.loads(blocked.stdout)["error"], blocked.stdout
 
         # Run 2: hypergames, text tool protocol.
         Endpoint.script = "hyper"
@@ -221,7 +244,7 @@ def main() -> int:
         assert bench_calls[1]["ok"] and '"valid":false' in (bench_calls[1]["result"] or ""), bench_calls[1]
         assert "# Loaded Skill: storyworld-builder" in json.dumps(SEEN[0]["messages"])
 
-        print(json.dumps({"ok": True, "small_calls": len(calls), "small_writes": receipt["writes"],
+        print(json.dumps({"ok": True, "small_calls": len(calls), "small_writes": receipt["writes"], "play_ending": True,
                           "small_seconds": round(receipt["seconds"], 1), "family_items": family["items"],
                           "family_baselines": family["baselines"], "bench_task": task["task_id"],
                           "bench_score": row["score"]}))

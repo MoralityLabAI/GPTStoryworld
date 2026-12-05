@@ -34,8 +34,12 @@ use goose_provider_types::conversation::token_usage::ProviderUsage;
 use goose_provider_types::conversation::{effective_role, Conversation, EffectiveRole};
 use goose_provider_types::model::ModelConfig;
 use goose_providers::api_client::{ApiClient, AuthMethod};
+use goose_providers::base::{MessageStream, Provider};
+use goose_providers::errors::ProviderError;
+use goose_providers::formats::openai::create_request;
+use goose_providers::images::ImageFormat;
 use goose_providers::openai_compatible::OpenAiCompatibleProvider;
-use rmcp::model::{CallToolResult, ContentBlock};
+use rmcp::model::{CallToolResult, ContentBlock, Tool};
 use serde_json::{json, Value};
 use tokio::sync::mpsc;
 use tokio_util::sync::CancellationToken;
@@ -355,6 +359,67 @@ impl InferenceRequestPreparer<Session> for PacketPreparer {
     }
 }
 
+/// Fits the projection Goose sends to the provider, after text rendering and tool collection.
+struct LeanProvider {
+    inner: Arc<OpenAiCompatibleProvider>,
+    context_tokens: usize,
+    output_tokens: usize,
+}
+
+fn fit_packet(
+    model: &ModelConfig,
+    system: &str,
+    messages: &[Message],
+    tools: &[Tool],
+    context_tokens: usize,
+    output_tokens: usize,
+) -> std::result::Result<Vec<Message>, ProviderError> {
+    let rounds: Vec<_> = messages
+        .iter()
+        .enumerate()
+        .filter_map(|(index, message)| (effective_role(message) == EffectiveRole::Assistant).then_some(index))
+        .collect();
+    let kickoff_end = rounds.first().copied().unwrap_or(messages.len());
+    let mut packet = messages.to_vec();
+    for drop_before in rounds.iter().copied().skip(1).map(Some).chain([None]) {
+        let request = create_request(model, system, &packet, tools, &ImageFormat::OpenAi, false)
+            .map_err(|error| ProviderError::RequestFailed(error.to_string()))?;
+        // The local servers can use different tokenizers. Estimate from UTF-8 wire bytes
+        // and reserve room for the chat template as well as the configured output.
+        let estimated = request.to_string().len().div_ceil(4) + 256 + output_tokens;
+        if estimated <= context_tokens {
+            return Ok(packet);
+        }
+        if let Some(index) = drop_before {
+            // Remove full assistant rounds with their replies to preserve native tool pairing.
+            packet.truncate(kickoff_end);
+            packet.extend_from_slice(&messages[index..]);
+        }
+    }
+    Err(ProviderError::ContextLengthExceeded(format!(
+        "The task, tool schemas and latest round exceed the estimated {context_tokens}-token window. \
+         Shorten the task or use --card-budget or --max-tokens to leave more room."
+    )))
+}
+
+#[async_trait]
+impl Provider for LeanProvider {
+    fn get_name(&self) -> &str {
+        self.inner.get_name()
+    }
+
+    async fn stream(
+        &self,
+        model: &ModelConfig,
+        system: &str,
+        messages: &[Message],
+        tools: &[Tool],
+    ) -> std::result::Result<MessageStream, ProviderError> {
+        let packet = fit_packet(model, system, messages, tools, self.context_tokens, self.output_tokens)?;
+        self.inner.stream(model, system, &packet, tools).await
+    }
+}
+
 // ---- prompt ----
 
 struct StoryworldPrompt {
@@ -414,6 +479,8 @@ pub struct Agent {
 
 impl Agent {
     pub fn new(setup: AgentSetup, tools: Arc<StoryworldTools>, skills: Arc<SkillSet>) -> Result<Self> {
+        anyhow::ensure!(setup.max_tokens > 0 && (setup.max_tokens as usize) < setup.context_tokens,
+                        "--max-tokens must be positive and smaller than --context");
         let api = ApiClient::with_timeout_and_tls(setup.base_url.clone(), AuthMethod::NoAuth, setup.timeout, None)?;
         let provider = Arc::new(OpenAiCompatibleProvider::new("local".into(), api, String::new()).with_supports_streaming(false));
         Ok(Self { runtime: Runtime::new(), tools, skills, setup, provider })
@@ -450,6 +517,15 @@ impl Agent {
             .with_context_limit(Some(self.setup.context_tokens));
         let preparer: Arc<dyn InferenceRequestPreparer<Session>> =
             Arc::new(PacketPreparer { tool_mode: self.setup.tool_mode, keep_results: self.setup.keep_results });
+        let provider: Arc<dyn Provider> = if self.setup.mode == Mode::Small {
+            Arc::new(LeanProvider {
+                inner: self.provider.clone(),
+                context_tokens: self.setup.context_tokens,
+                output_tokens: self.setup.max_tokens as usize,
+            })
+        } else {
+            self.provider.clone()
+        };
         let approval = Arc::new(Approval { tools: self.tools.clone(), policy: self.setup.policy });
         let commands: Vec<Arc<dyn Operation<Session, Effect>>> = vec![Arc::new(SkillCommands { skills: self.skills.clone() })];
         let machine: StateMachine<'_, Session, Effect> = StateMachine::new(
@@ -465,7 +541,7 @@ impl Agent {
                 Step::Operation(Arc::new(UnhandledToolCallsOperation::new())),
                 Step::Operation(Arc::new(MaxTurnsOperation::new(self.setup.max_turns))),
                 Step::Operation(Arc::new(StoryworldPrompt { parts: self.prompt_parts() })),
-                Step::Inference(Arc::new(InferenceRunner::new(self.provider.clone(), model).with_request_preparer(preparer))),
+                Step::Inference(Arc::new(InferenceRunner::new(provider, model).with_request_preparer(preparer))),
             ],
             cancel.clone(),
         );
@@ -473,6 +549,9 @@ impl Agent {
         let emit = Emitter::new(tx, cancel);
         tokio::spawn(async move { while rx.recv().await.is_some() {} });
         machine.run(&*self.runtime, "storyworld", &emit).await?;
+        if let Some(error) = self.runtime.conversation().messages().last().and_then(Message::error) {
+            anyhow::bail!("{}", error.message);
+        }
         Ok(())
     }
 
@@ -655,5 +734,23 @@ mod tests {
     fn nothing_to_elide_returns_the_same_results() {
         let original = conversation_with_results(&[900, 900]);
         assert_eq!(texts(&elide_old_results(&original, 2)), texts(&original));
+    }
+
+    #[test]
+    fn lean_packet_keeps_task_and_latest_complete_round_in_both_tool_protocols() {
+        let original = conversation_with_results(&[7000, 7000, 180]);
+        let tool = Tool::new("encounter_card", "d".repeat(1200), Arc::new(Default::default()));
+        let model = ModelConfig::new("scripted-author");
+        let fitted = fit_packet(&model, "instructions", original.messages(), &[tool], 900, 100).unwrap();
+        assert_eq!(fitted, [original.messages()[0].clone(), original.messages()[5].clone(), original.messages()[6].clone()]);
+        let text = render_as_text(&original);
+        let system = "d".repeat(1200);
+        let fitted = fit_packet(&model, &system, text.messages(), &[], 900, 100).unwrap();
+        assert_eq!(fitted, [text.messages()[0].clone(), text.messages()[5].clone(), text.messages()[6].clone()]);
+        assert!(matches!(
+            fit_packet(&model, &system, text.messages(), &[], 900, 600),
+            Err(ProviderError::ContextLengthExceeded(_))
+        ));
+        assert_eq!(texts(&original)[0].len(), 7000);
     }
 }
