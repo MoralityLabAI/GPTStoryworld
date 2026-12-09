@@ -24,9 +24,12 @@ Before training or grading new Hypergames, Storyworld, or mechanistic-interventi
 - `storyworlds/`
   - Large corpus of authored and generated storyworld JSON artifacts.
   - Treat this as data unless the task is specifically about authoring, auditing, or balancing worlds.
-- `hermes-skills/`, `codex-skills/`, `claude-skills/`
+- `hermes-skills/`, `codex-skills/`, `claude-skills/`, `gemini-skills/`
   - Agent workflow assets, prompts, and helper scripts.
+  - `gemini-skills/` contains the upgraded, portable, multimodal Gemini skill suite (whole-world building, 20-style visual stage authoring, compact GDK/Flash authoring, hyperworld variable-reasoning rollouts, and diplomacy/moral quandaries).
   - If you work inside a subtree that has its own `AGENTS.md` or `SKILL.md`, follow that file.
+- `storyworlds/top20_visual_suite/`
+  - Curated interactive gallery and zero-dependency SweepWeave 0.1.9 runtime showcasing 20 validated storyworlds, each with its own bespoke graphical style (6 pre-rendered AI-illustrated plates, 2 pixel-art engines, 6 atmospheric 2D canvases, 5 print/mosaic/cartography/ECG engines, and 1 real-time 3D wireframe cosmology).
 
 ## Areas To Avoid By Default
 - `Storytron.com/`
