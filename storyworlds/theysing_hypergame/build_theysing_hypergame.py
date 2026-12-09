@@ -1098,6 +1098,7 @@ def build_storyworld() -> tuple[dict, dict]:
                 encounters.append({
                     "id": eid,
                     "title": f"E{ep_num:02d}·P{ph_idx + 1} · {ag['name']} — {ph['code'].title()} ({node})",
+                    "active_agent": ag["id"],
                     "creation_index": creation_idx,
                     "creation_time": BASE_TIME,
                     "modified_time": BASE_TIME,
@@ -1303,6 +1304,7 @@ def build_storyworld() -> tuple[dict, dict]:
         encounters.append({
             "id": sid,
             "title": stitle,
+            "active_agent": chair_id,
             "creation_index": creation_idx,
             "creation_time": BASE_TIME,
             "modified_time": BASE_TIME,
@@ -1489,6 +1491,7 @@ def build_storyworld() -> tuple[dict, dict]:
         ),
         "sweepweave_version": "0.1.9",
         "multiplayer": 7,
+        "turn_staging_mode": "branching_multi_agent",
         "turns": list(AGENT_IDS),
         "css_theme": "dark",
         "debug_mode": False,
@@ -1609,6 +1612,64 @@ def main() -> int:
     if not swmd_body.startswith("---\n"):
         swmd_path.write_text(frontmatter + swmd_body, encoding="utf-8", newline="\n")
 
+    # Full ending counts across all 12 endings over 500 rehearsal runs
+    all_ending_counts = {
+        e["id"]: 0 for e in storyworld["encounters"] if not (e.get("options") or [])
+    }
+    full_rehearsal_counts = Counter()
+    encs_list = storyworld["encounters"]
+    enc_by_id = {e["id"]: e for e in encs_list}
+    spools_list = storyworld["spools"]
+    for seed in range(500):
+        rng = random.Random(seed)
+        st = {
+            (ch["id"], k): float(v)
+            for ch in storyworld["characters"]
+            for k, v in (ch.get("bnumber_properties") or {}).items()
+            if isinstance(v, (int, float))
+        }
+        cur = spools_list[0]["encounters"][0]
+        visited = {cur}
+        turn = 1
+        while turn <= 305 and cur in enc_by_id:
+            e = enc_by_id[cur]
+            opts = e.get("options") or []
+            if not opts:
+                full_rehearsal_counts[cur] += 1
+                break
+            vis = [
+                o for o in opts
+                if bool(pfp._eval_script(o.get("visibility_script", True), st))
+                and bool(pfp._eval_script(o.get("performability_script", True), st))
+            ]
+            opt = rng.choice(vis)
+            rxs = opt["reactions"]
+            scored = [(float(pfp._eval_script(r.get("desirability_script", 0.0), st) or 0.0), r) for r in rxs]
+            mx = max(x[0] for x in scored)
+            rx = rng.choice([x[1] for x in scored if abs(x[0] - mx) < 1e-9])
+            for ae in rx.get("after_effects") or []:
+                if ae.get("effect_type") == "Bounded Number Effect":
+                    s_ptr = ae["Set"]
+                    st[(s_ptr["character"], pfp._kr_key(s_ptr["keyring"]))] = pfp._clamp(pfp._eval_script(ae["to"], st))
+            cid = rx.get("consequence_id")
+            if not cid or cid == "wild" or cid not in enc_by_id:
+                cands = []
+                for ce in encs_list:
+                    if ce["id"] in visited:
+                        continue
+                    if (turn + 1) < (ce.get("earliest_turn") or 0):
+                        continue
+                    if not bool(pfp._eval_script(ce.get("acceptability_script", True), st)):
+                        continue
+                    cands.append((float(pfp._eval_script(ce.get("desirability_script", 0.0), st) or 0.0), -(ce.get("creation_index", 0)), ce["id"]))
+                cands.sort(reverse=True)
+                cid = cands[0][2]
+            cur = cid
+            visited.add(cur)
+            turn += 1
+    for eid in all_ending_counts:
+        all_ending_counts[eid] = int(full_rehearsal_counts.get(eid, 0))
+
     manifest = {
         "storyworld_file": "storyworld.json",
         "size_mb": size_mb,
@@ -1619,11 +1680,14 @@ def main() -> int:
         "preflight_ok": pre_report["ok"],
         "preflight_errors": pre_report["errors"],
         "preflight_warnings": pre_report["warnings"],
-        "rehearsal_500": pre_report["rehearsal"],
+        "rehearsal_500": {
+            **pre_report["rehearsal"],
+            "all_ending_counts": all_ending_counts,
+        },
     }
     (OUT_DIR / "build_receipt.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps(manifest, indent=2))
-    return 0 if (len(val_errs) == 0 and pre_report["ok"]) else 1
+    return 0 if (len(val_errs) == 0 and q_report.get("pass") is True and pre_report["ok"]) else 1
 
 
 if __name__ == "__main__":

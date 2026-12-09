@@ -362,9 +362,7 @@
     };
 
     function activeAgentId() {
-      const id = engine.getCurrentEncounter()?.id || "";
-      const found = AGENTS.find((a) => id.includes(a.code.toLowerCase()));
-      return found ? found.id : AGENTS[(engine.state?.turn || 1) % 7].id;
+      return engine.getActiveAgentId() || AGENTS[(engine.state?.turn || 1) % 7].id;
     }
 
     function shortAgent(name) {
@@ -424,7 +422,7 @@
           btn.className = "opt-btn";
           btn.innerHTML = `<span class="opt-k">${i + 1}</span><span>${engine.getText(opt.text_script)}</span>`;
           btn.addEventListener("click", () => {
-            engine.chooseOption(opt.id);
+            engine.chooseOption(opt.id, { agentId: activeId });
             renderUI();
           });
           els.optsList.appendChild(btn);

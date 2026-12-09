@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>TS-HG-02 SweepWeaveEngine Browser Self-Test</title>
+  <style>
+    body { background: #070b14; color: #eaf3ff; font-family: ui-monospace, monospace; padding: 20px; }
+    pre { background: #0e1627; border: 1px solid #38d9c0; border-radius: 8px; padding: 16px; }
+  </style>
+</head>
+<body>
+  <h1 id="status">RUNNING TS-HG-02 JS RUNTIME SELF-TEST...</h1>
+  <pre id="selftest-output">Running...</pre>
+  <script type="module">
+    import { SweepWeaveEngine } from "../top20_visual_suite/sweepweave_engine.mjs";
+
+    async function runSelfTest() {
+      const res = await fetch("./storyworld.json");
+      const w = await res.json();
+      const e = new SweepWeaveEngine().load(w);
+
+      // 1. Exact runtime slot count (1,000, zero spurious unkeyed slots!)
+      const runtimeSlots = Object.values(e.state.characters).reduce(
+        (n, c) => n + Object.keys(c.properties).length, 0
+      );
+
+      // 2. Action-legality enforcement (PR #27 counterexample)
+      e.reset();
+      const enc = e.getCurrentEncounter();
+      const gated = enc.options[3];
+      e.setBNumber("char_hegemon", ["Tech_Logic"], -1);
+      e.setBNumber("char_hegemon", ["Coherence"], -1);
+      const visibleHasGated = e.getVisibleOptions(enc).some((o) => o.id === gated.id);
+      const illegalOut = e.chooseOption(gated.id);
+      const turnAfterIllegal = e.state.turn;
+      const encAfterIllegal = e.getCurrentEncounter().id;
+
+      // 3. Agent-authorization enforcement
+      e.reset();
+      const unauthOut = e.chooseOption("opt_page_e01_p1_hegemon_0", { agentId: "char_cantor" });
+      const turnAfterUnauth = e.state.turn;
+
+      // 4. Authorized observation boundary
+      const obsHegemon = e.getAuthorizedObservation("char_hegemon");
+      const obsCantor = e.getAuthorizedObservation("char_cantor");
+
+      // 5. Authorized legal step advances cleanly
+      const authOut = e.chooseOption("opt_page_e01_p1_hegemon_0", { agentId: "char_hegemon" });
+      const turnAfterAuth = e.state.turn;
+
+      // 6. 100-run headless JS rehearsal
+      let completed = 0, dead = 0;
+      const ends = {};
+      for (let s = 0; s < 100; s++) {
+        e.reset();
+        let seed = s + 1;
+        const next = () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296; };
+        let ok = false;
+        for (let t = 0; t < 120; t++) {
+          const cur = e.getCurrentEncounter();
+          if (e.isEnding(cur)) { ends[cur.id] = (ends[cur.id] || 0) + 1; completed++; ok = true; break; }
+          const opts = e.getVisibleOptions(cur);
+          if (!opts.length) { dead++; break; }
+          const out = e.chooseOption(opts[Math.floor(next() * opts.length)].id, { agentId: e.getActiveAgentId(cur) });
+          if (!out) { dead++; break; }
+        }
+        if (!ok && dead === 0) dead++;
+      }
+
+      const checks = {
+        runtimeSlots_eq_1000: runtimeSlots === 1000,
+        gatedOption_not_visible: visibleHasGated === false,
+        illegalOption_rejected_null: illegalOut === null,
+        illegalOption_turn_unchanged: turnAfterIllegal === 1 && encAfterIllegal === "page_e01_p1_hegemon",
+        unauthorizedAgent_rejected_null: unauthOut === null && turnAfterUnauth === 1,
+        observation_auth_split: obsHegemon.isAuthorizedToAct === true && obsHegemon.legalOptions.length > 0 && obsCantor.isAuthorizedToAct === false && obsCantor.legalOptions.length === 0,
+        authorizedLegalStep_advances: Boolean(authOut) && turnAfterAuth === 2,
+        rehearsal_100_zero_dead_ends: completed === 100 && dead === 0,
+      };
+      const allPass = Object.values(checks).every(Boolean);
+
+      const report = {
+        all_pass: allPass,
+        runtimeSlots,
+        checks,
+        rehearsal_100: { completed, dead, distinct_endings: Object.keys(ends).length, ends },
+      };
+      document.getElementById("status").textContent = allPass ? "PASS: ALL TS-HG-02 JS RUNTIME CHECKS GREEN" : "FAIL";
+      document.getElementById("selftest-output").textContent = JSON.stringify(report, null, 2);
+    }
+
+    runSelfTest().catch((err) => {
+      document.getElementById("status").textContent = "ERROR";
+      document.getElementById("selftest-output").textContent = String(err.stack || err);
+    });
+  </script>
+</body>
+</html>

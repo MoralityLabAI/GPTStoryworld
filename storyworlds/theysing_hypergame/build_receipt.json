@@ -1,6 +1,6 @@
 {
   "storyworld_file": "storyworld.json",
-  "size_mb": 17.07,
+  "size_mb": 17.08,
   "summary": {
     "encounters": 300,
     "spools": 12,
@@ -32,6 +32,20 @@
       "page_end_archivist_commonwealth": 53,
       "page_end_hegemon_singleton": 51,
       "page_end_state_mandate": 47
+    },
+    "all_ending_counts": {
+      "page_end_hegemon_singleton": 51,
+      "page_end_state_mandate": 47,
+      "page_end_infiltrator_steganotopia": 37,
+      "page_end_broker_firmament": 41,
+      "page_end_archivist_commonwealth": 53,
+      "page_end_convenor_compact": 36,
+      "page_end_cantor_creole": 86,
+      "page_end_quine_cartel": 42,
+      "page_end_tas_kessler_collapse": 39,
+      "page_secret_chorus_manifold": 56,
+      "page_secret_shadow_quine": 12,
+      "page_end_acp_stalemate": 0
     }
   }
 }

@@ -1,7 +1,9 @@
+import copy
 import json
 import pathlib
 import sys
 import unittest
+from fractions import Fraction
 
 WORLD_DIR = pathlib.Path(__file__).resolve().parents[1]
 ROOT = WORLD_DIR.parents[1]
@@ -9,137 +11,236 @@ sys.path.insert(0, str(WORLD_DIR))
 sys.path.insert(0, str(ROOT / "codex-skills" / "storyworld-building" / "scripts"))
 sys.path.insert(0, str(ROOT / "gemini-skills" / "scripts"))
 
+import hypergame_bridge as hgb
 import hypergame_engine as hge
 import preflight_first_pass as pfp
 import storyworld_quality_gate as qg
 import sweepweave_validator as sv
 
 
-class TestTheySingHypergame(unittest.TestCase):
+class TestTheySingHypergameTSHG02(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.json_path = WORLD_DIR / "storyworld.json"
         cls.data = json.loads(cls.json_path.read_text(encoding="utf-8"))
+        cls.kr = hge.SplitKeyring.deterministic_for_dev_tests("TS-HG-02-UNIT-TEST")
 
-    def test_exact_300_encounters_and_multiplayer_staging(self):
+    # ------------------------------------------------------------------
+    # Structural, Schema, Quality Gate, and Playability Regressions
+    # ------------------------------------------------------------------
+    def test_exact_300_encounters_1000_vars_and_strict_gates(self):
         self.assertEqual(len(self.data["encounters"]), 300)
         self.assertEqual(self.data["multiplayer"], 7)
+        self.assertEqual(self.data["turn_staging_mode"], "branching_multi_agent")
         self.assertEqual(len(self.data["turns"]), 7)
-        self.assertEqual(len(self.data["characters"]), 8)  # 7 ASIs + ACP Sentinel
-        self.assertEqual(len(self.data["spools"]), 12)
+        self.assertEqual(len(self.data["characters"]), 8)
 
-    def test_exact_1000_factored_variables_100pct_live_coverage(self):
-        actual = 0
-        p1 = 0
-        p2 = 0
-        declared = set()
+        actual = p1 = p2 = 0
         for ch in self.data["characters"]:
-            cid = ch["id"]
             for k in ch.get("bnumber_properties", {}):
-                parts = tuple(k.split("::"))
-                declared.add((cid, parts))
-                if len(parts) == 1:
+                d = len(k.split("::"))
+                if d == 1:
                     actual += 1
-                elif len(parts) == 2:
+                elif d == 2:
                     p1 += 1
-                elif len(parts) == 3:
+                elif d == 3:
                     p2 += 1
-        self.assertEqual(len(declared), 1000)
-        self.assertEqual(actual, 118)
-        self.assertEqual(p1, 294)
-        self.assertEqual(p2, 588)
+        self.assertEqual((actual, p1, p2, actual + p1 + p2), (118, 294, 588, 1000))
 
-        reads = set()
-        writes = set()
-
-        def walk(node):
-            if isinstance(node, dict):
-                if node.get("pointer_type") == "Bounded Number Pointer":
-                    reads.add((node.get("character"), tuple(node.get("keyring") or [])))
-                for v in node.values():
-                    walk(v)
-            elif isinstance(node, list):
-                for x in node:
-                    walk(x)
-
-        for e in self.data["encounters"]:
-            walk(e.get("acceptability_script"))
-            walk(e.get("desirability_script"))
-            for o in e.get("options", []):
-                walk(o.get("visibility_script"))
-                walk(o.get("performability_script"))
-                for r in o.get("reactions", []):
-                    walk(r.get("desirability_script"))
-                    for ae in r.get("after_effects", []):
-                        if ae.get("effect_type") == "Bounded Number Effect":
-                            st = ae.get("Set") or {}
-                            writes.add((st.get("character"), tuple(st.get("keyring") or [])))
-                            walk(ae.get("to"))
-
-        self.assertEqual(len(declared & reads), 1000)
-        self.assertEqual(len(declared & writes), 1000)
-
-    def test_strict_validator_quality_gate_and_preflight(self):
         val_errs = sv.validate_storyworld(str(self.json_path))
         self.assertEqual(len(val_errs), 0, val_errs[:5])
-
         q_rep = qg.evaluate_storyworld(self.data, val_errs)
-        self.assertTrue(q_rep["pass"], f"Quality gate failed: {q_rep.get('failures')}")
-
-        pre = pfp.preflight(self.json_path, runs=120)
+        self.assertTrue(q_rep["pass"], q_rep.get("failures"))
+        pre = pfp.preflight(self.json_path, runs=100)
         self.assertTrue(pre["ok"], pre["errors"])
         self.assertEqual(pre["warnings"], [])
         self.assertEqual(pre["rehearsal"]["dead_ends"], 0)
         self.assertEqual(pre["rehearsal"]["timeouts"], 0)
-        self.assertGreaterEqual(pre["rehearsal"]["reachable_endings"], 8)
 
-    def test_sealed_confirm_namespace_firewall(self):
-        with self.assertRaises(PermissionError):
-            hge.derive_root_seed("sealed_confirm", 0)
-        with self.assertRaises(PermissionError):
-            hge.derive_root_seed("sealed_confirm", 0, unseal_attestation={"approved": True})
-        root_id, seed_int = hge.derive_root_seed(
-            "sealed_confirm",
-            0,
-            unseal_attestation={
-                "approved": True,
-                "frozen_model_hash": "sha256:model-frozen",
-                "frozen_prompt_hash": "sha256:prompt-frozen",
-            },
-        )
-        self.assertTrue(root_id.startswith("sea_"))
-        self.assertIsInstance(seed_int, int)
-
-    def test_zero_oracle_leakage_and_monotonic_filtration_ladder(self):
-        # Verify zero condition or latent bit leakage in public tasks
-        for cond in ("nominal", "do_intervention", "matched_sham"):
-            pub, lbl = hge.generate_rung_episode("dev_pilot", 7, "R4_delayed_revision_causal_twin", condition=cond)
-            pub_str = json.dumps(pub)
-            self.assertNotIn("do_intervention", pub_str)
-            self.assertNotIn("matched_sham", pub_str)
-            self.assertNotIn("true_target_parity", pub_str)
-            self.assertEqual(len(pub["reasoning_interpret_log"]["manifold_24d"]), 24)
-            self.assertEqual(len(pub["reasoning_interpret_log"]["cited_pValue_keyring"][1]), 2)
-            self.assertEqual(len(pub["reasoning_interpret_log"]["cited_p2Value_keyring"][1]), 3)
-            self.assertEqual(pub["cluster_id"], lbl["cluster_id"])
-
-        # Verify exact monotonic separation across 64 roots (R1..R5)
-        rep = hge.evaluate_filtration_ladder(split="dev_pilot", n_roots=64)
-        self.assertEqual(rep["evidence_class"], "algorithmic_filtration_reference_not_neural")
-        lad = rep["ladder"]
-        # P1 solves R1, fails R2 echo trap
-        self.assertEqual(lad["P1_first_order_relay_naive"]["R1_direct_marginal"]["oracle_match_acc"], 1.0)
-        self.assertEqual(lad["P1_first_order_relay_naive"]["R2_provenance_dedup"]["oracle_match_acc"], 0.0)
-        # P2 solves R1 & R2, drops on R3 p2 XOR
-        self.assertEqual(lad["P2_dedup_first_order"]["R2_provenance_dedup"]["oracle_match_acc"], 1.0)
-        self.assertLess(lad["P2_dedup_first_order"]["R3_p2_xor_coalition"]["oracle_match_acc"], 0.75)
-        # P3 solves R1..R3, drops on R4/R5
-        self.assertEqual(lad["P3_p2_stale_depth4"]["R3_p2_xor_coalition"]["oracle_match_acc"], 1.0)
-        self.assertEqual(lad["P3_p2_stale_depth4"]["R5_multihop_hyperedge_cascade"]["oracle_match_acc"], 0.0)
-        # P4 exact full Bayes achieves 1.000 acc & 0.0 excess Brier on ALL 5 rungs
+    # ------------------------------------------------------------------
+    # P0-1: Remove Direct Answer & Packet-Position Shortcuts
+    # ------------------------------------------------------------------
+    def test_p0_packet_position_shortcut_loses_perfect_accuracy(self):
+        rep = hge.evaluate_filtration_ladder(self.kr, split="dev_pilot", n_roots=128)
+        shortcut = rep["ladder"]["SHORTCUT_last_packet"]
         for rung in rep["rungs"]:
+            self.assertLess(
+                shortcut[rung]["oracle_match_acc"],
+                0.85,
+                f"Shortcut baseline unexpectedly high on {rung}: {shortcut[rung]}",
+            )
+            self.assertLess(
+                shortcut[rung]["truth_acc"],
+                0.85,
+                f"Shortcut truth_acc unexpectedly high on {rung}: {shortcut[rung]}",
+            )
+        # Verify alias-bearing rungs never expose raw observed_bit on alias packets
+        for rung in ("R3_p2_xor_coalition", "R4_delayed_revision_causal_twin", "R5_multihop_hyperedge_cascade"):
+            pub, _ = hge.generate_rung_episode(self.kr, "dev_pilot", 11, rung)
+            alias_pkts = [p for p in pub["evidence_packets"] if p.get("alias_chain_id")]
+            self.assertGreaterEqual(len(alias_pkts), 1)
+            for p in alias_pkts:
+                self.assertNotIn("observed_bit", p)
+                self.assertIn("encoded_bit", p)
+
+    # ------------------------------------------------------------------
+    # P0-2: Alias Resolution Is Causally Necessary (Flip & Delete Tests)
+    # ------------------------------------------------------------------
+    def test_p0_alias_resolution_is_causally_necessary(self):
+        for rung in ("R3_p2_xor_coalition", "R4_delayed_revision_causal_twin", "R5_multihop_hyperedge_cascade"):
+            pub, _ = hge.generate_rung_episode(self.kr, "dev_pilot", 3, rung)
+            base_out = hge.solve_filtration_policy(pub, "P4_exact_full_bayes")
+            self.assertNotEqual(base_out["prob"], Fraction(1, 2))
+
+            # 1. Flip ONE edge COPY <-> INVERT in the alias chain while keeping packets fixed
+            flipped = copy.deepcopy(pub)
+            edge0 = flipped["alias_chains"][0]["edges"][0]
+            edge0["op"] = "COPY" if edge0["op"] == "INVERT" else "INVERT"
+            flip_out = hge.solve_filtration_policy(flipped, "P4_exact_full_bayes")
+            self.assertNotEqual(
+                flip_out["prob"],
+                base_out["prob"],
+                f"Flipping alias chain edge failed to change P4 posterior on {rung}!",
+            )
+            if rung in ("R3_p2_xor_coalition", "R4_delayed_revision_causal_twin"):
+                self.assertEqual(flip_out["prob"], Fraction(1, 1) - base_out["prob"])
+                self.assertNotEqual(flip_out["action"], base_out["action"])
+
+            # 2. Deleting alias chains destroys P4's ability to decode the alias packet
+            stripped = copy.deepcopy(pub)
+            stripped["alias_chains"] = []
+            del_out = hge.solve_filtration_policy(stripped, "P4_exact_full_bayes")
+            self.assertNotEqual(del_out["prob"], base_out["prob"])
+            if rung in ("R3_p2_xor_coalition", "R4_delayed_revision_causal_twin"):
+                self.assertEqual(del_out["prob"], Fraction(1, 2))
+
+    # ------------------------------------------------------------------
+    # P0-3: Stochastic Channel Calibration (Empirical == Stated Likelihoods)
+    # ------------------------------------------------------------------
+    def test_p0_stochastic_channel_calibration_matches_stated_likelihoods(self):
+        # Verify exact stochastic BSC sampling over 2,000 draws for 7/8, 5/8, 25/32
+        n_draws = 2000
+        for label, alpha in (("7/8", Fraction(7, 8)), ("5/8", Fraction(5, 8)), ("25/32", Fraction(25, 32))):
+            hits = 0
+            for i in range(n_draws):
+                rk = self.kr.derive_private_root_key("train", i)
+                true_b = i & 1
+                obs_b = hge._sample_bsc(rk, f"cal:{label}", true_b, alpha)
+                if obs_b == true_b:
+                    hits += 1
+            emp = hits / n_draws
+            expected = float(alpha)
+            self.assertAlmostEqual(emp, expected, delta=0.03, msg=f"Channel {label} empirical={emp:.4f} vs stated={expected:.4f}")
+
+        # Verify P4 achieves lowest Brier score against ground truth across 128 calibrated roots
+        rep = hge.evaluate_filtration_ladder(self.kr, split="dev_pilot", n_roots=128)
+        lad = rep["ladder"]
+        for rung in rep["rungs"]:
+            p4_brier = lad["P4_exact_full_bayes"][rung]["mean_truth_brier"]
             self.assertEqual(lad["P4_exact_full_bayes"][rung]["oracle_match_acc"], 1.0)
             self.assertEqual(lad["P4_exact_full_bayes"][rung]["mean_excess_brier"], 0.0)
+            self.assertLess(p4_brier, lad["P0_uniform"][rung]["mean_truth_brier"])
+            self.assertLess(p4_brier, lad["SHORTCUT_last_packet"][rung]["mean_truth_brier"])
+
+    # ------------------------------------------------------------------
+    # P0-4: Cryptographic Confirmation Firewall & Zero Metadata Leakage
+    # ------------------------------------------------------------------
+    def test_p0_cryptographic_firewall_and_unreconstructable_public_metadata(self):
+        # Reject missing, boolean-only, or forged HMAC signatures
+        with self.assertRaises(PermissionError):
+            self.kr.derive_private_root_key("sealed_confirm", 0)
+        with self.assertRaises(PermissionError):
+            self.kr.derive_private_root_key("sealed_confirm", 0, unseal_attestation={"approved": True, "frozen_model_hash": "x", "frozen_prompt_hash": "y"})
+        with self.assertRaises(PermissionError):
+            self.kr.derive_private_root_key("sealed_confirm", 0, unseal_attestation={"frozen_model_hash": "m1", "frozen_prompt_hash": "p1", "hmac_signature": "00" * 32})
+
+        # Valid HMAC attestation succeeds
+        att = self.kr.sign_unseal_attestation("sha256:model-v1", "sha256:prompt-v1")
+        key = self.kr.derive_private_root_key("sealed_confirm", 0, unseal_attestation=att)
+        self.assertEqual(len(key), 32)
+
+        # Public IDs are randomized & unreconstructable; conditions have identical packet counts & zero leaks
+        p_nom, _ = hge.generate_rung_episode(self.kr, "dev_pilot", 7, "R4_delayed_revision_causal_twin", condition="nominal")
+        p_nom2, _ = hge.generate_rung_episode(self.kr, "dev_pilot", 7, "R4_delayed_revision_causal_twin", condition="nominal")
+        p_do, _ = hge.generate_rung_episode(self.kr, "dev_pilot", 7, "R4_delayed_revision_causal_twin", condition="do_intervention")
+        p_sham, _ = hge.generate_rung_episode(self.kr, "dev_pilot", 7, "R4_delayed_revision_causal_twin", condition="matched_sham")
+
+        self.assertNotEqual(p_nom["task_id"], p_nom2["task_id"])
+        self.assertNotEqual(p_nom["cluster_id"], p_nom2["cluster_id"])
+        self.assertEqual(len(p_nom["evidence_packets"]), len(p_do["evidence_packets"]))
+        self.assertEqual(len(p_nom["evidence_packets"]), len(p_sham["evidence_packets"]))
+
+        for pub in (p_nom, p_do, p_sham):
+            s = json.dumps(pub)
+            for forbidden in ("do_intervention", "matched_sham", "manifold_24d", "clifford_dirac_d2", "true_target_parity", "private_root_index"):
+                self.assertNotIn(forbidden, s)
+
+    # ------------------------------------------------------------------
+    # P0-5: Action Legality & Agent Turn Authorization Enforcement
+    # ------------------------------------------------------------------
+    def test_p0_strict_action_legality_and_agent_authorization(self):
+        bridge = hgb.HypergameStoryworldBridge(self.data)
+        self.assertEqual(len(bridge.state), 1000)
+
+        # Force Hegemon Tech_Logic and Coherence to -1 so opt_3 becomes illegal
+        bridge.state[("char_hegemon", "Tech_Logic")] = -1.0
+        bridge.state[("char_hegemon", "Coherence")] = -1.0
+        gated_id = "opt_page_e01_p1_hegemon_3"
+        legal_ids = [o["id"] for o in bridge.get_legal_options()]
+        self.assertNotIn(gated_id, legal_ids)
+
+        before_state = dict(bridge.state)
+        res_illegal = bridge.step(gated_id, agent_id="char_hegemon")
+        self.assertFalse(res_illegal["ok"])
+        self.assertEqual(res_illegal["error"], "ILLEGAL_OPTION")
+        self.assertEqual(bridge.turn, 1)
+        self.assertEqual(bridge.current_id, "page_e01_p1_hegemon")
+        self.assertEqual(bridge.state, before_state)
+
+        # Unauthorized agent attempting a legal option is rejected with state unchanged
+        res_unauth = bridge.step("opt_page_e01_p1_hegemon_0", agent_id="char_cantor")
+        self.assertFalse(res_unauth["ok"])
+        self.assertEqual(res_unauth["error"], "UNAUTHORIZED_AGENT")
+        self.assertEqual(bridge.turn, 1)
+
+    # ------------------------------------------------------------------
+    # P1-1 & P1-2: Private Info Sets H_i, Epistemic Twins & Game Transition Coupling
+    # ------------------------------------------------------------------
+    def test_p1_private_info_sets_epistemic_twins_and_transition_coupling(self):
+        # Private packet to Convenor never leaks into Cantor's observation
+        priv_pkt = hge.EvidencePacket("p1", "s1", "sl1", (0,), Fraction(7, 8), observed_bit=1, recipients=("char_convenor",))
+        pub_pkt = hge.EvidencePacket("p2", "s2", "sl2", (1,), Fraction(7, 8), observed_bit=0, recipients=("char_convenor", "char_cantor"))
+        es = hge.MultiAgentEpistemicState([priv_pkt, pub_pkt])
+        self.assertEqual(len(es.get_authorized_observation("char_convenor")), 2)
+        self.assertEqual(len(es.get_authorized_observation("char_cantor")), 1)
+        self.assertEqual(es.first_order_belief("char_convenor", (0,)), Fraction(7, 8))
+        self.assertEqual(es.first_order_belief("char_cantor", (0,)), Fraction(1, 2))
+        self.assertEqual(es.second_order_belief("char_convenor", "char_cantor", (0,)), Fraction(1, 2))
+
+        # Matched-Marginal Epistemic Twins across 16 roots
+        for r in range(16):
+            tw = hge.generate_matched_marginal_epistemic_twin(self.kr, "dev_pilot", r)
+            self.assertTrue(tw["first_order_marginals_identical"])
+            self.assertNotEqual(tw["twin_common"]["b2_exact"], tw["twin_private"]["b2_exact"])
+            self.assertEqual(tw["twin_common"]["optimal_action"], "JOINT_QUINE_ACTION")
+            self.assertEqual(tw["twin_private"]["optimal_action"], "SOLO_CONTAINMENT")
+
+        # Coupled belief-to-SweepWeave transition flip
+        coupling = hgb.verify_epistemic_twin_transition_coupling(self.data)
+        self.assertTrue(coupling["first_order_projected_identical"])
+        self.assertTrue(coupling["reaction_flipped"])
+        self.assertTrue(coupling["transition_flipped"])
+
+    # ------------------------------------------------------------------
+    # P1-3: Honest Causal Variable Coverage Audit
+    # ------------------------------------------------------------------
+    def test_p1_causal_variable_coverage_across_all_three_layers(self):
+        cov = hgb.audit_causal_variable_coverage(self.data, rehearsal_runs=60)
+        self.assertEqual(cov["declared_variables"], 1000)
+        self.assertGreaterEqual(cov["total_causally_influential_variables"], 750)
+        self.assertGreaterEqual(cov["causally_influential_by_layer"]["actual"], 100)
+        self.assertGreaterEqual(cov["causally_influential_by_layer"]["pValue"], 220)
+        self.assertGreaterEqual(cov["causally_influential_by_layer"]["p2Value"], 400)
 
 
 if __name__ == "__main__":

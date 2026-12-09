@@ -37,15 +37,21 @@ export class SweepWeaveEngine {
     const authoredProps = this.data.authored_properties || [];
     for (const ch of this.data.characters || []) {
       const props = {};
-      for (const [k, v] of Object.entries(ch.bnumber_properties || {})) {
+      const declaredEntries = Object.entries(ch.bnumber_properties || {});
+      for (const [k, v] of declaredEntries) {
         if (typeof v === "number" && Number.isFinite(v)) {
           props[k] = clampBNumber(v);
         }
       }
-      for (const p of authoredProps) {
-        const pn = p.property_name || p.id;
-        if (pn && props[pn] === undefined) {
-          props[pn] = clampBNumber(p.default_value ?? 0);
+      // Only materialize depth-0 authored_properties defaults when a character omits explicit
+      // bnumber_properties; prevents inflating explicit multi-layer schemas with spurious unkeyed slots.
+      if (declaredEntries.length === 0) {
+        for (const p of authoredProps) {
+          if ((p.depth ?? 0) !== 0) continue;
+          const pn = p.property_name || p.id;
+          if (pn && props[pn] === undefined) {
+            props[pn] = clampBNumber(p.default_value ?? 0);
+          }
         }
       }
       characters[ch.id] = {
@@ -250,15 +256,52 @@ export class SweepWeaveEngine {
     return opts.length === 0;
   }
 
+  isOptionLegal(opt) {
+    if (!opt) return false;
+    return (
+      Boolean(this.evalScript(opt.visibility_script ?? true)) &&
+      Boolean(this.evalScript(opt.performability_script ?? true))
+    );
+  }
+
+  getActiveAgentId(encounter = this.getCurrentEncounter()) {
+    const turns = this.data?.turns;
+    if (!Array.isArray(turns) || turns.length === 0) return null;
+    if (encounter?.active_agent && turns.includes(encounter.active_agent)) {
+      return encounter.active_agent;
+    }
+    const eid = String(encounter?.id || "");
+    for (const cid of turns) {
+      const suffix = cid.replace(/^char_/, "");
+      if (eid.endsWith(`_${suffix}`)) return cid;
+    }
+    return turns[(Math.max(1, this.state?.turn ?? 1) - 1) % turns.length];
+  }
+
+  getAuthorizedObservation(agentId) {
+    const enc = this.getCurrentEncounter();
+    const active = this.getActiveAgentId(enc);
+    const ch = this.state?.characters?.[agentId];
+    const acp = this.state?.characters?.char_acp;
+    return {
+      turn: this.state?.turn ?? 1,
+      agentId,
+      activeAgentId: active,
+      isAuthorizedToAct: !active || active === agentId,
+      encounterId: enc?.id || null,
+      encounterTitle: enc?.title || "",
+      prose: this.getEncounterText(enc),
+      legalOptions: (!active || active === agentId)
+        ? this.getVisibleOptions(enc).map((o) => ({ id: o.id, text: this.getText(o.text_script) }))
+        : [],
+      ownProperties: ch ? { ...ch.properties } : {},
+      publicBoardProperties: acp ? { ...acp.properties } : {},
+    };
+  }
+
   getVisibleOptions(encounter = this.getCurrentEncounter()) {
     if (!encounter || !Array.isArray(encounter.options)) return [];
-    const vis = encounter.options.filter(
-      (opt) =>
-        Boolean(this.evalScript(opt.visibility_script ?? true)) &&
-        Boolean(this.evalScript(opt.performability_script ?? true))
-    );
-    // Safe fallback if a frozen world ever reaches a narrow visibility edge case
-    return vis.length > 0 ? vis : encounter.options.slice(0, 1);
+    return encounter.options.filter((opt) => this.isOptionLegal(opt));
   }
 
   selectReaction(option) {
@@ -358,11 +401,15 @@ export class SweepWeaveEngine {
     return chosen ? chosen.id : null;
   }
 
-  chooseOption(optionId) {
+  chooseOption(optionId, { agentId = null } = {}) {
     const enc = this.getCurrentEncounter();
     if (!enc) return null;
+    if (agentId !== null) {
+      const active = this.getActiveAgentId(enc);
+      if (active && active !== agentId) return null;
+    }
     const opt = (enc.options || []).find((o) => o.id === optionId);
-    if (!opt) return null;
+    if (!opt || !this.isOptionLegal(opt)) return null;
     const rx = this.selectReaction(opt);
     if (!rx) return null;
 
