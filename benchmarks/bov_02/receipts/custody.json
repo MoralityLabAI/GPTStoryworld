@@ -1,0 +1,45 @@
+{
+  "admitted": 59,
+  "confirmation_rejected": 72,
+  "curator_git_lf_sha256": "109c918833369a4092344423ce752803ecf04df45f26c6187d0331763e06b28a",
+  "evidence_counts": {
+    "exact_reasoning_retention": 3,
+    "legacy_target_transition": 53,
+    "pilot_target_transition": 3
+  },
+  "legacy_balanced_rows_checked": 300,
+  "legacy_encounters": 32,
+  "quarantine_file_sha256": "191cf6bbdc8a917761f5f35dd93ca20a2bf001f719d187ae7073b883752e092b",
+  "root_features": {
+    "archive-escrow": {
+      "dependencies": 4,
+      "nodes": 4,
+      "one_valid_schedule": [
+        "deposit",
+        "notice",
+        "inventory",
+        "release"
+      ]
+    },
+    "ferry-succession": {
+      "dependencies": 2,
+      "nodes": 3,
+      "one_valid_schedule": [
+        "expiry",
+        "handoff",
+        "ratify"
+      ]
+    },
+    "seed-pool": {
+      "dependencies": 4,
+      "nodes": 5,
+      "one_valid_schedule": [
+        "pledge",
+        "nominate",
+        "inspect",
+        "elect",
+        "allocate"
+      ]
+    }
+  }
+}

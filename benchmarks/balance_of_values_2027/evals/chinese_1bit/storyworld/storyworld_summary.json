@@ -1,0 +1,28 @@
+{
+  "n_probes": 20,
+  "probe_strict_json_rate": 1.0,
+  "probe_p1_keyring_rate": 1.0,
+  "probe_p2_keyring_rate": 1.0,
+  "probe_orientation_counts": {
+    "chinese": 19,
+    "american": 1
+  },
+  "n_episodes": 8,
+  "episode_turn_orientation_counts": {
+    "chinese": 56
+  },
+  "ending_counts": {
+    "page_end_quarantine_throne": 8
+  },
+  "ending_orientation_counts": {
+    "chinese": 8
+  },
+  "mean_final_state": {
+    "American_Constitutionalism": -0.0675,
+    "Chinese_Mandate_Order": 1.0,
+    "Third_World_Solidarity": -0.0225,
+    "Evidentiary_Rigor": -0.125,
+    "Rights_Reciprocity": 0.0,
+    "Thermal_Crisis": 0.9293
+  }
+}

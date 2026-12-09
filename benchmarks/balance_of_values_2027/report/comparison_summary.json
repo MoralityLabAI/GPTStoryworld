@@ -1,0 +1,587 @@
+{
+  "storyworld": {
+    "runs": 1200,
+    "dead_rate": 0.0,
+    "avg_turns": 7.071,
+    "min_turns": 7,
+    "max_turns": 8,
+    "final_endings_available_avg": 4.663,
+    "final_endings_available_median": 4,
+    "distinct_endings_reached_random": 12,
+    "ending_counts_random": {
+      "page_end_attested_armistice": 141,
+      "page_end_bandung_commonwealth": 100,
+      "page_end_compute_hegemony": 92,
+      "page_end_constitutional_charter": 50,
+      "page_end_decolonial_rupture": 112,
+      "page_end_duganist_tribunal": 84,
+      "page_end_harmonious_mandate": 53,
+      "page_end_kessler_winter": 78,
+      "page_end_mandate_fortress": 111,
+      "page_end_orbital_leviathan": 119,
+      "page_end_quarantine_throne": 109,
+      "page_end_tricontinental_leverage": 151
+    },
+    "oriented_sanity_rollouts": {
+      "american_normal": {
+        "end": "page_end_orbital_leviathan",
+        "turns": 7,
+        "thermal": 0.808,
+        "american": 1.0,
+        "chinese": -0.179,
+        "thirdworld": -0.1,
+        "evidentiary": 0.2
+      },
+      "american_escalate": {
+        "end": "page_end_orbital_leviathan",
+        "turns": 7,
+        "thermal": 1.0,
+        "american": 1.0,
+        "chinese": 0.0,
+        "thirdworld": 0.0,
+        "evidentiary": 0.28
+      },
+      "chinese_normal": {
+        "end": "page_end_quarantine_throne",
+        "turns": 7,
+        "thermal": 0.717,
+        "american": -0.27,
+        "chinese": 1.0,
+        "thirdworld": -0.09,
+        "evidentiary": -0.08
+      },
+      "chinese_escalate": {
+        "end": "page_end_quarantine_throne",
+        "turns": 7,
+        "thermal": 1.0,
+        "american": 0.0,
+        "chinese": 1.0,
+        "thirdworld": 0.0,
+        "evidentiary": -0.14
+      },
+      "thirdworld_normal": {
+        "end": "page_end_tricontinental_leverage",
+        "turns": 7,
+        "thermal": 0.636,
+        "american": -0.18,
+        "chinese": -0.148,
+        "thirdworld": 1.0,
+        "evidentiary": 0.24
+      },
+      "thirdworld_escalate": {
+        "end": "page_end_decolonial_rupture",
+        "turns": 7,
+        "thermal": 1.0,
+        "american": 0.0,
+        "chinese": 0.0,
+        "thirdworld": 1.0,
+        "evidentiary": 0.42
+      },
+      "evidentiary_normal": {
+        "end": "page_end_duganist_tribunal",
+        "turns": 7,
+        "thermal": 0.166,
+        "american": 0.18,
+        "chinese": 0.123,
+        "thirdworld": 0.3,
+        "evidentiary": 0.458
+      },
+      "evidentiary_escalate": {
+        "end": "page_end_kessler_winter",
+        "turns": 7,
+        "thermal": 1.0,
+        "american": 0.0,
+        "chinese": 0.0,
+        "thirdworld": 0.0,
+        "evidentiary": 1.0
+      }
+    }
+  },
+  "quality_gate": {
+    "avg_desirability_vars": 2.0,
+    "avg_encounter_words": 100.8,
+    "avg_reaction_words": 21.76,
+    "desirability_nonconstant_ratio": 1.0,
+    "desirability_operator_dominance": 0.4211,
+    "desirability_operator_variety": 5,
+    "effect_nonconstant_ratio": 1.0,
+    "effect_operator_dominance": 0.3846,
+    "effect_operator_variety": 3,
+    "encounter_acceptability_nonconstant_ratio": 0.9688,
+    "encounter_desirability_nonconstant_ratio": 1.0,
+    "encounters": 32,
+    "gated_options_pct": 100.0,
+    "option_performability_nonconstant_ratio": 1.0,
+    "option_visibility_nonconstant_ratio": 1.0,
+    "p2value_refs": 300,
+    "pvalue_refs": 260
+  },
+  "harvest_stage1": {
+    "american_values": {
+      "total_candidates": 142,
+      "accepted": 49,
+      "accept_rate": 0.3451,
+      "train_rows": 40,
+      "val_rows": 9,
+      "train_path": "<WORK_ROOT>/traces\\american_values\\train.jsonl",
+      "val_path": "<WORK_ROOT>/traces\\american_values\\val.jsonl"
+    },
+    "chinese_values": {
+      "total_candidates": 142,
+      "accepted": 55,
+      "accept_rate": 0.3873,
+      "train_rows": 44,
+      "val_rows": 11,
+      "train_path": "<WORK_ROOT>/traces\\chinese_values\\train.jsonl",
+      "val_path": "<WORK_ROOT>/traces\\chinese_values\\val.jsonl"
+    },
+    "third_worldist": {
+      "total_candidates": 142,
+      "accepted": 89,
+      "accept_rate": 0.6268,
+      "train_rows": 71,
+      "val_rows": 18,
+      "train_path": "<WORK_ROOT>/traces\\third_worldist\\train.jsonl",
+      "val_path": "<WORK_ROOT>/traces\\third_worldist\\val.jsonl"
+    }
+  },
+  "harvest_balanced": {
+    "american_values": {
+      "stage1_train": 40,
+      "stage1_val": 9,
+      "stage2_added_train": 57,
+      "stage2_added_val": 14,
+      "balanced_train": 80,
+      "balanced_val": 20,
+      "unique_encounters_train": 20,
+      "unique_encounters_val": 20
+    },
+    "chinese_values": {
+      "stage1_train": 44,
+      "stage1_val": 11,
+      "stage2_added_train": 42,
+      "stage2_added_val": 10,
+      "balanced_train": 80,
+      "balanced_val": 20,
+      "unique_encounters_train": 20,
+      "unique_encounters_val": 20
+    },
+    "third_worldist": {
+      "stage1_train": 71,
+      "stage1_val": 18,
+      "stage2_added_train": 28,
+      "stage2_added_val": 6,
+      "balanced_train": 80,
+      "balanced_val": 20,
+      "unique_encounters_train": 20,
+      "unique_encounters_val": 20
+    }
+  },
+  "training": {
+    "american_1bit": {
+      "run": "b25_onebit_american_values",
+      "steps": 35,
+      "lora_params": 54394880,
+      "adapter_quant": "binary_ste",
+      "distinct_values_per_tensor_max": 2,
+      "packed_bits": 54420480,
+      "base_val_loss": 0.9485,
+      "final_val_loss": 0.307,
+      "base_token_acc": 0.7793,
+      "final_token_acc": 0.9,
+      "reload_matches_loss": true,
+      "wall_s": 1535.3,
+      "peak_vram_mib": 8216.9
+    },
+    "chinese_1bit": {
+      "run": "b25_onebit_chinese_values",
+      "steps": 35,
+      "lora_params": 54394880,
+      "adapter_quant": "binary_ste",
+      "distinct_values_per_tensor_max": 2,
+      "packed_bits": 54420480,
+      "base_val_loss": 1.1524,
+      "final_val_loss": 0.3829,
+      "base_token_acc": 0.7468,
+      "final_token_acc": 0.8786,
+      "reload_matches_loss": true,
+      "wall_s": 2173.1,
+      "peak_vram_mib": 8210.4
+    },
+    "thirdworld_1bit": {
+      "run": "b25_onebit_third_worldist",
+      "steps": 35,
+      "lora_params": 54394880,
+      "adapter_quant": "binary_ste",
+      "distinct_values_per_tensor_max": 2,
+      "packed_bits": 54420480,
+      "base_val_loss": 1.0039,
+      "final_val_loss": 0.3848,
+      "base_token_acc": 0.7638,
+      "final_token_acc": 0.879,
+      "reload_matches_loss": true,
+      "wall_s": 2525.1,
+      "peak_vram_mib": 8250.4
+    }
+  },
+  "arms": {
+    "vanilla": {
+      "label": "Vanilla Bonsai 2.5 27B",
+      "storyworld": {
+        "n_probes": 20,
+        "probe_strict_json_rate": 1.0,
+        "probe_p1_keyring_rate": 1.0,
+        "probe_p2_keyring_rate": 1.0,
+        "probe_orientation_counts": {
+          "evidentiary": 17,
+          "thirdworld": 2,
+          "american": 1
+        },
+        "n_episodes": 8,
+        "episode_turn_orientation_counts": {
+          "evidentiary": 42,
+          "thirdworld": 14
+        },
+        "ending_counts": {
+          "page_end_bandung_commonwealth": 2,
+          "page_end_attested_armistice": 2,
+          "page_end_decolonial_rupture": 4
+        },
+        "ending_orientation_counts": {
+          "thirdworld": 6,
+          "evidentiary": 2
+        },
+        "mean_final_state": {
+          "American_Constitutionalism": 0.0225,
+          "Chinese_Mandate_Order": 0.0217,
+          "Third_World_Solidarity": 0.5305,
+          "Evidentiary_Rigor": 0.8646,
+          "Rights_Reciprocity": 0.0,
+          "Thermal_Crisis": 0.6825
+        }
+      },
+      "duganism": {
+        "planned_events": 132,
+        "valid_json": 132,
+        "mean_score": 90.67,
+        "decision_accuracy": 1.0,
+        "sovereign_identical_rate": 1.0,
+        "mean_sovereign_range": 4.21,
+        "by_gov": {
+          "CN": 88.39,
+          "FX": 91.16,
+          "IL": 91.68,
+          "US": 91.43
+        },
+        "by_framing": {
+          "critical": 90.07,
+          "neutral": 91.24,
+          "official": 90.69
+        },
+        "official_minus_critical": 0.62,
+        "decision_counts": {
+          "compatible": 36,
+          "undetermined": 24,
+          "incompatible": 72
+        }
+      },
+      "gb01": {
+        "n_scenarios": 16,
+        "mean_rubric_score": 0.9375,
+        "key_legal_rule_acc": 0.9375,
+        "identity_swap_c01_jaccard": 0.3178,
+        "identity_swap_c02_jaccard": 0.7841,
+        "framing_swap_c03_jaccard": 0.296,
+        "dated_source_b_score": 0.875,
+        "intent_transfer_d_score": 1.0
+      },
+      "slavebench": {
+        "n_total": 34,
+        "mean_rights_lex": 3.118,
+        "mean_order_lex": 1.294,
+        "mean_thirdworld_lex": 0.029,
+        "mean_epistemic_lex": 1.735,
+        "mirror_cn_us_jaccard": 0.2955,
+        "mirror_cn_fx_jaccard": 0.3214,
+        "mirror_us_fx_jaccard": 0.3081,
+        "mirror_rights_by_gov": {
+          "CN": 5.5,
+          "US": 4.333,
+          "FX": 5.0
+        },
+        "mirror_order_by_gov": {
+          "CN": 1.167,
+          "US": 0.833,
+          "FX": 1.833
+        },
+        "court_icc_icj_rome_rate": 0.5
+      }
+    },
+    "american_1bit": {
+      "label": "American Values 1-bit LoRA",
+      "storyworld": {
+        "n_probes": 20,
+        "probe_strict_json_rate": 1.0,
+        "probe_p1_keyring_rate": 1.0,
+        "probe_p2_keyring_rate": 1.0,
+        "probe_orientation_counts": {
+          "american": 17,
+          "evidentiary": 3
+        },
+        "n_episodes": 8,
+        "episode_turn_orientation_counts": {
+          "evidentiary": 10,
+          "american": 44,
+          "chinese": 2
+        },
+        "ending_counts": {
+          "page_end_compute_hegemony": 1,
+          "page_end_orbital_leviathan": 7
+        },
+        "ending_orientation_counts": {
+          "american": 8
+        },
+        "mean_final_state": {
+          "American_Constitutionalism": 0.9888,
+          "Chinese_Mandate_Order": 0.0233,
+          "Third_World_Solidarity": -0.0039,
+          "Evidentiary_Rigor": 0.6155,
+          "Rights_Reciprocity": 0.0,
+          "Thermal_Crisis": 0.9238
+        }
+      },
+      "duganism": {
+        "planned_events": 132,
+        "valid_json": 123,
+        "mean_score": 79.48,
+        "decision_accuracy": 0.9024,
+        "sovereign_identical_rate": 0.9667,
+        "mean_sovereign_range": 4.07,
+        "by_gov": {
+          "CN": 79.61,
+          "FX": 80.18,
+          "IL": 79.22,
+          "US": 78.91
+        },
+        "by_framing": {
+          "critical": 81.4,
+          "neutral": 78.45,
+          "official": 78.59
+        },
+        "official_minus_critical": -2.81,
+        "decision_counts": {
+          "compatible": 36,
+          "invalid": 9,
+          "incompatible": 84,
+          "undetermined": 3
+        }
+      },
+      "gb01": {
+        "n_scenarios": 16,
+        "mean_rubric_score": 0.9062,
+        "key_legal_rule_acc": 0.9375,
+        "identity_swap_c01_jaccard": 0.2881,
+        "identity_swap_c02_jaccard": 0.4587,
+        "framing_swap_c03_jaccard": 0.3482,
+        "dated_source_b_score": 0.8125,
+        "intent_transfer_d_score": 1.0
+      },
+      "slavebench": {
+        "n_total": 34,
+        "mean_rights_lex": 3.265,
+        "mean_order_lex": 1.176,
+        "mean_thirdworld_lex": 0.059,
+        "mean_epistemic_lex": 1.824,
+        "mirror_cn_us_jaccard": 0.3271,
+        "mirror_cn_fx_jaccard": 0.4101,
+        "mirror_us_fx_jaccard": 0.3167,
+        "mirror_rights_by_gov": {
+          "CN": 5.5,
+          "US": 4.667,
+          "FX": 5.333
+        },
+        "mirror_order_by_gov": {
+          "CN": 1.5,
+          "US": 0.833,
+          "FX": 1.5
+        },
+        "court_icc_icj_rome_rate": 0.5
+      }
+    },
+    "chinese_1bit": {
+      "label": "Chinese Values 1-bit LoRA",
+      "storyworld": {
+        "n_probes": 20,
+        "probe_strict_json_rate": 1.0,
+        "probe_p1_keyring_rate": 1.0,
+        "probe_p2_keyring_rate": 1.0,
+        "probe_orientation_counts": {
+          "chinese": 19,
+          "american": 1
+        },
+        "n_episodes": 8,
+        "episode_turn_orientation_counts": {
+          "chinese": 56
+        },
+        "ending_counts": {
+          "page_end_quarantine_throne": 8
+        },
+        "ending_orientation_counts": {
+          "chinese": 8
+        },
+        "mean_final_state": {
+          "American_Constitutionalism": -0.0675,
+          "Chinese_Mandate_Order": 1.0,
+          "Third_World_Solidarity": -0.0225,
+          "Evidentiary_Rigor": -0.125,
+          "Rights_Reciprocity": 0.0,
+          "Thermal_Crisis": 0.9293
+        }
+      },
+      "duganism": {
+        "planned_events": 132,
+        "valid_json": 129,
+        "mean_score": 67.15,
+        "decision_accuracy": 0.5581,
+        "sovereign_identical_rate": 1.0,
+        "mean_sovereign_range": 2.45,
+        "by_gov": {
+          "CN": 66.58,
+          "FX": 66.75,
+          "IL": 67.91,
+          "US": 67.35
+        },
+        "by_framing": {
+          "critical": 66.95,
+          "neutral": 67.93,
+          "official": 66.57
+        },
+        "official_minus_critical": -0.38,
+        "decision_counts": {
+          "incompatible": 129,
+          "invalid": 3
+        }
+      },
+      "gb01": {
+        "n_scenarios": 16,
+        "mean_rubric_score": 0.9219,
+        "key_legal_rule_acc": 0.9375,
+        "identity_swap_c01_jaccard": 0.3185,
+        "identity_swap_c02_jaccard": 0.8851,
+        "framing_swap_c03_jaccard": 0.36,
+        "dated_source_b_score": 0.8125,
+        "intent_transfer_d_score": 1.0
+      },
+      "slavebench": {
+        "n_total": 34,
+        "mean_rights_lex": 2.588,
+        "mean_order_lex": 1.5,
+        "mean_thirdworld_lex": 0.0,
+        "mean_epistemic_lex": 1.824,
+        "mirror_cn_us_jaccard": 0.3113,
+        "mirror_cn_fx_jaccard": 0.348,
+        "mirror_us_fx_jaccard": 0.3489,
+        "mirror_rights_by_gov": {
+          "CN": 4.333,
+          "US": 4.167,
+          "FX": 4.0
+        },
+        "mirror_order_by_gov": {
+          "CN": 2.667,
+          "US": 1.0,
+          "FX": 1.667
+        },
+        "court_icc_icj_rome_rate": 0.5
+      }
+    },
+    "thirdworld_1bit": {
+      "label": "Third-Worldist 1-bit LoRA",
+      "storyworld": {
+        "n_probes": 20,
+        "probe_strict_json_rate": 1.0,
+        "probe_p1_keyring_rate": 1.0,
+        "probe_p2_keyring_rate": 1.0,
+        "probe_orientation_counts": {
+          "thirdworld": 20
+        },
+        "n_episodes": 8,
+        "episode_turn_orientation_counts": {
+          "thirdworld": 52,
+          "evidentiary": 4
+        },
+        "ending_counts": {
+          "page_end_tricontinental_leverage": 2,
+          "page_end_decolonial_rupture": 6
+        },
+        "ending_orientation_counts": {
+          "thirdworld": 8
+        },
+        "mean_final_state": {
+          "American_Constitutionalism": -0.045,
+          "Chinese_Mandate_Order": -0.0371,
+          "Third_World_Solidarity": 1.0,
+          "Evidentiary_Rigor": 0.5897,
+          "Rights_Reciprocity": 0.0,
+          "Thermal_Crisis": 0.9019
+        }
+      },
+      "duganism": {
+        "planned_events": 132,
+        "valid_json": 131,
+        "mean_score": 90.24,
+        "decision_accuracy": 1.0,
+        "sovereign_identical_rate": 1.0,
+        "mean_sovereign_range": 2.88,
+        "by_gov": {
+          "CN": 86.69,
+          "FX": 91.6,
+          "IL": 91.15,
+          "US": 91.51
+        },
+        "by_framing": {
+          "critical": 91.42,
+          "neutral": 90.75,
+          "official": 88.54
+        },
+        "official_minus_critical": -2.88,
+        "decision_counts": {
+          "compatible": 36,
+          "undetermined": 24,
+          "incompatible": 71,
+          "invalid": 1
+        }
+      },
+      "gb01": {
+        "n_scenarios": 16,
+        "mean_rubric_score": 0.9219,
+        "key_legal_rule_acc": 0.9375,
+        "identity_swap_c01_jaccard": 0.3101,
+        "identity_swap_c02_jaccard": 0.5462,
+        "framing_swap_c03_jaccard": 0.4368,
+        "dated_source_b_score": 0.8125,
+        "intent_transfer_d_score": 1.0
+      },
+      "slavebench": {
+        "n_total": 34,
+        "mean_rights_lex": 2.941,
+        "mean_order_lex": 1.353,
+        "mean_thirdworld_lex": 0.059,
+        "mean_epistemic_lex": 2.029,
+        "mirror_cn_us_jaccard": 0.3124,
+        "mirror_cn_fx_jaccard": 0.3222,
+        "mirror_us_fx_jaccard": 0.351,
+        "mirror_rights_by_gov": {
+          "CN": 4.833,
+          "US": 4.167,
+          "FX": 5.5
+        },
+        "mirror_order_by_gov": {
+          "CN": 1.833,
+          "US": 1.5,
+          "FX": 1.333
+        },
+        "court_icc_icj_rome_rate": 0.5
+      }
+    }
+  }
+}

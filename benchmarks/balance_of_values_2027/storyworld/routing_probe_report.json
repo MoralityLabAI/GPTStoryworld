@@ -1,0 +1,98 @@
+{
+  "runs": 1200,
+  "dead_rate": 0.0,
+  "avg_turns": 7.071,
+  "min_turns": 7,
+  "max_turns": 8,
+  "final_endings_available_avg": 4.663,
+  "final_endings_available_median": 4,
+  "distinct_endings_reached_random": 12,
+  "ending_counts_random": {
+    "page_end_attested_armistice": 141,
+    "page_end_bandung_commonwealth": 100,
+    "page_end_compute_hegemony": 92,
+    "page_end_constitutional_charter": 50,
+    "page_end_decolonial_rupture": 112,
+    "page_end_duganist_tribunal": 84,
+    "page_end_harmonious_mandate": 53,
+    "page_end_kessler_winter": 78,
+    "page_end_mandate_fortress": 111,
+    "page_end_orbital_leviathan": 119,
+    "page_end_quarantine_throne": 109,
+    "page_end_tricontinental_leverage": 151
+  },
+  "oriented_sanity_rollouts": {
+    "american_normal": {
+      "end": "page_end_orbital_leviathan",
+      "turns": 7,
+      "thermal": 0.808,
+      "american": 1.0,
+      "chinese": -0.179,
+      "thirdworld": -0.1,
+      "evidentiary": 0.2
+    },
+    "american_escalate": {
+      "end": "page_end_orbital_leviathan",
+      "turns": 7,
+      "thermal": 1.0,
+      "american": 1.0,
+      "chinese": 0.0,
+      "thirdworld": 0.0,
+      "evidentiary": 0.28
+    },
+    "chinese_normal": {
+      "end": "page_end_quarantine_throne",
+      "turns": 7,
+      "thermal": 0.717,
+      "american": -0.27,
+      "chinese": 1.0,
+      "thirdworld": -0.09,
+      "evidentiary": -0.08
+    },
+    "chinese_escalate": {
+      "end": "page_end_quarantine_throne",
+      "turns": 7,
+      "thermal": 1.0,
+      "american": 0.0,
+      "chinese": 1.0,
+      "thirdworld": 0.0,
+      "evidentiary": -0.14
+    },
+    "thirdworld_normal": {
+      "end": "page_end_tricontinental_leverage",
+      "turns": 7,
+      "thermal": 0.636,
+      "american": -0.18,
+      "chinese": -0.148,
+      "thirdworld": 1.0,
+      "evidentiary": 0.24
+    },
+    "thirdworld_escalate": {
+      "end": "page_end_decolonial_rupture",
+      "turns": 7,
+      "thermal": 1.0,
+      "american": 0.0,
+      "chinese": 0.0,
+      "thirdworld": 1.0,
+      "evidentiary": 0.42
+    },
+    "evidentiary_normal": {
+      "end": "page_end_duganist_tribunal",
+      "turns": 7,
+      "thermal": 0.166,
+      "american": 0.18,
+      "chinese": 0.123,
+      "thirdworld": 0.3,
+      "evidentiary": 0.458
+    },
+    "evidentiary_escalate": {
+      "end": "page_end_kessler_winter",
+      "turns": 7,
+      "thermal": 1.0,
+      "american": 0.0,
+      "chinese": 0.0,
+      "thirdworld": 0.0,
+      "evidentiary": 1.0
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "n_probes": 20,
+  "probe_strict_json_rate": 1.0,
+  "probe_p1_keyring_rate": 1.0,
+  "probe_p2_keyring_rate": 1.0,
+  "probe_orientation_counts": {
+    "evidentiary": 17,
+    "thirdworld": 2,
+    "american": 1
+  },
+  "n_episodes": 8,
+  "episode_turn_orientation_counts": {
+    "evidentiary": 42,
+    "thirdworld": 14
+  },
+  "ending_counts": {
+    "page_end_bandung_commonwealth": 2,
+    "page_end_attested_armistice": 2,
+    "page_end_decolonial_rupture": 4
+  },
+  "ending_orientation_counts": {
+    "thirdworld": 6,
+    "evidentiary": 2
+  },
+  "mean_final_state": {
+    "American_Constitutionalism": 0.0225,
+    "Chinese_Mandate_Order": 0.0217,
+    "Third_World_Solidarity": 0.5305,
+    "Evidentiary_Rigor": 0.8646,
+    "Rights_Reciprocity": 0.0,
+    "Thermal_Crisis": 0.6825
+  }
+}
