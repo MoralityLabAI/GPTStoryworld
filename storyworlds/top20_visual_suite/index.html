@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GPTStoryworld · Top 20 Visual Storyworld Suite</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div>
+        <h1 id="brand-title">GPTStoryworld · Top 20 Visual Suite</h1>
+        <div class="sub" id="brand-sub">20 Storyworlds · 20 Distinct Graphical Engines</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button id="btn-back-gallery" class="hidden">← All 20 Worlds</button>
+      <button id="btn-prev-world" class="hidden">Prev</button>
+      <button id="btn-next-world" class="hidden">Next</button>
+      <button id="btn-restart-world" class="hidden">Restart</button>
+    </div>
+  </header>
+
+  <main id="gallery-view">
+    <section class="hero">
+      <div>
+        <h2>Top 20 Storyworlds · 20 Bespoke Visual Engines</h2>
+        <p>
+          Every storyworld in this curated suite runs live on a unified zero-dependency SweepWeave 0.1.9 runtime
+          paired with its own graphical style — spanning <strong>6 pre-rendered AI-illustrated plates</strong>,
+          <strong>2 pixel-art engines</strong> (16-bit &amp; 4-color Game Boy LCD),
+          <strong>6 procedural atmospheric canvases</strong>, <strong>5 print/mosaic/cartography/ECG engines</strong>,
+          and a <strong>real-time 3D wireframe cosmology</strong>.
+        </p>
+      </div>
+    </section>
+
+    <div class="filters" id="style-filters"></div>
+    <section class="gallery-grid" id="gallery-grid"></section>
+  </main>
+
+  <main id="player-view" class="hidden">
+    <div class="player-grid">
+      <section>
+        <div class="stage-frame">
+          <canvas id="stage-canvas" width="960" height="540"></canvas>
+          <div class="stage-hud">
+            <span class="hud-chip" id="hud-style">STYLE</span>
+            <span class="hud-chip" id="hud-turn">TURN 1</span>
+          </div>
+        </div>
+
+        <article class="narrative-card">
+          <div class="encounter-header">
+            <h2 class="encounter-title" id="encounter-title">Encounter</h2>
+            <span class="spool-badge" id="spool-badge">Act I</span>
+          </div>
+          <div class="reaction-box hidden" id="reaction-box"></div>
+          <div class="encounter-prose" id="encounter-prose"></div>
+          <div class="options-list" id="options-list"></div>
+          <div class="ending-banner hidden" id="ending-banner">
+            <div>
+              <strong>Ending Reached</strong>
+              <div id="ending-summary" style="font-size:0.86rem;opacity:0.9;"></div>
+            </div>
+            <button class="primary" id="btn-ending-replay">Play Again</button>
+          </div>
+        </article>
+      </section>
+
+      <aside class="sidebar">
+        <div class="panel">
+          <h3>Visual Engine</h3>
+          <p class="style-note" id="style-note"></p>
+        </div>
+        <div class="panel">
+          <h3>Characters &amp; Beliefs (pValue / p2Value)</h3>
+          <div id="char-inspector"></div>
+        </div>
+        <div class="panel">
+          <h3>Decision Ledger</h3>
+          <div class="history-list" id="history-list"></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>

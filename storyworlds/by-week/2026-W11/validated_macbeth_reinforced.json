@@ -551,27 +551,7 @@
           "id": "opt_page_0000_0",
           "graph_offset_x": 0,
           "graph_offset_y": 0,
-          "performability_script": {
-            "script_element_type": "Operator",
-            "operator_type": "Arithmetic Comparator",
-            "operands": [
-              {
-                "script_element_type": "Pointer",
-                "pointer_type": "Bounded Number Pointer",
-                "character": "char_bingley",
-                "keyring": [
-                  "Embodiment_Virtuality"
-                ],
-                "coefficient": 1.0
-              },
-              {
-                "script_element_type": "Pointer",
-                "pointer_type": "Bounded Number Constant",
-                "value": -0.98
-              }
-            ],
-            "operator_subtype": "Greater Than or Equal To"
-          },
+          "performability_script": true,
           "visibility_script": true,
           "text_script": {
             "pointer_type": "String Constant",
@@ -27501,27 +27481,7 @@
           "id": "opt_page_0001_0",
           "graph_offset_x": 0,
           "graph_offset_y": 0,
-          "performability_script": {
-            "script_element_type": "Operator",
-            "operator_type": "Arithmetic Comparator",
-            "operands": [
-              {
-                "script_element_type": "Pointer",
-                "pointer_type": "Bounded Number Pointer",
-                "character": "char_jane",
-                "keyring": [
-                  "Hedonism_Austerity"
-                ],
-                "coefficient": 1.0
-              },
-              {
-                "script_element_type": "Pointer",
-                "pointer_type": "Bounded Number Constant",
-                "value": -0.98
-              }
-            ],
-            "operator_subtype": "Greater Than or Equal To"
-          },
+          "performability_script": true,
           "visibility_script": true,
           "text_script": {
             "pointer_type": "String Constant",
@@ -31592,27 +31552,7 @@
           "id": "opt_page_0002_0",
           "graph_offset_x": 0,
           "graph_offset_y": 0,
-          "performability_script": {
-            "script_element_type": "Operator",
-            "operator_type": "Arithmetic Comparator",
-            "operands": [
-              {
-                "script_element_type": "Pointer",
-                "pointer_type": "Bounded Number Pointer",
-                "character": "char_lady_catherine",
-                "keyring": [
-                  "Risk_Stasis"
-                ],
-                "coefficient": 1.0
-              },
-              {
-                "script_element_type": "Pointer",
-                "pointer_type": "Bounded Number Constant",
-                "value": -0.98
-              }
-            ],
-            "operator_subtype": "Greater Than or Equal To"
-          },
+          "performability_script": true,
           "visibility_script": true,
           "text_script": {
             "pointer_type": "String Constant",
@@ -35171,27 +35111,7 @@
           "id": "opt_page_0003_0",
           "graph_offset_x": 0,
           "graph_offset_y": 0,
-          "performability_script": {
-            "script_element_type": "Operator",
-            "operator_type": "Arithmetic Comparator",
-            "operands": [
-              {
-                "script_element_type": "Pointer",
-                "pointer_type": "Bounded Number Pointer",
-                "character": "char_lady_catherine",
-                "keyring": [
-                  "Cohesion_Fragmentation"
-                ],
-                "coefficient": 1.0
-              },
-              {
-                "script_element_type": "Pointer",
-                "pointer_type": "Bounded Number Constant",
-                "value": -0.98
-              }
-            ],
-            "operator_subtype": "Greater Than or Equal To"
-          },
+          "performability_script": true,
           "visibility_script": true,
           "text_script": {
             "pointer_type": "String Constant",
@@ -39267,27 +39187,7 @@
           "id": "opt_page_0004_0",
           "graph_offset_x": 0,
           "graph_offset_y": 0,
-          "performability_script": {
-            "script_element_type": "Operator",
-            "operator_type": "Arithmetic Comparator",
-            "operands": [
-              {
-                "script_element_type": "Pointer",
-                "pointer_type": "Bounded Number Pointer",
-                "character": "char_bingley",
-                "keyring": [
-                  "Transgression_Order"
-                ],
-                "coefficient": 1.0
-              },
-              {
-                "script_element_type": "Pointer",
-                "pointer_type": "Bounded Number Constant",
-                "value": -0.98
-              }
-            ],
-            "operator_subtype": "Greater Than or Equal To"
-          },
+          "performability_script": true,
           "visibility_script": true,
           "text_script": {
             "pointer_type": "String Constant",
@@ -42913,27 +42813,7 @@
           "id": "opt_page_0005_to_next",
           "graph_offset_x": 0,
           "graph_offset_y": 0,
-          "performability_script": {
-            "script_element_type": "Operator",
-            "operator_type": "Arithmetic Comparator",
-            "operands": [
-              {
-                "script_element_type": "Pointer",
-                "pointer_type": "Bounded Number Pointer",
-                "character": "char_lady_catherine",
-                "keyring": [
-                  "Cosmic_Ambition_Humility"
-                ],
-                "coefficient": 1.0
-              },
-              {
-                "script_element_type": "Pointer",
-                "pointer_type": "Bounded Number Constant",
-                "value": -0.98
-              }
-            ],
-            "operator_subtype": "Greater Than or Equal To"
-          },
+          "performability_script": true,
           "visibility_script": true,
           "text_script": {
             "pointer_type": "String Constant",
@@ -47017,27 +46897,7 @@
           "id": "opt_page_0006_0",
           "graph_offset_x": 0,
           "graph_offset_y": 0,
-          "performability_script": {
-            "script_element_type": "Operator",
-            "operator_type": "Arithmetic Comparator",
-            "operands": [
-              {
-                "script_element_type": "Pointer",
-                "pointer_type": "Bounded Number Pointer",
-                "character": "char_jane",
-                "keyring": [
-                  "Influence"
-                ],
-                "coefficient": 1.0
-              },
-              {
-                "script_element_type": "Pointer",
-                "pointer_type": "Bounded Number Constant",
-                "value": -0.98
-              }
-            ],
-            "operator_subtype": "Greater Than or Equal To"
-          },
+          "performability_script": true,
           "visibility_script": true,
           "text_script": {
             "pointer_type": "String Constant",
@@ -50652,27 +50512,7 @@
           "id": "opt_page_0007_0",
           "graph_offset_x": 0,
           "graph_offset_y": 0,
-          "performability_script": {
-            "script_element_type": "Operator",
-            "operator_type": "Arithmetic Comparator",
-            "operands": [
-              {
-                "script_element_type": "Pointer",
-                "pointer_type": "Bounded Number Pointer",
-                "character": "char_wickham",
-                "keyring": [
-                  "Grudge"
-                ],
-                "coefficient": 1.0
-              },
-              {
-                "script_element_type": "Pointer",
-                "pointer_type": "Bounded Number Constant",
-                "value": -0.98
-              }
-            ],
-            "operator_subtype": "Greater Than or Equal To"
-          },
+          "performability_script": true,
           "visibility_script": true,
           "text_script": {
             "pointer_type": "String Constant",
@@ -54709,27 +54549,7 @@
           "id": "opt_page_0008_0",
           "graph_offset_x": 0,
           "graph_offset_y": 0,
-          "performability_script": {
-            "script_element_type": "Operator",
-            "operator_type": "Arithmetic Comparator",
-            "operands": [
-              {
-                "script_element_type": "Pointer",
-                "pointer_type": "Bounded Number Pointer",
-                "character": "char_lady_catherine",
-                "keyring": [
-                  "Countercraft"
-                ],
-                "coefficient": 1.0
-              },
-              {
-                "script_element_type": "Pointer",
-                "pointer_type": "Bounded Number Constant",
-                "value": -0.98
-              }
-            ],
-            "operator_subtype": "Greater Than or Equal To"
-          },
+          "performability_script": true,
           "visibility_script": true,
           "text_script": {
             "pointer_type": "String Constant",
@@ -58301,27 +58121,7 @@
           "id": "opt_page_0009_0",
           "graph_offset_x": 0,
           "graph_offset_y": 0,
-          "performability_script": {
-            "script_element_type": "Operator",
-            "operator_type": "Arithmetic Comparator",
-            "operands": [
-              {
-                "script_element_type": "Pointer",
-                "pointer_type": "Bounded Number Pointer",
-                "character": "char_lady_catherine",
-                "keyring": [
-                  "Embodiment_Virtuality"
-                ],
-                "coefficient": 1.0
-              },
-              {
-                "script_element_type": "Pointer",
-                "pointer_type": "Bounded Number Constant",
-                "value": -0.98
-              }
-            ],
-            "operator_subtype": "Greater Than or Equal To"
-          },
+          "performability_script": true,
           "visibility_script": true,
           "text_script": {
             "pointer_type": "String Constant",
@@ -62351,27 +62151,7 @@
           "id": "opt_page_0010_0",
           "graph_offset_x": 0,
           "graph_offset_y": 0,
-          "performability_script": {
-            "script_element_type": "Operator",
-            "operator_type": "Arithmetic Comparator",
-            "operands": [
-              {
-                "script_element_type": "Pointer",
-                "pointer_type": "Bounded Number Pointer",
-                "character": "char_elizabeth",
-                "keyring": [
-                  "Hedonism_Austerity"
-                ],
-                "coefficient": 1.0
-              },
-              {
-                "script_element_type": "Pointer",
-                "pointer_type": "Bounded Number Constant",
-                "value": -0.98
-              }
-            ],
-            "operator_subtype": "Greater Than or Equal To"
-          },
+          "performability_script": true,
           "visibility_script": true,
           "text_script": {
             "pointer_type": "String Constant",
@@ -69571,54 +69351,7 @@
       },
       "options": [
         {
-          "visibility_script": {
-            "script_element_type": "Operator",
-            "operator_type": "Or",
-            "operands": [
-              {
-                "operator_subtype": "Greater Than or Equal To",
-                "script_element_type": "Operator",
-                "operator_type": "Arithmetic Comparator",
-                "operands": [
-                  {
-                    "character": "char_elizabeth",
-                    "coefficient": 1,
-                    "script_element_type": "Pointer",
-                    "keyring": [
-                      "Influence"
-                    ],
-                    "pointer_type": "Bounded Number Pointer"
-                  },
-                  {
-                    "script_element_type": "Pointer",
-                    "value": -0.1,
-                    "pointer_type": "Bounded Number Constant"
-                  }
-                ]
-              },
-              {
-                "operator_subtype": "Greater Than or Equal To",
-                "script_element_type": "Operator",
-                "operator_type": "Arithmetic Comparator",
-                "operands": [
-                  {
-                    "character": "char_elizabeth",
-                    "coefficient": 1,
-                    "script_element_type": "Pointer",
-                    "keyring": [
-                      "pInfluence"
-                    ],
-                    "pointer_type": "Bounded Number Pointer"
-                  },
-                  {
-                    "script_element_type": "Pointer",
-                    "value": 0.01,
-                    "pointer_type": "Bounded Number Constant"
-                  }
-                ]
-              }
-            ]
-          },
+          "visibility_script": true,
           "reactions": [
             {
               "after_effects": [
@@ -70351,27 +70084,7 @@
             }
           ],
           "id": "opt_page_0087_0",
-          "performability_script": {
-            "operator_subtype": "Greater Than or Equal To",
-            "script_element_type": "Operator",
-            "operator_type": "Arithmetic Comparator",
-            "operands": [
-              {
-                "character": "char_elizabeth",
-                "coefficient": 1,
-                "script_element_type": "Pointer",
-                "keyring": [
-                  "Influence"
-                ],
-                "pointer_type": "Bounded Number Pointer"
-              },
-              {
-                "script_element_type": "Pointer",
-                "value": -0.99,
-                "pointer_type": "Bounded Number Constant"
-              }
-            ]
-          },
+          "performability_script": true,
           "text_script": {
             "script_element_type": "Pointer",
             "value": "Seal the old crown in ritual silence. The court, the road, and the archive all remember it.",

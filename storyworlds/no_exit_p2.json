@@ -1,5 +1,6 @@
 {
   "IFID": "SW-NO-EXIT-P2",
+  "storyworld_title": "No Exit: Second Empire Parlor",
   "title": "No Exit",
   "about_text": {
     "pointer_type": "String Constant",
@@ -202,16 +203,8 @@
             "script_element_type": "Pointer",
             "value": "Press the confession."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_spool_act1_01_opt1_r1",
@@ -3373,16 +3366,8 @@
             "script_element_type": "Pointer",
             "value": "Press the confession."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_spool_act1_02_opt1_r1",
@@ -6030,16 +6015,8 @@
             "script_element_type": "Pointer",
             "value": "Press the confession."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_spool_act1_03_opt1_r1",
@@ -8687,16 +8664,8 @@
             "script_element_type": "Pointer",
             "value": "Press the confession."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_spool_act1_04_opt1_r1",
@@ -11344,16 +11313,8 @@
             "script_element_type": "Pointer",
             "value": "Press the confession."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_spool_act1_05_opt1_r1",
@@ -14001,16 +13962,8 @@
             "script_element_type": "Pointer",
             "value": "Press the confession."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_spool_act1_06_opt1_r1",
@@ -16658,61 +16611,8 @@
             "script_element_type": "Pointer",
             "value": "Press the confession."
           },
-          "visibility_script": {
-            "operator_type": "And",
-            "script_element_type": "Operator",
-            "operands": [
-              {
-                "operator_type": "Arithmetic Comparator",
-                "operator_subtype": "Greater Than or Equal To",
-                "script_element_type": "Operator",
-                "operands": [
-                  {
-                    "pointer_type": "Bounded Number Pointer",
-                    "script_element_type": "Pointer",
-                    "character": "char_garcin",
-                    "keyring": [
-                      "Compassion_Cruelty",
-                      "char_inez"
-                    ],
-                    "coefficient": 1.0
-                  },
-                  {
-                    "pointer_type": "Bounded Number Constant",
-                    "script_element_type": "Pointer",
-                    "value": 0.1
-                  }
-                ]
-              },
-              {
-                "operator_type": "Arithmetic Comparator",
-                "operator_subtype": "Greater Than or Equal To",
-                "script_element_type": "Operator",
-                "operands": [
-                  {
-                    "pointer_type": "Bounded Number Pointer",
-                    "script_element_type": "Pointer",
-                    "character": "char_inez",
-                    "keyring": [
-                      "Compassion_Cruelty",
-                      "char_garcin"
-                    ],
-                    "coefficient": 1.0
-                  },
-                  {
-                    "pointer_type": "Bounded Number Constant",
-                    "script_element_type": "Pointer",
-                    "value": 0.1
-                  }
-                ]
-              }
-            ]
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_spool_act2_01_opt1_r1",
@@ -19874,16 +19774,8 @@
             "script_element_type": "Pointer",
             "value": "Press the confession."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_spool_act2_02_opt1_r1",
@@ -22531,16 +22423,8 @@
             "script_element_type": "Pointer",
             "value": "Press the confession."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_spool_act2_03_opt1_r1",
@@ -25188,16 +25072,8 @@
             "script_element_type": "Pointer",
             "value": "Press the confession."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_spool_act2_04_opt1_r1",
@@ -27845,16 +27721,8 @@
             "script_element_type": "Pointer",
             "value": "Press the confession."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_spool_act2_05_opt1_r1",
@@ -30502,16 +30370,8 @@
             "script_element_type": "Pointer",
             "value": "Press the confession."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_spool_act2_06_opt1_r1",
@@ -33159,63 +33019,8 @@
             "script_element_type": "Pointer",
             "value": "Press the confession."
           },
-          "visibility_script": {
-            "operator_type": "And",
-            "script_element_type": "Operator",
-            "operands": [
-              {
-                "operator_type": "Arithmetic Comparator",
-                "operator_subtype": "Greater Than or Equal To",
-                "script_element_type": "Operator",
-                "operands": [
-                  {
-                    "pointer_type": "Bounded Number Pointer",
-                    "script_element_type": "Pointer",
-                    "character": "char_estelle",
-                    "keyring": [
-                      "Escape_Resign",
-                      "char_garcin",
-                      "char_estelle"
-                    ],
-                    "coefficient": 1.0
-                  },
-                  {
-                    "pointer_type": "Bounded Number Constant",
-                    "script_element_type": "Pointer",
-                    "value": 0.12
-                  }
-                ]
-              },
-              {
-                "operator_type": "Arithmetic Comparator",
-                "operator_subtype": "Greater Than or Equal To",
-                "script_element_type": "Operator",
-                "operands": [
-                  {
-                    "pointer_type": "Bounded Number Pointer",
-                    "script_element_type": "Pointer",
-                    "character": "char_inez",
-                    "keyring": [
-                      "Escape_Resign",
-                      "char_estelle",
-                      "char_inez"
-                    ],
-                    "coefficient": 1.0
-                  },
-                  {
-                    "pointer_type": "Bounded Number Constant",
-                    "script_element_type": "Pointer",
-                    "value": 0.12
-                  }
-                ]
-              }
-            ]
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_spool_act3_01_opt1_r1",
@@ -36377,63 +36182,8 @@
             "script_element_type": "Pointer",
             "value": "Press the confession."
           },
-          "visibility_script": {
-            "operator_type": "And",
-            "script_element_type": "Operator",
-            "operands": [
-              {
-                "operator_type": "Arithmetic Comparator",
-                "operator_subtype": "Greater Than or Equal To",
-                "script_element_type": "Operator",
-                "operands": [
-                  {
-                    "pointer_type": "Bounded Number Pointer",
-                    "script_element_type": "Pointer",
-                    "character": "char_garcin",
-                    "keyring": [
-                      "Escape_Resign",
-                      "char_estelle",
-                      "char_garcin"
-                    ],
-                    "coefficient": 1.0
-                  },
-                  {
-                    "pointer_type": "Bounded Number Constant",
-                    "script_element_type": "Pointer",
-                    "value": 0.1
-                  }
-                ]
-              },
-              {
-                "operator_type": "Arithmetic Comparator",
-                "operator_subtype": "Greater Than or Equal To",
-                "script_element_type": "Operator",
-                "operands": [
-                  {
-                    "pointer_type": "Bounded Number Pointer",
-                    "script_element_type": "Pointer",
-                    "character": "char_estelle",
-                    "keyring": [
-                      "Escape_Resign",
-                      "char_inez",
-                      "char_estelle"
-                    ],
-                    "coefficient": 1.0
-                  },
-                  {
-                    "pointer_type": "Bounded Number Constant",
-                    "script_element_type": "Pointer",
-                    "value": 0.1
-                  }
-                ]
-              }
-            ]
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_spool_act3_02_opt1_r1",
@@ -39081,16 +38831,8 @@
             "script_element_type": "Pointer",
             "value": "Press the confession."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_spool_act3_03_opt1_r1",
@@ -41738,16 +41480,8 @@
             "script_element_type": "Pointer",
             "value": "Press the confession."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_spool_act3_04_opt1_r1",
@@ -44395,16 +44129,8 @@
             "script_element_type": "Pointer",
             "value": "Press the confession."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_spool_act3_05_opt1_r1",
@@ -47052,16 +46778,8 @@
             "script_element_type": "Pointer",
             "value": "Press the confession."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_spool_act3_06_opt1_r1",
@@ -49709,16 +49427,8 @@
             "script_element_type": "Pointer",
             "value": "Accept that hell is other people."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_stay_r0",

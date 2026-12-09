@@ -1,5 +1,6 @@
 {
   "IFID": "SW-HAMLET-1770301917",
+  "storyworld_title": "Hamlet: Court of Elsinore",
   "title": "Hamlet_p",
   "about_text": {
     "pointer_type": "String Constant",
@@ -365,16 +366,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act1_01_opt1_r0",
@@ -3489,16 +3482,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act1_02_opt1_r0",
@@ -6613,16 +6598,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act1_03_opt1_r0",
@@ -9737,16 +9714,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act1_04_opt1_r0",
@@ -12861,16 +12830,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act1_05_opt1_r0",
@@ -15985,16 +15946,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act1_06_opt1_r0",
@@ -19109,16 +19062,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act1_07_opt1_r0",
@@ -22233,16 +22178,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act1_08_opt1_r0",
@@ -25357,16 +25294,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act1_09_opt1_r0",
@@ -28481,16 +28410,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act1_10_opt1_r0",
@@ -31605,16 +31526,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act1_11_opt1_r0",
@@ -34729,16 +34642,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act1_12_opt1_r0",
@@ -37853,16 +37758,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act1_13_opt1_r0",
@@ -40977,16 +40874,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act1_14_opt1_r0",
@@ -44101,16 +43990,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act1_15_opt1_r0",
@@ -47225,16 +47106,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act1_16_opt1_r0",
@@ -50349,16 +50222,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act1_17_opt1_r0",
@@ -53473,16 +53338,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act2_01_opt1_r0",
@@ -55825,16 +55682,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act2_02_opt1_r0",
@@ -58177,16 +58026,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act2_03_opt1_r0",
@@ -60529,16 +60370,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act2_04_opt1_r0",
@@ -62881,16 +62714,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act2_05_opt1_r0",
@@ -65233,16 +65058,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act2_06_opt1_r0",
@@ -67585,16 +67402,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act2_07_opt1_r0",
@@ -69937,16 +69746,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act2_08_opt1_r0",
@@ -72305,16 +72106,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act2_09_opt1_r0",
@@ -74657,16 +74450,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act2_10_opt1_r0",
@@ -77009,16 +76794,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act2_11_opt1_r0",
@@ -79361,16 +79138,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act2_12_opt1_r0",
@@ -81713,16 +81482,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act2_13_opt1_r0",
@@ -84065,16 +83826,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act2_14_opt1_r0",
@@ -86417,16 +86170,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act2_15_opt1_r0",
@@ -88785,16 +88530,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act2_16_opt1_r0",
@@ -91137,16 +90874,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act2_17_opt1_r0",
@@ -93505,16 +93234,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act3_01_opt1_r0",
@@ -95857,16 +95578,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act3_02_opt1_r0",
@@ -98209,16 +97922,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act3_03_opt1_r0",
@@ -100604,16 +100309,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act3_04_opt1_r0",
@@ -102956,16 +102653,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act3_05_opt1_r0",
@@ -106123,16 +105812,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act3_06_opt1_r0",
@@ -108475,16 +108156,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act3_07_opt1_r0",
@@ -110870,16 +110543,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act3_08_opt1_r0",
@@ -113222,16 +112887,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act3_09_opt1_r0",
@@ -115574,16 +115231,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act3_10_opt1_r0",
@@ -117926,16 +117575,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act3_11_opt1_r0",
@@ -120278,16 +119919,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act3_12_opt1_r0",
@@ -122630,16 +122263,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act3_13_opt1_r0",
@@ -125025,16 +124650,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act3_14_opt1_r0",
@@ -127377,16 +126994,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act3_15_opt1_r0",
@@ -129729,16 +129338,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act3_16_opt1_r0",
@@ -132081,16 +131682,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act3_17_opt1_r0",
@@ -134476,16 +134069,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act4_01_opt1_r0",
@@ -136828,16 +136413,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act4_02_opt1_r0",
@@ -139180,16 +138757,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act4_03_opt1_r0",
@@ -141532,16 +141101,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act4_04_opt1_r0",
@@ -143884,16 +143445,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act4_05_opt1_r0",
@@ -146236,16 +145789,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act4_06_opt1_r0",
@@ -148588,16 +148133,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act4_07_opt1_r0",
@@ -150940,16 +150477,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act4_08_opt1_r0",
@@ -153292,16 +152821,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act4_09_opt1_r0",
@@ -155644,16 +155165,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act4_10_opt1_r0",
@@ -157996,16 +157509,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act4_11_opt1_r0",
@@ -160348,16 +159853,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act4_12_opt1_r0",
@@ -162700,16 +162197,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act4_13_opt1_r0",
@@ -165052,16 +164541,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act4_14_opt1_r0",
@@ -167404,16 +166885,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act4_15_opt1_r0",
@@ -169756,16 +169229,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act4_16_opt1_r0",
@@ -172108,16 +171573,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act4_17_opt1_r0",
@@ -174460,16 +173917,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act5_01_opt1_r0",
@@ -176812,16 +176261,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act5_02_opt1_r0",
@@ -179164,16 +178605,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act5_03_opt1_r0",
@@ -181516,16 +180949,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act5_04_opt1_r0",
@@ -183868,16 +183293,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act5_05_opt1_r0",
@@ -186220,16 +185637,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act5_06_opt1_r0",
@@ -188572,16 +187981,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act5_07_opt1_r0",
@@ -190924,16 +190325,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act5_08_opt1_r0",
@@ -193276,16 +192669,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act5_09_opt1_r0",
@@ -195628,16 +195013,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act5_10_opt1_r0",
@@ -197980,16 +197357,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act5_11_opt1_r0",
@@ -200332,16 +199701,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act5_12_opt1_r0",
@@ -202684,16 +202045,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act5_13_opt1_r0",
@@ -205036,16 +204389,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act5_14_opt1_r0",
@@ -207388,16 +206733,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act5_15_opt1_r0",
@@ -209740,16 +209077,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act5_16_opt1_r0",
@@ -212092,16 +211421,8 @@
             "script_element_type": "Pointer",
             "value": "Question the witness."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "page_act5_17_opt1_r0",
@@ -214444,16 +213765,8 @@
             "script_element_type": "Pointer",
             "value": "Claim justice."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_endings_1_r0",

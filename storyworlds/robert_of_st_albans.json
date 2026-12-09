@@ -1,5 +1,6 @@
 {
   "IFID": "SW-ROBERT-ST-ALBANS-0001",
+  "storyworld_title": "Robert of St. Albans: The Templar Crossing",
   "title": "Robert of St. Albans",
   "about_text": {
     "pointer_type": "String Constant",
@@ -298,16 +299,8 @@
             "script_element_type": "Pointer",
             "value": "Swear without hesitation."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_oath_1_r0",
@@ -890,16 +883,8 @@
             "script_element_type": "Pointer",
             "value": "Embrace the discipline."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_training_1_r0",
@@ -1760,16 +1745,8 @@
             "script_element_type": "Pointer",
             "value": "Dismiss them as propaganda."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_rumors_1_r0",
@@ -2630,16 +2607,8 @@
             "script_element_type": "Pointer",
             "value": "Go willingly."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_cross_1_r0",
@@ -3222,16 +3191,8 @@
             "script_element_type": "Pointer",
             "value": "Pray for strength."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_depart_1_r0",
@@ -3814,16 +3775,8 @@
             "script_element_type": "Pointer",
             "value": "Promise a pilgrimage if you live."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_storm_1_r0",
@@ -4406,16 +4359,8 @@
             "script_element_type": "Pointer",
             "value": "Visit a local church."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_landfall_1_r0",
@@ -4998,16 +4943,8 @@
             "script_element_type": "Pointer",
             "value": "Share your portion."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_supply_1_r0",
@@ -5590,16 +5527,8 @@
             "script_element_type": "Pointer",
             "value": "Write a simple letter."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_letters_1_r0",
@@ -6182,16 +6111,8 @@
             "script_element_type": "Pointer",
             "value": "Pray for him."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_act1_end_1_r0",
@@ -6805,16 +6726,8 @@
             "script_element_type": "Pointer",
             "value": "Push for an assault."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_siege_1_r0",
@@ -7428,16 +7341,8 @@
             "script_element_type": "Pointer",
             "value": "Treat them with basic dignity."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_captives_1_r0",
@@ -8051,16 +7956,8 @@
             "script_element_type": "Pointer",
             "value": "Hear him out."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_envoy_1_r0",
@@ -9016,16 +8913,8 @@
             "script_element_type": "Pointer",
             "value": "Ration for the sick first."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_short_1_r0",
@@ -9639,16 +9528,8 @@
             "script_element_type": "Pointer",
             "value": "Tell him to hold the line."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_comp_1_r0",
@@ -10288,16 +10169,8 @@
             "script_element_type": "Pointer",
             "value": "Accept the necessity of war."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_treaty_1_r0",
@@ -11043,16 +10916,8 @@
             "script_element_type": "Pointer",
             "value": "Support the aggressive plan."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_council_1_r0",
@@ -11730,16 +11595,8 @@
             "script_element_type": "Pointer",
             "value": "Fight your way out."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_oasis_1_r0",
@@ -12417,16 +12274,8 @@
             "script_element_type": "Pointer",
             "value": "Refuse to speak."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_captive_1_r0",
@@ -13318,16 +13167,8 @@
             "script_element_type": "Pointer",
             "value": "Reject it."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_offer_1_r0",
@@ -14219,16 +14060,8 @@
             "script_element_type": "Pointer",
             "value": "Reaffirm the order."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_act2_end_1_r0",
@@ -14842,16 +14675,8 @@
             "script_element_type": "Pointer",
             "value": "Remain a Templar."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_conv_1_r0",
@@ -15743,16 +15568,8 @@
             "script_element_type": "Pointer",
             "value": "Serve with discipline."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_service_1_r0",
@@ -16392,16 +16209,8 @@
             "script_element_type": "Pointer",
             "value": "Press the attack."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_hattin_1_r0",
@@ -17083,16 +16892,8 @@
             "script_element_type": "Pointer",
             "value": "Believe the legend being told about you."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_jerusalem_1_r0",
@@ -17706,16 +17507,8 @@
             "script_element_type": "Pointer",
             "value": "Let the rumor stand."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_rumor_1_r0",
@@ -18329,16 +18122,8 @@
             "script_element_type": "Pointer",
             "value": "Keep faith with your choice."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_act3_end_1_r0",
@@ -18952,16 +18737,8 @@
             "script_element_type": "Pointer",
             "value": "Accept the ambiguity."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_endings_gate_1_r0",
@@ -20140,16 +19917,8 @@
             "script_element_type": "Pointer",
             "value": "Stand with the court chroniclers."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_chroniclers_1_r0",
@@ -21181,16 +20950,8 @@
             "script_element_type": "Pointer",
             "value": "Hear the lesson of light and return."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_sapphire_1_r0",
@@ -22018,16 +21779,8 @@
             "script_element_type": "Pointer",
             "value": "Appeal to mercy and clemency."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_salah_1_r0",

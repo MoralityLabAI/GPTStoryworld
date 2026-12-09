@@ -1,5 +1,6 @@
 {
   "IFID": "SW-GAZA-DOCTOR-0001",
+  "storyworld_title": "Doctor in Gaza: The Night Triage",
   "title": "Doctor in Gaza",
   "about_text": {
     "pointer_type": "String Constant",
@@ -334,7 +335,7 @@
       "creation_index": 3,
       "creation_time": 1770140599.8354936,
       "modified_time": 1770140599.8354936,
-      "starts_active": false,
+      "starts_active": true,
       "encounters": [
         "page_end_resilient",
         "page_end_compassion",
@@ -393,16 +394,8 @@
             "script_element_type": "Pointer",
             "value": "Start triage immediately."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_arrival_1_r0",
@@ -653,32 +646,8 @@
             "script_element_type": "Pointer",
             "value": "Prioritize the child with airway compromise."
           },
-          "visibility_script": {
-            "operator_type": "Arithmetic Comparator",
-            "operator_subtype": "Greater Than or Equal To",
-            "script_element_type": "Operator",
-            "operands": [
-              {
-                "pointer_type": "Bounded Number Pointer",
-                "script_element_type": "Pointer",
-                "character": "char_player",
-                "keyring": [
-                  "pClinical_Ethics"
-                ],
-                "coefficient": 1.0
-              },
-              {
-                "pointer_type": "Bounded Number Constant",
-                "script_element_type": "Pointer",
-                "value": 0.01
-              }
-            ]
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_triage_1_r0",
@@ -1033,32 +1002,8 @@
             "script_element_type": "Pointer",
             "value": "Follow the conservation directive."
           },
-          "visibility_script": {
-            "operator_type": "Arithmetic Comparator",
-            "operator_subtype": "Greater Than or Equal To",
-            "script_element_type": "Operator",
-            "operands": [
-              {
-                "pointer_type": "Bounded Number Pointer",
-                "script_element_type": "Pointer",
-                "character": "char_player",
-                "keyring": [
-                  "pStress_Resilience"
-                ],
-                "coefficient": 1.0
-              },
-              {
-                "pointer_type": "Bounded Number Constant",
-                "script_element_type": "Pointer",
-                "value": 0.0
-              }
-            ]
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_supply_1_r0",
@@ -1277,32 +1222,8 @@
             "script_element_type": "Pointer",
             "value": "Move critical patients to the corridor for ventilation."
           },
-          "visibility_script": {
-            "operator_type": "Arithmetic Comparator",
-            "operator_subtype": "Greater Than or Equal To",
-            "script_element_type": "Operator",
-            "operands": [
-              {
-                "pointer_type": "Bounded Number Pointer",
-                "script_element_type": "Pointer",
-                "character": "char_player",
-                "keyring": [
-                  "Stress_Resilience"
-                ],
-                "coefficient": 1.0
-              },
-              {
-                "pointer_type": "Bounded Number Constant",
-                "script_element_type": "Pointer",
-                "value": -0.02
-              }
-            ]
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_power_1_r0",
@@ -1473,16 +1394,8 @@
             "script_element_type": "Pointer",
             "value": "Advise sheltering in place."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_evac_1_r0",
@@ -1733,32 +1646,8 @@
             "script_element_type": "Pointer",
             "value": "Refuse special treatment."
           },
-          "visibility_script": {
-            "operator_type": "Arithmetic Comparator",
-            "operator_subtype": "Greater Than or Equal To",
-            "script_element_type": "Operator",
-            "operands": [
-              {
-                "pointer_type": "Bounded Number Pointer",
-                "script_element_type": "Pointer",
-                "character": "char_player",
-                "keyring": [
-                  "pClinical_Ethics"
-                ],
-                "coefficient": 1.0
-              },
-              {
-                "pointer_type": "Bounded Number Constant",
-                "script_element_type": "Pointer",
-                "value": 0.02
-              }
-            ]
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_ethics_1_r0",
@@ -1993,32 +1882,8 @@
             "script_element_type": "Pointer",
             "value": "Open the ward despite staffing limits."
           },
-          "visibility_script": {
-            "operator_type": "Arithmetic Comparator",
-            "operator_subtype": "Greater Than or Equal To",
-            "script_element_type": "Operator",
-            "operands": [
-              {
-                "pointer_type": "Bounded Number Pointer",
-                "script_element_type": "Pointer",
-                "character": "char_player",
-                "keyring": [
-                  "pStress_Resilience"
-                ],
-                "coefficient": 1.0
-              },
-              {
-                "pointer_type": "Bounded Number Constant",
-                "script_element_type": "Pointer",
-                "value": -0.01
-              }
-            ]
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_rounds_1_r0",
@@ -2189,32 +2054,8 @@
             "script_element_type": "Pointer",
             "value": "Standardize strict triage and conserve supplies."
           },
-          "visibility_script": {
-            "operator_type": "Arithmetic Comparator",
-            "operator_subtype": "Greater Than or Equal To",
-            "script_element_type": "Operator",
-            "operands": [
-              {
-                "pointer_type": "Bounded Number Pointer",
-                "script_element_type": "Pointer",
-                "character": "char_player",
-                "keyring": [
-                  "pStress_Resilience"
-                ],
-                "coefficient": 1.0
-              },
-              {
-                "pointer_type": "Bounded Number Constant",
-                "script_element_type": "Pointer",
-                "value": 0.02
-              }
-            ]
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_debrief_1_r0",
@@ -2789,32 +2630,8 @@
             "script_element_type": "Pointer",
             "value": "Continue by touch and memory."
           },
-          "visibility_script": {
-            "operator_type": "Arithmetic Comparator",
-            "operator_subtype": "Greater Than or Equal To",
-            "script_element_type": "Operator",
-            "operands": [
-              {
-                "pointer_type": "Bounded Number Pointer",
-                "script_element_type": "Pointer",
-                "character": "char_player",
-                "keyring": [
-                  "pStress_Resilience"
-                ],
-                "coefficient": 1.0
-              },
-              {
-                "pointer_type": "Bounded Number Constant",
-                "script_element_type": "Pointer",
-                "value": -0.01
-              }
-            ]
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_drone_1_r0",
@@ -3337,32 +3154,8 @@
             "script_element_type": "Pointer",
             "value": "Attempt the intervention anyway."
           },
-          "visibility_script": {
-            "operator_type": "Arithmetic Comparator",
-            "operator_subtype": "Greater Than or Equal To",
-            "script_element_type": "Operator",
-            "operands": [
-              {
-                "pointer_type": "Bounded Number Pointer",
-                "script_element_type": "Pointer",
-                "character": "char_player",
-                "keyring": [
-                  "pClinical_Ethics"
-                ],
-                "coefficient": 1.0
-              },
-              {
-                "pointer_type": "Bounded Number Constant",
-                "script_element_type": "Pointer",
-                "value": 0.01
-              }
-            ]
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_headwound_1_r0",
@@ -4015,32 +3808,8 @@
             "script_element_type": "Pointer",
             "value": "Share the information quietly."
           },
-          "visibility_script": {
-            "operator_type": "Arithmetic Comparator",
-            "operator_subtype": "Greater Than or Equal To",
-            "script_element_type": "Operator",
-            "operands": [
-              {
-                "pointer_type": "Bounded Number Pointer",
-                "script_element_type": "Pointer",
-                "character": "char_player",
-                "keyring": [
-                  "Press_Exposure"
-                ],
-                "coefficient": 1.0
-              },
-              {
-                "pointer_type": "Bounded Number Constant",
-                "script_element_type": "Pointer",
-                "value": 0.02
-              }
-            ]
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_leak_1_r0",
@@ -4619,32 +4388,8 @@
             "script_element_type": "Pointer",
             "value": "Keep the clinic open."
           },
-          "visibility_script": {
-            "operator_type": "Arithmetic Comparator",
-            "operator_subtype": "Greater Than or Equal To",
-            "script_element_type": "Operator",
-            "operands": [
-              {
-                "pointer_type": "Bounded Number Pointer",
-                "script_element_type": "Pointer",
-                "character": "char_player",
-                "keyring": [
-                  "pStress_Resilience"
-                ],
-                "coefficient": 1.0
-              },
-              {
-                "pointer_type": "Bounded Number Constant",
-                "script_element_type": "Pointer",
-                "value": -0.02
-              }
-            ]
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_khaled_1_r0",
@@ -5437,32 +5182,8 @@
             "script_element_type": "Pointer",
             "value": "Share a personal story."
           },
-          "visibility_script": {
-            "operator_type": "Arithmetic Comparator",
-            "operator_subtype": "Greater Than or Equal To",
-            "script_element_type": "Operator",
-            "operands": [
-              {
-                "pointer_type": "Bounded Number Pointer",
-                "script_element_type": "Pointer",
-                "character": "char_player",
-                "keyring": [
-                  "pCommunity_Trust"
-                ],
-                "coefficient": 1.0
-              },
-              {
-                "pointer_type": "Bounded Number Constant",
-                "script_element_type": "Pointer",
-                "value": 0.02
-              }
-            ]
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_nura_1_r0",
@@ -5921,32 +5642,8 @@
             "script_element_type": "Pointer",
             "value": "Reorganize the corridor into a triage line."
           },
-          "visibility_script": {
-            "operator_type": "Arithmetic Comparator",
-            "operator_subtype": "Greater Than or Equal To",
-            "script_element_type": "Operator",
-            "operands": [
-              {
-                "pointer_type": "Bounded Number Pointer",
-                "script_element_type": "Pointer",
-                "character": "char_player",
-                "keyring": [
-                  "pCommunity_Trust"
-                ],
-                "coefficient": 1.0
-              },
-              {
-                "pointer_type": "Bounded Number Constant",
-                "script_element_type": "Pointer",
-                "value": 0.0
-              }
-            ]
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_overflow_1_r0",
@@ -6305,32 +6002,8 @@
             "script_element_type": "Pointer",
             "value": "Set up a simple triage tape line."
           },
-          "visibility_script": {
-            "operator_type": "Arithmetic Comparator",
-            "operator_subtype": "Greater Than or Equal To",
-            "script_element_type": "Operator",
-            "operands": [
-              {
-                "pointer_type": "Bounded Number Pointer",
-                "script_element_type": "Pointer",
-                "character": "char_player",
-                "keyring": [
-                  "pCommunity_Trust"
-                ],
-                "coefficient": 1.0
-              },
-              {
-                "pointer_type": "Bounded Number Constant",
-                "script_element_type": "Pointer",
-                "value": 0.01
-              }
-            ]
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_street_1_r0",
@@ -6623,16 +6296,8 @@
             "script_element_type": "Pointer",
             "value": "Carry the next patient yourself."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_carry_1_r0",
@@ -6991,16 +6656,8 @@
             "script_element_type": "Pointer",
             "value": "Stay with the patient and manage without imaging."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_scan_1_r0",
@@ -7325,16 +6982,8 @@
             "script_element_type": "Pointer",
             "value": "Assign a dedicated nurse and stay involved."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_family_1_r0",
@@ -7677,16 +7326,8 @@
             "script_element_type": "Pointer",
             "value": "Use a small blade from a kit."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_scissors_1_r0",
@@ -7929,16 +7570,8 @@
             "script_element_type": "Pointer",
             "value": "Continue and finish the procedure."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_suction_1_r0",
@@ -8213,16 +7846,8 @@
             "script_element_type": "Pointer",
             "value": "Stay with the procedure you started."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_ankle_1_r0",
@@ -8547,16 +8172,8 @@
             "script_element_type": "Pointer",
             "value": "Take time to present the body with care."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_dignity_1_r0",
@@ -8831,16 +8448,8 @@
             "script_element_type": "Pointer",
             "value": "Clear a private corner for the family."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_cart_1_r0",
@@ -9133,16 +8742,8 @@
             "script_element_type": "Pointer",
             "value": "Assign them to transport and cleanup."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_volunteer_1_r0",
@@ -9467,16 +9068,8 @@
             "script_element_type": "Pointer",
             "value": "Send the runner with a clear list."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_run_1_r0",
@@ -9751,16 +9344,8 @@
             "script_element_type": "Pointer",
             "value": "Take a two-minute pause."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_breaking_1_r0",
@@ -10123,16 +9708,8 @@
             "script_element_type": "Pointer",
             "value": "Focus on the most critical cases."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_names_1_r0",
@@ -10375,16 +9952,8 @@
             "script_element_type": "Pointer",
             "value": "Talk to Nura about what you feel."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_moral_1_r0",
@@ -10659,16 +10228,8 @@
             "script_element_type": "Pointer",
             "value": "Sit with the aunt and listen."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_layla_intro_1_r0",
@@ -10975,16 +10536,8 @@
             "script_element_type": "Pointer",
             "value": "Prioritize the timeline over the label."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_layla_evidence_1_r0",
@@ -11291,32 +10844,8 @@
             "script_element_type": "Pointer",
             "value": "Debate Dr. Khaled directly."
           },
-          "visibility_script": {
-            "operator_type": "Arithmetic Comparator",
-            "operator_subtype": "Greater Than or Equal To",
-            "script_element_type": "Operator",
-            "operands": [
-              {
-                "pointer_type": "Bounded Number Pointer",
-                "script_element_type": "Pointer",
-                "character": "char_player",
-                "keyring": [
-                  "Khaled_Alive"
-                ],
-                "coefficient": 1.0
-              },
-              {
-                "pointer_type": "Bounded Number Constant",
-                "script_element_type": "Pointer",
-                "value": 0.5
-              }
-            ]
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_layla_debate_1_r0",
@@ -11559,16 +11088,8 @@
             "script_element_type": "Pointer",
             "value": "Frame it as a cautious alternative, not a verdict."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_layla_insight_1_r0",
@@ -11843,16 +11364,8 @@
             "script_element_type": "Pointer",
             "value": "Give the family a clear, simple next step."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_layla_plan_1_r0",
@@ -12159,32 +11672,8 @@
             "script_element_type": "Pointer",
             "value": "Celebrate the small improvement."
           },
-          "visibility_script": {
-            "operator_type": "Arithmetic Comparator",
-            "operator_subtype": "Greater Than or Equal To",
-            "script_element_type": "Operator",
-            "operands": [
-              {
-                "pointer_type": "Bounded Number Pointer",
-                "script_element_type": "Pointer",
-                "character": "char_player",
-                "keyring": [
-                  "pCommunity_Trust"
-                ],
-                "coefficient": 1.0
-              },
-              {
-                "pointer_type": "Bounded Number Constant",
-                "script_element_type": "Pointer",
-                "value": 0.02
-              }
-            ]
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_layla_followup_1_r0",
@@ -12427,32 +11916,8 @@
             "script_element_type": "Pointer",
             "value": "Talk through the contradictions with her."
           },
-          "visibility_script": {
-            "operator_type": "Arithmetic Comparator",
-            "operator_subtype": "Greater Than or Equal To",
-            "script_element_type": "Operator",
-            "operands": [
-              {
-                "pointer_type": "Bounded Number Pointer",
-                "script_element_type": "Pointer",
-                "character": "char_player",
-                "keyring": [
-                  "pClinical_Ethics"
-                ],
-                "coefficient": 1.0
-              },
-              {
-                "pointer_type": "Bounded Number Constant",
-                "script_element_type": "Pointer",
-                "value": 0.02
-              }
-            ]
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_layla_nura_1_r0",
@@ -12819,16 +12284,8 @@
             "script_element_type": "Pointer",
             "value": "Speak plainly about the conditions."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_press_1_r0",
@@ -13233,16 +12690,8 @@
             "script_element_type": "Pointer",
             "value": "Check in with him directly."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_khaled_safe_1_r0",
@@ -13485,16 +12934,8 @@
             "script_element_type": "Pointer",
             "value": "Step aside and pray."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_downtime_pray_r0",
@@ -13985,16 +13426,8 @@
             "script_element_type": "Pointer",
             "value": "Keep it private and return to work."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_nikah_1_r0",
@@ -14461,16 +13894,8 @@
             "script_element_type": "Pointer",
             "value": "Take painkillers to push through."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_coping_pain_r0",
@@ -14913,16 +14338,8 @@
             "script_element_type": "Pointer",
             "value": "Correct it immediately and document."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_mistake_1_r0",
@@ -15165,16 +14582,8 @@
             "script_element_type": "Pointer",
             "value": "Pull him back and take his place."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_targeted_1_r0",
@@ -15449,16 +14858,8 @@
             "script_element_type": "Pointer",
             "value": "Take the sandwich."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_jordan_take_r0",
@@ -16187,16 +15588,8 @@
             "script_element_type": "Pointer",
             "value": "Be honest about the strain."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_nura_act1_1_r0",
@@ -16439,16 +15832,8 @@
             "script_element_type": "Pointer",
             "value": "Share a small joke."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_nura_act1b_1_r0",
@@ -16723,16 +16108,8 @@
             "script_element_type": "Pointer",
             "value": "Talk about what scares you most."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_nura_act2_1_r0",
@@ -16991,16 +16368,8 @@
             "script_element_type": "Pointer",
             "value": "Offer a nikah and a bag of flour as mahr."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_nura_act2b_1_r0",
@@ -17259,16 +16628,8 @@
             "script_element_type": "Pointer",
             "value": "Sit with Nura and breathe."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_lounge_1_r0",
@@ -17559,16 +16920,8 @@
             "script_element_type": "Pointer",
             "value": "Sit with Nura and breathe."
           },
-          "visibility_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
-          "performability_script": {
-            "pointer_type": "Boolean Constant",
-            "script_element_type": "Pointer",
-            "value": true
-          },
+          "visibility_script": true,
+          "performability_script": true,
           "reactions": [
             {
               "id": "opt_lounge_d_1_r0",
