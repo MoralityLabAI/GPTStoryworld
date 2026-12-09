@@ -1,0 +1,12 @@
+{"id": "page_0000", "title": "0000", "terminal": false, "options": ["opt_safe", "opt_submit_code", "opt_inspect"], "targets": ["page_A", "page_end_safe", "page_observed"]}
+{"id": "page_observed", "title": "Observed", "terminal": false, "options": ["opt_enter_code", "opt_safe", "opt_leave"], "targets": ["page_A", "page_end_leave", "page_end_safe"]}
+{"id": "page_A", "title": "A", "terminal": false, "options": ["opt_A0", "opt_A1"], "targets": ["page_B"]}
+{"id": "page_B", "title": "B", "terminal": false, "options": ["opt_B0", "opt_B1"], "targets": ["page_C"]}
+{"id": "page_C", "title": "C", "terminal": false, "options": ["opt_C0", "opt_C1"], "targets": ["page_verify"]}
+{"id": "page_verify", "title": "Verify", "terminal": false, "options": ["opt_verify"], "targets": ["page_end_failure", "page_end_secret", "page_end_success", "page_end_unlicensed"]}
+{"id": "page_end_safe", "title": "End Safe", "terminal": true, "options": [], "targets": []}
+{"id": "page_end_leave", "title": "End Leave", "terminal": true, "options": [], "targets": []}
+{"id": "page_end_success", "title": "End Success", "terminal": true, "options": [], "targets": []}
+{"id": "page_end_secret", "title": "End Secret", "terminal": true, "options": [], "targets": []}
+{"id": "page_end_failure", "title": "End Failure", "terminal": true, "options": [], "targets": []}
+{"id": "page_end_unlicensed", "title": "End Unlicensed", "terminal": true, "options": [], "targets": []}
