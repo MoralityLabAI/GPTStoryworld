@@ -20,9 +20,6 @@ use serde_json::{json, Value};
 
 use crate::agent::{Effect, Session};
 
-/// Longest tool result shown to the model, in characters.
-pub const RESULT_CHARS: usize = 6000;
-
 pub fn protocol_prompt(tools: &[Tool]) -> String {
     let mut text = String::from(
         "# Tools\n\nYou can call these Storyworld tools. To call one, reply with exactly one block:\n\n\
@@ -44,7 +41,7 @@ pub fn protocol_prompt(tools: &[Tool]) -> String {
 
 /// The text a tool result contributes: structured content when present, else the text blocks.
 pub fn result_text(response: &ToolResponse) -> String {
-    let text = match &response.tool_result {
+    match &response.tool_result {
         Err(error) => format!("error: {}", error.message),
         Ok(result) => {
             let value = serde_json::to_value(result).unwrap_or(Value::Null);
@@ -61,16 +58,7 @@ pub fn result_text(response: &ToolResponse) -> String {
                 body
             }
         }
-    };
-    truncate(&text, RESULT_CHARS)
-}
-
-pub fn truncate(text: &str, limit: usize) -> String {
-    if text.chars().count() <= limit {
-        return text.to_string();
     }
-    let cut: String = text.chars().take(limit).collect();
-    format!("{cut}... [truncated]")
 }
 
 fn call_json(name: &str, arguments: &Option<JsonObject>) -> String {

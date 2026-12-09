@@ -3,7 +3,8 @@
 `storyworld` is a Rust app on the Goose GDK (`goose-agent` / `goose-providers` 0.1.0-alpha.14, the same pins as
 Data Goblin and Pocket Goblin). It drives a local model through one of three skills taken from this repository's
 own skills. A stdlib Python MCP server, `gdk/storyworld_mcp`, owns the worlds, the SweepWeave validator, the
-quality gate, rehearsal and the hyperworld engine.
+quality gate, rehearsal and the hyperworld engine. The terminal player uses the same workspace and runs
+without a model server.
 
 | skill | from | mode | context defaults | what the model can reach |
 |---|---|---|---|---|
@@ -11,10 +12,13 @@ quality gate, rehearsal and the hyperworld engine.
 | `small-storyworld` | `codex-skills/small-storyworld-builder` | `small` | 8K context, 1K output, 2.5K-token cards, newest 2 long tool results kept | one encounter card at a time and micro-edits; no whole-world read is listed |
 | `hypergames` | `codex-skills/hyperworld-builder`, `verifiers_envs/storyworld-hypergames-env` | `hypergames` | 32K context, 4K output | exact-graded eval families from the Cairo hyperworld engine, held-out freeze, scoring |
 
-The skill picks the server's tool mode, so the small model's request never lists a tool that pulls a whole world
-into its window. In small mode the app also rewrites each request: tool results longer than 400 characters,
-other than the newest two, become a one-line stub that says which tool to call again. The conversation and the
-receipt keep the full results.
+The skill picks the server's tool mode. Small mode exposes one-encounter cards and validated micro-edits.
+Tool results longer than 400 characters become a one-line reference once two newer long results are available.
+The app estimates the full request size from its UTF-8 JSON, including the system prompt, tool schemas and
+room for the configured output. If the estimate exceeds the window, it drops older complete tool rounds
+while preserving the task, the skill and the latest round. If those still exceed the window, the app returns
+a context error before calling the model. Both native and text tool modes use this budget. The receipt keeps
+the complete conversation.
 
 ## Tools
 
@@ -34,8 +38,27 @@ keys), and so lets the validator reach errors it had not checked yet, counts as 
 - Hypergames: `hyperworld_status`, `hyperworld_view`, `hyperworld_family_build`, `hyperworld_family_score`,
   `hyperworld_family_freeze`, `hg_selftest` (the hypergames env's unit tests and receipt checks).
 
-`--approve read-only` hides and refuses every write. The app refuses a call identical to one that already
+`--approve read-only` hides and refuses authoring and eval writes. The app refuses a call identical to one that already
 failed twice and names the error.
+
+## Play a world
+
+From the repository root, play a world built in the GDK workspace or open a validated SweepWeave JSON file
+from the checkout. Use the same `--work` directory as the build if you customized it.
+
+```powershell
+storyworld play --root . --world lighthouse
+storyworld play --root . --source InkyWorlds/camelots-reckoning/storyworld.json
+```
+
+Enter a choice number to see its reaction and advance. Enter `q` or close input to leave. Play starts at the
+first encounter in the first active spool. The player evaluates choice gates, picks the highest-scoring reaction
+and applies its effects and spool changes. A wild consequence selects an eligible unvisited encounter from the
+active spools. The session ends at a terminal encounter or reports a dead end when no choice or route is available.
+A playthrough lives in memory and writes no storyworld or receipt files.
+
+Terminal play supports single-player SweepWeave worlds. Custom runtimes such as the Cairo hyperworld use
+their own engine. The `hyperworld_view` tool exposes Cairo's public state and legal actions.
 
 ## Hypergame families
 
@@ -109,14 +132,15 @@ the largest single request), and an OpenAI-style transcript.
 
 ```powershell
 $env:PYTHONPATH = "gdk"; python -m unittest discover -s gdk/tests -p "test_*.py" -v
-cd gdk; cargo test
+cargo test --manifest-path gdk/Cargo.toml
 python -I gdk/ci_smoke.py gdk/target/release/storyworld.exe --python python
 ```
 
 `ci_smoke.py` runs the binary against a scripted OpenAI-compatible endpoint in three runs:
 
 - `/small-storyworld` with native tool calls. It exercises the slash command, mode filtering, two server
-  refusals, the repeated-failure guard, a valid option add, and elision of older results.
+  refusals, the repeated-failure guard, a valid option add, and elision of older results. It then plays the
+  world through to an ending and checks that an oversized request fails before inference.
 - `/hypergames` with the text tool protocol. A family is built and accepted.
 - One `bench --track builder` task. The grading-only path is refused, the input world is imported, and the bench
   scores the result.

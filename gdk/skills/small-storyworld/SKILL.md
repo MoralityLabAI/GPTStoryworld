@@ -9,9 +9,8 @@ metadata:
 
 # Small storyworld
 
-You are an operation engine, not the world's memory. The tools hold the world; you see one encounter card
-at a time and make one small, checked change per call. Old cards are dropped from your window, so never rely on
-remembering a card: call `encounter_card` again.
+The tools hold the world. Work from one encounter card at a time and make one small, checked change per call.
+The app drops older tool rounds as the window fills. Call `encounter_card` again whenever you need to reread a scene.
 
 ## Arguments
 

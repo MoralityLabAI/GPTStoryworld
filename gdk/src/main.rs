@@ -1,6 +1,7 @@
 //! storyworld: the Storyworld GDK app.
 //!
 //!   storyworld run (--prompt TEXT | --skill NAME [--args TEXT]) [options]
+//!   storyworld play (--world NAME | --source PATH) [--root DIR] [--work DIR] [--python PY]
 //!   storyworld skills [--root DIR] [--skills-dir DIR]...
 //!   storyworld tools [--mode MODE] [options]
 //!   storyworld bench --track builder|small|hypergames [--split dev|test] [--limit N] [--task ID]... [options]
@@ -26,9 +27,9 @@ use storyworld_gdk::mcp::{Mode, ServerSpec, StoryworldTools};
 use storyworld_gdk::skills::SkillSet;
 use tokio_util::sync::CancellationToken;
 
-const USAGE: &str = "usage: storyworld (run (--prompt TEXT | --skill NAME [--args TEXT]) | skills | tools | bench --track T \
+const USAGE: &str = "usage: storyworld (run (--prompt TEXT | --skill NAME [--args TEXT]) | play (--world NAME | --source PATH) | skills | tools | bench --track T \
 [--split dev|test] [--limit N] [--task ID]... [--confirm-one-shot]) [--root DIR] \
-[--python PY] [--base-url URL] [--model ID] [--mode builder|small|hypergames|all] [--tool-mode native|text] \
+[--python PY] [--base-url URL] [--model ID] [--mode builder|small|play|hypergames|all] [--tool-mode native|text] \
 [--approve read-only|write] [--max-turns N] [--max-tokens N] [--context N] [--card-budget N] [--read-budget N] \
 [--keep-results N|all] [--temperature F] [--timeout-secs N] [--work DIR] [--receipts FILE] [--skills-dir DIR]...";
 
@@ -38,7 +39,7 @@ fn defaults(mode: Mode) -> (usize, i32, usize, usize, Option<usize>) {
         Mode::Small => (8192, 1024, 2500, 6000, Some(2)),
         Mode::Builder => (65536, 8192, 6144, 40000, None),
         Mode::Hypergames => (32768, 4096, 6144, 24000, None),
-        Mode::All => (32768, 4096, 6144, 24000, None),
+        Mode::All | Mode::Play => (32768, 4096, 6144, 24000, None),
     }
 }
 
@@ -65,6 +66,8 @@ struct Args {
     prompt: Option<String>,
     skill: Option<String>,
     skill_args: String,
+    world: Option<String>,
+    source: Option<String>,
     track: Option<String>,
     split: String,
     limit: Option<usize>,
@@ -83,7 +86,7 @@ fn loopback(url: &str) -> bool {
 fn parse_args() -> Result<Args> {
     let mut raw = std::env::args().skip(1).peekable();
     let command = match raw.peek().map(String::as_str) {
-        Some("run" | "skills" | "tools" | "bench") => raw.next().unwrap(),
+        Some("run" | "play" | "skills" | "tools" | "bench") => raw.next().unwrap(),
         Some("--help" | "-h") | None => bail!("{USAGE}"),
         Some(_) => "run".to_string(),
     };
@@ -110,6 +113,8 @@ fn parse_args() -> Result<Args> {
         prompt: None,
         skill: None,
         skill_args: String::new(),
+        world: None,
+        source: None,
         track: None,
         split: "dev".to_string(),
         limit: None,
@@ -125,7 +130,7 @@ fn parse_args() -> Result<Args> {
             "--model" => args.model = value()?,
             "--mode" => {
                 let raw = value()?;
-                args.mode = Some(Mode::parse(&raw).ok_or_else(|| anyhow!("--mode {raw}: builder, small, hypergames or all"))?);
+                args.mode = Some(Mode::parse(&raw).ok_or_else(|| anyhow!("--mode {raw}: builder, small, play, hypergames or all"))?);
             }
             "--tool-mode" => {
                 args.tool_mode = match value()?.as_str() {
@@ -155,6 +160,8 @@ fn parse_args() -> Result<Args> {
             "--prompt" => args.prompt = Some(value()?),
             "--skill" => args.skill = Some(value()?),
             "--args" => args.skill_args = value()?,
+            "--world" => args.world = Some(value()?),
+            "--source" => args.source = Some(value()?),
             "--track" => args.track = Some(value()?),
             "--split" => args.split = value()?,
             "--limit" => args.limit = Some(value()?.parse()?),
@@ -168,7 +175,7 @@ fn parse_args() -> Result<Args> {
     if args.skills_dirs.is_empty() {
         args.skills_dirs.push(args.root.join("gdk").join("skills"));
     }
-    if !loopback(&args.base_url) {
+    if matches!(args.command.as_str(), "run" | "bench") && !loopback(&args.base_url) {
         bail!("{}: Storyworld talks to local model servers only (http://127.0.0.1:PORT/v1)", args.base_url);
     }
     if !args.base_url.ends_with('/') {
@@ -176,6 +183,14 @@ fn parse_args() -> Result<Args> {
     }
     if args.command == "run" && args.prompt.is_none() && args.skill.is_none() {
         bail!("run needs --prompt or --skill\n{USAGE}");
+    }
+    if args.command == "play" {
+        if args.world.is_some() == args.source.is_some() {
+            bail!("play needs exactly one of --world or --source\n{USAGE}");
+        }
+        args.mode = Some(Mode::Play);
+    } else if args.world.is_some() || args.source.is_some() {
+        bail!("--world and --source are arguments for play");
     }
     if args.command == "bench" {
         match args.track.as_deref() {
@@ -189,8 +204,12 @@ fn parse_args() -> Result<Args> {
             bail!("the test split is for one-shot reporting; pass --confirm-one-shot to run it");
         }
     }
-    if let (None, Some(skill)) = (args.mode, &args.skill) {
-        args.mode = Some(Mode::for_skill(skill).ok_or_else(|| anyhow!("--skill {skill} has no default mode; pass --mode"))?);
+    if args.mode.is_none() {
+        if let Some(prompt) = &args.prompt {
+            args.mode = prompt.trim_start().strip_prefix('/').and_then(|command| command.split_whitespace().next()).and_then(Mode::for_skill);
+        } else if let Some(skill) = &args.skill {
+            args.mode = Some(Mode::for_skill(skill).ok_or_else(|| anyhow!("--skill {skill} has no default mode; pass --mode"))?);
+        }
     }
     Ok(args)
 }
@@ -212,7 +231,7 @@ async fn connect(args: &Args, mode: Mode, work: PathBuf, deny: Vec<String>) -> R
         mode,
         card_budget: args.card_budget.unwrap_or(card),
         read_budget: args.read_budget.unwrap_or(read),
-        read_only: args.approve == ApprovePolicy::ReadOnly,
+        read_only: args.command != "play" && args.approve == ApprovePolicy::ReadOnly,
         deny,
     })
     .await
@@ -248,6 +267,10 @@ fn append_receipt(args: &Args, receipt: &Value) -> Result<()> {
 #[tokio::main]
 async fn main() -> Result<()> {
     let args = parse_args()?;
+    if args.command == "play" {
+        let tools = connect(&args, Mode::Play, work_dir(&args), Vec::new()).await?;
+        return play(&args, &tools).await;
+    }
     let skills = Arc::new(SkillSet::discover(&args.skills_dirs));
     if args.command == "skills" {
         for skill in &skills.entries {
@@ -289,6 +312,53 @@ async fn main() -> Result<()> {
     append_receipt(&args, &receipt)?;
     println!("{receipt}");
     std::process::exit(if receipt["error"].is_string() { 1 } else { 0 });
+}
+
+/// Play a local world through the same MCP service, without starting a model.
+async fn play(args: &Args, tools: &StoryworldTools) -> Result<()> {
+    let start = match &args.world {
+        Some(world) => json!({"world": world}),
+        None => json!({"source": args.source}),
+    };
+    let mut scene = tools.call_json("play_start", start).await?;
+    println!("{}", scene["title"].as_str().unwrap_or_default());
+    loop {
+        if let Some(reaction) = scene["reaction"].as_str().filter(|text| !text.is_empty()) {
+            println!("\n{reaction}");
+        }
+        println!("\n{}\n{}", scene["scene"].as_str().unwrap_or_default(), scene["text"].as_str().unwrap_or_default());
+        match scene["status"].as_str() {
+            Some("ending") => {
+                println!("\nThe End");
+                return Ok(());
+            }
+            Some("dead_end") => {
+                println!("\n{}", scene["detail"].as_str().unwrap_or("Dead end"));
+                return Ok(());
+            }
+            Some("playing") => {}
+            _ => bail!("play returned an unknown status: {}", scene["status"]),
+        }
+        let options = scene["options"].as_array().ok_or_else(|| anyhow!("play returned no choice list"))?;
+        for (index, option) in options.iter().enumerate() {
+            println!("  {}. {}", index + 1, option["text"].as_str().unwrap_or_default());
+        }
+        let option = loop {
+            print!("Choice (q to quit): ");
+            std::io::stdout().flush()?;
+            let mut line = String::new();
+            if std::io::stdin().read_line(&mut line)? == 0 || line.trim().eq_ignore_ascii_case("q") {
+                return Ok(());
+            }
+            if let Ok(choice) = line.trim().parse::<usize>() {
+                if (1..=options.len()).contains(&choice) {
+                    break &options[choice - 1];
+                }
+            }
+            println!("Choose a number from 1 to {}.", options.len());
+        };
+        scene = tools.call_json("play_choose", json!({"turn": scene["turn"], "option_id": option["id"]})).await?;
+    }
 }
 
 // ---- bench ----

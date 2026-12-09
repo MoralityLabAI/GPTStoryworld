@@ -85,6 +85,7 @@ impl McpClient {
 pub enum Mode {
     Builder,
     Small,
+    Play,
     Hypergames,
     All,
 }
@@ -94,6 +95,7 @@ impl Mode {
         match raw {
             "builder" => Some(Self::Builder),
             "small" => Some(Self::Small),
+            "play" => Some(Self::Play),
             "hypergames" => Some(Self::Hypergames),
             "all" => Some(Self::All),
             _ => None,
@@ -103,6 +105,7 @@ impl Mode {
         match self {
             Self::Builder => "builder",
             Self::Small => "small",
+            Self::Play => "play",
             Self::Hypergames => "hypergames",
             Self::All => "all",
         }

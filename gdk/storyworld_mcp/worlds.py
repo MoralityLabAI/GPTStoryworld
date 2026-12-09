@@ -207,15 +207,19 @@ class Workspace:
         self.require_write()
         if self.path(world).exists():
             raise StoryworldError("world_exists", f"{world} exists; pick another name")
+        src, data = self.load_source(source)
+        errors = self.errors_for(data, self.path(world).parent / ".pending.json")
+        status = self.commit(world, data, "world_import", {"source": self.repo.rel(src)}, new=True, baseline=errors)
+        return {**status, **self._counts(data)}
+
+    def load_source(self, source: str) -> tuple[Path, dict[str, Any]]:
         src = self.repo.inside(source)
         if not src.is_file() or src.suffix != ".json" or src.stat().st_size > MAX_IMPORT_BYTES:
             raise StoryworldError("bad_argument", f"{source}: needs an existing .json file up to {MAX_IMPORT_BYTES} bytes")
         data = json.loads(src.read_text(encoding="utf-8-sig"))
         if not isinstance(data, dict) or not isinstance(data.get("encounters"), list):
             raise StoryworldError("bad_argument", f"{source} is not a storyworld (no encounters list)")
-        errors = self.errors_for(data, self.path(world).parent / ".pending.json")
-        status = self.commit(world, data, "world_import", {"source": self.repo.rel(src)}, new=True, baseline=errors)
-        return {**status, **self._counts(data)}
+        return src, data
 
     def _counts(self, data: dict[str, Any]) -> dict[str, Any]:
         encs = data.get("encounters", [])
@@ -393,6 +397,9 @@ class Workspace:
             "incoming": [{"id": i, "title": titles.get(i, "")} for i in incoming[:12]],
             "outgoing": [{"id": i, "title": titles.get(i, "wild routing")} for i in outgoing[:12]],
         }
+        # Include the metadata in the estimate using the budget as an upper bound for card_tokens.
+        card["card_tokens"] = self.card_budget
+        card["card_budget"] = self.card_budget
         with quiet():
             card["options"] = options(True)
             tokens = estimate_tokens(json.dumps(card, ensure_ascii=False))
@@ -401,11 +408,16 @@ class Workspace:
                 card["scripts_omitted"] = True
                 tokens = estimate_tokens(json.dumps(card, ensure_ascii=False))
         if tokens > self.card_budget:
-            card["text"] = card["text"][: self.card_budget * 2] + " [truncated]"
+            original = card.pop("text")
             card["truncated"] = True
+            card["text"] = " [truncated]"
+            used = estimate_tokens(json.dumps(card, ensure_ascii=False))
+            # JSON escaping can take up to six characters for one input character.
+            card["text"] = original[: max(0, (self.card_budget - used) * 4 // 6)] + card["text"]
             tokens = estimate_tokens(json.dumps(card, ensure_ascii=False))
+        if tokens > self.card_budget:
+            raise StoryworldError("budget_exceeded", f"{encounter_id}: the encounter card exceeds {self.card_budget} tokens")
         card["card_tokens"] = tokens
-        card["card_budget"] = self.card_budget
         return card
 
     def encounter_edit_text(self, world: str, encounter_id: str, title: str | None = None, text: str | None = None,
