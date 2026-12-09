@@ -21,11 +21,20 @@ Choose a graphical engine that **embodies the storyworld's dramatic mechanics**,
 When generating pre-rendered art via `image-generator` or Gemini Image API:
 1. **Aspect ratio & safe framing:** Always request `16:9 landscape` with balanced visual breathing room around edges for bottom HUD chips and overlays.
 2. **Strict anti-text guard:** Explicitly include `"Strictly NO text, NO letters, NO words, NO watermark"` in every art brief.
-3. **Multimodal inspection:** Visually inspect every generated image via `read_file` before committing; reject and regenerate any plate with stray letters, malformed geometry, or muddy contrast.
-4. **Repository size discipline:** Convert raw high-res outputs to optimized `1280×720` WebP (`quality=85-86`, typically `110–250 KB` each) under `assets/` so full suites stay well under the `100 MB` git ceiling.
+3. **Format-agnostic ingestion:** Image generators frequently output `.jpg` even when `.png` is requested. Always write the ingestion script to accept `.jpg` or `.png` and deterministically transcode to `1280×720` `.webp` (`quality=85-86`, `110–250 KB`) under `assets/` so full suites stay well under the `100 MB` git ceiling.
+4. **Multimodal inspection:** Visually inspect every generated image via `read_file` before committing; reject and regenerate any plate with stray letters, malformed geometry, or muddy contrast.
 5. **State-reactive overlay:** Never leave a pre-rendered plate completely static — composite live `<canvas>` atmospheric effects (candlelight flicker, rotating astrolabe, 35mm grain + suspicion crimson tint, slanting rain, drifting fireflies, mist + rising embers) driven by `engine.getVisualTelemetry()`.
 
-## 3. Telemetry Binding Contract
+## 3. First-Pass UI & Runtime Anti-Regression Guards
+
+Prevent the exact edge cases surfaced during live Chromium QA on the very first build:
+1. **Complete 14-Operator Runtime:** Always run on a full SweepWeave 0.1.9 runtime (`storyworlds/top20_visual_suite/sweepweave_engine.mjs`) supporting `Nudge`, `Addition`, `Subtraction`, `Multiplication`, `Absolute Value`, `Maximum`, `Minimum`, `Arithmetic Mean`, `Blend`, `If Then`, `And`/`Logical And`, `Or`/`Logical Or`, `Not`, `Arithmetic Comparator`, `Boolean Constant`, and `Spool Effect`. Never ship a partial reader that silently evaluates missing operators to `0`.
+2. **Article-Safe Character Shortening:** When rendering compact consequence delta pills, strip leading articles (`name.replace(/^(The|A|An)\s+/i, "").slice(0, 14)`) rather than splitting on whitespace so names like `"The Last Witness"` never truncate to `"The"`.
+3. **Narrative-Only Cast Handling:** Some valid SweepWeave worlds (e.g., *Camelot's Reckoning*) branch purely via encounters without numeric `bnumber_properties`. Display a clean static state label (`Active cast · narrative state`) rather than a perpetual loading/observing placeholder.
+4. **No Hardcoded Machine Paths:** Never include absolute drive or user paths anywhere in skills, READMEs, or comparison tables; verify with `python gemini-skills/scripts/audit_gemini_skills.py`.
+5. **Pre-Flight Every World Before Skinning:** Run `python gemini-skills/scripts/preflight_first_pass.py <world.json>` on every storyworld before wiring it into a visual gallery so broken prose, template leaks, or softlocks are fixed before UI QA.
+
+## 4. Telemetry Binding Contract
 
 Every visual renderer receives `(ctx, width, height, timeSec, telemetry, meta)` where `telemetry` exposes:
 - `turn`, `visitedCount`, `totalEncounters`, `progress` (`[0, 1]`)
@@ -36,11 +45,11 @@ Every visual renderer receives `(ctx, width, height, timeSec, telemetry, meta)` 
 
 Bind at least **two** visual channels (palette shift, wave/beam intensity, node arcs, gauge height, particle rate, or rotation speed) to live `telemetry` so every choice visibly transforms the stage.
 
-## 4. Chrome & Typography Cohesion
+## 5. Chrome & Typography Cohesion
 
 Every style must pair its canvas renderer with matching CSS variables (`--bg`, `--surface`, `--accent`, `--accent2`, `--text`, `--muted`) and `body[data-style="<styleId>"]` typographic/radius overrides (e.g., `0–2px` crisp borders + monospace for Pixel/CRT/Brutalist; warm serif + gold borders for Illuminated/Art Deco; light uncoated cream `#f4ede1` paper for Risograph).
 
-## 5. Mandatory Multimodal Browser QA
+## 6. Mandatory Multimodal Browser QA
 
 Before marking a visual style complete:
 1. Serve over local HTTP (`python -m http.server 8765`).

@@ -18,7 +18,24 @@ Use this skill when creating, repairing, enriching, or balancing a **SweepWeave 
    - **Quality-gate artistry floor** (`storyworld_quality_gate.py`)
    - **Live browser playtest & multimodal visual QA** (actual play in `storyworlds/top20_visual_suite/` or `storyworld_reader.html`)
 
-## 2. Full-Lifecycle Workflow
+## 2. First-Pass Zero-Defect Invariants (Prevent Regressions on Draft 1)
+
+Enforce these eight invariants **during initial authoring**, not as an afterthought:
+
+1. **No Template-Clone Drift:** Never clone a base JSON without immediately replacing `storyworld_title`, `about_text`, and opening encounter text — verify prose matches the target title before running any downstream pipeline.
+2. **All Required Top-Level Keys Up Front:** Always emit `IFID`, `storyworld_title`, `about_text`, `creation_time`, `modified_time`, `characters`, `authored_properties`, `spools`, and `encounters` together so Stage-1 validation never masks Stage-2 errors.
+3. **Always Emit `text_script` + Clean UTF-8 + Zero Placeholder Prose:** Every encounter, option, and reaction must carry a populated `text_script` (never `prompt_script`-only), written with `ensure_ascii=False`, zero mojibake (`Ã`, `â€`), and zero scaffold placeholders (`Option N reaction M`, `TODO`, `TBD`).
+4. **Explicit Spools & Valid Consequences:** Populate `spools[*].encounters` with verified existing encounter IDs only, set `starts_active: true` on starting spools *and* any endings spool not activated by a `Spool Effect`, and set every reaction `consequence_id` to `"wild"` or a verified encounter ID (never `""` or `null`).
+5. **Anti-Softlock Baseline Option:** Option `0` of every non-ending encounter MUST have `visibility_script: true` and `performability_script: true` so players can never hit zero visible choices.
+6. **Fallback Ending Priority Separation:** Include one universal fallback ending (`acceptability_script: true`) with negative desirability (`-0.25`) so earned gated endings (`+0.3` to `+0.8` or trait-weighted) always win when met while dead-end rate stays `0%`; keep secret endings in the `5%–25%` rehearsal band.
+7. **Frozen-Fixture Guard:** Before modifying any world in place, check for sibling receipt files (`SHA256SUMS`, `validation.json`, `hyperworld_manifest.json`, `audit.json`). Never mutate frozen fixtures in place.
+8. **Single-Command First-Pass Preflight Gate:** Run after your very first write and after every revision:
+   ```bash
+   python gemini-skills/scripts/preflight_first_pass.py <world.json> --runs 100
+   ```
+   Do not move on to polish or publishing until `ok: true` (`0` errors, `0` dead ends, `0` timeouts) and all actionable warnings (all-gated softlocks, template prose leaks) are resolved.
+
+## 3. Full-Lifecycle Workflow
 
 ### Phase A — Inspect & Plan
 1. Validate the input world (or seed a new world via `codex-skills/storyworld-building/scripts/fresh_storyworld_seed.py` or `one_shot_factory.py`):

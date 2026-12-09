@@ -23,9 +23,15 @@ A unified, portable, multimodal upgrade of GPTStoryworld's storyworld authoring,
 | `gemini-hyperworld-reasoning-rollouts` | [hyperworld-reasoning-rollouts/SKILL.md](hyperworld-reasoning-rollouts/SKILL.md) | Pro / High (Thinking Sweeps) | Exact `2^10` rational filtration hyperworlds, `R1..R5` thinking-budget rungs, `HGW-03/04/05` & `EvalMath` |
 | `gemini-diplomacy-and-moral-quandaries` | [diplomacy-and-moral-quandaries/SKILL.md](diplomacy-and-moral-quandaries/SKILL.md) | Pro / High | Multi-actor diplomacy, betrayal/hysteresis, constitutional alignment & JS-vs-native parity |
 
-## Verify the Skills Suite
+## Verify the Skills Suite & Preflight Any Storyworld
 
 ```bash
+# Audit skill frontmatter, portability (zero hardcoded paths), links & 20-style sync
 python gemini-skills/scripts/audit_gemini_skills.py
+
+# First-pass storyworld preflight (schema, text_script, spools, softlocks, mojibake, template leaks, 100-run rehearsal)
+python gemini-skills/scripts/preflight_first_pass.py <world.json> --runs 100
+
+# Run full Gemini skills & preflight regression test suite
 python -m unittest discover -s gemini-skills/tests -p "test_*.py" -v
 ```

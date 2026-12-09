@@ -20,14 +20,17 @@ Use this skill for fast, low-cost, bounded-context authoring with **Gemini Flash
 5. `recharacterize` — update external memory (`encounter_index.jsonl`, `world_card.json`, `change_ledger.md`).
 6. `late_stage_holistic` — chunk-aware review from summaries + ending reachability check.
 
-## 3. Mandatory Schema Repair Checklist (Camelot & FLM Lessons)
-Before exporting or claiming any small-model or ad-hoc teacher output is SweepWeave-compatible:
-1. Run `python codex-skills/storyworld-building/scripts/sweepweave_validator.py validate <world.json>`.
-2. Ensure top-level `modified_time` and `storyworld_title` exist (so stage-1 validation does not mask stage-2 errors).
-3. Materialize explicit `"encounters": [...]` lists inside every spool and set `"starts_active": true` on starting (and unactivated ending) spools.
-4. Materialize `text_script` on every encounter (never rely solely on `prompt_script`).
-5. Ensure every reaction has a valid `consequence_id` (`"wild"` or an existing encounter ID).
-6. Guarantee at least one unconditional option (`visibility_script: true`) on every non-ending encounter so random or human play never softlocks.
+## 3. Mandatory First-Pass Gate & Schema Repair Checklist (Camelot, FLM & Tideglass Lessons)
+Prevent every small-model and ad-hoc generator failure mode **on the first pass** before exporting or claiming SweepWeave compatibility:
+1. Run the single-command first-pass preflight gate:
+   ```bash
+   python gemini-skills/scripts/preflight_first_pass.py <world.json> --runs 100 --strict-warnings
+   ```
+2. Ensure top-level `storyworld_title`, `about_text`, `creation_time`, and `modified_time` are written on draft 1 (so Stage-1 validation never masks Stage-2 errors).
+3. Materialize explicit `"encounters": [...]` lists inside every spool with verified existing encounter IDs only, and set `"starts_active": true` on starting (and unactivated ending) spools.
+4. Materialize `text_script` on every encounter, option, and reaction (never rely solely on `prompt_script`), with clean UTF-8 and **zero** scaffold/template strings (such as `Option 1 reaction 1 leans toward...`, `TODO`, or `TBD`).
+5. Ensure every reaction has a valid `consequence_id` (`"wild"` or an existing encounter ID — never `""` or `null`).
+6. Guarantee Option `0` on every non-ending encounter is unconditionally visible & performable (`visibility_script: true`, `performability_script: true`) so players never softlock, and set any universal fallback ending to desirability `-0.25` below earned endings.
 7. Run `gdk` interactive play or `world_rehearse` and record both `model_parse_ok` (raw output) and `parse_ok` (after deterministic repair).
 
 ## 4. Portable Commands (Repo Root)
