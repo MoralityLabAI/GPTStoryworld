@@ -24,19 +24,21 @@
         (n, c) => n + Object.keys(c.properties).length, 0
       );
 
-      // 2. Action-legality enforcement (PR #27 counterexample)
+      // 2. Action-legality enforcement (PR #27 counterexample, with authorized agentId)
       e.reset();
       const enc = e.getCurrentEncounter();
       const gated = enc.options[3];
       e.setBNumber("char_hegemon", ["Tech_Logic"], -1);
       e.setBNumber("char_hegemon", ["Coherence"], -1);
       const visibleHasGated = e.getVisibleOptions(enc).some((o) => o.id === gated.id);
-      const illegalOut = e.chooseOption(gated.id);
+      const illegalOut = e.chooseOption(gated.id, { agentId: "char_hegemon" });
       const turnAfterIllegal = e.state.turn;
       const encAfterIllegal = e.getCurrentEncounter().id;
 
-      // 3. Agent-authorization enforcement
+      // 3. Mandatory principal identity: omitted/null agentId AND wrong agentId both rejected!
       e.reset();
+      const missingIdOut = e.chooseOption("opt_page_e01_p1_hegemon_0");
+      const turnAfterMissingId = e.state.turn;
       const unauthOut = e.chooseOption("opt_page_e01_p1_hegemon_0", { agentId: "char_cantor" });
       const turnAfterUnauth = e.state.turn;
 
@@ -72,6 +74,7 @@
         gatedOption_not_visible: visibleHasGated === false,
         illegalOption_rejected_null: illegalOut === null,
         illegalOption_turn_unchanged: turnAfterIllegal === 1 && encAfterIllegal === "page_e01_p1_hegemon",
+        missingAgentId_rejected_null: missingIdOut === null && turnAfterMissingId === 1,
         unauthorizedAgent_rejected_null: unauthOut === null && turnAfterUnauth === 1,
         observation_auth_split: obsHegemon.isAuthorizedToAct === true && obsHegemon.legalOptions.length > 0 && obsCantor.isAuthorizedToAct === false && obsCantor.legalOptions.length === 0,
         authorizedLegalStep_advances: Boolean(authOut) && turnAfterAuth === 2,
@@ -85,7 +88,7 @@
         checks,
         rehearsal_100: { completed, dead, distinct_endings: Object.keys(ends).length, ends },
       };
-      document.getElementById("status").textContent = allPass ? "PASS: ALL TS-HG-02 JS RUNTIME CHECKS GREEN" : "FAIL";
+      document.getElementById("status").textContent = allPass ? "PASS: ALL TS-HG-03 JS RUNTIME CHECKS GREEN" : "FAIL";
       document.getElementById("selftest-output").textContent = JSON.stringify(report, null, 2);
     }
 

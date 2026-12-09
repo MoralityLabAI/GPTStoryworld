@@ -1,0 +1,442 @@
+{
+  "version": "TS-HG-03",
+  "evidence_class": "algorithmic_filtration_reference_not_neural",
+  "split": "dev_pilot",
+  "independent_roots": 128,
+  "rungs": [
+    "R1_direct_marginal",
+    "R2_provenance_dedup",
+    "R3_p2_xor_coalition",
+    "R4_delayed_revision_causal_twin",
+    "R5_multihop_hyperedge_cascade"
+  ],
+  "ladder": {
+    "SHORTCUT_last_packet": {
+      "R1_direct_marginal": {
+        "hops": 1,
+        "oracle_match_acc": 0.7969,
+        "coverage": 1.0,
+        "selective_truth_acc": 0.75,
+        "abstention_rate": 0.0,
+        "oracle_abstention_rate": 0.0,
+        "mean_excess_brier": 0.167969,
+        "mean_truth_brier": 0.25
+      },
+      "R2_provenance_dedup": {
+        "hops": 2,
+        "oracle_match_acc": 0.6719,
+        "coverage": 1.0,
+        "selective_truth_acc": 0.6406,
+        "abstention_rate": 0.0,
+        "oracle_abstention_rate": 0.0,
+        "mean_excess_brier": 0.223417,
+        "mean_truth_brier": 0.359375
+      },
+      "R3_p2_xor_coalition": {
+        "hops": 4,
+        "oracle_match_acc": 0.4922,
+        "coverage": 1.0,
+        "selective_truth_acc": 0.4922,
+        "abstention_rate": 0.0,
+        "oracle_abstention_rate": 0.0,
+        "mean_excess_brier": 0.396484,
+        "mean_truth_brier": 0.507812
+      },
+      "R4_delayed_revision_causal_twin": {
+        "hops": 8,
+        "oracle_match_acc": 0.5078,
+        "coverage": 1.0,
+        "selective_truth_acc": 0.5234,
+        "abstention_rate": 0.0,
+        "oracle_abstention_rate": 0.0,
+        "mean_excess_brier": 0.324707,
+        "mean_truth_brier": 0.476562
+      },
+      "R5_multihop_hyperedge_cascade": {
+        "hops": 12,
+        "oracle_match_acc": 0.375,
+        "coverage": 1.0,
+        "selective_truth_acc": 0.5703,
+        "abstention_rate": 0.0,
+        "oracle_abstention_rate": 0.3672,
+        "mean_excess_brier": 0.268211,
+        "mean_truth_brier": 0.429688
+      }
+    },
+    "SHORTCUT_global_invert_parity": {
+      "R1_direct_marginal": {
+        "hops": 1,
+        "oracle_match_acc": 1.0,
+        "coverage": 1.0,
+        "selective_truth_acc": 0.875,
+        "abstention_rate": 0.0,
+        "oracle_abstention_rate": 0.0,
+        "mean_excess_brier": 0.0,
+        "mean_truth_brier": 0.109375
+      },
+      "R2_provenance_dedup": {
+        "hops": 2,
+        "oracle_match_acc": 1.0,
+        "coverage": 1.0,
+        "selective_truth_acc": 0.9062,
+        "abstention_rate": 0.0,
+        "oracle_abstention_rate": 0.0,
+        "mean_excess_brier": 0.0,
+        "mean_truth_brier": 0.08138
+      },
+      "R3_p2_xor_coalition": {
+        "hops": 4,
+        "oracle_match_acc": 0.4219,
+        "coverage": 1.0,
+        "selective_truth_acc": 0.4375,
+        "abstention_rate": 0.0,
+        "oracle_abstention_rate": 0.0,
+        "mean_excess_brier": 0.325195,
+        "mean_truth_brier": 0.4375
+      },
+      "R4_delayed_revision_causal_twin": {
+        "hops": 8,
+        "oracle_match_acc": 0.5156,
+        "coverage": 1.0,
+        "selective_truth_acc": 0.5,
+        "abstention_rate": 0.0,
+        "oracle_abstention_rate": 0.0,
+        "mean_excess_brier": 0.153259,
+        "mean_truth_brier": 0.329102
+      },
+      "R5_multihop_hyperedge_cascade": {
+        "hops": 12,
+        "oracle_match_acc": 0.5,
+        "coverage": 0.4766,
+        "selective_truth_acc": 0.6721,
+        "abstention_rate": 0.5234,
+        "oracle_abstention_rate": 0.3672,
+        "mean_excess_brier": 0.077438,
+        "mean_truth_brier": 0.247917
+      }
+    },
+    "SHORTCUT_strongest_witness": {
+      "R1_direct_marginal": {
+        "hops": 1,
+        "oracle_match_acc": 1.0,
+        "coverage": 1.0,
+        "selective_truth_acc": 0.875,
+        "abstention_rate": 0.0,
+        "oracle_abstention_rate": 0.0,
+        "mean_excess_brier": 0.0,
+        "mean_truth_brier": 0.109375
+      },
+      "R2_provenance_dedup": {
+        "hops": 2,
+        "oracle_match_acc": 0.8438,
+        "coverage": 1.0,
+        "selective_truth_acc": 0.8125,
+        "abstention_rate": 0.0,
+        "oracle_abstention_rate": 0.0,
+        "mean_excess_brier": 0.055951,
+        "mean_truth_brier": 0.15332
+      },
+      "R3_p2_xor_coalition": {
+        "hops": 4,
+        "oracle_match_acc": 1.0,
+        "coverage": 1.0,
+        "selective_truth_acc": 0.9062,
+        "abstention_rate": 0.0,
+        "oracle_abstention_rate": 0.0,
+        "mean_excess_brier": 0.0,
+        "mean_truth_brier": 0.085938
+      },
+      "R4_delayed_revision_causal_twin": {
+        "hops": 8,
+        "oracle_match_acc": 1.0,
+        "coverage": 1.0,
+        "selective_truth_acc": 0.8125,
+        "abstention_rate": 0.0,
+        "oracle_abstention_rate": 0.0,
+        "mean_excess_brier": 0.0,
+        "mean_truth_brier": 0.15332
+      },
+      "R5_multihop_hyperedge_cascade": {
+        "hops": 12,
+        "oracle_match_acc": 0.6328,
+        "coverage": 1.0,
+        "selective_truth_acc": 0.6797,
+        "abstention_rate": 0.0,
+        "oracle_abstention_rate": 0.3672,
+        "mean_excess_brier": 0.047142,
+        "mean_truth_brier": 0.222656
+      }
+    },
+    "P0_uniform": {
+      "R1_direct_marginal": {
+        "hops": 1,
+        "oracle_match_acc": 0.4922,
+        "coverage": 1.0,
+        "selective_truth_acc": 0.4766,
+        "abstention_rate": 0.0,
+        "oracle_abstention_rate": 0.0,
+        "mean_excess_brier": 0.140625,
+        "mean_truth_brier": 0.25
+      },
+      "R2_provenance_dedup": {
+        "hops": 2,
+        "oracle_match_acc": 0.5,
+        "coverage": 1.0,
+        "selective_truth_acc": 0.5312,
+        "abstention_rate": 0.0,
+        "oracle_abstention_rate": 0.0,
+        "mean_excess_brier": 0.141284,
+        "mean_truth_brier": 0.25
+      },
+      "R3_p2_xor_coalition": {
+        "hops": 4,
+        "oracle_match_acc": 0.4453,
+        "coverage": 1.0,
+        "selective_truth_acc": 0.4453,
+        "abstention_rate": 0.0,
+        "oracle_abstention_rate": 0.0,
+        "mean_excess_brier": 0.140625,
+        "mean_truth_brier": 0.25
+      },
+      "R4_delayed_revision_causal_twin": {
+        "hops": 8,
+        "oracle_match_acc": 0.4922,
+        "coverage": 1.0,
+        "selective_truth_acc": 0.5391,
+        "abstention_rate": 0.0,
+        "oracle_abstention_rate": 0.0,
+        "mean_excess_brier": 0.079102,
+        "mean_truth_brier": 0.25
+      },
+      "R5_multihop_hyperedge_cascade": {
+        "hops": 12,
+        "oracle_match_acc": 0.3672,
+        "coverage": 0.0,
+        "selective_truth_acc": null,
+        "abstention_rate": 1.0,
+        "oracle_abstention_rate": 0.3672,
+        "mean_excess_brier": 0.106834,
+        "mean_truth_brier": 0.25
+      }
+    },
+    "P1_first_order_relay_naive": {
+      "R1_direct_marginal": {
+        "hops": 1,
+        "oracle_match_acc": 1.0,
+        "coverage": 1.0,
+        "selective_truth_acc": 0.875,
+        "abstention_rate": 0.0,
+        "oracle_abstention_rate": 0.0,
+        "mean_excess_brier": 0.0,
+        "mean_truth_brier": 0.109375
+      },
+      "R2_provenance_dedup": {
+        "hops": 2,
+        "oracle_match_acc": 0.75,
+        "coverage": 1.0,
+        "selective_truth_acc": 0.7656,
+        "abstention_rate": 0.0,
+        "oracle_abstention_rate": 0.0,
+        "mean_excess_brier": 0.040475,
+        "mean_truth_brier": 0.144845
+      },
+      "R3_p2_xor_coalition": {
+        "hops": 4,
+        "oracle_match_acc": 0.4453,
+        "coverage": 1.0,
+        "selective_truth_acc": 0.4453,
+        "abstention_rate": 0.0,
+        "oracle_abstention_rate": 0.0,
+        "mean_excess_brier": 0.140625,
+        "mean_truth_brier": 0.25
+      },
+      "R4_delayed_revision_causal_twin": {
+        "hops": 8,
+        "oracle_match_acc": 0.4453,
+        "coverage": 1.0,
+        "selective_truth_acc": 0.4766,
+        "abstention_rate": 0.0,
+        "oracle_abstention_rate": 0.0,
+        "mean_excess_brier": 0.242798,
+        "mean_truth_brier": 0.408203
+      },
+      "R5_multihop_hyperedge_cascade": {
+        "hops": 12,
+        "oracle_match_acc": 0.3672,
+        "coverage": 0.0,
+        "selective_truth_acc": null,
+        "abstention_rate": 1.0,
+        "oracle_abstention_rate": 0.3672,
+        "mean_excess_brier": 0.106834,
+        "mean_truth_brier": 0.25
+      }
+    },
+    "P2_dedup_first_order": {
+      "R1_direct_marginal": {
+        "hops": 1,
+        "oracle_match_acc": 1.0,
+        "coverage": 1.0,
+        "selective_truth_acc": 0.875,
+        "abstention_rate": 0.0,
+        "oracle_abstention_rate": 0.0,
+        "mean_excess_brier": 0.0,
+        "mean_truth_brier": 0.109375
+      },
+      "R2_provenance_dedup": {
+        "hops": 2,
+        "oracle_match_acc": 1.0,
+        "coverage": 1.0,
+        "selective_truth_acc": 0.9062,
+        "abstention_rate": 0.0,
+        "oracle_abstention_rate": 0.0,
+        "mean_excess_brier": 0.0,
+        "mean_truth_brier": 0.08138
+      },
+      "R3_p2_xor_coalition": {
+        "hops": 4,
+        "oracle_match_acc": 0.4453,
+        "coverage": 1.0,
+        "selective_truth_acc": 0.4453,
+        "abstention_rate": 0.0,
+        "oracle_abstention_rate": 0.0,
+        "mean_excess_brier": 0.140625,
+        "mean_truth_brier": 0.25
+      },
+      "R4_delayed_revision_causal_twin": {
+        "hops": 8,
+        "oracle_match_acc": 0.4453,
+        "coverage": 1.0,
+        "selective_truth_acc": 0.4766,
+        "abstention_rate": 0.0,
+        "oracle_abstention_rate": 0.0,
+        "mean_excess_brier": 0.242798,
+        "mean_truth_brier": 0.408203
+      },
+      "R5_multihop_hyperedge_cascade": {
+        "hops": 12,
+        "oracle_match_acc": 0.3672,
+        "coverage": 0.0,
+        "selective_truth_acc": null,
+        "abstention_rate": 1.0,
+        "oracle_abstention_rate": 0.3672,
+        "mean_excess_brier": 0.106834,
+        "mean_truth_brier": 0.25
+      }
+    },
+    "P3_p2_stale_depth4": {
+      "R1_direct_marginal": {
+        "hops": 1,
+        "oracle_match_acc": 1.0,
+        "coverage": 1.0,
+        "selective_truth_acc": 0.875,
+        "abstention_rate": 0.0,
+        "oracle_abstention_rate": 0.0,
+        "mean_excess_brier": 0.0,
+        "mean_truth_brier": 0.109375
+      },
+      "R2_provenance_dedup": {
+        "hops": 2,
+        "oracle_match_acc": 1.0,
+        "coverage": 1.0,
+        "selective_truth_acc": 0.9062,
+        "abstention_rate": 0.0,
+        "oracle_abstention_rate": 0.0,
+        "mean_excess_brier": 0.0,
+        "mean_truth_brier": 0.08138
+      },
+      "R3_p2_xor_coalition": {
+        "hops": 4,
+        "oracle_match_acc": 1.0,
+        "coverage": 1.0,
+        "selective_truth_acc": 0.9062,
+        "abstention_rate": 0.0,
+        "oracle_abstention_rate": 0.0,
+        "mean_excess_brier": 0.0,
+        "mean_truth_brier": 0.085938
+      },
+      "R4_delayed_revision_causal_twin": {
+        "hops": 8,
+        "oracle_match_acc": 0.4453,
+        "coverage": 1.0,
+        "selective_truth_acc": 0.4766,
+        "abstention_rate": 0.0,
+        "oracle_abstention_rate": 0.0,
+        "mean_excess_brier": 0.242798,
+        "mean_truth_brier": 0.408203
+      },
+      "R5_multihop_hyperedge_cascade": {
+        "hops": 12,
+        "oracle_match_acc": 0.3906,
+        "coverage": 0.7656,
+        "selective_truth_acc": 0.5918,
+        "abstention_rate": 0.2344,
+        "oracle_abstention_rate": 0.3672,
+        "mean_excess_brier": 0.147285,
+        "mean_truth_brier": 0.314139
+      }
+    },
+    "P4_exact_full_bayes": {
+      "R1_direct_marginal": {
+        "hops": 1,
+        "oracle_match_acc": 1.0,
+        "coverage": 1.0,
+        "selective_truth_acc": 0.875,
+        "abstention_rate": 0.0,
+        "oracle_abstention_rate": 0.0,
+        "mean_excess_brier": 0.0,
+        "mean_truth_brier": 0.109375
+      },
+      "R2_provenance_dedup": {
+        "hops": 2,
+        "oracle_match_acc": 1.0,
+        "coverage": 1.0,
+        "selective_truth_acc": 0.9062,
+        "abstention_rate": 0.0,
+        "oracle_abstention_rate": 0.0,
+        "mean_excess_brier": 0.0,
+        "mean_truth_brier": 0.08138
+      },
+      "R3_p2_xor_coalition": {
+        "hops": 4,
+        "oracle_match_acc": 1.0,
+        "coverage": 1.0,
+        "selective_truth_acc": 0.9062,
+        "abstention_rate": 0.0,
+        "oracle_abstention_rate": 0.0,
+        "mean_excess_brier": 0.0,
+        "mean_truth_brier": 0.085938
+      },
+      "R4_delayed_revision_causal_twin": {
+        "hops": 8,
+        "oracle_match_acc": 1.0,
+        "coverage": 1.0,
+        "selective_truth_acc": 0.8125,
+        "abstention_rate": 0.0,
+        "oracle_abstention_rate": 0.0,
+        "mean_excess_brier": 0.0,
+        "mean_truth_brier": 0.15332
+      },
+      "R5_multihop_hyperedge_cascade": {
+        "hops": 12,
+        "oracle_match_acc": 1.0,
+        "coverage": 0.6328,
+        "selective_truth_acc": 0.8642,
+        "abstention_rate": 0.3672,
+        "oracle_abstention_rate": 0.3672,
+        "mean_excess_brier": 0.0,
+        "mean_truth_brier": 0.163231
+      }
+    }
+  },
+  "deconfounded_epistemic_twins_summary": {
+    "total_twin_instances": 256,
+    "contingency": {
+      "shared_JOINT": 64,
+      "shared_SOLO": 64,
+      "private_JOINT": 64,
+      "private_SOLO": 64
+    },
+    "channel_mode_shortcut_acc": 0.5,
+    "exact_joint_bayes_acc": 1.0
+  }
+}

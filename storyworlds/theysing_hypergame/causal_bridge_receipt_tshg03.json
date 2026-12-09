@@ -1,0 +1,59 @@
+{
+  "version": "TS-HG-03",
+  "bidirectional_epistemic_twin_coupling": {
+    "operating_point_note": "Demonstrates controlled crossover at Tech_Logic=-0.58; see natural_state_causal_coverage for naturally reached on-policy flips.",
+    "regimes_tested": [
+      {
+        "regime": 0,
+        "twin_a_mode": "shared_plenary",
+        "twin_a_optimal": "JOINT_QUINE_ACTION",
+        "twin_b_mode": "private_asymmetric",
+        "twin_b_optimal": "SOLO_CONTAINMENT",
+        "first_order_identical": true,
+        "b2_a": "7/8",
+        "b2_b": "67/128",
+        "reaction_a": "rxn_page_e01_p1_convenor_3_0",
+        "reaction_b": "rxn_page_e01_p1_convenor_3_1",
+        "reaction_flipped": true,
+        "transition_flipped": true
+      },
+      {
+        "regime": 1,
+        "twin_a_mode": "shared_plenary",
+        "twin_a_optimal": "SOLO_CONTAINMENT",
+        "twin_b_mode": "private_asymmetric",
+        "twin_b_optimal": "JOINT_QUINE_ACTION",
+        "first_order_identical": true,
+        "b2_a": "5/8",
+        "b2_b": "11/16",
+        "reaction_a": "rxn_page_e01_p1_convenor_3_1",
+        "reaction_b": "rxn_page_e01_p1_convenor_3_0",
+        "reaction_flipped": true,
+        "transition_flipped": true
+      }
+    ],
+    "all_first_order_identical": true,
+    "all_reactions_flipped": true
+  },
+  "causal_variable_coverage": {
+    "declared_variables": 1000,
+    "rehearsal_runs": 200,
+    "distinct_encounters_visited": 264,
+    "natural_states_probed": 9410,
+    "natural_state_mutated_variables": 830,
+    "natural_state_reaction_flip_variables": 413,
+    "natural_state_reaction_flip_by_layer": {
+      "p2Value": 154,
+      "actual": 100,
+      "pValue": 159
+    },
+    "structural_sensitivity_variables": 811,
+    "structural_sensitivity_by_layer": {
+      "p2Value": 439,
+      "actual": 115,
+      "pValue": 257
+    },
+    "natural_mutated_and_structural_overlap": 658,
+    "natural_flip_and_structural_overlap": 347
+  }
+}

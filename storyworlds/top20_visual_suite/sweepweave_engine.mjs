@@ -401,12 +401,20 @@ export class SweepWeaveEngine {
     return chosen ? chosen.id : null;
   }
 
-  chooseOption(optionId, { agentId = null } = {}) {
+  chooseOption(optionId, { agentId = null, allowAnonymous = false } = {}) {
     const enc = this.getCurrentEncounter();
     if (!enc) return null;
-    if (agentId !== null) {
-      const active = this.getActiveAgentId(enc);
-      if (active && active !== agentId) return null;
+    const isMultiAgent = Number(this.data?.multiplayer || 1) > 1 && Array.isArray(this.data?.turns) && this.data.turns.length > 0;
+    const active = this.getActiveAgentId(enc);
+    if (isMultiAgent && !allowAnonymous) {
+      if (agentId === null || agentId === undefined || String(agentId).trim() === "") {
+        return null; // Reject omitted principal identity in multi-agent worlds
+      }
+      if (active && agentId !== active) {
+        return null; // Reject unauthorized principal
+      }
+    } else if (agentId !== null && active && agentId !== active) {
+      return null;
     }
     const opt = (enc.options || []).find((o) => o.id === optionId);
     if (!opt || !this.isOptionLegal(opt)) return null;
