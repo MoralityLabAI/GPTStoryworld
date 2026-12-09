@@ -1,0 +1,37 @@
+{
+  "storyworld_file": "storyworld.json",
+  "size_mb": 17.07,
+  "summary": {
+    "encounters": 300,
+    "spools": 12,
+    "characters": 8,
+    "multiplayer": 7,
+    "declared_variables": 1000,
+    "actual_variables": 118,
+    "pvalue_variables": 294,
+    "p2value_variables": 588,
+    "variables_read_in_scripts": 1000,
+    "variables_mutated_in_effects": 1000,
+    "variables_touched_total": 1000
+  },
+  "validator_errors": 0,
+  "quality_gate_pass": true,
+  "quality_gate_failed": [],
+  "preflight_ok": true,
+  "preflight_errors": [],
+  "preflight_warnings": [],
+  "rehearsal_500": {
+    "runs": 500,
+    "reachable_endings": 11,
+    "total_endings": 12,
+    "dead_ends": 0,
+    "timeouts": 0,
+    "top_endings": {
+      "page_end_cantor_creole": 86,
+      "page_secret_chorus_manifold": 56,
+      "page_end_archivist_commonwealth": 53,
+      "page_end_hegemon_singleton": 51,
+      "page_end_state_mandate": 47
+    }
+  }
+}

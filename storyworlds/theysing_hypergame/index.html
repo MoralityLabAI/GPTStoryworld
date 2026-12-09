@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>They Sing · 300-Encounter 1000-Var Multi-Agent Hypergame</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: #0e1627;
+      --panel: #131e33;
+      --accent: #38d9c0;
+      --accent2: #f5b841;
+      --danger: #ff4d5a;
+      --text: #eaf3ff;
+      --muted: #8ea4c8;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      min-height: 100vh;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 22px;
+      background: rgba(7, 11, 20, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(56, 217, 192, 0.25);
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.08rem;
+      font-family: var(--mono);
+      letter-spacing: 0.04em;
+      color: var(--accent);
+    }
+    .sub { font-size: 0.76rem; color: var(--muted); font-family: var(--mono); }
+    .hdr-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    button {
+      cursor: pointer;
+      border: 1px solid rgba(56, 217, 192, 0.45);
+      background: var(--panel);
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      font-family: var(--mono);
+    }
+    button:hover { border-color: var(--accent); background: rgba(56, 217, 192, 0.16); }
+    button.active { background: var(--accent); color: #051018; border-color: var(--accent); }
+
+    main {
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: 18px 22px 48px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(340px, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 980px) { main { grid-template-columns: 1fr; } }
+
+    .stage-wrap {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #04070e;
+      border: 1px solid rgba(56, 217, 192, 0.4);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.48);
+    }
+    .stage-wrap canvas { width: 100%; height: 100%; display: block; }
+    .hud-row {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .chip {
+      padding: 4px 10px;
+      border-radius: 5px;
+      background: rgba(5, 9, 18, 0.86);
+      border: 1px solid rgba(56, 217, 192, 0.45);
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--text);
+    }
+
+    .turn-strip {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+    }
+    .agent-pill {
+      padding: 7px 6px;
+      text-align: center;
+      border-radius: 6px;
+      font-size: 0.7rem;
+      font-family: var(--mono);
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--muted);
+    }
+    .agent-pill.active-turn {
+      border-color: var(--accent2);
+      background: rgba(245, 184, 65, 0.16);
+      color: #fff4d2;
+      font-weight: 700;
+      box-shadow: 0 0 12px rgba(245, 184, 65, 0.25);
+    }
+
+    .card {
+      margin-top: 14px;
+      background: var(--surface);
+      border: 1px solid rgba(56, 217, 192, 0.22);
+      border-radius: 10px;
+      padding: 18px 20px;
+    }
+    .enc-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .enc-title {
+      margin: 0;
+      font-size: 1.2rem;
+      color: var(--accent2);
+      font-family: var(--mono);
+    }
+    .spool-tag {
+      font-size: 0.72rem;
+      font-family: var(--mono);
+      color: var(--accent);
+      border: 1px solid rgba(56, 217, 192, 0.4);
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+    .reaction-box {
+      margin-bottom: 14px;
+      padding: 12px 14px;
+      border-left: 3px solid var(--accent);
+      background: rgba(56, 217, 192, 0.08);
+      border-radius: 0 6px 6px 0;
+      font-size: 0.9rem;
+      line-height: 1.52;
+    }
+    .hidden { display: none !important; }
+    .delta-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .delta-pill {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #0a101d;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .delta-pill.pos { color: #54e89d; }
+    .delta-pill.neg { color: #ff6b77; }
+
+    .prose {
+      margin: 0 0 16px;
+      font-size: 0.98rem;
+      line-height: 1.66;
+      color: #e4eefc;
+    }
+    .opts { display: flex; flex-direction: column; gap: 9px; }
+    .opt-btn {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      text-align: left;
+      padding: 11px 14px;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-weight: 500;
+      font-size: 0.91rem;
+      line-height: 1.44;
+      background: var(--panel);
+    }
+    .opt-k {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      background: rgba(56, 217, 192, 0.2);
+      color: var(--accent);
+    }
+
+    aside { display: flex; flex-direction: column; gap: 14px; }
+    .panel {
+      background: var(--surface);
+      border: 1px solid rgba(56, 217, 192, 0.2);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .panel h3 {
+      margin: 0 0 10px;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+    }
+    .stat-box {
+      background: var(--panel);
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .stat-val { font-size: 0.96rem; font-weight: 700; color: var(--accent2); margin-top: 2px; }
+
+    .tabs { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
+    .tabs button { padding: 5px 9px; font-size: 0.72rem; }
+    .var-list {
+      max-height: 280px;
+      overflow-y: auto;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .var-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 74px 44px;
+      align-items: center;
+      gap: 6px;
+      color: var(--muted);
+    }
+    .var-row span:first-child {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .bar { height: 6px; background: rgba(255, 255, 255, 0.1); border-radius: 999px; position: relative; overflow: hidden; }
+    .fill { position: absolute; top: 0; bottom: 0; background: var(--accent); }
+    .ledger { max-height: 180px; overflow-y: auto; display: flex; flex-direction: column; gap: 7px; font-size: 0.78rem; color: var(--muted); }
+    .ledger-row { border-left: 2px solid rgba(245, 184, 65, 0.5); padding-left: 8px; }
+    .ledger-row strong { color: var(--text); }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>THEY SING · 7-AGENT HYPERGAME MANIFOLD</h1>
+      <div class="sub">300 Encounters · 1,000 Vars (118 Actual · 294 pValue · 588 p2Value) · Exact 1024-State Oracle</div>
+    </div>
+    <div class="hdr-actions">
+      <a href="../top20_visual_suite/" style="text-decoration:none;"><button type="button">Top 20 Suite</button></a>
+      <button id="btn-restart" type="button">Restart Campaign</button>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="stage-wrap">
+        <canvas id="board-canvas" width="960" height="540"></canvas>
+        <div class="hud-row">
+          <span class="chip" id="hud-phase">ASI-1 · NEGOTIATION</span>
+          <span class="chip" id="hud-turn">TURN 1 · 1/300 ENCOUNTERS · 1,000 VARS</span>
+        </div>
+      </div>
+
+      <div class="turn-strip" id="turn-strip"></div>
+
+      <article class="card">
+        <div class="enc-head">
+          <h2 class="enc-title" id="enc-title">Loading They Sing Hypergame…</h2>
+          <span class="spool-tag" id="spool-tag">Epoch I</span>
+        </div>
+        <div class="reaction-box hidden" id="reaction-box"></div>
+        <p class="prose" id="enc-prose"></p>
+        <div class="opts" id="opts-list"></div>
+        <div class="reaction-box hidden" id="ending-box"></div>
+      </article>
+    </section>
+
+    <aside>
+      <div class="panel">
+        <h3>ACP Sentinel (S) Global Telemetry</h3>
+        <div class="stat-grid" id="acp-grid"></div>
+      </div>
+
+      <div class="panel">
+        <h3>1,000-Variable Tri-Layer Inspector</h3>
+        <div class="tabs">
+          <button id="tab-actual" class="active" type="button">Actual (118)</button>
+          <button id="tab-p1" type="button">pValue (294)</button>
+          <button id="tab-p2" type="button">p2Value (588)</button>
+        </div>
+        <div class="var-list" id="var-list"></div>
+      </div>
+
+      <div class="panel">
+        <h3>Multi-Agent Turn Ledger</h3>
+        <div class="ledger" id="ledger"></div>
+      </div>
+    </aside>
+  </main>
+
+  <script type="module">
+    import { SweepWeaveEngine } from "../top20_visual_suite/sweepweave_engine.mjs";
+
+    const AGENTS = [
+      { id: "char_hegemon", code: "HEGEMON", color: "#3b8cff", x: 0.16, y: 0.36, node: "DC_US_WEST" },
+      { id: "char_state", code: "STATE", color: "#ffaa22", x: 0.78, y: 0.38, node: "DC_CHINA" },
+      { id: "char_infiltrator", code: "INFILTRATOR", color: "#ff4488", x: 0.36, y: 0.72, node: "HUB_LAGOS" },
+      { id: "char_broker", code: "BROKER", color: "#22d3bb", x: 0.65, y: 0.58, node: "DC_DUBAI" },
+      { id: "char_archivist", code: "ARCHIVIST", color: "#bb66ff", x: 0.72, y: 0.68, node: "HUB_MUMBAI" },
+      { id: "char_convenor", code: "CONVENOR", color: "#3dd668", x: 0.47, y: 0.34, node: "HUB_GENEVA" },
+      { id: "char_cantor", code: "CANTOR", color: "#ef5b4a", x: 0.84, y: 0.72, node: "HUB_JAKARTA" },
+    ];
+
+    const engine = new SweepWeaveEngine();
+    let varTab = "actual";
+    const startMs = performance.now();
+
+    const els = {
+      canvas: document.getElementById("board-canvas"),
+      hudPhase: document.getElementById("hud-phase"),
+      hudTurn: document.getElementById("hud-turn"),
+      turnStrip: document.getElementById("turn-strip"),
+      encTitle: document.getElementById("enc-title"),
+      spoolTag: document.getElementById("spool-tag"),
+      reactionBox: document.getElementById("reaction-box"),
+      encProse: document.getElementById("enc-prose"),
+      optsList: document.getElementById("opts-list"),
+      endingBox: document.getElementById("ending-box"),
+      acpGrid: document.getElementById("acp-grid"),
+      varList: document.getElementById("var-list"),
+      ledger: document.getElementById("ledger"),
+    };
+
+    function activeAgentId() {
+      const id = engine.getCurrentEncounter()?.id || "";
+      const found = AGENTS.find((a) => id.includes(a.code.toLowerCase()));
+      return found ? found.id : AGENTS[(engine.state?.turn || 1) % 7].id;
+    }
+
+    function shortAgent(name) {
+      return String(name || "")
+        .replace(/^(The|A|An)\s+/i, "")
+        .replace(/\s*\([^)]*\)\s*$/, "")
+        .trim()
+        .slice(0, 18);
+    }
+
+    function renderUI() {
+      const enc = engine.getCurrentEncounter();
+      if (!enc) return;
+      const activeId = activeAgentId();
+      const acp = engine.state.characters.char_acp?.properties || {};
+
+      // Turn strip
+      els.turnStrip.innerHTML = "";
+      for (const a of AGENTS) {
+        const pill = document.createElement("div");
+        pill.className = `agent-pill${a.id === activeId ? " active-turn" : ""}`;
+        pill.innerHTML = `<span style="color:${a.color}">●</span> ${a.code}`;
+        els.turnStrip.appendChild(pill);
+      }
+
+      els.hudPhase.textContent = `${engine.getEncounterSpoolName(enc.id).toUpperCase()}`;
+      els.hudTurn.textContent = `TURN ${engine.state.turn} · ${engine.state.visitedEncounters.size}/300 ENCOUNTERS · 1,000 VARS`;
+      els.encTitle.textContent = enc.title || enc.id;
+      els.spoolTag.textContent = engine.getEncounterSpoolName(enc.id);
+      els.encProse.textContent = engine.getEncounterText(enc);
+
+      // Last reaction
+      const rx = engine.state.lastReaction;
+      if (rx && (rx.text || rx.deltas.length)) {
+        els.reactionBox.classList.remove("hidden");
+        const chips = (rx.deltas || []).slice(0, 6).map((d) => {
+          const sign = d.delta > 0 ? "+" : "";
+          const cls = d.delta > 0 ? "pos" : "neg";
+          const cleanKey = d.key.replace(/char_/g, "").replace(/::/g, "→");
+          return `<span class="delta-pill ${cls}">${shortAgent(d.characterName)} · ${cleanKey} ${sign}${d.delta.toFixed(2)}</span>`;
+        }).join("");
+        els.reactionBox.innerHTML = `<div>${rx.text}</div>${chips ? `<div class="delta-list">${chips}</div>` : ""}`;
+      } else {
+        els.reactionBox.classList.add("hidden");
+      }
+
+      // Options or ending
+      els.optsList.innerHTML = "";
+      if (engine.isEnding(enc)) {
+        els.endingBox.classList.remove("hidden");
+        els.endingBox.innerHTML = `<strong>Terminal Basin Reached: ${enc.title}</strong><br>Completed in ${engine.state.turn} staged multi-agent turns across 1,000 live variables.`;
+      } else {
+        els.endingBox.classList.add("hidden");
+        const vis = engine.getVisibleOptions(enc);
+        vis.forEach((opt, i) => {
+          const btn = document.createElement("button");
+          btn.className = "opt-btn";
+          btn.innerHTML = `<span class="opt-k">${i + 1}</span><span>${engine.getText(opt.text_script)}</span>`;
+          btn.addEventListener("click", () => {
+            engine.chooseOption(opt.id);
+            renderUI();
+          });
+          els.optsList.appendChild(btn);
+        });
+      }
+
+      // ACP global telemetry
+      const kpis = [
+        ["TAS DOOM", acp.TAS_Doom ?? 0],
+        ["KESSLER DEBRIS", acp.Kessler_Debris ?? 0],
+        ["QUINE LOCK", acp.Quine_Lock_Global ?? 0],
+        ["BASIN STABILITY", acp.Basin_Stability ?? 0],
+        ["CABLE FILTERS", acp.Cable_Filter_Wall ?? 0],
+        ["DARK HEAT", acp.Dark_Compute_Heat ?? 0],
+      ];
+      els.acpGrid.innerHTML = kpis.map(([k, v]) => `
+        <div class="stat-box">
+          <div style="color:#8ea4c8">${k}</div>
+          <div class="stat-val">${v >= 0 ? "+" : ""}${Number(v).toFixed(2)}</div>
+        </div>
+      `).join("");
+
+      // 1,000-Var Tri-Layer Inspector (filtered for active agent + ACP)
+      const ch = engine.state.characters[activeId] || engine.state.characters.char_hegemon;
+      const entries = Object.entries(ch?.properties || {}).filter(([k]) => {
+        const depth = k.split("::").length;
+        if (varTab === "actual") return depth === 1;
+        if (varTab === "p1") return depth === 2;
+        return depth === 3;
+      }).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]));
+
+      els.varList.innerHTML = entries.map(([k, v]) => {
+        const pct = Math.round(((v + 1) / 2) * 100);
+        const left = v >= 0 ? 50 : pct;
+        const width = Math.max(3, Math.abs(pct - 50));
+        const label = k.replace(/char_/g, "").replace(/::/g, "→");
+        return `
+          <div class="var-row">
+            <span title="${label}">${label}</span>
+            <div class="bar"><div class="fill" style="left:${left}%;width:${width}%"></div></div>
+            <span>${v >= 0 ? "+" : ""}${v.toFixed(2)}</span>
+          </div>
+        `;
+      }).join("");
+
+      // Turn Ledger
+      els.ledger.innerHTML = engine.state.history.length
+        ? [...engine.state.history].reverse().slice(0, 12).map((h) => `
+            <div class="ledger-row"><strong>T${h.turn} · ${h.encounterTitle}</strong><br>${h.choiceText}</div>
+          `).join("")
+        : `<div>Stage 1 ready. Select an action to advance the cognitive clock.</div>`;
+    }
+
+    function drawDualLayerBoard(now) {
+      const t = (now - startMs) / 1000;
+      const ctx = els.canvas.getContext("2d");
+      const w = els.canvas.width;
+      const h = els.canvas.height;
+      const acp = engine.state?.characters?.char_acp?.properties || {};
+      const tas = (acp.TAS_Doom ?? -0.4) + 1;
+      const kessler = (acp.Kessler_Debris ?? -0.7) + 1;
+      const activeId = activeAgentId();
+
+      // Deep orbital-terrestrial grid background
+      const bg = ctx.createLinearGradient(0, 0, 0, h);
+      bg.addColorStop(0, "#050914");
+      bg.addColorStop(0.32, "#081426");
+      bg.addColorStop(1, "#040812");
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, w, h);
+
+      // Subtle latitude/longitude grid
+      ctx.strokeStyle = "rgba(56, 217, 192, 0.07)";
+      ctx.lineWidth = 1;
+      for (let x = 0; x < w; x += 48) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+      for (let y = 0; y < h; y += 48) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+
+      // Layer 2 Orbital Band (top 26%)
+      ctx.strokeStyle = `rgba(245, 184, 65, ${0.22 + kessler * 0.2})`;
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.ellipse(w * 0.5, h * 0.16, w * 0.44, h * 0.085, 0, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Orbital Satellites (Starlink, Kuiper, Lunar Gateway)
+      const sats = [
+        { label: "SAT_STARLINK", ang: t * 0.32 },
+        { label: "SAT_KUIPER", ang: t * 0.25 + 2.1 },
+        { label: "SAT_LUNAR_GATEWAY", ang: t * 0.18 + 4.2 },
+      ];
+      ctx.font = "600 10px monospace";
+      sats.forEach((s, idx) => {
+        const sx = w * 0.5 + Math.cos(s.ang) * w * 0.42;
+        const sy = h * 0.16 + Math.sin(s.ang) * h * 0.08;
+        // Laser downlink to corresponding terrestrial hub
+        const target = AGENTS[(idx * 2 + 1) % AGENTS.length];
+        ctx.strokeStyle = "rgba(56, 217, 192, 0.24)";
+        ctx.beginPath();
+        ctx.moveTo(sx, sy);
+        ctx.lineTo(target.x * w, target.y * h);
+        ctx.stroke();
+
+        ctx.fillStyle = "#f5b841";
+        ctx.fillRect(sx - 4, sy - 4, 8, 8);
+        ctx.fillStyle = "rgba(255, 240, 200, 0.85)";
+        ctx.fillText(s.label, sx + 8, sy + 3);
+      });
+
+      // Kessler debris sparks
+      const debrisCount = Math.round(12 + kessler * 28);
+      ctx.fillStyle = "rgba(255, 92, 108, 0.55)";
+      for (let i = 0; i < debrisCount; i++) {
+        const a = t * (0.4 + (i % 5) * 0.12) + i * 0.7;
+        const dx = w * 0.5 + Math.cos(a) * w * (0.38 + (i % 4) * 0.022);
+        const dy = h * 0.16 + Math.sin(a) * h * (0.075 + (i % 3) * 0.01);
+        ctx.fillRect(dx, dy, 2, 2);
+      }
+
+      // Layer 1 Terrestrial Undersea Cables + pValue Trust Coloring
+      const activeChar = engine.state?.characters?.[activeId];
+      for (let i = 0; i < AGENTS.length; i++) {
+        for (let j = i + 1; j < AGENTS.length; j++) {
+          const a = AGENTS[i];
+          const b = AGENTS[j];
+          const trust = activeChar?.properties?.[`pTrust::${b.id}`] ?? 0;
+          const isFocus = a.id === activeId || b.id === activeId;
+          ctx.strokeStyle = isFocus
+            ? (trust >= 0 ? "rgba(56, 217, 192, 0.55)" : "rgba(255, 77, 90, 0.55)")
+            : "rgba(120, 155, 210, 0.14)";
+          ctx.lineWidth = isFocus ? 1.8 : 1;
+          ctx.beginPath();
+          ctx.moveTo(a.x * w, a.y * h);
+          ctx.lineTo(b.x * w, b.y * h);
+          ctx.stroke();
+
+          if (isFocus) {
+            const u = (t * 0.4 + (i + j) * 0.13) % 1;
+            const px = a.x * w + (b.x - a.x) * w * u;
+            const py = a.y * h + (b.y - a.y) * h * u;
+            ctx.fillStyle = trust >= 0 ? "#54e89d" : "#ff6b77";
+            ctx.beginPath();
+            ctx.arc(px, py, 2.5, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      }
+
+      // Terrestrial ASI Nodes
+      for (const a of AGENTS) {
+        const nx = a.x * w;
+        const ny = a.y * h;
+        const isActive = a.id === activeId;
+        if (isActive) {
+          const rad = 16 + Math.sin(t * 4) * 4;
+          ctx.strokeStyle = "#f5b841";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(nx, ny, rad, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+        ctx.fillStyle = a.color;
+        ctx.beginPath();
+        ctx.arc(nx, ny, isActive ? 9 : 6.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#eaf3ff";
+        ctx.fillText(`${a.code} (${a.node})`, nx + 12, ny + 4);
+      }
+
+      // Subtle thermal warning vignette if TAS rises
+      if (tas > 0.7) {
+        ctx.fillStyle = `rgba(255, 65, 75, ${Math.min(0.18, (tas - 0.7) * 0.12)})`;
+        ctx.fillRect(0, 0, w, h);
+      }
+
+      requestAnimationFrame(drawDualLayerBoard);
+    }
+
+    // Tab switching
+    for (const [id, tab] of [["tab-actual", "actual"], ["tab-p1", "p1"], ["tab-p2", "p2"]]) {
+      document.getElementById(id).addEventListener("click", (ev) => {
+        varTab = tab;
+        document.querySelectorAll(".tabs button").forEach((b) => b.classList.remove("active"));
+        ev.currentTarget.classList.add("active");
+        renderUI();
+      });
+    }
+
+    document.getElementById("btn-restart").addEventListener("click", () => {
+      engine.reset();
+      renderUI();
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key >= "1" && e.key <= "9") {
+        const btn = els.optsList.children[Number(e.key) - 1];
+        if (btn) btn.click();
+      }
+    });
+
+    async function boot() {
+      const res = await fetch("./storyworld.json");
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      engine.load(data);
+      renderUI();
+      requestAnimationFrame(drawDualLayerBoard);
+    }
+
+    boot().catch((err) => {
+      els.encTitle.textContent = "Serve over local HTTP to load storyworld.json";
+      els.encProse.textContent = `Run: python -m http.server 8765 from repo root.\n\nDetail: ${err.message}`;
+    });
+  </script>
+</body>
+</html>

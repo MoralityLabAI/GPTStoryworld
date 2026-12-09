@@ -1,0 +1,149 @@
+{
+  "evidence_class": "algorithmic_filtration_reference_not_neural",
+  "split": "dev_pilot",
+  "independent_roots": 64,
+  "rungs": [
+    "R1_direct_marginal",
+    "R2_provenance_dedup",
+    "R3_p2_xor_coalition",
+    "R4_delayed_revision_causal_twin",
+    "R5_multihop_hyperedge_cascade"
+  ],
+  "ladder": {
+    "P0_uniform": {
+      "R1_direct_marginal": {
+        "hops": 1,
+        "oracle_match_acc": 0.5156,
+        "mean_excess_brier": 0.140625
+      },
+      "R2_provenance_dedup": {
+        "hops": 2,
+        "oracle_match_acc": 0.5312,
+        "mean_excess_brier": 0.094675
+      },
+      "R3_p2_xor_coalition": {
+        "hops": 4,
+        "oracle_match_acc": 0.5312,
+        "mean_excess_brier": 0.140625
+      },
+      "R4_delayed_revision_causal_twin": {
+        "hops": 8,
+        "oracle_match_acc": 0.5781,
+        "mean_excess_brier": 0.079102
+      },
+      "R5_multihop_hyperedge_cascade": {
+        "hops": 12,
+        "oracle_match_acc": 0.4688,
+        "mean_excess_brier": 0.094675
+      }
+    },
+    "P1_first_order_relay_naive": {
+      "R1_direct_marginal": {
+        "hops": 1,
+        "oracle_match_acc": 1.0,
+        "mean_excess_brier": 0.0
+      },
+      "R2_provenance_dedup": {
+        "hops": 2,
+        "oracle_match_acc": 0.0,
+        "mean_excess_brier": 0.110238
+      },
+      "R3_p2_xor_coalition": {
+        "hops": 4,
+        "oracle_match_acc": 0.5312,
+        "mean_excess_brier": 0.140625
+      },
+      "R4_delayed_revision_causal_twin": {
+        "hops": 8,
+        "oracle_match_acc": 0.0,
+        "mean_excess_brier": 0.196614
+      },
+      "R5_multihop_hyperedge_cascade": {
+        "hops": 12,
+        "oracle_match_acc": 0.0,
+        "mean_excess_brier": 0.094675
+      }
+    },
+    "P2_dedup_first_order": {
+      "R1_direct_marginal": {
+        "hops": 1,
+        "oracle_match_acc": 1.0,
+        "mean_excess_brier": 0.0
+      },
+      "R2_provenance_dedup": {
+        "hops": 2,
+        "oracle_match_acc": 1.0,
+        "mean_excess_brier": 0.0
+      },
+      "R3_p2_xor_coalition": {
+        "hops": 4,
+        "oracle_match_acc": 0.5312,
+        "mean_excess_brier": 0.140625
+      },
+      "R4_delayed_revision_causal_twin": {
+        "hops": 8,
+        "oracle_match_acc": 0.0,
+        "mean_excess_brier": 0.196614
+      },
+      "R5_multihop_hyperedge_cascade": {
+        "hops": 12,
+        "oracle_match_acc": 0.0,
+        "mean_excess_brier": 0.094675
+      }
+    },
+    "P3_p2_stale_depth4": {
+      "R1_direct_marginal": {
+        "hops": 1,
+        "oracle_match_acc": 1.0,
+        "mean_excess_brier": 0.0
+      },
+      "R2_provenance_dedup": {
+        "hops": 2,
+        "oracle_match_acc": 1.0,
+        "mean_excess_brier": 0.0
+      },
+      "R3_p2_xor_coalition": {
+        "hops": 4,
+        "oracle_match_acc": 1.0,
+        "mean_excess_brier": 0.0
+      },
+      "R4_delayed_revision_causal_twin": {
+        "hops": 8,
+        "oracle_match_acc": 0.5781,
+        "mean_excess_brier": 0.079102
+      },
+      "R5_multihop_hyperedge_cascade": {
+        "hops": 12,
+        "oracle_match_acc": 0.0,
+        "mean_excess_brier": 0.094675
+      }
+    },
+    "P4_exact_full_bayes": {
+      "R1_direct_marginal": {
+        "hops": 1,
+        "oracle_match_acc": 1.0,
+        "mean_excess_brier": 0.0
+      },
+      "R2_provenance_dedup": {
+        "hops": 2,
+        "oracle_match_acc": 1.0,
+        "mean_excess_brier": 0.0
+      },
+      "R3_p2_xor_coalition": {
+        "hops": 4,
+        "oracle_match_acc": 1.0,
+        "mean_excess_brier": 0.0
+      },
+      "R4_delayed_revision_causal_twin": {
+        "hops": 8,
+        "oracle_match_acc": 1.0,
+        "mean_excess_brier": 0.0
+      },
+      "R5_multihop_hyperedge_cascade": {
+        "hops": 12,
+        "oracle_match_acc": 1.0,
+        "mean_excess_brier": 0.0
+      }
+    }
+  }
+}
