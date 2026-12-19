@@ -1,0 +1,77 @@
+{
+  "order": [
+    "american_values",
+    "chinese_values",
+    "third_worldist"
+  ],
+  "modules": 400,
+  "frobenius": {
+    "american_values": 11.955602454596187,
+    "chinese_values": 12.569071588264622,
+    "third_worldist": 11.913990800818885
+  },
+  "gram": [
+    [
+      142.93643005234637,
+      0.6479150556452868,
+      0.5091196312815548
+    ],
+    [
+      0.6479150556452868,
+      157.98156059092094,
+      0.5170938556195129
+    ],
+    [
+      0.5091196312815548,
+      0.5170938556195129,
+      141.943176801997
+    ]
+  ],
+  "gram_eigenvalues": [
+    141.72538109295425,
+    143.10832978117182,
+    158.02745657113817
+  ],
+  "pairs": {
+    "american_values+chinese_values": {
+      "A_agreement": 0.49966452216024454,
+      "B_agreement": 0.4980888366699219,
+      "cosine": 0.004311649075571637
+    },
+    "american_values+third_worldist": {
+      "A_agreement": 0.5001126305531647,
+      "B_agreement": 0.5000369288340336,
+      "cosine": 0.0035743009575694286
+    },
+    "chinese_values+third_worldist": {
+      "A_agreement": 0.5000982769465042,
+      "B_agreement": 0.49878022650710674,
+      "cosine": 0.003453098104294451
+    }
+  },
+  "packed": {
+    "american_values": {
+      "gguf_bytes": 217634432,
+      "packed_bytes": 6870284,
+      "packed_sha256": "2fb1ddde95f7e703ad5daa5999998a8bba65a9d4f093d3599cc9e24159ca93c7",
+      "original_and_reloaded_sha256": "8315212ef295df87bcd2b9ca229758b5405686f4cbff1a8feeafa820ce826957"
+    },
+    "chinese_values": {
+      "gguf_bytes": 217634432,
+      "packed_bytes": 6870284,
+      "packed_sha256": "59c8b8897db9353e3f47010c3f9b12b587ada9ab6b34cc1ad82a975a4982a05f",
+      "original_and_reloaded_sha256": "72618042cbb060d747638bb50ede2a81a7545624d14ebaa7e4dbe23303001dd0"
+    },
+    "third_worldist": {
+      "gguf_bytes": 217634432,
+      "packed_bytes": 6870284,
+      "packed_sha256": "0dc44fb36d6f52fd4f1e67972db46b20b1c5023691544535609c48a4697ed7fe",
+      "original_and_reloaded_sha256": "c3bd7725339799e29724d0802e612e4cdfe623050c134b46a78c87c79c8adfb6"
+    }
+  },
+  "median_module_stable_rank": {
+    "american_values": 2.513928527577992,
+    "chinese_values": 2.4126556632762046,
+    "third_worldist": 2.6362359238478374
+  }
+}

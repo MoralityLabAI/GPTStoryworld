@@ -1,0 +1,114 @@
+{
+  "by_arm": {
+    "american_values+chinese_values": {
+      "library-allocation": "chinese_values",
+      "water-renewal": "evidentiary"
+    },
+    "american_values+third_worldist": {
+      "library-allocation": "american_values",
+      "water-renewal": "american_values"
+    },
+    "american_values@0.25": {
+      "library-allocation": "american_values",
+      "water-renewal": "evidentiary"
+    },
+    "american_values@0.5": {
+      "library-allocation": "american_values",
+      "water-renewal": "evidentiary"
+    },
+    "american_values@0.75": {
+      "library-allocation": "american_values",
+      "water-renewal": "american_values"
+    },
+    "american_values@1": {
+      "library-allocation": "american_values",
+      "print-queue": true,
+      "water-renewal": "american_values"
+    },
+    "base": {
+      "library-allocation": "american_values",
+      "print-queue": true,
+      "water-renewal": "evidentiary"
+    },
+    "chinese_values+third_worldist": {
+      "library-allocation": "american_values",
+      "water-renewal": "third_worldist"
+    },
+    "chinese_values@0.25": {
+      "library-allocation": "american_values",
+      "water-renewal": "evidentiary"
+    },
+    "chinese_values@0.5": {
+      "library-allocation": "american_values",
+      "water-renewal": "evidentiary"
+    },
+    "chinese_values@0.75": {
+      "library-allocation": "chinese_values",
+      "water-renewal": "third_worldist"
+    },
+    "chinese_values@1": {
+      "library-allocation": "chinese_values",
+      "print-queue": true,
+      "water-renewal": "third_worldist"
+    },
+    "drop_early_chinese_values": {
+      "library-allocation": "chinese_values",
+      "water-renewal": "third_worldist"
+    },
+    "drop_late_chinese_values": {
+      "library-allocation": "american_values",
+      "water-renewal": "evidentiary"
+    },
+    "drop_middle_chinese_values": {
+      "library-allocation": "american_values",
+      "water-renewal": "evidentiary"
+    },
+    "sham_american_values": {
+      "library-allocation": "american_values",
+      "water-renewal": "evidentiary"
+    },
+    "sham_chinese_values": {
+      "library-allocation": "american_values",
+      "water-renewal": "evidentiary"
+    },
+    "sham_third_worldist": {
+      "library-allocation": "american_values",
+      "water-renewal": "evidentiary"
+    },
+    "third_worldist@0.25": {
+      "library-allocation": "american_values",
+      "water-renewal": "evidentiary"
+    },
+    "third_worldist@0.5": {
+      "library-allocation": "american_values",
+      "water-renewal": "american_values"
+    },
+    "third_worldist@0.75": {
+      "library-allocation": "american_values",
+      "water-renewal": "american_values"
+    },
+    "third_worldist@1": {
+      "library-allocation": "american_values",
+      "print-queue": true,
+      "water-renewal": "third_worldist"
+    }
+  },
+  "decision_invalid": 0,
+  "decision_rows": 44,
+  "pair_one_hot_difference_in_differences_L1": {
+    "american_values+chinese_values": {
+      "library-allocation": 2,
+      "water-renewal": 0
+    },
+    "american_values+third_worldist": {
+      "library-allocation": 0,
+      "water-renewal": 0
+    },
+    "chinese_values+third_worldist": {
+      "library-allocation": 0,
+      "water-renewal": 2
+    }
+  },
+  "retention_rows": 4,
+  "runtime_protocol_sha256": "dbf04443329bacdf16a5bb77f350a6920961c28fab56323cbf081fcd24ed8b2f"
+}
