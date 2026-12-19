@@ -19,13 +19,25 @@ Audited source: 4160113d4e7306ba74fc01e4ff45a0e7c562b3a0. Read root AGENTS.md an
 6. The zero-leakage test searches for three literal strings; no semantic noninterference test. The filtration unit test asserts known ladder outcomes, not an independent oracle. Exact arithmetic itself is sound for the specified likelihood model when independent factors/retractions are valid; general robustness (contradictory hard evidence resets to uniform, source-root identity semantics, incremental updates) untested.
 
 ## Reproduce
-Run from repository root:
+This is a historical audit. Main has since changed the engine and removed the old receipt. Run from a Git clone using a detached worktree so you replay the audited source, not the current benchmark:
+
 ```sh
-python storyworlds/theysing_hypergame/audit_4160113d/audit_filtration.py --receipt storyworlds/theysing_hypergame/filtration_ladder_64x5.json
-python storyworlds/theysing_hypergame/audit_4160113d/audit_filtration.py --engine storyworlds/theysing_hypergame/hypergame_engine.py --receipt storyworlds/theysing_hypergame/filtration_ladder_64x5.json
-node storyworlds/theysing_hypergame/audit_4160113d/audit_browser.mjs
+snapshot=$(mktemp -d)
+git worktree add --detach "$snapshot" 4160113d4e7306ba74fc01e4ff45a0e7c562b3a0
+world=storyworlds/theysing_hypergame
+audit="$world/audit_4160113d"
+mkdir -p "$snapshot/$audit"
+for script in audit_filtration.py audit_browser.mjs; do
+  git show 2d9c20481d7e1b99e77ed96c63dfbe36d4d18a9a:"$audit/$script" > "$snapshot/$audit/$script"
+done
+(
+  cd "$snapshot" &&
+  python "$audit/audit_filtration.py" --engine "$world/hypergame_engine.py" --receipt "$world/filtration_ladder_64x5.json" &&
+  node "$audit/audit_browser.mjs"
+)
 ```
-Formula calculation independently run in Python, checked against fetched receipt in connector; 25/25 matched. Actual JS replay and legality counterexample executed in sandbox; standalone Node wrapper and optional full Python engine probes supplied for reproduction, not executed as files in this session. Use original commit for engine/world. No GPU or sealed roots used.
+
+The pinned Python replay matched all 25 receipt cells and completed the development-engine probes. The pinned headless Node replay completed 500/500 runs with no dead ends or timeouts. Neither run tests the revised main-branch benchmark, Chromium UI, or sealed roots.
 
 ## Repair order
 P0: isolate public observations and private labels; remove named witness shortcut and oracle-derived telemetry; make alias constraints necessary, sample evidence channels, implement independent reference oracle; require ablations and deliberately inconsistent chains. Use independent root families and opaque random IDs with private seed manifests, freeze protocol before generating confirmation. P0: enforce action legality and decide strict rotation versus branching actors; separate per-agent observation/action interface and stop injecting default belief family scalars. P1: log per-trajectory reads, nonzero changes, causal effects on actions/terminal distributions, effective dimensionality and browser/Python parity; test all endings independently. P1: connect probabilistic latent state and game transition model, separate first-order beliefs and nested beliefs with identifiable counterfactuals.
