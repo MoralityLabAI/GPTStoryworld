@@ -1,0 +1,20 @@
+{
+  "schema": "gptstoryworld-research-archive-v1",
+  "source_repository": "MoralityLabAI/GPTStoryworld",
+  "source_pr": 14,
+  "source_head": "d9da2ab1a5d5a6a275c485ee4ad2dd5e096ac0ba",
+  "original_review_base": "efa950ce69b845039f71959ac5995021808a41ba",
+  "scope": "development evidence only",
+  "files": [
+    {
+      "archived_path": "receipts/hg08_intervention_summary.json",
+      "source_path": "verifiers_envs/storyworld-hypergames-env/output/evaluation_hypergames/hg08/hg08_intervention_summary.json",
+      "git_blob_sha1": "3e2a5cd940441a1690f0c095fa1c81d52a0c2a60"
+    },
+    {
+      "archived_path": "receipts/hg08_neural_summary.json",
+      "source_path": "verifiers_envs/storyworld-hypergames-env/output/evaluation_hypergames/hg08/hg08_neural_summary.json",
+      "git_blob_sha1": "2a9a6786c8980e88106eacf820928406b301860a"
+    }
+  ]
+}
