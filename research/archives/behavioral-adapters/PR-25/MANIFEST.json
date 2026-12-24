@@ -1,0 +1,20 @@
+{
+  "schema": "gptstoryworld-research-archive-v1",
+  "source_repository": "MoralityLabAI/GPTStoryworld",
+  "source_pr": 25,
+  "source_head": "f41f7e09e0a3e34e7939b91ba6394a7c8b1d52c3",
+  "original_review_base": "1af9ba3a601f09e0af9a4faee9536d21b915930f",
+  "scope": "development evidence only",
+  "files": [
+    {
+      "archived_path": "receipts/pilot_summary.json",
+      "source_path": "benchmarks/bov_02/receipts/pilot_summary.json",
+      "git_blob_sha1": "ac37a1ab8d6edc372319f0ea71de3e771b95ccb5"
+    },
+    {
+      "archived_path": "receipts/geometry.json",
+      "source_path": "benchmarks/bov_02/receipts/geometry.json",
+      "git_blob_sha1": "5639d98e59150154c7d62cddbeb9e854be84f2ae"
+    }
+  ]
+}
