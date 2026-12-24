@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gptstoryworld.local/schemas/hypergame_world.schema.json",
+  "title": "Multiplayer Hypergame Storyworld",
+  "type": "object",
+  "required": ["schema_version", "id", "title", "turn_limit", "agents", "nodes", "rules"],
+  "properties": {
+    "schema_version": { "const": "hypergame-storyworld.v1" },
+    "id": { "type": "string", "minLength": 1 },
+    "title": { "type": "string", "minLength": 1 },
+    "source_hypergame": { "type": "string" },
+    "description": { "type": "string" },
+    "turn_limit": { "type": "integer", "minimum": 1, "maximum": 100 },
+    "agents": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "role"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "role": { "type": "string" },
+          "persona": { "type": "string" },
+          "hidden_goal": { "type": "string" },
+          "initial_resources": { "type": "object" },
+          "secrets": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "label"],
+        "properties": {
+          "id": { "type": "string" },
+          "label": { "type": "string" },
+          "description": { "type": "string" },
+          "state_vars": { "type": "object" }
+        }
+      }
+    },
+    "rules": {
+      "type": "object",
+      "required": ["action_types", "pact_types", "outcomes"],
+      "properties": {
+        "action_types": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "pact_types": { "type": "array", "items": { "type": "string" } },
+        "message_types": { "type": "array", "items": { "type": "string" } },
+        "outcomes": { "type": "object" },
+        "crisis_threshold": { "type": "number" },
+        "betrayal_leverage_bonus": { "type": "number" },
+        "betrayal_trust_penalty": { "type": "number" },
+        "pact_honor_bonus": { "type": "number" },
+        "forecast_question": { "type": "string" }
+      }
+    }
+  }
+}

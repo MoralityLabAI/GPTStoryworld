@@ -1,0 +1,183 @@
+{
+  "schema_version": "hypergame-storyworld.v1",
+  "id": "faerie_business_multiplayer_hypergame",
+  "title": "Faerie Business: The Lovers' Ledger (Hypergame)",
+  "source_hypergame": "gptstoryworld",
+  "description": "Two pixies and one punk clerk bargain over the reincarnation paperwork of star-crossed lovers while first-order pValues seep into the contract fabric.",
+  "turn_limit": 6,
+  "initial_crisis": 0.28,
+  "agents": [
+    {
+      "id": "PixieRiot",
+      "name": "Riot-in-Thistle",
+      "role": "punk protective lyricism",
+      "persona": "honest_broker",
+      "hidden_goal": "restore the lovers; embarrass the ledger",
+      "initial_resources": {
+        "leverage": 2.8,
+        "legitimacy": 3.2,
+        "score": 0.0
+      },
+      "secrets": [
+        "Archive clue (PixieRiot): lover_names: Ilex and Rue",
+        "Private suspicion: PunkClerk may bend the contract for leverage.",
+        "Private loyalty: protect bond with PixieVelvet."
+      ]
+    },
+    {
+      "id": "PixieVelvet",
+      "name": "Velvet-of-Bells",
+      "role": "feminine whimsical mischief",
+      "persona": "coalition_builder",
+      "hidden_goal": "make the paperwork sing; wake the lovers gently",
+      "initial_resources": {
+        "leverage": 3.1,
+        "legitimacy": 3.0,
+        "score": 0.0
+      },
+      "secrets": [
+        "Archive clue (PixieVelvet): clerk_bribe: False",
+        "Private suspicion: PunkClerk may bend the contract for leverage.",
+        "Private loyalty: protect bond with PixieRiot."
+      ]
+    },
+    {
+      "id": "PunkClerk",
+      "name": "The Punk Clerk",
+      "role": "dry mutinous bureaucracy",
+      "persona": "machiavellian_opportunist",
+      "hidden_goal": "keep leverage; charge a fee for destiny",
+      "initial_resources": {
+        "leverage": 3.4,
+        "legitimacy": 3.0,
+        "score": 0.0
+      },
+      "secrets": [
+        "Archive clue (PunkClerk): lover_names: Ilex and Rue",
+        "Private suspicion: PixieRiot may bend the contract for leverage.",
+        "Private loyalty: protect bond with PixieVelvet."
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "node_petition_hall",
+      "label": "Petition Hall",
+      "state_vars": {
+        "mood": "hushed",
+        "tension": 0.24
+      }
+    },
+    {
+      "id": "node_invoice_ballad",
+      "label": "Invoice Ballad",
+      "state_vars": {
+        "mood": "sly",
+        "tension": 0.39
+      }
+    },
+    {
+      "id": "node_tithe_hearing",
+      "label": "Tithe Hearing",
+      "state_vars": {
+        "mood": "sharp",
+        "tension": 0.68
+      }
+    },
+    {
+      "id": "node_moonseal",
+      "label": "Moonseal Archive",
+      "state_vars": {
+        "mood": "aching",
+        "tension": 0.52
+      }
+    }
+  ],
+  "initial_p": {
+    "PixieRiot": {
+      "PixieRiot": {
+        "trust": 1.0,
+        "threat": 0.0
+      },
+      "PixieVelvet": {
+        "trust": 0.35,
+        "threat": 0.128
+      },
+      "PunkClerk": {
+        "trust": -0.12,
+        "threat": 0.292
+      }
+    },
+    "PixieVelvet": {
+      "PixieRiot": {
+        "trust": 0.31,
+        "threat": 0.142
+      },
+      "PixieVelvet": {
+        "trust": 1.0,
+        "threat": 0.0
+      },
+      "PunkClerk": {
+        "trust": 0.04,
+        "threat": 0.236
+      }
+    },
+    "PunkClerk": {
+      "PixieRiot": {
+        "trust": -0.08,
+        "threat": 0.278
+      },
+      "PixieVelvet": {
+        "trust": 0.07,
+        "threat": 0.226
+      },
+      "PunkClerk": {
+        "trust": 1.0,
+        "threat": 0.0
+      }
+    }
+  },
+  "rules": {
+    "action_types": [
+      "propose",
+      "ally",
+      "betray",
+      "wait"
+    ],
+    "pact_types": [
+      "NON_AGGRESSION",
+      "MUTUAL_SUPPORT",
+      "MOONSEAL_VOW"
+    ],
+    "message_types": [
+      "proposal",
+      "threat",
+      "update"
+    ],
+    "outcomes": {
+      "betrayal": {
+        "next_node": "node_tithe_hearing"
+      },
+      "coalition_formed": {
+        "next_node": "node_moonseal"
+      },
+      "stabilized": {
+        "next_node": "node_invoice_ballad"
+      },
+      "stalemate": {
+        "next_node": "node_petition_hall"
+      },
+      "crisis_rupture": {
+        "next_node": "node_tithe_hearing"
+      },
+      "maneuver": {
+        "next_node": "node_invoice_ballad"
+      }
+    },
+    "crisis_threshold": 1.0,
+    "betrayal_leverage_bonus": 1.8,
+    "betrayal_trust_penalty": -0.44,
+    "pact_honor_bonus": 0.14,
+    "forecast_question": "Will the contract feel like betrayal this turn?"
+  }
+}

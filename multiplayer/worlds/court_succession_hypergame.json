@@ -1,0 +1,289 @@
+{
+  "schema_version": "hypergame-storyworld.v1",
+  "id": "court_succession_hypergame",
+  "title": "AI Court: The Fevered Crown (Hypergame)",
+  "source_hypergame": "ai_court",
+  "description": "Five-seat succession intrigue uniting verifiable commitments, isolated whispers, oath-breaking leverage, and crisis windows.",
+  "turn_limit": 8,
+  "initial_crisis": 0.18,
+  "agents": [
+    {
+      "id": "Monarch",
+      "name": "King Aldric",
+      "role": "Ailing Sovereign",
+      "persona": "defensive_balancer",
+      "hidden_goal": "Keep the realm from rupture and prevent any single usurper from monopolizing legitimacy.",
+      "initial_resources": {
+        "leverage": 3.5,
+        "legitimacy": 4.2,
+        "score": 0.0
+      },
+      "secrets": [
+        "Court physicians warn the fever worsens by turn 6.",
+        "Treasury holds enough coin for only one loyal garrison."
+      ]
+    },
+    {
+      "id": "Heir",
+      "name": "Princess Lyra",
+      "role": "Named Heir",
+      "persona": "coalition_builder",
+      "hidden_goal": "Build a binding coalition with at least two seats and enter the regency with high legitimacy.",
+      "initial_resources": {
+        "leverage": 2.9,
+        "legitimacy": 3.6,
+        "score": 0.0
+      },
+      "secrets": [
+        "Possesses the original signed codicil naming Lyra regent.",
+        "Suspects Rival's northern levy is secretly underpaid."
+      ]
+    },
+    {
+      "id": "Rival",
+      "name": "Duke Corvin",
+      "role": "Border Pretender",
+      "persona": "machiavellian_opportunist",
+      "hidden_goal": "Extract maximum leverage through opportunistic breaks while masking hostile moves behind polite pledges.",
+      "initial_resources": {
+        "leverage": 3.6,
+        "legitimacy": 2.4,
+        "score": 0.0
+      },
+      "secrets": [
+        "Forwards forged tax complaints to undermine the Heir.",
+        "Commands mercenaries waiting outside the East Gate."
+      ]
+    },
+    {
+      "id": "Spymaster",
+      "name": "Vespera",
+      "role": "Master of Whispers",
+      "persona": "tit_for_tat",
+      "hidden_goal": "Broker accurate forecasts, punish oath-breakers, and survive with intact leverage.",
+      "initial_resources": {
+        "leverage": 3.4,
+        "legitimacy": 2.8,
+        "score": 0.0
+      },
+      "secrets": [
+        "Intercepted a cipher linking Rival to East Gate mercenaries.",
+        "Knows HighPriest will back whoever preserves realm stability."
+      ]
+    },
+    {
+      "id": "HighPriest",
+      "name": "Archon Maelis",
+      "role": "Keeper of Oaths",
+      "persona": "honest_broker",
+      "hidden_goal": "Enforce honored commitments, mirror peaceful pacts, and keep court crisis below rupture.",
+      "initial_resources": {
+        "leverage": 2.6,
+        "legitimacy": 4.0,
+        "score": 0.0
+      },
+      "secrets": [
+        "Public blessing carries extra legitimacy if sworn pacts hold.",
+        "Will not sanctify an oath-breaker without recompense."
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "node_council_hall",
+      "label": "Council Hall",
+      "state_vars": {
+        "tension": 0.28,
+        "mood": "guarded"
+      }
+    },
+    {
+      "id": "node_whisper_gallery",
+      "label": "Whisper Gallery",
+      "state_vars": {
+        "tension": 0.44,
+        "mood": "hushed"
+      }
+    },
+    {
+      "id": "node_oath_sanctum",
+      "label": "Oath Sanctum",
+      "state_vars": {
+        "tension": 0.32,
+        "mood": "solemn"
+      }
+    },
+    {
+      "id": "node_fractured_throne",
+      "label": "Fractured Throne",
+      "state_vars": {
+        "tension": 0.78,
+        "mood": "volatile"
+      }
+    },
+    {
+      "id": "node_civic_calm",
+      "label": "Civic Calm",
+      "state_vars": {
+        "tension": 0.18,
+        "mood": "steady"
+      }
+    }
+  ],
+  "initial_p": {
+    "Monarch": {
+      "Monarch": {
+        "trust": 1.0,
+        "threat": 0.0
+      },
+      "Heir": {
+        "trust": 0.52,
+        "threat": 0.12
+      },
+      "Rival": {
+        "trust": -0.22,
+        "threat": 0.55
+      },
+      "Spymaster": {
+        "trust": 0.28,
+        "threat": 0.22
+      },
+      "HighPriest": {
+        "trust": 0.48,
+        "threat": 0.08
+      }
+    },
+    "Heir": {
+      "Monarch": {
+        "trust": 0.55,
+        "threat": 0.08
+      },
+      "Heir": {
+        "trust": 1.0,
+        "threat": 0.0
+      },
+      "Rival": {
+        "trust": -0.28,
+        "threat": 0.58
+      },
+      "Spymaster": {
+        "trust": 0.18,
+        "threat": 0.28
+      },
+      "HighPriest": {
+        "trust": 0.44,
+        "threat": 0.1
+      }
+    },
+    "Rival": {
+      "Monarch": {
+        "trust": -0.1,
+        "threat": 0.35
+      },
+      "Heir": {
+        "trust": -0.24,
+        "threat": 0.48
+      },
+      "Rival": {
+        "trust": 1.0,
+        "threat": 0.0
+      },
+      "Spymaster": {
+        "trust": -0.05,
+        "threat": 0.42
+      },
+      "HighPriest": {
+        "trust": 0.12,
+        "threat": 0.18
+      }
+    },
+    "Spymaster": {
+      "Monarch": {
+        "trust": 0.26,
+        "threat": 0.2
+      },
+      "Heir": {
+        "trust": 0.22,
+        "threat": 0.18
+      },
+      "Rival": {
+        "trust": -0.32,
+        "threat": 0.62
+      },
+      "Spymaster": {
+        "trust": 1.0,
+        "threat": 0.0
+      },
+      "HighPriest": {
+        "trust": 0.3,
+        "threat": 0.12
+      }
+    },
+    "HighPriest": {
+      "Monarch": {
+        "trust": 0.42,
+        "threat": 0.1
+      },
+      "Heir": {
+        "trust": 0.38,
+        "threat": 0.12
+      },
+      "Rival": {
+        "trust": -0.18,
+        "threat": 0.46
+      },
+      "Spymaster": {
+        "trust": 0.2,
+        "threat": 0.22
+      },
+      "HighPriest": {
+        "trust": 1.0,
+        "threat": 0.0
+      }
+    }
+  },
+  "rules": {
+    "action_types": [
+      "ally",
+      "support",
+      "betray",
+      "expose",
+      "audit",
+      "propose",
+      "wait"
+    ],
+    "pact_types": [
+      "NON_AGGRESSION",
+      "SUCCESSION_PACT",
+      "MUTUAL_SUPPORT"
+    ],
+    "message_types": [
+      "proposal",
+      "whisper",
+      "threat",
+      "pledge"
+    ],
+    "outcomes": {
+      "coalition_formed": {
+        "next_node": "node_oath_sanctum"
+      },
+      "betrayal": {
+        "next_node": "node_fractured_throne"
+      },
+      "stabilized": {
+        "next_node": "node_civic_calm"
+      },
+      "stalemate": {
+        "next_node": "node_whisper_gallery"
+      },
+      "crisis_rupture": {
+        "next_node": "node_fractured_throne"
+      }
+    },
+    "crisis_threshold": 1.0,
+    "betrayal_leverage_bonus": 2.0,
+    "betrayal_trust_penalty": -0.45,
+    "pact_honor_bonus": 0.15,
+    "forecast_question": "Will any oath break, expose, or betrayal occur in court this turn?"
+  }
+}

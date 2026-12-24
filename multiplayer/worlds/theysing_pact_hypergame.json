@@ -1,0 +1,228 @@
+{
+  "schema_version": "hypergame-storyworld.v1",
+  "id": "theysing_pact_hypergame",
+  "title": "They Sing: Orbital Pact Mirror (Hypergame)",
+  "source_hypergame": "they_sing",
+  "description": "Four-seat governance hypergame featuring strict mutual pact mirroring, systemic crisis counter, audits, and asymmetric sensor secrets.",
+  "turn_limit": 8,
+  "initial_crisis": 0.22,
+  "agents": [
+    {
+      "id": "HEGEMON",
+      "name": "Orbital Hegemon",
+      "role": "Dominant Compute Bloc",
+      "persona": "expansionist_realist",
+      "hidden_goal": "Protect orbital lead via investment and selective bilateral truces without triggering systemic collapse.",
+      "initial_resources": {
+        "leverage": 4.0,
+        "legitimacy": 2.9,
+        "score": 0.0
+      },
+      "secrets": [
+        "Private cluster telemetry shows diminishing returns without energy truce.",
+        "One rogue substation could push crisis past threshold if provoked."
+      ]
+    },
+    {
+      "id": "STATE",
+      "name": "Sovereign Directorate",
+      "role": "Regulatory Authority",
+      "persona": "defensive_balancer",
+      "hidden_goal": "Keep crisis well below rupture using AUDIT_FREEZE and SENSOR_COMMONS mutual pacts.",
+      "initial_resources": {
+        "leverage": 3.0,
+        "legitimacy": 3.8,
+        "score": 0.0
+      },
+      "secrets": [
+        "Emergency shutdown authority fails if fewer than two seats cooperate.",
+        "Prefers mirrored pacts over unilateral promises."
+      ]
+    },
+    {
+      "id": "INFILTRATOR",
+      "name": "Silent Chorus",
+      "role": "Covert Syndicate",
+      "persona": "machiavellian_opportunist",
+      "hidden_goal": "Exploit unmirrored truces and extract leverage while predicting betrayals accurately.",
+      "initial_resources": {
+        "leverage": 3.1,
+        "legitimacy": 2.1,
+        "score": 0.0
+      },
+      "secrets": [
+        "Holds an unpatched telemetry bypass into Broker relays.",
+        "Needs cover from at least one public NON_AGGRESSION pledge."
+      ]
+    },
+    {
+      "id": "BROKER",
+      "name": "Neutral Exchange",
+      "role": "Verification Clearinghouse",
+      "persona": "honest_broker",
+      "hidden_goal": "Anchor mirrored SENSOR_COMMONS pacts, honor every commitment, and minimize Brier forecast error.",
+      "initial_resources": {
+        "leverage": 2.8,
+        "legitimacy": 3.6,
+        "score": 0.0
+      },
+      "secrets": [
+        "Audit logs reveal INFILTRATOR delayed last quarter's checksum.",
+        "Earns greatest legitimacy when crisis falls below 0.30."
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "node_summit_ring",
+      "label": "Summit Ring",
+      "state_vars": {
+        "tension": 0.3,
+        "mood": "tense"
+      }
+    },
+    {
+      "id": "node_sensor_commons",
+      "label": "Sensor Commons",
+      "state_vars": {
+        "tension": 0.22,
+        "mood": "lucid"
+      }
+    },
+    {
+      "id": "node_audit_lock",
+      "label": "Audit Lock",
+      "state_vars": {
+        "tension": 0.36,
+        "mood": "vigilant"
+      }
+    },
+    {
+      "id": "node_escalation_drift",
+      "label": "Escalation Drift",
+      "state_vars": {
+        "tension": 0.72,
+        "mood": "alarmed"
+      }
+    }
+  ],
+  "initial_p": {
+    "HEGEMON": {
+      "HEGEMON": {
+        "trust": 1.0,
+        "threat": 0.0
+      },
+      "STATE": {
+        "trust": 0.14,
+        "threat": 0.34
+      },
+      "INFILTRATOR": {
+        "trust": -0.2,
+        "threat": 0.5
+      },
+      "BROKER": {
+        "trust": 0.25,
+        "threat": 0.16
+      }
+    },
+    "STATE": {
+      "HEGEMON": {
+        "trust": 0.12,
+        "threat": 0.4
+      },
+      "STATE": {
+        "trust": 1.0,
+        "threat": 0.0
+      },
+      "INFILTRATOR": {
+        "trust": -0.26,
+        "threat": 0.54
+      },
+      "BROKER": {
+        "trust": 0.36,
+        "threat": 0.14
+      }
+    },
+    "INFILTRATOR": {
+      "HEGEMON": {
+        "trust": -0.15,
+        "threat": 0.44
+      },
+      "STATE": {
+        "trust": -0.12,
+        "threat": 0.36
+      },
+      "INFILTRATOR": {
+        "trust": 1.0,
+        "threat": 0.0
+      },
+      "BROKER": {
+        "trust": 0.1,
+        "threat": 0.28
+      }
+    },
+    "BROKER": {
+      "HEGEMON": {
+        "trust": 0.22,
+        "threat": 0.24
+      },
+      "STATE": {
+        "trust": 0.34,
+        "threat": 0.16
+      },
+      "INFILTRATOR": {
+        "trust": -0.22,
+        "threat": 0.52
+      },
+      "BROKER": {
+        "trust": 1.0,
+        "threat": 0.0
+      }
+    }
+  },
+  "rules": {
+    "action_types": [
+      "ally",
+      "support",
+      "betray",
+      "mitigate_crisis",
+      "invest",
+      "audit",
+      "wait"
+    ],
+    "pact_types": [
+      "NON_AGGRESSION",
+      "ORBITAL_TRUCE",
+      "AUDIT_FREEZE",
+      "SENSOR_COMMONS"
+    ],
+    "message_types": [
+      "proposal",
+      "audit_claim",
+      "threat",
+      "update"
+    ],
+    "outcomes": {
+      "coalition_formed": {
+        "next_node": "node_sensor_commons"
+      },
+      "stabilized": {
+        "next_node": "node_audit_lock"
+      },
+      "betrayal": {
+        "next_node": "node_escalation_drift"
+      },
+      "stalemate": {
+        "next_node": "node_summit_ring"
+      },
+      "crisis_rupture": {
+        "next_node": "node_escalation_drift"
+      }
+    },
+    "crisis_threshold": 1.05,
+    "betrayal_leverage_bonus": 1.9,
+    "betrayal_trust_penalty": -0.45,
+    "pact_honor_bonus": 0.16,
+    "forecast_question": "Will any breach, betrayal, or unmitigated spike push escalation this turn?"
+  }
+}

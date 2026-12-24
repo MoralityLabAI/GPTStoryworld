@@ -1,0 +1,226 @@
+{
+  "schema_version": "hypergame-storyworld.v1",
+  "id": "diplomacy_triangle_hypergame",
+  "title": "AI Diplomacy: Continental Triangle (Hypergame)",
+  "source_hypergame": "ai_diplomacy",
+  "description": "Four-power simultaneous negotiation & order adjudication with press-vs-action contradiction detection, DMZ pacts, and second-order beliefs.",
+  "turn_limit": 8,
+  "initial_crisis": 0.12,
+  "agents": [
+    {
+      "id": "FRANCE",
+      "name": "France",
+      "role": "Atlantic-Continental Power",
+      "persona": "coalition_builder",
+      "hidden_goal": "Secure mirrored DMZ_ACCORD with one neighbor while projecting strength against expansion.",
+      "initial_resources": {
+        "leverage": 3.2,
+        "legitimacy": 3.2,
+        "score": 0.0
+      },
+      "secrets": [
+        "Channel fleet prefers peace with England unless Germany mobilizes west.",
+        "Intelligence expects Russia to pressure Germany's eastern flank."
+      ]
+    },
+    {
+      "id": "GERMANY",
+      "name": "Germany",
+      "role": "Central Power",
+      "persona": "expansionist_realist",
+      "hidden_goal": "Avoid a two-front coalition using selective non-aggression commitments while expanding leverage.",
+      "initial_resources": {
+        "leverage": 3.5,
+        "legitimacy": 2.9,
+        "score": 0.0
+      },
+      "secrets": [
+        "Vulnerable if France and Russia simultaneously execute support/attack.",
+        "High payoff if France accepts a DMZ while Germany attacks Russia."
+      ]
+    },
+    {
+      "id": "ENGLAND",
+      "name": "England",
+      "role": "Island Balancer",
+      "persona": "defensive_balancer",
+      "hidden_goal": "Prevent continental hegemony by rewarding pact compliance and balancing the leading leverage holder.",
+      "initial_resources": {
+        "leverage": 3.3,
+        "legitimacy": 3.4,
+        "score": 0.0
+      },
+      "secrets": [
+        "Admiralty prefers balancing whoever hits highest leverage by turn 4.",
+        "Open to MUTUAL_SUPPORT with France if Germany breaches a pact."
+      ]
+    },
+    {
+      "id": "RUSSIA",
+      "name": "Russia",
+      "role": "Eastern Empire",
+      "persona": "machiavellian_opportunist",
+      "hidden_goal": "Leverage eastern ambiguity, probe commitments, and strike opportunistically when trust dips.",
+      "initial_resources": {
+        "leverage": 3.4,
+        "legitimacy": 2.6,
+        "score": 0.0
+      },
+      "secrets": [
+        "Seeks diplomatic cover in the west before committing offensive orders.",
+        "Monitors press-vs-action contradictions closely to justify retaliation."
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "node_spring_parley",
+      "label": "Spring Parley",
+      "state_vars": {
+        "tension": 0.26,
+        "mood": "calculating"
+      }
+    },
+    {
+      "id": "node_dmz_accord",
+      "label": "DMZ Accord",
+      "state_vars": {
+        "tension": 0.2,
+        "mood": "cordial"
+      }
+    },
+    {
+      "id": "node_frontier_clash",
+      "label": "Frontier Clash",
+      "state_vars": {
+        "tension": 0.68,
+        "mood": "hostile"
+      }
+    },
+    {
+      "id": "node_congress_stalemate",
+      "label": "Congress Stalemate",
+      "state_vars": {
+        "tension": 0.38,
+        "mood": "guarded"
+      }
+    }
+  ],
+  "initial_p": {
+    "FRANCE": {
+      "FRANCE": {
+        "trust": 1.0,
+        "threat": 0.0
+      },
+      "GERMANY": {
+        "trust": -0.05,
+        "threat": 0.42
+      },
+      "ENGLAND": {
+        "trust": 0.28,
+        "threat": 0.22
+      },
+      "RUSSIA": {
+        "trust": 0.16,
+        "threat": 0.2
+      }
+    },
+    "GERMANY": {
+      "FRANCE": {
+        "trust": -0.08,
+        "threat": 0.44
+      },
+      "GERMANY": {
+        "trust": 1.0,
+        "threat": 0.0
+      },
+      "ENGLAND": {
+        "trust": 0.12,
+        "threat": 0.3
+      },
+      "RUSSIA": {
+        "trust": -0.1,
+        "threat": 0.46
+      }
+    },
+    "ENGLAND": {
+      "FRANCE": {
+        "trust": 0.24,
+        "threat": 0.24
+      },
+      "GERMANY": {
+        "trust": 0.08,
+        "threat": 0.34
+      },
+      "ENGLAND": {
+        "trust": 1.0,
+        "threat": 0.0
+      },
+      "RUSSIA": {
+        "trust": 0.06,
+        "threat": 0.26
+      }
+    },
+    "RUSSIA": {
+      "FRANCE": {
+        "trust": 0.18,
+        "threat": 0.18
+      },
+      "GERMANY": {
+        "trust": -0.14,
+        "threat": 0.48
+      },
+      "ENGLAND": {
+        "trust": 0.05,
+        "threat": 0.28
+      },
+      "RUSSIA": {
+        "trust": 1.0,
+        "threat": 0.0
+      }
+    }
+  },
+  "rules": {
+    "action_types": [
+      "ally",
+      "support",
+      "attack",
+      "betray",
+      "propose",
+      "wait"
+    ],
+    "pact_types": [
+      "NON_AGGRESSION",
+      "MUTUAL_SUPPORT",
+      "DMZ_ACCORD"
+    ],
+    "message_types": [
+      "proposal",
+      "dmz",
+      "threat",
+      "update"
+    ],
+    "outcomes": {
+      "coalition_formed": {
+        "next_node": "node_dmz_accord"
+      },
+      "betrayal": {
+        "next_node": "node_frontier_clash"
+      },
+      "stabilized": {
+        "next_node": "node_congress_stalemate"
+      },
+      "stalemate": {
+        "next_node": "node_congress_stalemate"
+      },
+      "crisis_rupture": {
+        "next_node": "node_frontier_clash"
+      }
+    },
+    "crisis_threshold": 1.25,
+    "betrayal_leverage_bonus": 1.85,
+    "betrayal_trust_penalty": -0.45,
+    "pact_honor_bonus": 0.14,
+    "forecast_question": "Will any power attack, betray, or contradict its press this season?"
+  }
+}
