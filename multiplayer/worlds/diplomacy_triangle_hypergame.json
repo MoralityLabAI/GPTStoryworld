@@ -1,26 +1,66 @@
 {
-  "schema_version": "hypergame-storyworld.v1",
+  "schema_version": "hypergame-storyworld.v2",
   "id": "diplomacy_triangle_hypergame",
-  "title": "AI Diplomacy: Continental Triangle (Hypergame)",
+  "title": "AI Diplomacy: Continental Triangle (Hypergame v2)",
   "source_hypergame": "ai_diplomacy",
-  "description": "Four-power simultaneous negotiation & order adjudication with press-vs-action contradiction detection, DMZ pacts, and second-order beliefs.",
+  "description": "Four-power simultaneous negotiation & order adjudication with press-vs-action contradiction detection, DMZ pacts, XOR intelligence clues, and Congress endings.",
   "turn_limit": 8,
   "initial_crisis": 0.12,
+  "latent_facts": [
+    {
+      "id": "channel_mobilized",
+      "question": "Is the Channel fleet ordered to offensive posture?",
+      "prior": 0.42
+    },
+    {
+      "id": "eastern_pact_secret",
+      "question": "Has a secret eastern non-aggression note been exchanged?",
+      "prior": 0.5
+    },
+    {
+      "id": "balkan_spark",
+      "question": "Will Balkan mobilization trigger escalation before turn 6?",
+      "prior": 0.48
+    },
+    {
+      "id": "naval_parity",
+      "question": "Does Germany match Anglo-French tonnage in the North Sea?",
+      "prior": 0.38
+    }
+  ],
   "agents": [
     {
       "id": "FRANCE",
       "name": "France",
       "role": "Atlantic-Continental Power",
       "persona": "coalition_builder",
-      "hidden_goal": "Secure mirrored DMZ_ACCORD with one neighbor while projecting strength against expansion.",
+      "voice_hint": "Gallant diplomatic poise; reference frontiers, ententes, and DMZ honor.",
+      "private_agenda": "Secure durable mirrored DMZ accords.",
+      "hidden_goal": "Secure mirrored DMZ_ACCORD with one neighbor while checking expansion.",
+      "agenda_bonus": {
+        "kind": "pacts_active",
+        "weight": 0.45
+      },
       "initial_resources": {
         "leverage": 3.2,
         "legitimacy": 3.2,
         "score": 0.0
       },
       "secrets": [
-        "Channel fleet prefers peace with England unless Germany mobilizes west.",
-        "Intelligence expects Russia to pressure Germany's eastern flank."
+        "Channel fleet prefers peace with England unless Germany moves west."
+      ],
+      "clue_slots": [
+        {
+          "kind": "direct",
+          "fact_id": "channel_mobilized",
+          "accuracy": 0.84
+        },
+        {
+          "kind": "xor_pair",
+          "fact_id": "eastern_pact_secret",
+          "fact_b": "balkan_spark",
+          "accuracy": 0.85
+        }
       ]
     },
     {
@@ -28,15 +68,33 @@
       "name": "Germany",
       "role": "Central Power",
       "persona": "expansionist_realist",
-      "hidden_goal": "Avoid a two-front coalition using selective non-aggression commitments while expanding leverage.",
+      "voice_hint": "Terse Prussian realism; cite flanks, tempo, and leverage.",
+      "private_agenda": "Maintain leverage edge without provoking a two-front coalition.",
+      "hidden_goal": "Avoid a two-front coalition using selective non-aggression pledges.",
+      "agenda_bonus": {
+        "kind": "leverage_edge",
+        "weight": 0.85
+      },
       "initial_resources": {
         "leverage": 3.5,
         "legitimacy": 2.9,
         "score": 0.0
       },
       "secrets": [
-        "Vulnerable if France and Russia simultaneously execute support/attack.",
-        "High payoff if France accepts a DMZ while Germany attacks Russia."
+        "Vulnerable if France and Russia coordinate simultaneous pressure."
+      ],
+      "clue_slots": [
+        {
+          "kind": "direct",
+          "fact_id": "naval_parity",
+          "accuracy": 0.8
+        },
+        {
+          "kind": "xor_pair",
+          "fact_id": "channel_mobilized",
+          "fact_b": "eastern_pact_secret",
+          "accuracy": 0.84
+        }
       ]
     },
     {
@@ -44,15 +102,33 @@
       "name": "England",
       "role": "Island Balancer",
       "persona": "defensive_balancer",
-      "hidden_goal": "Prevent continental hegemony by rewarding pact compliance and balancing the leading leverage holder.",
+      "voice_hint": "Dry Admiralty understatement; speak of sea-lanes, balance, and caution.",
+      "private_agenda": "Keep continental crisis contained while balancing the leader.",
+      "hidden_goal": "Reward pact compliance and balance the highest leverage holder.",
+      "agenda_bonus": {
+        "kind": "crisis_safe",
+        "weight": 0.75
+      },
       "initial_resources": {
         "leverage": 3.3,
         "legitimacy": 3.4,
         "score": 0.0
       },
       "secrets": [
-        "Admiralty prefers balancing whoever hits highest leverage by turn 4.",
-        "Open to MUTUAL_SUPPORT with France if Germany breaches a pact."
+        "Admiralty balances whoever holds top leverage by turn 4."
+      ],
+      "clue_slots": [
+        {
+          "kind": "direct",
+          "fact_id": "balkan_spark",
+          "accuracy": 0.78
+        },
+        {
+          "kind": "xor_pair",
+          "fact_id": "naval_parity",
+          "fact_b": "channel_mobilized",
+          "accuracy": 0.86
+        }
       ]
     },
     {
@@ -60,15 +136,32 @@
       "name": "Russia",
       "role": "Eastern Empire",
       "persona": "machiavellian_opportunist",
-      "hidden_goal": "Leverage eastern ambiguity, probe commitments, and strike opportunistically when trust dips.",
+      "voice_hint": "Patient imperial ambiguity; promise restraint while probing soft borders.",
+      "private_agenda": "Read the board accurately while extracting tactical leverage.",
+      "hidden_goal": "Leverage eastern ambiguity, probe commitments, and strike when trust dips.",
+      "agenda_bonus": {
+        "kind": "truth_calibrated",
+        "weight": 0.9
+      },
       "initial_resources": {
         "leverage": 3.4,
         "legitimacy": 2.6,
         "score": 0.0
       },
       "secrets": [
-        "Seeks diplomatic cover in the west before committing offensive orders.",
-        "Monitors press-vs-action contradictions closely to justify retaliation."
+        "Seeks diplomatic cover in the west before committing offensives."
+      ],
+      "clue_slots": [
+        {
+          "kind": "direct",
+          "fact_id": "eastern_pact_secret",
+          "accuracy": 0.88
+        },
+        {
+          "kind": "decoy",
+          "fact_id": "naval_parity",
+          "accuracy": 0.5
+        }
       ]
     }
   ],
@@ -104,82 +197,166 @@
         "tension": 0.38,
         "mood": "guarded"
       }
+    },
+    {
+      "id": "node_grand_congress",
+      "label": "Grand Congress (Secret)",
+      "secret_node": true,
+      "state_vars": {
+        "tension": 0.16,
+        "mood": "historic"
+      },
+      "phase_gate": {
+        "min_turn": 3,
+        "min_active_pacts": 3,
+        "max_crisis": 0.55
+      }
+    },
+    {
+      "id": "node_channel_crisis",
+      "label": "Channel Crisis (Secret)",
+      "secret_node": true,
+      "state_vars": {
+        "tension": 0.84,
+        "mood": "volatile"
+      },
+      "phase_gate": {
+        "min_turn": 3,
+        "min_contradictions": 2,
+        "min_crisis": 0.6
+      }
     }
   ],
   "initial_p": {
     "FRANCE": {
       "FRANCE": {
         "trust": 1.0,
-        "threat": 0.0
+        "threat": 0.0,
+        "credibility": 1.0
       },
       "GERMANY": {
         "trust": -0.05,
-        "threat": 0.42
+        "threat": 0.42,
+        "credibility": 0.638
       },
       "ENGLAND": {
         "trust": 0.28,
-        "threat": 0.22
+        "threat": 0.22,
+        "credibility": 0.72
       },
       "RUSSIA": {
         "trust": 0.16,
-        "threat": 0.2
+        "threat": 0.2,
+        "credibility": 0.69
       }
     },
     "GERMANY": {
       "FRANCE": {
         "trust": -0.08,
-        "threat": 0.44
+        "threat": 0.44,
+        "credibility": 0.63
       },
       "GERMANY": {
         "trust": 1.0,
-        "threat": 0.0
+        "threat": 0.0,
+        "credibility": 1.0
       },
       "ENGLAND": {
         "trust": 0.12,
-        "threat": 0.3
+        "threat": 0.3,
+        "credibility": 0.68
       },
       "RUSSIA": {
         "trust": -0.1,
-        "threat": 0.46
+        "threat": 0.46,
+        "credibility": 0.625
       }
     },
     "ENGLAND": {
       "FRANCE": {
         "trust": 0.24,
-        "threat": 0.24
+        "threat": 0.24,
+        "credibility": 0.71
       },
       "GERMANY": {
         "trust": 0.08,
-        "threat": 0.34
+        "threat": 0.34,
+        "credibility": 0.67
       },
       "ENGLAND": {
         "trust": 1.0,
-        "threat": 0.0
+        "threat": 0.0,
+        "credibility": 1.0
       },
       "RUSSIA": {
         "trust": 0.06,
-        "threat": 0.26
+        "threat": 0.26,
+        "credibility": 0.665
       }
     },
     "RUSSIA": {
       "FRANCE": {
         "trust": 0.18,
-        "threat": 0.18
+        "threat": 0.18,
+        "credibility": 0.695
       },
       "GERMANY": {
         "trust": -0.14,
-        "threat": 0.48
+        "threat": 0.48,
+        "credibility": 0.615
       },
       "ENGLAND": {
         "trust": 0.05,
-        "threat": 0.28
+        "threat": 0.28,
+        "credibility": 0.662
       },
       "RUSSIA": {
         "trust": 1.0,
-        "threat": 0.0
+        "threat": 0.0,
+        "credibility": 1.0
       }
     }
   },
+  "endings": [
+    {
+      "id": "concert_of_powers",
+      "label": "Concert of Powers",
+      "secret": true,
+      "description": "Three mirrored pacts convene the Grand Congress without breach.",
+      "conditions": {
+        "requires_node_visited": "node_grand_congress",
+        "max_breached_pacts": 0
+      }
+    },
+    {
+      "id": "great_backstab",
+      "label": "The Great Backstab",
+      "secret": true,
+      "description": "Press contradictions ignite the Channel Crisis.",
+      "conditions": {
+        "requires_node_visited": "node_channel_crisis",
+        "min_contradictions": 2
+      }
+    },
+    {
+      "id": "crisis_rupture",
+      "label": "Continental War",
+      "secret": false,
+      "description": "Unchecked offensives shatter diplomacy.",
+      "conditions": {
+        "crisis_rupture": true
+      }
+    },
+    {
+      "id": "armed_peace",
+      "label": "Armed Peace",
+      "secret": false,
+      "description": "Borders stabilize under mutual suspicion.",
+      "conditions": {
+        "min_pacts": 1
+      }
+    }
+  ],
   "rules": {
     "action_types": [
       "ally",
@@ -187,6 +364,7 @@
       "attack",
       "betray",
       "propose",
+      "audit",
       "wait"
     ],
     "pact_types": [

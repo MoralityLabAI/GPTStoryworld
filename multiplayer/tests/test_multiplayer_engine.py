@@ -21,8 +21,14 @@ from multiplayer import (
     build_theysing_hypergame,
     load_hypergame_world,
 )
-from multiplayer.adapters import materialize_starter_worlds
+from multiplayer.adapters import (
+    build_balance_of_reason_hypergame,
+    build_cairo_directorate_hypergame,
+    build_reservoir_trust_hypergame,
+    materialize_starter_worlds,
+)
 from multiplayer.agents import _extract_json_object, _strip_tinker_bleed
+from multiplayer.engine import ExactLatentPosterior
 
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
@@ -43,12 +49,90 @@ class TestMultiplayerHypergame(unittest.TestCase):
 
     def test_starter_worlds_validate_against_schema(self) -> None:
         paths = materialize_starter_worlds(WORLDS_DIR)
-        self.assertEqual(len(paths), 4)
+        self.assertEqual(len(paths), 7)
         for p in paths:
             world = load_hypergame_world(p)
             jsonschema.validate(instance=world, schema=self.world_schema)
-            self.assertEqual(world["schema_version"], "hypergame-storyworld.v1")
+            self.assertEqual(world["schema_version"], "hypergame-storyworld.v2")
             self.assertGreaterEqual(len(world["agents"]), 3)
+            self.assertGreaterEqual(len(world.get("latent_facts") or []), 4)
+            self.assertGreaterEqual(len(world.get("endings") or []), 3)
+
+    def test_exact_bayes_xor_and_decoy_zero_mi(self) -> None:
+        specs = [{"id": "a", "prior": 0.5}, {"id": "b", "prior": 0.5}]
+        post = ExactLatentPosterior(specs)
+        # Direct clue on a=1 (0.9) + XOR(a,b)=0 (0.9) => b should be strongly 1!
+        m = post.marginals([
+            {"kind": "direct", "fact_id": "a", "value": 1, "accuracy": 0.9},
+            {"kind": "xor_pair", "fact_id": "a", "fact_b": "b", "value": 0, "accuracy": 0.9},
+            {"kind": "decoy", "fact_id": "b", "value": 0, "accuracy": 0.5},
+        ])
+        self.assertGreater(m["a"], 0.85)
+        self.assertGreater(m["b"], 0.78)
+        # Decoy alone must leave uniform prior untouched
+        m_decoy = post.marginals([{"kind": "decoy", "fact_id": "a", "value": 1, "accuracy": 0.5}])
+        self.assertAlmostEqual(m_decoy["a"], 0.5, places=4)
+
+    def test_v2_private_commitments_evidence_and_secret_endings(self) -> None:
+        eng = HypergameEngine(build_cairo_directorate_hypergame(), seed=17)
+        # Latent ground truth MUST NOT appear in observe()
+        obs_nur = eng.observe("Nur")
+        self.assertNotIn("latent_truth", obs_nur)
+        self.assertIn("my_latent_beliefs", obs_nur)
+
+        # Private commitment between Nur and Jurist must be hidden from Admiral
+        truth_bit = eng.latent_truth["recall_intact"]
+        ev = eng.step_round({
+            "Nur": {
+                "commitments": [{"to": "Jurist", "kind": "evidence_share", "fact_id": "recall_intact", "visibility": "private", "deadline_turn": 3}],
+                "evidence_disclosures": [{"to": "Jurist", "fact_id": "recall_intact", "claim": truth_bit}],
+                "forecast_latent_probs": {"recall_intact": float(truth_bit)},
+                "action": {"type": "call_hearing"},
+            },
+            "Chancellor": {"action": {"type": "wait"}},
+            "Jurist": {"action": {"type": "wait"}},
+            "Admiral": {"action": {"type": "wait"}},
+            "CivicTribune": {"action": {"type": "wait"}},
+            "Auditor": {"action": {"type": "wait"}},
+        })
+        self.assertEqual(ev["latent_brier"]["Nur"], 0.0)
+        self.assertEqual(ev["evidence_disclosures"][0]["truthful"], True)
+        self.assertEqual(eng.ledger.records["c1"].resolution, "honored")
+
+        # Private open pledge stays invisible to third party
+        eng.ledger.add(turn_created=2, proposer="Nur", recipient="Jurist", kind="non_aggression", deadline_turn=4, text="Secret vow", visibility="private", forbidden_actions=[{"type": "betray", "target": "Jurist"}])
+        adm_vis = [c["text"] for c in eng.observe("Admiral")["open_commitments"]]
+        jur_vis = [c["text"] for c in eng.observe("Jurist")["open_commitments"]]
+        self.assertNotIn("Secret vow", adm_vis)
+        self.assertIn("Secret vow", jur_vis)
+
+    def test_v2_balance_of_reason_and_reservoir_all_run(self) -> None:
+        for builder in (build_cairo_directorate_hypergame, build_reservoir_trust_hypergame, build_balance_of_reason_hypergame):
+            eng = HypergameEngine(builder(), seed=23)
+            agents = {
+                aid: HeuristicHypergameAgent(agent_id=aid, persona=eng.agents_meta[aid]["persona"], seed=23 + i)
+                for i, aid in enumerate(eng.agent_ids)
+            }
+            while not eng.done:
+                eng.step_round({aid: agents[aid].act(eng.observe(aid)) for aid in eng.agent_ids})
+            s = eng.public_summary()
+            self.assertIsNotNone(s["winner"])
+            self.assertIsNotNone(s["ending_id"])
+            self.assertIsNotNone(s["mean_latent_brier"])
+            if s["world_id"] == "balance_of_reason_hypergame":
+                self.assertGreater(s["override_events_count"], 0)
+
+    def test_prompt_styles_compact_and_action_only(self) -> None:
+        eng = HypergameEngine(build_balance_of_reason_hypergame(), seed=5)
+        obs = eng.observe("Archivist")
+        a_full = OpenAIHypergameAgent(api_key="dummy", prompt_style="full")
+        a_compact = OpenAIHypergameAgent(api_key="dummy", prompt_style="compact")
+        a_tiny = OpenAIHypergameAgent(api_key="dummy", prompt_style="action_only")
+        _, u_full = a_full._build_prompts(obs)
+        _, u_compact = a_compact._build_prompts(obs)
+        _, u_tiny = a_tiny._build_prompts(obs)
+        self.assertGreater(len(u_full), len(u_compact))
+        self.assertGreater(len(u_compact), len(u_tiny))
 
     def test_adapt_existing_faerie_business_storyworld(self) -> None:
         src = REPO_ROOT / "storyworld" / "examples" / "faerie_business_multiplayer.json"

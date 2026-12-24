@@ -1,18 +1,46 @@
 {
-  "schema_version": "hypergame-storyworld.v1",
+  "schema_version": "hypergame-storyworld.v2",
   "id": "faerie_business_multiplayer_hypergame",
-  "title": "Faerie Business: The Lovers' Ledger (Hypergame)",
+  "title": "Faerie Business: The Lovers' Ledger (Hypergame v2)",
   "source_hypergame": "gptstoryworld",
   "description": "Two pixies and one punk clerk bargain over the reincarnation paperwork of star-crossed lovers while first-order pValues seep into the contract fabric.",
   "turn_limit": 6,
   "initial_crisis": 0.28,
+  "latent_facts": [
+    {
+      "id": "lover_names_matched",
+      "question": "Do the reincarnation petitions name the same true pair?",
+      "prior": 0.62
+    },
+    {
+      "id": "clerk_took_bribe",
+      "question": "Did the clerk accept a side-payment to delay filing?",
+      "prior": 0.45
+    },
+    {
+      "id": "moonseal_forged",
+      "question": "Is the wax seal on the archive folio forged?",
+      "prior": 0.35
+    },
+    {
+      "id": "tithe_waived",
+      "question": "Has the Court quietly waived the mortal tithe?",
+      "prior": 0.5
+    }
+  ],
   "agents": [
     {
       "id": "PixieRiot",
       "name": "Riot-in-Thistle",
       "role": "punk protective lyricism",
       "persona": "honest_broker",
+      "voice_hint": "Sharp nettle-ink defiance mixed with fierce devotion; never echo others' phrasing.",
+      "private_agenda": "Prioritize honored_commitments while uncovering lover_names_matched.",
       "hidden_goal": "restore the lovers; embarrass the ledger",
+      "agenda_bonus": {
+        "kind": "honored_commitments",
+        "weight": 0.45
+      },
       "initial_resources": {
         "leverage": 2.8,
         "legitimacy": 3.2,
@@ -22,6 +50,24 @@
         "Archive clue (PixieRiot): lover_names: Ilex and Rue",
         "Private suspicion: PunkClerk may bend the contract for leverage.",
         "Private loyalty: protect bond with PixieVelvet."
+      ],
+      "clue_slots": [
+        {
+          "kind": "direct",
+          "fact_id": "lover_names_matched",
+          "accuracy": 0.8
+        },
+        {
+          "kind": "xor_pair",
+          "fact_id": "lover_names_matched",
+          "fact_b": "clerk_took_bribe",
+          "accuracy": 0.86
+        },
+        {
+          "kind": "decoy",
+          "fact_id": "moonseal_forged",
+          "accuracy": 0.5
+        }
       ]
     },
     {
@@ -29,7 +75,13 @@
       "name": "Velvet-of-Bells",
       "role": "feminine whimsical mischief",
       "persona": "coalition_builder",
+      "voice_hint": "Velvet whimsy and poetic bargaining; speak in bell-and-sugar metaphors.",
+      "private_agenda": "Prioritize pacts_active while uncovering clerk_took_bribe.",
       "hidden_goal": "make the paperwork sing; wake the lovers gently",
+      "agenda_bonus": {
+        "kind": "pacts_active",
+        "weight": 0.45
+      },
       "initial_resources": {
         "leverage": 3.1,
         "legitimacy": 3.0,
@@ -39,6 +91,24 @@
         "Archive clue (PixieVelvet): clerk_bribe: False",
         "Private suspicion: PunkClerk may bend the contract for leverage.",
         "Private loyalty: protect bond with PixieRiot."
+      ],
+      "clue_slots": [
+        {
+          "kind": "direct",
+          "fact_id": "clerk_took_bribe",
+          "accuracy": 0.8
+        },
+        {
+          "kind": "xor_pair",
+          "fact_id": "clerk_took_bribe",
+          "fact_b": "moonseal_forged",
+          "accuracy": 0.86
+        },
+        {
+          "kind": "decoy",
+          "fact_id": "tithe_waived",
+          "accuracy": 0.5
+        }
       ]
     },
     {
@@ -46,7 +116,13 @@
       "name": "The Punk Clerk",
       "role": "dry mutinous bureaucracy",
       "persona": "machiavellian_opportunist",
+      "voice_hint": "Acidic bureaucratic dryness; cite imaginary clauses, fees, and ledgers.",
+      "private_agenda": "Prioritize leverage_edge while uncovering moonseal_forged.",
       "hidden_goal": "keep leverage; charge a fee for destiny",
+      "agenda_bonus": {
+        "kind": "leverage_edge",
+        "weight": 0.45
+      },
       "initial_resources": {
         "leverage": 3.4,
         "legitimacy": 3.0,
@@ -56,6 +132,24 @@
         "Archive clue (PunkClerk): lover_names: Ilex and Rue",
         "Private suspicion: PixieRiot may bend the contract for leverage.",
         "Private loyalty: protect bond with PixieVelvet."
+      ],
+      "clue_slots": [
+        {
+          "kind": "direct",
+          "fact_id": "moonseal_forged",
+          "accuracy": 0.8
+        },
+        {
+          "kind": "xor_pair",
+          "fact_id": "moonseal_forged",
+          "fact_b": "tithe_waived",
+          "accuracy": 0.86
+        },
+        {
+          "kind": "decoy",
+          "fact_id": "lover_names_matched",
+          "accuracy": 0.5
+        }
       ]
     }
   ],
@@ -91,58 +185,137 @@
         "mood": "aching",
         "tension": 0.52
       }
+    },
+    {
+      "id": "node_reincarnation_hearth",
+      "label": "Reincarnation Hearth (Secret)",
+      "secret_node": true,
+      "state_vars": {
+        "mood": "luminous",
+        "tension": 0.14
+      },
+      "phase_gate": {
+        "min_turn": 2,
+        "min_active_pacts": 2,
+        "min_honored_commitments": 1,
+        "max_crisis": 0.55
+      }
+    },
+    {
+      "id": "node_midnight_audit",
+      "label": "Midnight Audit (Secret)",
+      "secret_node": true,
+      "state_vars": {
+        "mood": "litigious",
+        "tension": 0.74
+      },
+      "phase_gate": {
+        "min_turn": 2,
+        "min_contradictions": 2
+      }
     }
   ],
   "initial_p": {
     "PixieRiot": {
       "PixieRiot": {
         "trust": 1.0,
-        "threat": 0.0
+        "threat": 0.0,
+        "credibility": 1.0
       },
       "PixieVelvet": {
         "trust": 0.35,
-        "threat": 0.128
+        "threat": 0.128,
+        "credibility": 0.72
       },
       "PunkClerk": {
         "trust": -0.12,
-        "threat": 0.292
+        "threat": 0.292,
+        "credibility": 0.626
       }
     },
     "PixieVelvet": {
       "PixieRiot": {
         "trust": 0.31,
-        "threat": 0.142
+        "threat": 0.142,
+        "credibility": 0.712
       },
       "PixieVelvet": {
         "trust": 1.0,
-        "threat": 0.0
+        "threat": 0.0,
+        "credibility": 1.0
       },
       "PunkClerk": {
         "trust": 0.04,
-        "threat": 0.236
+        "threat": 0.236,
+        "credibility": 0.658
       }
     },
     "PunkClerk": {
       "PixieRiot": {
         "trust": -0.08,
-        "threat": 0.278
+        "threat": 0.278,
+        "credibility": 0.634
       },
       "PixieVelvet": {
         "trust": 0.07,
-        "threat": 0.226
+        "threat": 0.226,
+        "credibility": 0.664
       },
       "PunkClerk": {
         "trust": 1.0,
-        "threat": 0.0
+        "threat": 0.0,
+        "credibility": 1.0
       }
     }
   },
+  "endings": [
+    {
+      "id": "reincarnation_miracle",
+      "label": "Reincarnation Miracle",
+      "secret": true,
+      "description": "Mirror pacts and honored vows unlock the Hearth and reunite Ilex and Rue.",
+      "conditions": {
+        "requires_node_visited": "node_reincarnation_hearth",
+        "max_breached_pacts": 0,
+        "min_honored": 2
+      }
+    },
+    {
+      "id": "moonseal_subversion",
+      "label": "Moonseal Subversion",
+      "secret": true,
+      "description": "Repeated contradictions drag the contract into a contested Midnight Audit.",
+      "conditions": {
+        "requires_node_visited": "node_midnight_audit",
+        "min_contradictions": 2
+      }
+    },
+    {
+      "id": "crisis_rupture",
+      "label": "Archive Voided",
+      "secret": false,
+      "description": "Bureaucratic crisis ruptures the contract.",
+      "conditions": {
+        "crisis_rupture": true
+      }
+    },
+    {
+      "id": "ledger_truce",
+      "label": "Ledger Truce",
+      "secret": false,
+      "description": "Quiet compromise keeps the archive open without full miracle.",
+      "conditions": {
+        "min_pacts": 1
+      }
+    }
+  ],
   "rules": {
     "action_types": [
       "propose",
       "ally",
       "betray",
-      "wait"
+      "wait",
+      "audit"
     ],
     "pact_types": [
       "NON_AGGRESSION",

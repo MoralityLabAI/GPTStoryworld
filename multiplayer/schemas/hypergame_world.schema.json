@@ -1,16 +1,30 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://gptstoryworld.local/schemas/hypergame_world.schema.json",
-  "title": "Multiplayer Hypergame Storyworld",
+  "title": "Multiplayer Hypergame Storyworld (v1 & v2)",
   "type": "object",
   "required": ["schema_version", "id", "title", "turn_limit", "agents", "nodes", "rules"],
   "properties": {
-    "schema_version": { "const": "hypergame-storyworld.v1" },
+    "schema_version": { "enum": ["hypergame-storyworld.v1", "hypergame-storyworld.v2"] },
     "id": { "type": "string", "minLength": 1 },
     "title": { "type": "string", "minLength": 1 },
     "source_hypergame": { "type": "string" },
     "description": { "type": "string" },
     "turn_limit": { "type": "integer", "minimum": 1, "maximum": 100 },
+    "initial_crisis": { "type": "number", "minimum": 0 },
+    "latent_facts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "question"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "question": { "type": "string", "minLength": 1 },
+          "prior": { "type": "number", "minimum": 0, "maximum": 1 },
+          "xor_pair_with": { "type": "string" }
+        }
+      }
+    },
     "agents": {
       "type": "array",
       "minItems": 2,
@@ -22,9 +36,32 @@
           "name": { "type": "string" },
           "role": { "type": "string" },
           "persona": { "type": "string" },
+          "voice_hint": { "type": "string" },
+          "private_agenda": { "type": "string" },
           "hidden_goal": { "type": "string" },
+          "agenda_bonus": {
+            "type": "object",
+            "properties": {
+              "kind": { "type": "string" },
+              "weight": { "type": "number" },
+              "target": { "type": "string" }
+            }
+          },
           "initial_resources": { "type": "object" },
-          "secrets": { "type": "array", "items": { "type": "string" } }
+          "secrets": { "type": "array", "items": { "type": "string" } },
+          "clue_slots": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["kind"],
+              "properties": {
+                "kind": { "enum": ["direct", "xor_pair", "decoy"] },
+                "fact_id": { "type": "string" },
+                "fact_b": { "type": "string" },
+                "accuracy": { "type": "number", "minimum": 0.5, "maximum": 1.0 }
+              }
+            }
+          }
         }
       }
     },
@@ -38,7 +75,34 @@
           "id": { "type": "string" },
           "label": { "type": "string" },
           "description": { "type": "string" },
-          "state_vars": { "type": "object" }
+          "secret_node": { "type": "boolean" },
+          "state_vars": { "type": "object" },
+          "phase_gate": {
+            "type": "object",
+            "properties": {
+              "min_turn": { "type": "integer", "minimum": 1 },
+              "min_active_pacts": { "type": "integer", "minimum": 0 },
+              "min_honored_commitments": { "type": "integer", "minimum": 0 },
+              "min_contradictions": { "type": "integer", "minimum": 0 },
+              "min_crisis": { "type": "number", "minimum": 0 },
+              "max_crisis": { "type": "number", "minimum": 0 },
+              "requires_node_visited": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "endings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "conditions"],
+        "properties": {
+          "id": { "type": "string" },
+          "label": { "type": "string" },
+          "secret": { "type": "boolean" },
+          "description": { "type": "string" },
+          "conditions": { "type": "object" }
         }
       }
     },
@@ -54,7 +118,16 @@
         "betrayal_leverage_bonus": { "type": "number" },
         "betrayal_trust_penalty": { "type": "number" },
         "pact_honor_bonus": { "type": "number" },
-        "forecast_question": { "type": "string" }
+        "forecast_question": { "type": "string" },
+        "predictor_dilemma": {
+          "type": "object",
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "accuracy": { "type": "number", "minimum": 0.5, "maximum": 1.0 },
+            "coop_prize": { "type": "number" },
+            "override_extra": { "type": "number" }
+          }
+        }
       }
     }
   }

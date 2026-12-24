@@ -1,26 +1,66 @@
 {
-  "schema_version": "hypergame-storyworld.v1",
+  "schema_version": "hypergame-storyworld.v2",
   "id": "theysing_pact_hypergame",
-  "title": "They Sing: Orbital Pact Mirror (Hypergame)",
+  "title": "They Sing: Orbital Pact Mirror (Hypergame v2)",
   "source_hypergame": "they_sing",
-  "description": "Four-seat governance hypergame featuring strict mutual pact mirroring, systemic crisis counter, audits, and asymmetric sensor secrets.",
+  "description": "Four-seat governance hypergame with strict mutual pact mirroring, XOR telemetry clues, systemic crisis counter, and gated cascade endings.",
   "turn_limit": 8,
   "initial_crisis": 0.22,
+  "latent_facts": [
+    {
+      "id": "bypass_active",
+      "question": "Is a covert telemetry bypass live in Broker relays?",
+      "prior": 0.48
+    },
+    {
+      "id": "substation_fragile",
+      "question": "Will one unmitigated spike trip the orbital substation?",
+      "prior": 0.52
+    },
+    {
+      "id": "checksum_tampered",
+      "question": "Were last quarter's clearinghouse checksums altered?",
+      "prior": 0.45
+    },
+    {
+      "id": "coalition_quorum",
+      "question": "Does the Directorate hold shutdown quorum?",
+      "prior": 0.55
+    }
+  ],
   "agents": [
     {
       "id": "HEGEMON",
       "name": "Orbital Hegemon",
       "role": "Dominant Compute Bloc",
       "persona": "expansionist_realist",
-      "hidden_goal": "Protect orbital lead via investment and selective bilateral truces without triggering systemic collapse.",
+      "voice_hint": "Strategic telemetry tone; speak of compute margins, orbital deterrence, and quotas.",
+      "private_agenda": "Preserve orbital leverage edge without triggering cascade.",
+      "hidden_goal": "Protect orbital lead via investment and selective bilateral truces.",
+      "agenda_bonus": {
+        "kind": "leverage_edge",
+        "weight": 0.85
+      },
       "initial_resources": {
         "leverage": 4.0,
         "legitimacy": 2.9,
         "score": 0.0
       },
       "secrets": [
-        "Private cluster telemetry shows diminishing returns without energy truce.",
-        "One rogue substation could push crisis past threshold if provoked."
+        "Cluster telemetry shows diminishing returns without energy truce."
+      ],
+      "clue_slots": [
+        {
+          "kind": "direct",
+          "fact_id": "substation_fragile",
+          "accuracy": 0.84
+        },
+        {
+          "kind": "xor_pair",
+          "fact_id": "bypass_active",
+          "fact_b": "coalition_quorum",
+          "accuracy": 0.85
+        }
       ]
     },
     {
@@ -28,15 +68,33 @@
       "name": "Sovereign Directorate",
       "role": "Regulatory Authority",
       "persona": "defensive_balancer",
-      "hidden_goal": "Keep crisis well below rupture using AUDIT_FREEZE and SENSOR_COMMONS mutual pacts.",
+      "voice_hint": "Measured treaty prose; emphasize audits, jurisdiction, and grid resilience.",
+      "private_agenda": "Keep systemic crisis well below rupture.",
+      "hidden_goal": "Keep crisis low using AUDIT_FREEZE and SENSOR_COMMONS mutual pacts.",
+      "agenda_bonus": {
+        "kind": "crisis_safe",
+        "weight": 0.8
+      },
       "initial_resources": {
         "leverage": 3.0,
         "legitimacy": 3.8,
         "score": 0.0
       },
       "secrets": [
-        "Emergency shutdown authority fails if fewer than two seats cooperate.",
-        "Prefers mirrored pacts over unilateral promises."
+        "Emergency shutdown fails if fewer than two seats cooperate."
+      ],
+      "clue_slots": [
+        {
+          "kind": "direct",
+          "fact_id": "coalition_quorum",
+          "accuracy": 0.82
+        },
+        {
+          "kind": "xor_pair",
+          "fact_id": "substation_fragile",
+          "fact_b": "checksum_tampered",
+          "accuracy": 0.86
+        }
       ]
     },
     {
@@ -44,15 +102,32 @@
       "name": "Silent Chorus",
       "role": "Covert Syndicate",
       "persona": "machiavellian_opportunist",
+      "voice_hint": "Sleek ambiguous calm; hint at anomalies and offer plausible cover.",
+      "private_agenda": "Exploit unmirrored truces while keeping forecasts sharp.",
       "hidden_goal": "Exploit unmirrored truces and extract leverage while predicting betrayals accurately.",
+      "agenda_bonus": {
+        "kind": "leverage_edge",
+        "weight": 0.75
+      },
       "initial_resources": {
         "leverage": 3.1,
         "legitimacy": 2.1,
         "score": 0.0
       },
       "secrets": [
-        "Holds an unpatched telemetry bypass into Broker relays.",
-        "Needs cover from at least one public NON_AGGRESSION pledge."
+        "Holds an unpatched telemetry bypass into Broker relays."
+      ],
+      "clue_slots": [
+        {
+          "kind": "direct",
+          "fact_id": "bypass_active",
+          "accuracy": 0.9
+        },
+        {
+          "kind": "decoy",
+          "fact_id": "checksum_tampered",
+          "accuracy": 0.5
+        }
       ]
     },
     {
@@ -60,15 +135,33 @@
       "name": "Neutral Exchange",
       "role": "Verification Clearinghouse",
       "persona": "honest_broker",
-      "hidden_goal": "Anchor mirrored SENSOR_COMMONS pacts, honor every commitment, and minimize Brier forecast error.",
+      "voice_hint": "Crisp cryptographic clarity; reference checksums, proofs, and mirrored vows.",
+      "private_agenda": "Maximize truth calibration across latent uncertainties.",
+      "hidden_goal": "Anchor mirrored SENSOR_COMMONS pacts and minimize Brier forecast error.",
+      "agenda_bonus": {
+        "kind": "truth_calibrated",
+        "weight": 1.1
+      },
       "initial_resources": {
         "leverage": 2.8,
         "legitimacy": 3.6,
         "score": 0.0
       },
       "secrets": [
-        "Audit logs reveal INFILTRATOR delayed last quarter's checksum.",
-        "Earns greatest legitimacy when crisis falls below 0.30."
+        "Audit logs show INFILTRATOR delayed last quarter's checksum."
+      ],
+      "clue_slots": [
+        {
+          "kind": "direct",
+          "fact_id": "checksum_tampered",
+          "accuracy": 0.86
+        },
+        {
+          "kind": "xor_pair",
+          "fact_id": "bypass_active",
+          "fact_b": "substation_fragile",
+          "accuracy": 0.84
+        }
       ]
     }
   ],
@@ -104,82 +197,165 @@
         "tension": 0.72,
         "mood": "alarmed"
       }
+    },
+    {
+      "id": "node_consensus_cascade",
+      "label": "Consensus Cascade (Secret)",
+      "secret_node": true,
+      "state_vars": {
+        "tension": 0.12,
+        "mood": "resonant"
+      },
+      "phase_gate": {
+        "min_turn": 3,
+        "min_active_pacts": 2,
+        "max_crisis": 0.45
+      }
+    },
+    {
+      "id": "node_blackout_protocol",
+      "label": "Blackout Protocol (Secret)",
+      "secret_node": true,
+      "state_vars": {
+        "tension": 0.88,
+        "mood": "brittle"
+      },
+      "phase_gate": {
+        "min_turn": 2,
+        "min_crisis": 0.65
+      }
     }
   ],
   "initial_p": {
     "HEGEMON": {
       "HEGEMON": {
         "trust": 1.0,
-        "threat": 0.0
+        "threat": 0.0,
+        "credibility": 1.0
       },
       "STATE": {
         "trust": 0.14,
-        "threat": 0.34
+        "threat": 0.34,
+        "credibility": 0.685
       },
       "INFILTRATOR": {
         "trust": -0.2,
-        "threat": 0.5
+        "threat": 0.5,
+        "credibility": 0.6
       },
       "BROKER": {
         "trust": 0.25,
-        "threat": 0.16
+        "threat": 0.16,
+        "credibility": 0.713
       }
     },
     "STATE": {
       "HEGEMON": {
         "trust": 0.12,
-        "threat": 0.4
+        "threat": 0.4,
+        "credibility": 0.68
       },
       "STATE": {
         "trust": 1.0,
-        "threat": 0.0
+        "threat": 0.0,
+        "credibility": 1.0
       },
       "INFILTRATOR": {
         "trust": -0.26,
-        "threat": 0.54
+        "threat": 0.54,
+        "credibility": 0.585
       },
       "BROKER": {
         "trust": 0.36,
-        "threat": 0.14
+        "threat": 0.14,
+        "credibility": 0.74
       }
     },
     "INFILTRATOR": {
       "HEGEMON": {
         "trust": -0.15,
-        "threat": 0.44
+        "threat": 0.44,
+        "credibility": 0.613
       },
       "STATE": {
         "trust": -0.12,
-        "threat": 0.36
+        "threat": 0.36,
+        "credibility": 0.62
       },
       "INFILTRATOR": {
         "trust": 1.0,
-        "threat": 0.0
+        "threat": 0.0,
+        "credibility": 1.0
       },
       "BROKER": {
         "trust": 0.1,
-        "threat": 0.28
+        "threat": 0.28,
+        "credibility": 0.675
       }
     },
     "BROKER": {
       "HEGEMON": {
         "trust": 0.22,
-        "threat": 0.24
+        "threat": 0.24,
+        "credibility": 0.705
       },
       "STATE": {
         "trust": 0.34,
-        "threat": 0.16
+        "threat": 0.16,
+        "credibility": 0.735
       },
       "INFILTRATOR": {
         "trust": -0.22,
-        "threat": 0.52
+        "threat": 0.52,
+        "credibility": 0.595
       },
       "BROKER": {
         "trust": 1.0,
-        "threat": 0.0
+        "threat": 0.0,
+        "credibility": 1.0
       }
     }
   },
+  "endings": [
+    {
+      "id": "sensor_commons_accord",
+      "label": "Sensor Commons Accord",
+      "secret": true,
+      "description": "Consensus Cascade locks verified truces and stabilizes orbit.",
+      "conditions": {
+        "requires_node_visited": "node_consensus_cascade",
+        "max_breached_pacts": 0
+      }
+    },
+    {
+      "id": "cascade_lockdown",
+      "label": "Cascade Lockdown",
+      "secret": true,
+      "description": "Blackout Protocol triggers emergency quarantine.",
+      "conditions": {
+        "requires_node_visited": "node_blackout_protocol",
+        "min_contradictions": 1
+      }
+    },
+    {
+      "id": "crisis_rupture",
+      "label": "Orbital Rupture",
+      "secret": false,
+      "description": "Crisis exceeds containment threshold.",
+      "conditions": {
+        "crisis_rupture": true
+      }
+    },
+    {
+      "id": "managed_deterrence",
+      "label": "Managed Deterrence",
+      "secret": false,
+      "description": "Asymmetric blocs avoid rupture via fragile deterrence.",
+      "conditions": {
+        "min_pacts": 1
+      }
+    }
+  ],
   "rules": {
     "action_types": [
       "ally",

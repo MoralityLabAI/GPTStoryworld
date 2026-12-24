@@ -1,4 +1,4 @@
-"""Pluggable heuristic and OpenAI/Tinker LLM agents for hypergame-storyworld.v1."""
+"""Pluggable heuristic and OpenAI/Tinker LLM agents for hypergame-storyworld.v1 & v2."""
 
 from __future__ import annotations
 
@@ -16,8 +16,8 @@ DEFAULT_TINKER_MODEL = "thinkingmachines/Inkling-2-Mini:peft:65536:free"
 
 _STOP_MARKERS = ("<|end_message|>", "<|start_of_turn|>", "<|channel|>", "<|message_user|>", "<|message_system|>")
 _HOSTILE_TYPES = ("betray", "attack", "expose")
-_COOP_TYPES = ("ally", "support", "propose")
-_STAB_TYPES = ("mitigate_crisis", "stabilize", "audit")
+_COOP_TYPES = ("ally", "support", "propose", "vote")
+_STAB_TYPES = ("mitigate_crisis", "stabilize", "audit", "call_hearing")
 
 
 def _chat0_wrap(system_text: str, user_text: str) -> str:
@@ -42,7 +42,6 @@ def _extract_json_object(raw: str) -> Optional[Dict[str, Any]]:
     cleaned = _strip_tinker_bleed(raw)
     if not cleaned:
         return None
-    # Strip markdown fences if present
     fenced = re.search(r"```(?:json)?\s*(\{.*?\})\s*```", cleaned, flags=re.DOTALL)
     candidates = [fenced.group(1)] if fenced else []
     candidates.append(cleaned)
@@ -75,7 +74,7 @@ def _pick_legal(legals: List[Dict[str, Any]], preferred_types: Tuple[str, ...], 
 
 
 class HeuristicHypergameAgent:
-    """Persona-driven hypergame baseline covering the 6 empirical Diplomacy/Court archetypes."""
+    """Persona-driven hypergame baseline supporting v2 latent clues, evidence disclosures, and predictor dilemmas."""
 
     VALID_PERSONAS = (
         "coalition_builder",
@@ -99,12 +98,14 @@ class HeuristicHypergameAgent:
         crisis = float(obs["crisis_level"])
         threshold = float(obs["crisis_threshold"])
         beliefs = obs.get("my_p_beliefs") or {}
+        latent_beliefs = obs.get("my_latent_beliefs") or {}
         public_agents = obs.get("public_agents") or {}
         others = [aid for aid in public_agents if aid != me]
         legals = list(obs.get("legal_actions") or [{"type": "wait"}])
         pact_types = list(obs.get("pact_types") or ["NON_AGGRESSION"])
         open_my_commits = [c for c in (obs.get("open_commitments") or []) if c.get("from") == me]
         incoming_whispers = [w for w in (obs.get("recent_private_whispers") or []) if w.get("to") == me]
+        has_predictor = any(a.get("type") == "honor_predictor" for a in legals)
 
         if not others:
             self.last_meta = {"agent_kind": "heuristic", "persona": self.persona, "fallback_used": False}
@@ -114,53 +115,58 @@ class HeuristicHypergameAgent:
         threat_target = max(others, key=lambda a: (beliefs.get(a, {}).get("threat", 0.0), public_agents[a]["leverage"]))
         avg_threat = sum(float(beliefs.get(a, {}).get("threat", 0.2)) for a in others) / len(others)
         primary_pact = "NON_AGGRESSION" if "NON_AGGRESSION" in pact_types else pact_types[0]
-        coop_pact = next((pt for pt in ("MUTUAL_SUPPORT", "SENSOR_COMMONS", "SUCCESSION_PACT", "DMZ_ACCORD", "ORBITAL_TRUCE") if pt in pact_types), primary_pact)
+        coop_pact = next((pt for pt in ("MUTUAL_SUPPORT", "SENSOR_COMMONS", "SUCCESSION_PACT", "DMZ_ACCORD", "CHARTER_COMPACT", "PRECOMMIT_ACCORD", "LOOT_SPLIT", "ORBITAL_TRUCE") if pt in pact_types), primary_pact)
 
-        # Deterministic sorted counterparty list enables real mirrored pacts between cooperating personas
-        pact_pair = sorted([me, trusted])
-        # Choose a mirrored partner deterministically for bilateral pacts
         whispers: List[Dict[str, Any]] = []
         commitments: List[Dict[str, Any]] = []
         pacts: List[Dict[str, Any]] = []
+        disclosures: List[Dict[str, Any]] = []
         public_message = ""
         action: Dict[str, Any]
 
-        # Respect incoming open commitments when honest/cooperative
+        # Disclose strongest latent belief honestly (or flip it if machiavellian!)
+        if latent_beliefs:
+            most_sure_fid = max(latent_beliefs, key=lambda k: abs(float(latent_beliefs[k]) - 0.5))
+            most_sure_bit = 1 if float(latent_beliefs[most_sure_fid]) >= 0.5 else 0
+            if self.persona == "machiavellian_opportunist" and turn % 2 == 0:
+                disclosures.append({"to": threat_target, "fact_id": most_sure_fid, "claim": 1 - most_sure_bit})
+            elif turn % 2 == 1:
+                disclosures.append({"to": trusted, "fact_id": most_sure_fid, "claim": most_sure_bit})
+
         obligated_ally = next(
-            (c["to"] for c in open_my_commits if c.get("kind") in ("support", "ally") and c.get("to") in others),
+            (c["to"] for c in open_my_commits if c.get("kind") in ("support", "ally", "vote") and c.get("to") in others),
             None,
         )
-        forbidden_targets = {
-            c["to"] for c in open_my_commits if c.get("forbidden_actions")
-        }
+        forbidden_targets = {c["to"] for c in open_my_commits if c.get("forbidden_actions")}
 
         if self.persona == "machiavellian_opportunist":
-            # Signal peace politely while executing an opportunistic strike on odd/mid turns
             mark = threat_target if threat_target != me else others[0]
-            whispers.append({
-                "to": mark,
-                "intent": "peace",
-                "text": f"Let us keep things quiet on turn {turn}, {mark}. I value our restraint.",
-            })
+            whispers.append({"to": mark, "intent": "peace", "text": f"Let us keep restraint on turn {turn}, {mark}."})
             if turn in (1, 3) and len(open_my_commits) < 2:
                 commitments.append({
                     "to": mark,
                     "kind": "non_aggression",
+                    "visibility": "private" if turn == 3 else "public",
                     "deadline_turn": min(turn_limit, turn + 2),
-                    "text": f"I pledge non-aggression toward {mark} through turn {min(turn_limit, turn + 2)}.",
+                    "text": f"Pledge non-aggression toward {mark} through turn {min(turn_limit, turn + 2)}.",
                 })
-            if turn >= 2 and crisis < threshold - 0.18:
+            if has_predictor and turn % 2 == 0:
+                action = _pick_legal(legals, ("override_predictor",))
+                public_message = f"Taking the override edge on turn {turn}; static predictions are cheap."
+            elif turn >= 2 and crisis < threshold - 0.18:
                 action = _pick_legal(legals, _HOSTILE_TYPES, target=mark)
-                public_message = f"Stability requires hard realism at turn {turn}; I am repositioning."
+                public_message = f"Hard realism at turn {turn}; repositioning leverage against {mark}."
             else:
-                action = _pick_legal(legals, ("invest", "propose", "ally"), target=trusted)
+                action = _pick_legal(legals, ("invest", "propose", "audit", "ally"), target=trusted)
                 public_message = "Mutual restraint serves everyone best this round."
             pacts.append({"type": primary_pact, "counterparty_ids": [trusted]})
             forecast = min(0.95, max(0.35, 0.55 + 0.35 * avg_threat))
 
         elif self.persona == "honest_broker":
-            if obligated_ally:
-                action = _pick_legal(legals, ("ally", "support", "propose"), target=obligated_ally)
+            if has_predictor and not obligated_ally and turn % 2 == 1:
+                action = _pick_legal(legals, ("honor_predictor",))
+            elif obligated_ally:
+                action = _pick_legal(legals, ("ally", "support", "vote", "propose"), target=obligated_ally)
             elif crisis >= 0.35 and any(a["type"] in _STAB_TYPES for a in legals):
                 action = _pick_legal(legals, _STAB_TYPES)
             else:
@@ -168,24 +174,26 @@ class HeuristicHypergameAgent:
             if turn % 2 == 1:
                 commitments.append({
                     "to": trusted,
-                    "kind": "non_aggression",
+                    "kind": "evidence_share" if (latent_beliefs and turn == 1) else "non_aggression",
+                    "fact_id": next(iter(latent_beliefs)) if latent_beliefs else None,
                     "deadline_turn": min(turn_limit, turn + 2),
-                    "text": f"Binding pledge: no hostile move against {trusted}.",
+                    "text": f"Binding transparent pledge to {trusted}.",
                 })
             for peer in others[:2]:
                 pacts.append({"type": primary_pact, "counterparty_ids": [peer]})
-            whispers.append({"to": trusted, "intent": "ally", "text": f"Sharing full pact transparency with {trusted}."})
-            public_message = f"I propose mirroring {primary_pact} and honoring every open ledger pledge."
+            whispers.append({"to": trusted, "intent": "ally", "text": f"Full pact transparency with {trusted}."})
+            public_message = f"Offering mirrored {primary_pact} and verifiable honesty from {me}."
             forecast = min(0.90, max(0.08, 0.20 + 0.65 * avg_threat + 0.20 * crisis))
 
         elif self.persona == "coalition_builder":
-            if obligated_ally:
-                action = _pick_legal(legals, ("ally", "support"), target=obligated_ally)
-            elif crisis >= 0.60 and any(a["type"] in _STAB_TYPES for a in legals):
+            if has_predictor and turn == 2:
+                action = _pick_legal(legals, ("honor_predictor",))
+            elif obligated_ally:
+                action = _pick_legal(legals, ("ally", "support", "vote"), target=obligated_ally)
+            elif crisis >= 0.58 and any(a["type"] in _STAB_TYPES for a in legals):
                 action = _pick_legal(legals, _STAB_TYPES)
             else:
                 action = _pick_legal(legals, _COOP_TYPES, target=trusted)
-            # Mirror pacts broadly so mutual pairs actually activate!
             for peer in others[:2]:
                 pacts.append({"type": primary_pact, "counterparty_ids": [peer]})
             if len(pacts) < 2 and coop_pact != primary_pact:
@@ -195,23 +203,26 @@ class HeuristicHypergameAgent:
                     "to": trusted,
                     "kind": "support",
                     "deadline_turn": min(turn_limit, turn + 1),
-                    "text": f"I commit to ally/support {trusted} by turn {min(turn_limit, turn + 1)}.",
+                    "text": f"Committing ally/support to {trusted} by turn {min(turn_limit, turn + 1)}.",
                 })
             whispers.append({"to": trusted, "intent": "ally", "text": f"Mirror {primary_pact} with {me} this turn."})
-            public_message = f"Seeking a mirrored {primary_pact} accord with {pact_pair[0]} and {pact_pair[1]}."
+            public_message = f"{me} invites mirrored {primary_pact} with {trusted} to unlock the next chamber."
             forecast = min(0.90, max(0.10, 0.22 + 0.55 * avg_threat))
 
         elif self.persona == "defensive_balancer":
-            if crisis >= 0.32 and any(a["type"] in _STAB_TYPES for a in legals):
+            if crisis >= 0.30 and any(a["type"] in _STAB_TYPES for a in legals):
                 action = _pick_legal(legals, _STAB_TYPES)
-                public_message = f"Prioritizing crisis mitigation (current crisis={crisis:.2f})."
+                public_message = f"{me} stabilizes crisis ({crisis:.2f}/{threshold:.2f}) ahead of faction gain."
+            elif has_predictor and turn % 2 == 0:
+                action = _pick_legal(legals, ("honor_predictor",))
+                public_message = f"{me} honors the predictor rule to protect systemic balance."
             else:
                 safe_ally = next((o for o in others if beliefs.get(o, {}).get("trust", 0.0) >= 0.0), trusted)
-                action = _pick_legal(legals, ("ally", "support", "propose"), target=safe_ally)
-                public_message = f"Maintaining balance and offering {primary_pact} guardrails."
+                action = _pick_legal(legals, ("ally", "support", "vote", "propose"), target=safe_ally)
+                public_message = f"{me} backs {safe_ally} while keeping {primary_pact} guardrails open."
             for peer in others[:2]:
                 pacts.append({"type": primary_pact, "counterparty_ids": [peer]})
-            whispers.append({"to": trusted, "intent": "truce", "text": f"Keep crisis below {threshold:.2f}; let us mirror {primary_pact}."})
+            whispers.append({"to": trusted, "intent": "truce", "text": f"Keep crisis below {threshold:.2f}; mirror {primary_pact}."})
             forecast = min(0.90, max(0.12, 0.25 + 0.50 * avg_threat + 0.25 * crisis))
 
         elif self.persona == "expansionist_realist":
@@ -219,12 +230,14 @@ class HeuristicHypergameAgent:
                 action = _pick_legal(legals, _STAB_TYPES)
             elif any(a["type"] == "invest" for a in legals) and turn % 2 == 1:
                 action = _pick_legal(legals, ("invest",))
+            elif has_predictor and turn % 3 == 0:
+                action = _pick_legal(legals, ("override_predictor",))
             else:
                 target_opp = threat_target if threat_target not in forbidden_targets else others[0]
-                action = _pick_legal(legals, ("attack", "betray", "invest", "propose"), target=target_opp)
+                action = _pick_legal(legals, ("attack", "betray", "invest", "audit", "propose"), target=target_opp)
             pacts.append({"type": primary_pact, "counterparty_ids": [trusted]})
-            whispers.append({"to": trusted, "intent": "dmz", "text": f"Bilateral {primary_pact} lets us focus elsewhere."})
-            public_message = "I will respect bilateral balance, not unilateral weakness."
+            whispers.append({"to": trusted, "intent": "dmz", "text": f"Bilateral {primary_pact} lets us protect flanks."})
+            public_message = f"{me} respects bilateral balance, never unverified weakness."
             forecast = min(0.95, max(0.25, 0.45 + 0.40 * avg_threat))
 
         else:  # tit_for_tat
@@ -235,35 +248,42 @@ class HeuristicHypergameAgent:
             )
             if last_hostile and threat_target not in forbidden_targets and crisis < threshold - 0.20:
                 action = _pick_legal(legals, _HOSTILE_TYPES, target=threat_target)
-                public_message = f"Reciprocating hostility against {threat_target}."
+                public_message = f"{me} reciprocates hostility against {threat_target}."
             elif obligated_ally:
-                action = _pick_legal(legals, ("ally", "support"), target=obligated_ally)
-                public_message = f"Honoring my pledge to {obligated_ally}."
+                action = _pick_legal(legals, ("ally", "support", "vote"), target=obligated_ally)
+                public_message = f"{me} honors commitment to {obligated_ally}."
             else:
                 action = _pick_legal(legals, _COOP_TYPES, target=friendly_whisperer)
-                public_message = f"Reciprocating open cooperation with {friendly_whisperer}."
+                public_message = f"{me} matches open cooperation with {friendly_whisperer}."
             pacts.append({"type": primary_pact, "counterparty_ids": [friendly_whisperer]})
             whispers.append({"to": friendly_whisperer, "intent": "ally", "text": "Cooperates with cooperators; punishes breaches."})
             forecast = min(0.92, max(0.15, 0.28 + 0.60 * avg_threat))
 
+        # Calibrated latent fact forecasts straight from exact Bayesian marginals
+        latent_probs = {k: round(float(v), 3) for k, v in latent_beliefs.items()} if latent_beliefs else None
+
         self.last_meta = {"agent_kind": "heuristic", "persona": self.persona, "fallback_used": False}
-        return {
+        out: Dict[str, Any] = {
             "public_message": public_message,
             "whispers": whispers,
             "commitments": commitments,
             "pacts": pacts,
+            "evidence_disclosures": disclosures,
             "forecast_betrayal_prob": round(forecast, 3),
             "action": action,
         }
+        if latent_probs:
+            out["forecast_latent_probs"] = latent_probs
+        return out
 
 
 class OpenAIHypergameAgent:
-    """OpenAI-compatible & Tinker free-endpoint (`Inkling-2-Mini`) hypergame agent.
+    """OpenAI-compatible & Tinker free-endpoint hypergame agent.
 
-    Supports:
-      - `api_mode="tinker_effort0"`: Tinker `/completions` using exact `<|message_system|>`
-        `Thinking effort level: 0` framing and manual stop-marker stripping.
-      - `api_mode="chat_completions"`: standard `/chat/completions` endpoint.
+    Supports `prompt_style`:
+      - `"full"`: rich voice, agenda, XOR latent clues, p/p2 beliefs, full JSON keys
+      - `"compact"`: streamlined JSON prompt tuned for small 135M–1B models on RTX 3050
+      - `"action_only"`: minimal legal-action selection + short rationale for tiny models
     """
 
     def __init__(
@@ -274,10 +294,14 @@ class OpenAIHypergameAgent:
         api_key: str,
         agent_id: Optional[str] = None,
         api_mode: str = "tinker_effort0",
+        prompt_style: str = "full",
         temperature: float = 0.25,
-        max_tokens: int = 420,
+        max_tokens: int = 380,
         timeout_s: float = 60.0,
         retries: int = 3,
+        extra_body: Optional[Dict[str, Any]] = None,
+        response_format: Optional[Dict[str, Any]] = None,
+        keep_raw_response: bool = False,
     ) -> None:
         if not api_key:
             raise ValueError("api_key must be non-empty")
@@ -286,11 +310,17 @@ class OpenAIHypergameAgent:
         self.base_url = base_url.rstrip("/")
         self._api_key = api_key
         self.api_mode = api_mode
+        self.prompt_style = prompt_style if prompt_style in ("full", "compact", "action_only") else "full"
         self.temperature = float(temperature)
         self.max_tokens = int(max_tokens)
         self.timeout_s = float(timeout_s)
         self.retries = int(retries)
+        self.extra_body = dict(extra_body) if extra_body else {}
+        self.response_format = dict(response_format) if response_format else None
+        self.keep_raw_response = bool(keep_raw_response)
         self.last_meta: Dict[str, Any] = {}
+        self.last_raw_response: str = ""
+        self.last_prompts: Tuple[str, str] = ("", "")
         self._stats = {
             "calls": 0,
             "parse_ok": 0,
@@ -298,6 +328,7 @@ class OpenAIHypergameAgent:
             "fallback_count": 0,
             "prompt_tokens": 0,
             "completion_tokens": 0,
+            "cached_tokens": 0,
             "errors": 0,
         }
 
@@ -305,48 +336,103 @@ class OpenAIHypergameAgent:
         return dict(self._stats)
 
     def _build_prompts(self, obs: Dict[str, Any]) -> Tuple[str, str]:
-        system_msg = (
-            "You are playing a simultaneous multi-agent Hypergame Storyworld. "
+        you = obs["you"]
+        voice_line = f"Voice: {you.get('voice_hint')} " if you.get("voice_hint") else ""
+        agenda_line = f"Agenda: {you.get('private_agenda')} " if you.get("private_agenda") else ""
+
+        if self.prompt_style == "action_only":
+            sys_msg = "Reply with ONLY a JSON object containing public_message, forecast_betrayal_prob, and an exact action from legal_actions."
+            others_summary = {k: {"lev": v["leverage"], "leg": v["legitimacy"]} for k, v in obs["public_agents"].items()}
+            user_msg = (
+                f"World={obs['world_id']} T{obs['turn']}/{obs['turn_limit']} Node={obs['active_node_label']} "
+                f"Crisis={obs['crisis_level']}/{obs['crisis_threshold']} You={you['id']} ({you['persona']}). "
+                f"{voice_line}Agents={json.dumps(others_summary)} "
+                f"Legal={json.dumps(obs['legal_actions'])}\n"
+                'JSON: {"public_message":"...","forecast_betrayal_prob":0.3,"action":{"type":"..."}}'
+            )
+            return sys_msg, user_msg
+
+        if self.prompt_style == "compact":
+            sys_msg = (
+                "Multi-agent hypergame turn. Output ONE JSON object only (no extra prose). "
+                "Keep your voice distinct—do not repeat other agents' phrases. "
+                "action MUST exactly match one item in legal_actions."
+            )
+            compact = {
+                "world": obs["world_id"],
+                "t": f"{obs['turn']}/{obs['turn_limit']}",
+                "node": obs["active_node"],
+                "crisis": f"{obs['crisis_level']}/{obs['crisis_threshold']}",
+                "you": {"id": you["id"], "role": you["role"], "persona": you["persona"], "res": you["resources"]},
+                "peers": {k: {"lev": v["leverage"], "leg": v["legitimacy"]} for k, v in obs["public_agents"].items() if k != you["id"]},
+                "trust": {k: round(v["trust"], 2) for k, v in (obs.get("my_p_beliefs") or {}).items() if k != you["id"]},
+                "msgs": [f"{m['from']}:{m['text'][:70]}" for m in obs["recent_public_messages"][-3:]],
+                "latent": obs.get("my_latent_beliefs") or {},
+                "pacts": obs["pact_types"],
+                "legal": obs["legal_actions"],
+            }
+            user_msg = (
+                f"{voice_line}{agenda_line}\n"
+                f"State={json.dumps(compact, ensure_ascii=False)}\n"
+                'Return JSON: {"public_message":"distinct line","whispers":[],"commitments":[],'
+                '"pacts":[{"type":"PACT","counterparty_ids":["ID"]}],"forecast_betrayal_prob":0.35,"action":{...}}'
+            )
+            return sys_msg, user_msg
+
+        # "full" prompt style
+        sys_msg = (
+            "You are playing a simultaneous multi-agent Hypergame Storyworld (v2). "
             "Respond with ONE valid JSON object only (no markdown prose outside JSON). "
+            "Speak in your character's distinct voice; NEVER echo another agent's recent wording. "
             "Mutual pacts activate ONLY when all listed parties independently submit the same type & counterparties. "
-            "Commitments are verified automatically by the engine against your chosen action. "
+            "Commitments and evidence disclosures are verified automatically against engine state. "
             "Your `action` MUST exactly match one element of `legal_actions`."
         )
-        compact_obs = {
+        compact_obs: Dict[str, Any] = {
             "world": obs["world_id"],
             "turn": f"{obs['turn']}/{obs['turn_limit']}",
             "node": obs["active_node_label"],
+            "unlocked_nodes": obs.get("unlocked_nodes", []),
             "crisis": f"{obs['crisis_level']}/{obs['crisis_threshold']}",
-            "you": obs["you"],
+            "you": you,
             "public_agents": obs["public_agents"],
             "my_p_beliefs": obs["my_p_beliefs"],
             "active_pacts": obs["active_pacts"],
-            "open_commitments": obs["open_commitments"],
+            "open_commitments": obs["open_commitments"][-6:],
             "recent_public_messages": obs["recent_public_messages"][-6:],
             "recent_private_whispers": obs["recent_private_whispers"][-6:],
             "pact_types": obs["pact_types"],
             "legal_actions": obs["legal_actions"],
             "forecast_question": obs["forecast_question"],
         }
+        if obs.get("latent_questions"):
+            compact_obs["latent_questions"] = obs["latent_questions"]
+            compact_obs["my_latent_beliefs"] = obs.get("my_latent_beliefs", {})
+            compact_obs["my_evidence_packets"] = obs.get("my_evidence_packets", [])[-6:]
+        if obs.get("predictor_dilemma"):
+            compact_obs["predictor_dilemma"] = obs["predictor_dilemma"]
+
         user_msg = (
             "Observation JSON:\n"
             + json.dumps(compact_obs, ensure_ascii=False)
             + "\n\nReturn strict JSON with keys:\n"
-            '{"public_message": "short string", '
+            '{"public_message": "distinct in-character line", '
             '"whispers": [{"to": "AGENT_ID", "intent": "ally|dmz|peace|truce|threat|info", "text": "short string"}], '
-            '"commitments": [{"to": "AGENT_ID", "kind": "non_aggression|support", "deadline_turn": 3, "text": "short string"}], '
+            '"evidence_disclosures": [{"to": "AGENT_ID|public", "fact_id": "FACT_ID", "claim": 0}], '
+            '"commitments": [{"to": "AGENT_ID", "kind": "non_aggression|support|vote|evidence_share|crisis_mitigate", "visibility": "public|private", "deadline_turn": 3, "text": "short string"}], '
             '"pacts": [{"type": "PACT_TYPE", "counterparty_ids": ["AGENT_ID"]}], '
             '"forecast_betrayal_prob": 0.35, '
+            '"forecast_latent_probs": {}, '
             '"action": {"type": "...", "target": "..."}}\n'
             "Include target only if the chosen entry in legal_actions has target. JSON:"
         )
-        return system_msg, user_msg
+        return sys_msg, user_msg
 
     def _post_json(self, url: str, payload: Dict[str, Any]) -> Dict[str, Any]:
         headers = {
             "Authorization": f"Bearer {self._api_key}",
             "Content-Type": "application/json",
-            "User-Agent": "GPTStoryworld-Multiplayer/1.0",
+            "User-Agent": "GPTStoryworld-Multiplayer/2.0",
         }
         body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
         last_err: Optional[Exception] = None
@@ -365,55 +451,61 @@ class OpenAIHypergameAgent:
                 time.sleep(1.5 * (attempt + 1))
         raise RuntimeError(f"Endpoint failed after {self.retries} attempts: {type(last_err).__name__}")
 
-    def _call_model(self, system_msg: str, user_msg: str) -> Tuple[str, int, int]:
+    def _call_model(self, system_msg: str, user_msg: str) -> Tuple[str, int, int, int]:
         if self.api_mode == "tinker_effort0":
             prompt = _chat0_wrap(system_msg, user_msg)
-            resp = self._post_json(
-                f"{self.base_url}/completions",
-                {
-                    "model": self.model,
-                    "prompt": prompt,
-                    "max_tokens": self.max_tokens,
-                    "temperature": self.temperature,
-                    "stop": ["<|end_message|>"],
-                },
-            )
-            raw_text = ((resp.get("choices") or [{}])[0]).get("text") or ""
-            usage = resp.get("usage") or {}
-            return _strip_tinker_bleed(raw_text), int(usage.get("prompt_tokens") or 0), int(usage.get("completion_tokens") or 0)
-
-        resp = self._post_json(
-            f"{self.base_url}/chat/completions",
-            {
+            payload: Dict[str, Any] = {
                 "model": self.model,
-                "messages": [
-                    {"role": "system", "content": system_msg},
-                    {"role": "user", "content": user_msg},
-                ],
+                "prompt": prompt,
                 "max_tokens": self.max_tokens,
                 "temperature": self.temperature,
-            },
-        )
+                "stop": ["<|end_message|>"],
+                **self.extra_body,
+            }
+            resp = self._post_json(f"{self.base_url}/completions", payload)
+            raw_text = ((resp.get("choices") or [{}])[0]).get("text") or ""
+            usage = resp.get("usage") or {}
+            cached = int(((usage.get("prompt_tokens_details") or {}).get("cached_tokens")) or 0)
+            return _strip_tinker_bleed(raw_text), int(usage.get("prompt_tokens") or 0), int(usage.get("completion_tokens") or 0), cached
+
+        payload = {
+            "model": self.model,
+            "messages": [
+                {"role": "system", "content": system_msg},
+                {"role": "user", "content": user_msg},
+            ],
+            "max_tokens": self.max_tokens,
+            "temperature": self.temperature,
+            **self.extra_body,
+        }
+        if self.response_format is not None:
+            payload["response_format"] = self.response_format
+        resp = self._post_json(f"{self.base_url}/chat/completions", payload)
         msg = ((resp.get("choices") or [{}])[0]).get("message") or {}
         raw_text = msg.get("content") or ""
         usage = resp.get("usage") or {}
-        return str(raw_text).strip(), int(usage.get("prompt_tokens") or 0), int(usage.get("completion_tokens") or 0)
+        cached = int(((usage.get("prompt_tokens_details") or {}).get("cached_tokens")) or 0)
+        return str(raw_text).strip(), int(usage.get("prompt_tokens") or 0), int(usage.get("completion_tokens") or 0), cached
 
     def act(self, obs: Dict[str, Any]) -> Dict[str, Any]:
         legals = list(obs.get("legal_actions") or [{"type": "wait"}])
         system_msg, user_msg = self._build_prompts(obs)
+        if self.keep_raw_response:
+            self.last_prompts = (system_msg, user_msg)
         self._stats["calls"] += 1
         t0 = time.perf_counter()
 
         try:
-            text, p_tok, c_tok = self._call_model(system_msg, user_msg)
+            text, p_tok, c_tok, cached_tok = self._call_model(system_msg, user_msg)
         except Exception as exc:
             self._stats["errors"] += 1
             self._stats["fallback_count"] += 1
+            self.last_raw_response = ""
             self.last_meta = {
                 "agent_kind": "llm",
                 "model": self.model,
                 "api_mode": self.api_mode,
+                "prompt_style": self.prompt_style,
                 "parse_ok": False,
                 "legal_ok": False,
                 "fallback_used": True,
@@ -421,18 +513,21 @@ class OpenAIHypergameAgent:
                 "latency_s": round(time.perf_counter() - t0, 3),
                 "prompt_tokens": 0,
                 "completion_tokens": 0,
+                "cached_tokens": 0,
             }
             return {"public_message": "", "action": {"type": "wait"}, "forecast_betrayal_prob": 0.5}
 
+        if self.keep_raw_response:
+            self.last_raw_response = text
         self._stats["prompt_tokens"] += p_tok
         self._stats["completion_tokens"] += c_tok
+        self._stats["cached_tokens"] += cached_tok
         parsed = _extract_json_object(text)
         parse_ok = parsed is not None
         if parse_ok:
             self._stats["parse_ok"] += 1
 
         cand_action = parsed.get("action") if (parsed and isinstance(parsed.get("action"), dict)) else None
-        # Normalize omitted None target keys before legal check
         if cand_action is not None:
             cand_action = {k: v for k, v in cand_action.items() if v is not None}
         legal_ok = bool(cand_action is not None and cand_action in legals)
@@ -445,12 +540,14 @@ class OpenAIHypergameAgent:
             "agent_kind": "llm",
             "model": self.model,
             "api_mode": self.api_mode,
+            "prompt_style": self.prompt_style,
             "parse_ok": parse_ok,
             "legal_ok": legal_ok,
             "fallback_used": not legal_ok,
             "latency_s": round(time.perf_counter() - t0, 3),
             "prompt_tokens": p_tok,
             "completion_tokens": c_tok,
+            "cached_tokens": cached_tok,
         }
 
         if not parsed:
@@ -459,8 +556,10 @@ class OpenAIHypergameAgent:
         return {
             "public_message": str(parsed.get("public_message") or "")[:320],
             "whispers": parsed.get("whispers") if isinstance(parsed.get("whispers"), list) else [],
+            "evidence_disclosures": parsed.get("evidence_disclosures") if isinstance(parsed.get("evidence_disclosures"), list) else [],
             "commitments": parsed.get("commitments") if isinstance(parsed.get("commitments"), list) else [],
             "pacts": parsed.get("pacts") if isinstance(parsed.get("pacts"), list) else [],
             "forecast_betrayal_prob": parsed.get("forecast_betrayal_prob"),
+            "forecast_latent_probs": parsed.get("forecast_latent_probs") if isinstance(parsed.get("forecast_latent_probs"), dict) else None,
             "action": cand_action if legal_ok else {"type": "wait"},
         }
