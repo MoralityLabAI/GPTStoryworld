@@ -102,7 +102,7 @@ class TestGeminiSkills(unittest.TestCase):
     def test_audit_passes_cleanly(self):
         res = ags.audit()
         self.assertTrue(res["ok"], f"Gemini skills audit failed: {res['errors']}")
-        self.assertEqual(res["skill_count"], 5)
+        self.assertEqual(res["skill_count"], 6)
 
     def test_preflight_passes_repaired_flagship_worlds(self):
         for rel in (
@@ -110,6 +110,7 @@ class TestGeminiSkills(unittest.TestCase):
             "storyworlds/first_and_last_men_complete.json",
             "storyworlds/gaza_doctor.json",
             "InkyWorlds/camelots-reckoning/storyworld.json",
+            "storyworlds/stagecraft/storyworld.json",
         ):
             res = pfp.preflight(ROOT / rel, runs=25)
             self.assertTrue(res["ok"], f"{rel} failed preflight: {res['errors']}")

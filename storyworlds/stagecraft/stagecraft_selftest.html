@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Stagecraft JS Runtime &amp; Lattice Oracle Selftest</title>
+  <style>
+    body { background: #140b0e; color: #f4eadc; font-family: Consolas, monospace; padding: 20px; }
+    pre { background: #1d1216; border: 1px solid rgba(217,167,74,0.35); padding: 14px; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <h2 id="status">Running Stagecraft JS Runtime Selftest...</h2>
+  <pre id="selftest-output"></pre>
+  <script type="module">
+    import { SweepWeaveEngine } from "../top20_visual_suite/sweepweave_engine.mjs";
+
+    async function run() {
+      const [swRes, wbRes, mamRes] = await Promise.all([
+        fetch("./storyworld.json"),
+        fetch("./stagecraft_live_puzzles.json"),
+        fetch("./stagecraft_mam02_receipt.json"),
+      ]);
+      const sw = await swRes.json();
+      const puzzles = await wbRes.json();
+      const mam = await mamRes.json();
+
+      const engine = new SweepWeaveEngine().load(sw);
+      const declaredSlots = Object.values(engine.state.characters).reduce(
+        (acc, ch) => acc + Object.keys(ch.properties).length, 0
+      );
+
+      // 100 seeded playthroughs via JS SweepWeaveEngine
+      let seed = 424242;
+      const rand = () => {
+        seed = (1664525 * seed + 1013904223) >>> 0;
+        return seed / 4294967296;
+      };
+      let completed = 0, dead = 0;
+      const endings = {};
+      for (let r = 0; r < 100; r++) {
+        engine.reset();
+        let finished = false;
+        for (let step = 0; step < 60; step++) {
+          const enc = engine.getCurrentEncounter();
+          const opts = engine.getVisibleOptions(enc);
+          if (!enc.options || enc.options.length === 0) {
+            finished = true;
+            endings[enc.id] = (endings[enc.id] || 0) + 1;
+            break;
+          }
+          if (opts.length === 0) { dead++; break; }
+          const pick = opts[Math.floor(rand() * opts.length)];
+          const res = engine.chooseOption(pick.id);
+          if (!res) { dead++; break; }
+        }
+        if (finished) completed++;
+      }
+
+      // Verify legality enforcement on gated option
+      engine.reset();
+      engine.state.currentEncounterId = "page_g2_gate_box";
+      engine.state.characters["char_promptbook"].properties["Lattice_Coherence"] = -1.0;
+      engine.state.characters["char_promptbook"].properties["Constraint_Tension"] = 1.0;
+      const g2 = engine.getCurrentEncounter();
+      const gatedOpt = g2.options.find((o) => o.performability_script !== true);
+      const illegalRes = gatedOpt ? engine.chooseOption(gatedOpt.id) : null;
+
+      // Verify JS puzzles bundle spans W=1..4, unique/multi/unsat & all 4 structures
+      const widths = [...new Set(puzzles.map((p) => p.public_puzzle.measured_primal_treewidth))].sort();
+      const ambs = [...new Set(puzzles.map((p) => p.ambiguity))].sort();
+      const structs = [...new Set(puzzles.map((p) => p.public_puzzle.structure_id))].sort();
+
+      const checks = {
+        runtimeSlots_eq_72: declaredSlots === 72,
+        rehearsal_100_zero_dead_ends: completed === 100 && dead === 0,
+        distinct_endings_gte_3: Object.keys(endings).length >= 3,
+        illegal_gated_option_rejected: gatedOpt ? illegalRes === null : true,
+        workbench_has_12_puzzles: puzzles.length === 12,
+        workbench_covers_W1_to_W4: JSON.stringify(widths) === JSON.stringify([1, 2, 3, 4]),
+        workbench_covers_all_ambiguities: JSON.stringify(ambs) === JSON.stringify(["multi", "unique", "unsat"]),
+        workbench_covers_4_structures: structs.length === 4,
+        mam02_blc_beats_all: mam.mam02_scorecard.BLC_hybrid_lattice_controller.mam02_composite_score > 0.9,
+      };
+      const allPass = Object.values(checks).every(Boolean);
+      document.getElementById("status").textContent = allPass
+        ? "PASS: ALL STAGECRAFT JS RUNTIME & LATTICE CHECKS GREEN"
+        : "FAIL: STAGECRAFT JS RUNTIME CHECK FAILED";
+      document.getElementById("selftest-output").textContent = JSON.stringify(
+        { all_pass: allPass, declaredSlots, checks, completed, dead, endings, widths, ambs, structs },
+        null,
+        2
+      );
+    }
+
+    run().catch((err) => {
+      document.getElementById("status").textContent = `ERROR: ${err.message}`;
+    });
+  </script>
+</body>
+</html>

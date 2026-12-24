@@ -21,6 +21,7 @@ A unified, portable, multimodal upgrade of GPTStoryworld's storyworld authoring,
 | `gemini-storyworld-visual-styles` | [storyworld-visual-styles/SKILL.md](storyworld-visual-styles/SKILL.md) | Pro + Image Gen + Flash QA | Designing & verifying bespoke pre-rendered, pixel-art, canvas, print, mosaic & 3D visual stages |
 | `gemini-small-storyworld-builder` | [small-storyworld-builder/SKILL.md](small-storyworld-builder/SKILL.md) | Flash / Flash-Lite / Local GDK | Bounded-context (`<=8K`) encounter-card authoring, GDK MCP loop & Camelot/FLM schema repair |
 | `gemini-hyperworld-reasoning-rollouts` | [hyperworld-reasoning-rollouts/SKILL.md](hyperworld-reasoning-rollouts/SKILL.md) | Pro / High (Thinking Sweeps) | Exact `2^10` rational filtration hyperworlds, `R1..R5` thinking-budget rungs, `HGW-03/04/05` & `EvalMath` |
+| `gemini-stagecraft-constraint-storyworlds` | [stagecraft-constraint-storyworlds/SKILL.md](stagecraft-constraint-storyworlds/SKILL.md) | Pro / High / Flash | Spool-gate theatrical constraint lattices `(G, T, K, W)`, exact primal treewidth, counterfactual repair & `MAM-02` |
 | `gemini-diplomacy-and-moral-quandaries` | [diplomacy-and-moral-quandaries/SKILL.md](diplomacy-and-moral-quandaries/SKILL.md) | Pro / High | Multi-actor diplomacy, betrayal/hysteresis, constitutional alignment & JS-vs-native parity |
 
 ## Verify the Skills Suite & Preflight Any Storyworld

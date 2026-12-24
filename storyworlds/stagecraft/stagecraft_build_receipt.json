@@ -1,0 +1,56 @@
+{
+  "storyworld_path": "storyworlds/stagecraft/storyworld.json",
+  "encounters": 48,
+  "spools": 9,
+  "characters": 6,
+  "declared_variables": 72,
+  "stagecraft_metadata": {
+    "G": 6,
+    "T": 2,
+    "K": 4,
+    "W": 3,
+    "measured_primal_treewidth": 3,
+    "structure_id": "venetian_clockwork",
+    "topology_family": "cyclic_disguise_ring",
+    "puzzle_id": "sc_b50b6dfad4",
+    "unique_solution_verified": true
+  },
+  "validator_errors": 0,
+  "quality_gate_pass": true,
+  "quality_gate_failures": [],
+  "quality_gate_summary": {
+    "encounters": 48,
+    "avg_encounter_words": 88.36,
+    "avg_reaction_words": 43.33,
+    "avg_desirability_vars": 3.0,
+    "pvalue_refs": 1680,
+    "p2value_refs": 432,
+    "gated_options_pct": 25.0,
+    "desirability_operator_variety": 9,
+    "effect_operator_variety": 6,
+    "desirability_operator_dominance": 0.2581,
+    "effect_operator_dominance": 0.2705,
+    "effect_nonconstant_ratio": 1.0,
+    "desirability_nonconstant_ratio": 1.0,
+    "option_visibility_nonconstant_ratio": 0.25,
+    "option_performability_nonconstant_ratio": 0.25,
+    "encounter_acceptability_nonconstant_ratio": 0.9583,
+    "encounter_desirability_nonconstant_ratio": 0.9792
+  },
+  "preflight_ok": true,
+  "preflight_errors": [],
+  "preflight_warnings": [],
+  "rehearsal_200": {
+    "runs": 200,
+    "reachable_endings": 4,
+    "total_endings": 6,
+    "dead_ends": 0,
+    "timeouts": 0,
+    "top_endings": {
+      "page_end_paradox_collapse": 86,
+      "page_secret_golden_premiere": 65,
+      "page_end_improvised_save": 25,
+      "page_end_standing_ovation": 24
+    }
+  }
+}

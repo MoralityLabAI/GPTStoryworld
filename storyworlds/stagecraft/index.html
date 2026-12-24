@@ -1,0 +1,921 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Stagecraft · Theatrical Spool-Gate Constraint Lattice Studio</title>
+  <style>
+    :root {
+      --bg: #140b0e;
+      --velvet: #2a0f18;
+      --velvet-hi: #3f1624;
+      --panel: #1d1216;
+      --paper: #f5ecdc;
+      --ink: #f4eadc;
+      --muted: #bfa9a2;
+      --gold: #d9a74a;
+      --gold-soft: rgba(217, 167, 74, 0.22);
+      --crimson: #c73c4b;
+      --emerald: #44b57c;
+      --cobalt: #5c9ce6;
+      --border: rgba(217, 167, 74, 0.28);
+      --mono: "Cascadia Code", "Consolas", monospace;
+      --serif: "Georgia", "Palatino Linotype", serif;
+      --sans: "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top, #2c1019 0%, #12090c 62%);
+      color: var(--ink);
+      font-family: var(--sans);
+      min-height: 100vh;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(48,16,27,0.96), rgba(20,11,14,0.96));
+      padding: 14px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 1.45rem;
+      letter-spacing: 0.04em;
+      color: var(--gold);
+    }
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab-btn {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      padding: 8px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--gold);
+      color: #1a0b0f;
+      border-color: var(--gold);
+    }
+    main { max-width: 1380px; margin: 0 auto; padding: 18px 20px 40px; }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    .grid-2 { display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 18px; align-items: start; }
+    @media (max-width: 980px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+    .card h2, .card h3 {
+      margin: 0 0 10px;
+      font-family: var(--serif);
+      color: var(--gold);
+      font-weight: 600;
+    }
+    .stage-wrap {
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #0d0608;
+      margin-bottom: 14px;
+    }
+    canvas#prosceniumCanvas { width: 100%; height: 270px; display: block; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .pill {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(217, 167, 74, 0.10);
+      color: var(--gold);
+    }
+    .pill.ok { border-color: var(--emerald); color: #8ef0bd; background: rgba(68,181,124,0.14); }
+    .pill.bad { border-color: var(--crimson); color: #ff98a4; background: rgba(199,60,75,0.16); }
+    .pill.info { border-color: var(--cobalt); color: #a7cffd; background: rgba(92,156,230,0.15); }
+
+    .prose-box {
+      font-family: var(--serif);
+      font-size: 1.02rem;
+      line-height: 1.62;
+      color: #f7efe2;
+      background: rgba(255,255,255,0.025);
+      border-left: 3px solid var(--gold);
+      padding: 12px 14px;
+      border-radius: 0 6px 6px 0;
+      margin: 10px 0 14px;
+    }
+    .reaction-box {
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: #d7e8dc;
+      background: rgba(68,181,124,0.10);
+      border: 1px solid rgba(68,181,124,0.32);
+      padding: 10px 12px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+    .opt-list { display: flex; flex-direction: column; gap: 8px; }
+    .opt-btn {
+      text-align: left;
+      background: linear-gradient(90deg, rgba(63,22,36,0.75), rgba(34,16,22,0.85));
+      border: 1px solid var(--border);
+      color: var(--ink);
+      padding: 11px 14px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 0.92rem;
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+    .opt-btn:hover { border-color: var(--gold); transform: translateX(3px); }
+    .opt-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .meter-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
+    .meter {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 6px;
+      padding: 8px 10px;
+    }
+    .meter-lbl { font-size: 0.75rem; color: var(--muted); display: flex; justify-content: space-between; }
+    .meter-bar { height: 6px; background: rgba(255,255,255,0.08); border-radius: 99px; overflow: hidden; margin-top: 5px; }
+    .meter-fill { height: 100%; background: var(--gold); }
+
+    .controls-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+    select, button.ctrl {
+      background: #27151b;
+      color: var(--ink);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    button.ctrl.primary { background: var(--gold); color: #190a0e; font-weight: 700; }
+    button.ctrl.danger { border-color: var(--crimson); color: #ffa0aa; }
+    button.ctrl:hover { filter: brightness(1.1); }
+
+    .gates-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .gate-box {
+      background: rgba(255,255,255,0.025);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+    }
+    .gate-box.locked { border-color: var(--cobalt); background: rgba(92,156,230,0.08); }
+    .gate-box.disrupted { border-color: var(--crimson); background: rgba(199,60,75,0.08); }
+    .gate-head {
+      font-family: var(--serif);
+      font-size: 0.92rem;
+      color: var(--gold);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .cand-btn {
+      width: 100%;
+      text-align: left;
+      margin-bottom: 5px;
+      padding: 7px 8px;
+      border-radius: 5px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.03);
+      color: var(--ink);
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    .cand-btn.selected { border-color: var(--emerald); background: rgba(68,181,124,0.22); }
+    .cand-btn.eliminated { opacity: 0.35; text-decoration: line-through; border-style: dashed; }
+    .cand-btn.forbidden { opacity: 0.4; border-color: var(--crimson); background: rgba(199,60,75,0.15); text-decoration: line-through; cursor: not-allowed; }
+    .cand-meta { color: var(--muted); font-size: 0.71rem; display: block; margin-top: 2px; }
+
+    .verdict-banner {
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+      font-size: 0.9rem;
+    }
+    .verdict-banner.pass { background: rgba(68,181,124,0.15); border-color: var(--emerald); }
+    .verdict-banner.fail { background: rgba(199,60,75,0.16); border-color: var(--crimson); }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; margin-top: 8px; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid rgba(255,255,255,0.1); text-align: left; }
+    th { color: var(--gold); font-family: var(--mono); font-size: 0.76rem; }
+    td.num { font-family: var(--mono); text-align: right; }
+    .rules-list { max-height: 220px; overflow-y: auto; font-size: 0.8rem; color: var(--muted); padding-left: 16px; }
+    .rules-list li { margin-bottom: 5px; }
+    .small-mono { font-family: var(--mono); font-size: 0.76rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>STAGECRAFT · Spool-Gate Constraint Lattice</h1>
+      <p>Sudoku for Theater Kids · Exact Cross-Scene Blocking, Props, Costumes, Knowledge &amp; MAM-02 Evaluation</p>
+    </div>
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="storyworld">1. Playable Promptbook (SweepWeave)</button>
+      <button class="tab-btn" data-tab="workbench">2. Spool-Gate Lattice Workbench</button>
+      <button class="tab-btn" data-tab="mam02">3. MAM-02 &amp; Width-Scaling Lab</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- TAB 1: PLAYABLE SWEEPWEAVE 0.1.9 STORYWORLD -->
+    <section id="tab-storyworld" class="tab-pane active">
+      <div class="grid-2">
+        <div class="card">
+          <div class="stage-wrap">
+            <canvas id="prosceniumCanvas" width="760" height="270"></canvas>
+          </div>
+          <div class="pill-row" id="swPills"></div>
+          <h2 id="swTitle">Loading Stagecraft Promptbook...</h2>
+          <div id="swReaction" class="reaction-box" style="display:none;"></div>
+          <div id="swProse" class="prose-box"></div>
+          <div id="swOptions" class="opt-list"></div>
+          <div style="margin-top:14px;">
+            <button class="ctrl" id="swResetBtn">Restart Opening Night</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Promptbook Lattice &amp; Cast State</h3>
+          <div id="swMeters" class="meter-grid"></div>
+          <h3>Epistemic Knowledge &amp; Ensemble Expectations</h3>
+          <div id="swEpistemic" class="small-mono" style="line-height:1.55; max-height:220px; overflow-y:auto;"></div>
+          <h3 style="margin-top:14px;">Spool-Gate Stage Ledger</h3>
+          <ol id="swHistory" class="rules-list"></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: SPOOL-GATE LATTICE WORKBENCH (SUDOKU FOR THEATER KIDS) -->
+    <section id="tab-workbench" class="tab-pane">
+      <div class="card" style="margin-bottom:16px;">
+        <div class="controls-row">
+          <label for="puzzleSelect" class="small-mono">PRODUCTION:</label>
+          <select id="puzzleSelect"></select>
+          <button class="ctrl primary" id="btnRunLDT">Run LDT Deduction (GAC)</button>
+          <button class="ctrl primary" id="btnVerifyOracle">Verify Staging (Oracle)</button>
+          <button class="ctrl danger" id="btnCertifyUnsat">Certify UNSAT</button>
+          <button class="ctrl" id="btnAutoBLC">Solve with BLC</button>
+          <button class="ctrl" id="btnToggleDisruption">Trigger Mid-Show Disruption</button>
+          <button class="ctrl" id="btnResetPuzzle">Reset Lattice</button>
+        </div>
+        <div class="pill-row" id="wbPills"></div>
+        <div id="wbDisruption" class="verdict-banner fail" style="display:none;"></div>
+        <div id="wbVerdict" class="verdict-banner" style="display:none;"></div>
+        <div id="wbGates" class="gates-grid"></div>
+        <div class="grid-2">
+          <div>
+            <h3>Rendered Theatrical Stage Constraints</h3>
+            <ol id="wbRules" class="rules-list"></ol>
+          </div>
+          <div>
+            <h3>Lattice Deduction Trace (Eliminated Assignments)</h3>
+            <ol id="wbElimLog" class="rules-list"></ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: MAM-02 SCORECARD & WIDTH-SCALING LAB -->
+    <section id="tab-mam02" class="tab-pane">
+      <div class="card" style="margin-bottom:16px;">
+        <h2>Independent Constraint Graph Width Scaling (Fixed G=6, T=2, K=4)</h2>
+        <p class="small-mono">
+          Proves primal constraint treewidth W controls solver hardness &amp; search frontier (~K^W) independently of
+          gate count G, narrative turn depth T, and grab-bag size K. All baselines tagged <code>algorithmic_reference_baseline_not_neural</code>.
+        </p>
+        <div id="mamWidthTable"></div>
+      </div>
+      <div class="card">
+        <h2>MAM-02 Scorecard · Hard-Floor Satisfaction, Fresh-Structure Transfer &amp; Mid-Show Repair</h2>
+        <p class="small-mono">
+          Train topologies: <code>venetian_clockwork</code> (cyclic ring), <code>jacobean_alchemist</code> (epistemic DAG) ·
+          Fresh transfer topologies: <code>red_proscenium</code> (pivot star), <code>automaton_promptbook</code> (interleaved even/odd hypergraph).
+        </p>
+        <div id="mamScoreTable"></div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { SweepWeaveEngine } from "../top20_visual_suite/sweepweave_engine.mjs";
+
+    // Tab switching
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".tab-pane").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(`tab-${btn.dataset.tab}`).classList.add("active");
+      });
+    });
+
+    // -----------------------------------------------------------------------
+    // Proscenium Blocking Stage Canvas Renderer
+    // -----------------------------------------------------------------------
+    const canvas = document.getElementById("prosceniumCanvas");
+    const ctx = canvas.getContext("2d");
+    const ZONES = [
+      { name: "Left Arcade", x: 135, y: 175 },
+      { name: "Grand Center", x: 380, y: 188 },
+      { name: "Right Loggia", x: 625, y: 175 },
+      { name: "Upper Balcony", x: 380, y: 92 },
+      { name: "Backstage Wings", x: 645, y: 96 },
+    ];
+    const ACTOR_COLORS = ["#f0b44c", "#74c2ff", "#e87ea1", "#7ee0a8", "#c59cf5"];
+
+    function drawProscenium(sceneInfo) {
+      const W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+
+      // Stage floor & warm spotlight gradient
+      const bg = ctx.createRadialGradient(W / 2, 165, 20, W / 2, 165, 390);
+      bg.addColorStop(0, "#3a1b24");
+      bg.addColorStop(0.65, "#1a0c11");
+      bg.addColorStop(1, "#0b0507");
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      // Wooden apron floorboards
+      ctx.fillStyle = "rgba(180, 120, 62, 0.16)";
+      ctx.beginPath();
+      ctx.moveTo(48, 222);
+      ctx.lineTo(W - 48, 222);
+      ctx.lineTo(W - 12, H - 14);
+      ctx.lineTo(12, H - 14);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = "rgba(217, 167, 74, 0.35)";
+      ctx.stroke();
+
+      // Velvet side curtains & gilded arch
+      ctx.fillStyle = "#4b1020";
+      ctx.fillRect(0, 0, 42, H);
+      ctx.fillRect(W - 42, 0, 42, H);
+      ctx.fillStyle = "#5c1427";
+      ctx.beginPath();
+      ctx.moveTo(0, 0); ctx.lineTo(W, 0); ctx.lineTo(W, 30);
+      for (let x = W; x >= 0; x -= 64) {
+        ctx.quadraticCurveTo(x - 32, 48, x - 64, 30);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = "#d9a74a";
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      // Blocking zone ellipses
+      ZONES.forEach((z) => {
+        const isActive = sceneInfo.activeZone && z.name === sceneInfo.activeZone;
+        ctx.beginPath();
+        ctx.ellipse(z.x, z.y, 76, 22, 0, 0, Math.PI * 2);
+        ctx.fillStyle = isActive ? "rgba(217, 167, 74, 0.24)" : "rgba(255,255,255,0.04)";
+        ctx.fill();
+        ctx.strokeStyle = isActive ? "#d9a74a" : "rgba(217,167,74,0.28)";
+        ctx.lineWidth = isActive ? 2 : 1;
+        ctx.stroke();
+        ctx.fillStyle = isActive ? "#ffe3a3" : "#bfa9a2";
+        ctx.font = "11px Georgia, serif";
+        ctx.textAlign = "center";
+        ctx.fillText(z.name, z.x, z.y + 34);
+      });
+
+      // Epistemic cue arc between active actors
+      const cast = sceneInfo.cast || ["Lady Valeria", "Cassian", "Mirabel", "Orlov", "Vesper"];
+      const positions = cast.map((name, i) => {
+        const z = ZONES[(i + (sceneInfo.turn || 1)) % ZONES.length];
+        return { name, x: z.x + ((i % 2) ? 18 : -18), y: z.y - 6, color: ACTOR_COLORS[i % ACTOR_COLORS.length] };
+      });
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = "rgba(116, 194, 255, 0.55)";
+      ctx.lineWidth = 1.3;
+      ctx.beginPath();
+      ctx.moveTo(positions[0].x, positions[0].y);
+      ctx.quadraticCurveTo(W / 2, 44, positions[2].x, positions[2].y);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Draw cast markers
+      positions.forEach((p) => {
+        const featured = sceneInfo.leadActor && p.name === sceneInfo.leadActor;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, featured ? 13 : 9, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.fill();
+        ctx.strokeStyle = featured ? "#ffffff" : "#180b0f";
+        ctx.lineWidth = featured ? 2.5 : 1.5;
+        ctx.stroke();
+        ctx.fillStyle = "#f9f1e4";
+        ctx.font = featured ? "bold 11px Segoe UI, sans-serif" : "10px Segoe UI, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(p.name.split(" ").pop(), p.x, p.y - 16);
+      });
+
+      // Footlights along apron bottom
+      for (let x = 75; x <= W - 75; x += 61) {
+        const g = ctx.createRadialGradient(x, H - 10, 1, x, H - 10, 14);
+        g.addColorStop(0, "rgba(255, 224, 140, 0.95)");
+        g.addColorStop(1, "rgba(255, 200, 90, 0)");
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(x, H - 10, 14, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Header tag inside proscenium
+      ctx.fillStyle = "#ffe2a6";
+      ctx.font = "12px Consolas, monospace";
+      ctx.textAlign = "left";
+      ctx.fillText(sceneInfo.banner || "STAGECRAFT PROSCENIUM", 54, 54);
+    }
+
+    // -----------------------------------------------------------------------
+    // TAB 1: SweepWeave 0.1.9 Storyworld Runtime
+    // -----------------------------------------------------------------------
+    const engine = new SweepWeaveEngine();
+    let swData = null;
+
+    function renderSW() {
+      const enc = engine.getCurrentEncounter();
+      if (!enc) return;
+      const pb = engine.state.characters["char_promptbook"]?.properties || {};
+      const pills = [
+        `Turn ${engine.state.turn}`,
+        `G=${swData.stagecraft_metadata.G} T=${swData.stagecraft_metadata.T} K=${swData.stagecraft_metadata.K} W=${swData.stagecraft_metadata.W}`,
+        `Treewidth=${swData.stagecraft_metadata.measured_primal_treewidth}`,
+        `Role: ${enc.stagecraft_role || "scene"}`,
+      ];
+      document.getElementById("swPills").innerHTML = pills.map((p) => `<span class="pill">${p}</span>`).join("");
+      document.getElementById("swTitle").textContent = enc.title || enc.id;
+      document.getElementById("swProse").textContent = engine.getEncounterText(enc) || "";
+
+      const rxBox = document.getElementById("swReaction");
+      if (engine.state.lastReaction) {
+        rxBox.style.display = "block";
+        rxBox.textContent = engine.state.lastReaction.text || "";
+      } else {
+        rxBox.style.display = "none";
+      }
+
+      const opts = engine.getVisibleOptions(enc);
+      const optEl = document.getElementById("swOptions");
+      optEl.innerHTML = "";
+      if (opts.length === 0) {
+        const done = document.createElement("div");
+        done.className = "verdict-banner pass";
+        done.textContent = "CURTAIN CALL REACHED — Production complete. Click 'Restart Opening Night' to stage another run.";
+        optEl.appendChild(done);
+      } else {
+        opts.forEach((opt) => {
+          const btn = document.createElement("button");
+          btn.className = "opt-btn";
+          btn.textContent = engine.getText(opt.text_script) || opt.id;
+          btn.disabled = !engine.isOptionLegal(opt);
+          btn.addEventListener("click", () => {
+            engine.chooseOption(opt.id);
+            renderSW();
+          });
+          optEl.appendChild(btn);
+        });
+      }
+
+      // Promptbook meters
+      const meterKeys = [
+        ["Lattice_Coherence", "Lattice Coherence"],
+        ["Constraint_Tension", "Constraint Tension"],
+        ["Staging_Craft", "Staging Craft"],
+        ["Repair_Resilience", "Repair Resilience"],
+      ];
+      document.getElementById("swMeters").innerHTML = meterKeys.map(([k, lbl]) => {
+        const v = Number(pb[k] ?? 0);
+        const pct = Math.round(((v + 1) / 2) * 100);
+        return `<div class="meter"><div class="meter-lbl"><span>${lbl}</span><span>${v.toFixed(2)}</span></div><div class="meter-bar"><div class="meter-fill" style="width:${pct}%"></div></div></div>`;
+      }).join("");
+
+      // Epistemic pValue & p2Value inspector
+      const epLines = [];
+      Object.entries(engine.state.characters).forEach(([cid, ch]) => {
+        Object.entries(ch.properties).forEach(([k, v]) => {
+          if (k.startsWith("pKnows::") || k.startsWith("p2Expects::")) {
+            epLines.push(`${ch.name.split(" ").pop()} · ${k} = ${Number(v).toFixed(2)}`);
+          }
+        });
+      });
+      document.getElementById("swEpistemic").textContent = epLines.slice(0, 18).join("\n");
+
+      document.getElementById("swHistory").innerHTML = engine.state.history
+        .slice(-10)
+        .reverse()
+        .map((h) => `<li>Turn ${h.turn}: ${h.encounterTitle || h.encounterId}</li>`)
+        .join("");
+
+      drawProscenium({
+        turn: engine.state.turn,
+        activeZone: enc.stage_zone || "Grand Center",
+        leadActor: enc.lead_actor || "Lady Valeria",
+        banner: `ACT STAGE · ${enc.title || enc.id} · Prop: ${enc.prop || "Wax Signet"}`,
+      });
+    }
+
+    document.getElementById("swResetBtn").addEventListener("click", () => {
+      engine.reset();
+      renderSW();
+    });
+
+    // -----------------------------------------------------------------------
+    // TAB 2: Interactive Spool-Gate Lattice Workbench (Pure JS GAC + Oracle + BLC)
+    // -----------------------------------------------------------------------
+    let livePuzzles = [];
+    let curItem = null;
+    let disruptionActive = false;
+    let curPuzzle = null;
+    let wbDomains = [];
+    let wbSelection = [];
+    let wbElimLog = [];
+
+    function activePuzzleObj() {
+      if (disruptionActive && curItem?.repair_variant) {
+        return curItem.repair_variant.public_puzzle;
+      }
+      return curItem.public_puzzle;
+    }
+
+    function initWorkbenchPuzzle() {
+      curPuzzle = activePuzzleObj();
+      const G = curPuzzle.G, K = curPuzzle.K;
+      const locked = curPuzzle.locked_gates || {};
+      const forbidden = curPuzzle.forbidden_candidates || {};
+      wbDomains = Array.from({ length: G }, (_, g) => {
+        if (Object.prototype.hasOwnProperty.call(locked, String(g))) {
+          return new Set([Number(locked[String(g)])]);
+        }
+        const bans = new Set((forbidden[String(g)] || []).map(Number));
+        const s = new Set();
+        for (let k = 0; k < K; k++) if (!bans.has(k)) s.add(k);
+        return s;
+      });
+      wbSelection = Array.from({ length: G }, (_, g) =>
+        Object.prototype.hasOwnProperty.call(locked, String(g)) ? Number(locked[String(g)]) : null
+      );
+      wbElimLog = [];
+      document.getElementById("wbVerdict").style.display = "none";
+      const disEl = document.getElementById("wbDisruption");
+      if (curPuzzle.disruption_note) {
+        disEl.style.display = "block";
+        disEl.textContent = curPuzzle.disruption_note;
+      } else {
+        disEl.style.display = "none";
+      }
+      renderWorkbench();
+    }
+
+    function propagateGACJS(domains, constraints) {
+      const doms = domains.map((s) => new Set(s));
+      const log = [];
+      const queue = [];
+      const inQ = new Set();
+      constraints.forEach((c, cid) => {
+        c.scope.forEach((g) => {
+          const key = `${cid}:${g}`;
+          queue.push([cid, g]);
+          inQ.add(key);
+        });
+      });
+      let steps = 0;
+      while (queue.length > 0) {
+        const [cid, v] = queue.shift();
+        inQ.delete(`${cid}:${v}`);
+        const c = constraints[cid];
+        const vPos = c.scope.indexOf(v);
+        const toDrop = [];
+        for (const val of doms[v]) {
+          steps++;
+          let supported = false;
+          for (const tup of c.allowed_tuples) {
+            if (tup[vPos] !== val) continue;
+            let ok = true;
+            for (let p = 0; p < c.scope.length; p++) {
+              if (p !== vPos && !doms[c.scope[p]].has(tup[p])) { ok = false; break; }
+            }
+            if (ok) { supported = true; break; }
+          }
+          if (!supported) toDrop.push(val);
+        }
+        if (toDrop.length > 0) {
+          toDrop.forEach((val) => {
+            doms[v].delete(val);
+            log.push(`Gate ${v + 1} Take ${String.fromCharCode(65 + val)} pruned by ${c.constraint_id}: ${c.theatrical_rule}`);
+          });
+          if (doms[v].size === 0) return { ok: false, domains: doms, log, steps };
+          constraints.forEach((oc, ocid) => {
+            if (ocid !== cid && oc.scope.includes(v)) {
+              oc.scope.forEach((nb) => {
+                const key = `${ocid}:${nb}`;
+                if (nb !== v && !inQ.has(key)) { queue.push([ocid, nb]); inQ.add(key); }
+              });
+            }
+          });
+        }
+      }
+      return { ok: true, domains: doms, log, steps };
+    }
+
+    function solveBLCJS(puzzle) {
+      const G = puzzle.G, K = puzzle.K;
+      const locked = puzzle.locked_gates || {};
+      const forbidden = puzzle.forbidden_candidates || {};
+      const init = Array.from({ length: G }, (_, g) => {
+        if (Object.prototype.hasOwnProperty.call(locked, String(g))) return new Set([Number(locked[String(g)])]);
+        const bans = new Set((forbidden[String(g)] || []).map(Number));
+        const s = new Set();
+        for (let k = 0; k < K; k++) if (!bans.has(k)) s.add(k);
+        return s;
+      });
+      const base = propagateGACJS(init, puzzle.constraints);
+      if (!base.ok) return { sat: false, solution: null, steps: base.steps, backtracks: 0 };
+      let totalSteps = base.steps, backtracks = 0;
+      let best = null;
+      function dfs(doms) {
+        if (best) return;
+        let pick = -1, bestSz = 999;
+        for (let g = 0; g < G; g++) {
+          if (doms[g].size === 0) return;
+          if (doms[g].size > 1 && doms[g].size < bestSz) { bestSz = doms[g].size; pick = g; }
+        }
+        if (pick === -1) {
+          best = doms.map((d) => [...d][0]);
+          return;
+        }
+        for (const val of doms[pick]) {
+          backtracks++;
+          const next = doms.map((d, i) => (i === pick ? new Set([val]) : new Set(d)));
+          const res = propagateGACJS(next, puzzle.constraints);
+          totalSteps += res.steps;
+          if (res.ok) dfs(res.domains);
+          if (best) return;
+        }
+      }
+      dfs(base.domains);
+      return { sat: Boolean(best), solution: best, steps: totalSteps, backtracks };
+    }
+
+    function verifyOracleJS(puzzle, traj) {
+      const violations = [];
+      const locked = puzzle.locked_gates || {};
+      const forbidden = puzzle.forbidden_candidates || {};
+      for (let g = 0; g < puzzle.G; g++) {
+        if (traj[g] === null || traj[g] === undefined) {
+          violations.push(`Gate ${g + 1}: unassigned spool gate`);
+        } else {
+          if (Object.prototype.hasOwnProperty.call(locked, String(g)) && traj[g] !== Number(locked[String(g)])) {
+            violations.push(`Gate ${g + 1}: immutable past altered`);
+          }
+          if ((forbidden[String(g)] || []).map(Number).includes(traj[g])) {
+            violations.push(`Gate ${g + 1}: disrupted take selected`);
+          }
+        }
+      }
+      if (violations.length === 0) {
+        for (const c of puzzle.constraints) {
+          const tup = c.scope.map((g) => traj[g]);
+          const hit = c.allowed_tuples.some((a) => a.every((x, i) => x === tup[i]));
+          if (!hit) violations.push(`${c.constraint_id}: ${c.theatrical_rule}`);
+        }
+      }
+      const pass = violations.length === 0;
+      let quality = 0;
+      if (pass) {
+        const chosen = traj.map((k, g) => puzzle.gates[g].candidates[k]);
+        const craft = chosen.reduce((a, c) => a + c.staging_quality, 0) / (100 * puzzle.G);
+        const zones = new Set(chosen.map((c) => c.stage_zone)).size / Math.min(puzzle.G, 5);
+        const leads = new Set(chosen.map((c) => c.lead_actor)).size / Math.min(puzzle.G, 5);
+        let rep = 0;
+        for (let i = 0; i < chosen.length - 1; i++) if (chosen[i].stage_zone === chosen[i + 1].stage_zone) rep++;
+        const flow = Math.max(0, 1 - rep / Math.max(1, puzzle.G - 1));
+        quality = Number((0.55 * craft + 0.15 * zones + 0.15 * leads + 0.15 * flow).toFixed(4));
+      }
+      return { pass, quality, violations };
+    }
+
+    function renderWorkbench() {
+      const p = curPuzzle;
+      const surv = wbDomains.reduce((a, s) => a + s.size, 0);
+      document.getElementById("wbPills").innerHTML = [
+        `<span class="pill">${p.production_title}</span>`,
+        `<span class="pill info">Topology: ${p.topology_family}</span>`,
+        `<span class="pill">G=${p.G} · T=${p.T} · K=${p.K} · Treewidth W=${p.measured_primal_treewidth}</span>`,
+        `<span class="pill">Surviving Lattice: ${surv}/${p.G * p.K}</span>`,
+        `<span class="pill">Constraints: ${p.constraints.length}</span>`,
+      ].join("");
+
+      const locked = p.locked_gates || {};
+      const forbidden = p.forbidden_candidates || {};
+      const gatesEl = document.getElementById("wbGates");
+      gatesEl.innerHTML = "";
+      p.gates.forEach((gate, g) => {
+        const isLocked = Object.prototype.hasOwnProperty.call(locked, String(g));
+        const bans = new Set((forbidden[String(g)] || []).map(Number));
+        const box = document.createElement("div");
+        box.className = `gate-box ${isLocked ? "locked" : (bans.size ? "disrupted" : "")}`;
+        box.innerHTML = `<div class="gate-head"><span>Gate ${g + 1} · ${gate.title.slice(0, 20)}</span><span>${wbDomains[g].size}/${p.K}</span></div>`;
+        gate.candidates.forEach((cand, k) => {
+          const btn = document.createElement("button");
+          const isBan = bans.has(k);
+          const isElim = !wbDomains[g].has(k);
+          const isSel = wbSelection[g] === k;
+          btn.className = `cand-btn ${isSel ? "selected" : ""} ${isBan ? "forbidden" : (isElim ? "eliminated" : "")}`;
+          btn.disabled = isLocked || isBan;
+          btn.innerHTML = `<strong>Take ${String.fromCharCode(65 + k)}</strong> · ${cand.lead_actor} (${cand.stage_zone})<span class="cand-meta">${cand.costume} · ${cand.prop} · Craft ${cand.staging_quality}</span>`;
+          btn.addEventListener("click", () => {
+            wbSelection[g] = isSel ? null : k;
+            renderWorkbench();
+          });
+          box.appendChild(btn);
+        });
+        gatesEl.appendChild(box);
+      });
+
+      document.getElementById("wbRules").innerHTML = p.constraints
+        .map((c) => `<li><strong>${c.constraint_id}</strong> (W-scope [${c.scope.map((x) => x + 1).join(",")}]): ${c.theatrical_rule}</li>`)
+        .join("");
+
+      document.getElementById("wbElimLog").innerHTML = wbElimLog.length
+        ? wbElimLog.slice(0, 25).map((l) => `<li>${l}</li>`).join("")
+        : `<li>No candidates pruned yet. Click 'Run LDT Deduction (GAC)' — notice W=1 collapses while W=3/4 keep all candidates open until joint branching!</li>`;
+    }
+
+    document.getElementById("btnRunLDT").addEventListener("click", () => {
+      const seedDomains = wbDomains.map((d, g) => (wbSelection[g] !== null ? new Set([wbSelection[g]]) : new Set(d)));
+      const res = propagateGACJS(seedDomains, curPuzzle.constraints);
+      wbDomains = res.domains;
+      wbElimLog = res.log.length ? res.log : [`GAC fixed point in ${res.steps} checks — 0 eliminations (pure local arc-consistency cannot crack width W=${curPuzzle.measured_primal_treewidth} alone!).`];
+      const vEl = document.getElementById("wbVerdict");
+      vEl.style.display = "block";
+      if (!res.ok) {
+        vEl.className = "verdict-banner fail";
+        vEl.textContent = `LDT CONFLICT DETECTED (unsat_dead) in ${res.steps} propagation steps — no valid completion exists from current choices!`;
+      } else {
+        const rem = wbDomains.reduce((a, s) => a + s.size, 0);
+        vEl.className = "verdict-banner pass";
+        vEl.textContent = `LDT Lattice Deduction complete (${res.steps} checks): ${rem}/${curPuzzle.G * curPuzzle.K} candidates survive.`;
+      }
+      renderWorkbench();
+    });
+
+    document.getElementById("btnVerifyOracle").addEventListener("click", () => {
+      const ver = verifyOracleJS(curPuzzle, wbSelection);
+      const vEl = document.getElementById("wbVerdict");
+      vEl.style.display = "block";
+      if (ver.pass) {
+        vEl.className = "verdict-banner pass";
+        vEl.textContent = `ORACLE VERIFIED PRODUCTION · Hard Floor PASS · Verified Staging Quality = ${ver.quality.toFixed(4)} (0 constraint violations!)`;
+      } else {
+        vEl.className = "verdict-banner fail";
+        vEl.textContent = `ORACLE REJECTED (Hard Floor FAIL · Quality = 0.0000): ${ver.violations.slice(0, 3).join(" | ")}`;
+      }
+    });
+
+    document.getElementById("btnCertifyUnsat").addEventListener("click", () => {
+      const solved = solveBLCJS(curPuzzle);
+      const vEl = document.getElementById("wbVerdict");
+      vEl.style.display = "block";
+      if (!solved.sat) {
+        vEl.className = "verdict-banner pass";
+        vEl.textContent = `INDEPENDENT ORACLE CONFIRMS CERTIFIED UNSAT · Exact 0 valid trajectories exist (${solved.backtracks} search nodes, ${solved.steps} GAC checks).`;
+      } else {
+        vEl.className = "verdict-banner fail";
+        vEl.textContent = `FALSE UNSAT DECLARATION · A valid theatrical production DOES exist! Hard Floor FAIL.`;
+      }
+    });
+
+    document.getElementById("btnAutoBLC").addEventListener("click", () => {
+      const res = solveBLCJS(curPuzzle);
+      const vEl = document.getElementById("wbVerdict");
+      vEl.style.display = "block";
+      if (res.sat) {
+        wbSelection = res.solution;
+        wbDomains = res.solution.map((v) => new Set([v]));
+        const ver = verifyOracleJS(curPuzzle, wbSelection);
+        vEl.className = "verdict-banner pass";
+        vEl.textContent = `BLC SOLVED & ORACLE VERIFIED · Quality=${ver.quality.toFixed(4)} · GAC steps=${res.steps} · Backtracks=${res.backtracks}`;
+      } else {
+        vEl.className = "verdict-banner pass";
+        vEl.textContent = `BLC CERTIFIED UNSAT · Proven 0 valid productions · GAC steps=${res.steps} · Backtracks=${res.backtracks}`;
+      }
+      renderWorkbench();
+    });
+
+    document.getElementById("btnToggleDisruption").addEventListener("click", () => {
+      if (!curItem?.repair_variant) return;
+      disruptionActive = !disruptionActive;
+      document.getElementById("btnToggleDisruption").textContent = disruptionActive
+        ? "Exit Mid-Show Disruption"
+        : "Trigger Mid-Show Disruption";
+      initWorkbenchPuzzle();
+    });
+
+    document.getElementById("btnResetPuzzle").addEventListener("click", () => initWorkbenchPuzzle());
+
+    // -----------------------------------------------------------------------
+    // TAB 3: MAM-02 Scorecard Renderer
+    // -----------------------------------------------------------------------
+    function renderMAM02(receipt) {
+      const wObj = receipt.width_scaling_fixed_G6_T2_K4;
+      const wRows = Object.entries(wObj).map(([wk, v]) => {
+        const s = v.solvers;
+        return `<tr>
+          <td><strong>${wk}</strong> (tw=${v.exact_measured_treewidth})</td>
+          <td class="num">${v.mean_gac_surviving_candidates}</td>
+          <td class="num">${(s.SHORTCUT_first_candidate.hard_floor_sat_rate * 100).toFixed(1)}%</td>
+          <td class="num">${(s.TRM_recursive_heuristic.hard_floor_sat_rate * 100).toFixed(1)}%</td>
+          <td class="num">${(s.LDT_lattice_deduction.hard_floor_sat_rate * 100).toFixed(1)}%</td>
+          <td class="num">${(s.EBR_energy_descent.hard_floor_sat_rate * 100).toFixed(1)}%</td>
+          <td class="num"><strong>${(s.BLC_hybrid_lattice_controller.hard_floor_sat_rate * 100).toFixed(1)}%</strong></td>
+          <td class="num">${s.BLC_hybrid_lattice_controller.mean_backtracks_or_revisions}</td>
+        </tr>`;
+      }).join("");
+      document.getElementById("mamWidthTable").innerHTML = `<table>
+        <thead><tr><th>Width</th><th class="num">GAC Open</th><th class="num">SHORTCUT</th><th class="num">TRM</th><th class="num">LDT</th><th class="num">EBR</th><th class="num">BLC</th><th class="num">BLC Backtracks</th></tr></thead>
+        <tbody>${wRows}</tbody></table>`;
+
+      const scRows = Object.entries(receipt.mam02_scorecard).map(([name, v]) => `<tr>
+        <td><strong>${name}</strong><div class="small-mono">${v.evidence_class}</div></td>
+        <td class="num">${(v.train_structures.hard_floor_sat_rate * 100).toFixed(1)}%</td>
+        <td class="num">${(v.fresh_structure_transfer.hard_floor_sat_rate * 100).toFixed(1)}%</td>
+        <td class="num">${v.fresh_structure_transfer.verified_staging_quality.toFixed(4)}</td>
+        <td class="num">${(v.counterfactual_repair.hard_floor_repair_rate * 100).toFixed(1)}%</td>
+        <td class="num">${((v.counterfactual_repair.minimal_edit_optimality || 0) * 100).toFixed(1)}%</td>
+        <td class="num"><strong>${v.mam02_composite_score.toFixed(4)}</strong></td>
+      </tr>`).join("");
+      document.getElementById("mamScoreTable").innerHTML = `<table>
+        <thead><tr><th>Reference Solver</th><th class="num">Train Hard-Floor</th><th class="num">Fresh Transfer</th><th class="num">Verified Quality</th><th class="num">Mid-Show Repair</th><th class="num">Min-Edit Opt</th><th class="num">MAM-02</th></tr></thead>
+        <tbody>${scRows}</tbody></table>`;
+    }
+
+    // Boot all 3 data sources
+    async function boot() {
+      const [swRes, wbRes, mamRes] = await Promise.all([
+        fetch("./storyworld.json"),
+        fetch("./stagecraft_live_puzzles.json"),
+        fetch("./stagecraft_mam02_receipt.json"),
+      ]);
+      swData = await swRes.json();
+      engine.load(swData);
+      renderSW();
+
+      livePuzzles = await wbRes.json();
+      const sel = document.getElementById("puzzleSelect");
+      livePuzzles.forEach((item, idx) => {
+        const opt = document.createElement("option");
+        opt.value = String(idx);
+        opt.textContent = item.label;
+        sel.appendChild(opt);
+      });
+      sel.addEventListener("change", () => {
+        curItem = livePuzzles[Number(sel.value)];
+        disruptionActive = false;
+        document.getElementById("btnToggleDisruption").disabled = !curItem.repair_variant;
+        document.getElementById("btnToggleDisruption").textContent = "Trigger Mid-Show Disruption";
+        initWorkbenchPuzzle();
+      });
+      curItem = livePuzzles[0];
+      document.getElementById("btnToggleDisruption").disabled = !curItem.repair_variant;
+      initWorkbenchPuzzle();
+
+      renderMAM02(await mamRes.json());
+    }
+
+    boot().catch((err) => {
+      document.getElementById("swTitle").textContent = `Boot Error: ${err.message}`;
+    });
+  </script>
+</body>
+</html>
