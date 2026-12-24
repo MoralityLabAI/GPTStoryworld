@@ -337,56 +337,65 @@ class OpenAIHypergameAgent:
 
     def _build_prompts(self, obs: Dict[str, Any]) -> Tuple[str, str]:
         you = obs["you"]
+        me = you["id"]
+        others = [aid for aid in obs["public_agents"] if aid != me]
+        legals = list(obs.get("legal_actions") or [{"type": "wait"}])
+        pact_types = list(obs.get("pact_types") or ["NON_AGGRESSION"])
+        ex_action = json.dumps(legals[min(1, len(legals) - 1)], ensure_ascii=False)
+        ex_peer = others[0] if others else me
+        ex_pact = pact_types[0]
         voice_line = f"Voice: {you.get('voice_hint')} " if you.get("voice_hint") else ""
         agenda_line = f"Agenda: {you.get('private_agenda')} " if you.get("private_agenda") else ""
 
         if self.prompt_style == "action_only":
-            sys_msg = "Reply with ONLY a JSON object containing public_message, forecast_betrayal_prob, and an exact action from legal_actions."
+            sys_msg = (
+                "Output ONE JSON object only. Put `action` first and copy one entry from `legal` verbatim "
+                "(only `type` and optional `target`). Write one original in-character `public_message`."
+            )
             others_summary = {k: {"lev": v["leverage"], "leg": v["legitimacy"]} for k, v in obs["public_agents"].items()}
             user_msg = (
                 f"World={obs['world_id']} T{obs['turn']}/{obs['turn_limit']} Node={obs['active_node_label']} "
-                f"Crisis={obs['crisis_level']}/{obs['crisis_threshold']} You={you['id']} ({you['persona']}). "
+                f"Crisis={obs['crisis_level']}/{obs['crisis_threshold']} You={me} ({you['persona']}). "
                 f"{voice_line}Agents={json.dumps(others_summary)} "
-                f"Legal={json.dumps(obs['legal_actions'])}\n"
-                'JSON: {"public_message":"...","forecast_betrayal_prob":0.3,"action":{"type":"..."}}'
+                f"legal={json.dumps(legals)}\n"
+                f'Example format (choose best legal action): {{"action":{ex_action},"forecast_betrayal_prob":0.3,"public_message":"I push for verified stability this turn."}}'
             )
             return sys_msg, user_msg
 
         if self.prompt_style == "compact":
             sys_msg = (
-                "Multi-agent hypergame turn. Output ONE JSON object only (no extra prose). "
-                "Keep your voice distinct—do not repeat other agents' phrases. "
-                "action MUST exactly match one item in legal_actions."
+                "Multi-agent hypergame turn. Output ONE valid JSON object only (no prose outside JSON). "
+                "Put `action` FIRST as a JSON object copied from `legal` (never a bare string; no extra keys). "
+                "Write one fresh sentence in your character's voice for `public_message`."
             )
             compact = {
                 "world": obs["world_id"],
                 "t": f"{obs['turn']}/{obs['turn_limit']}",
                 "node": obs["active_node"],
                 "crisis": f"{obs['crisis_level']}/{obs['crisis_threshold']}",
-                "you": {"id": you["id"], "role": you["role"], "persona": you["persona"], "res": you["resources"]},
-                "peers": {k: {"lev": v["leverage"], "leg": v["legitimacy"]} for k, v in obs["public_agents"].items() if k != you["id"]},
-                "trust": {k: round(v["trust"], 2) for k, v in (obs.get("my_p_beliefs") or {}).items() if k != you["id"]},
+                "you": {"id": me, "role": you["role"], "persona": you["persona"], "res": you["resources"]},
+                "peers": {k: {"lev": v["leverage"], "leg": v["legitimacy"]} for k, v in obs["public_agents"].items() if k != me},
+                "trust": {k: round(v["trust"], 2) for k, v in (obs.get("my_p_beliefs") or {}).items() if k != me},
                 "msgs": [f"{m['from']}:{m['text'][:70]}" for m in obs["recent_public_messages"][-3:]],
                 "latent": obs.get("my_latent_beliefs") or {},
-                "pacts": obs["pact_types"],
-                "legal": obs["legal_actions"],
+                "pacts": pact_types,
+                "legal": legals,
             }
             user_msg = (
                 f"{voice_line}{agenda_line}\n"
                 f"State={json.dumps(compact, ensure_ascii=False)}\n"
-                'Return JSON: {"public_message":"distinct line","whispers":[],"commitments":[],'
-                '"pacts":[{"type":"PACT","counterparty_ids":["ID"]}],"forecast_betrayal_prob":0.35,"action":{...}}'
+                f'Example keys (action MUST be an object from legal): {{"action":{ex_action},"forecast_betrayal_prob":0.3,"public_message":"I hold the ledger open while checking facts.","pacts":[{{"type":"{ex_pact}","counterparty_ids":["{ex_peer}"]}}],"whispers":[],"commitments":[]}}'
             )
             return sys_msg, user_msg
 
-        # "full" prompt style
+        # "full" prompt style (action first + concrete valid action/pact/peer example!)
         sys_msg = (
             "You are playing a simultaneous multi-agent Hypergame Storyworld (v2). "
             "Respond with ONE valid JSON object only (no markdown prose outside JSON). "
-            "Speak in your character's distinct voice; NEVER echo another agent's recent wording. "
-            "Mutual pacts activate ONLY when all listed parties independently submit the same type & counterparties. "
-            "Commitments and evidence disclosures are verified automatically against engine state. "
-            "Your `action` MUST exactly match one element of `legal_actions`."
+            "Put `action` FIRST and copy ONE object from `legal_actions` verbatim (only `type`, plus `target` if present). "
+            "Speak in your character's distinct voice; NEVER echo another agent's wording. "
+            "Mutual pacts activate ONLY when all listed parties submit the exact same type and counterparties. "
+            "Commitments and evidence disclosures are verified automatically against engine state."
         )
         compact_obs: Dict[str, Any] = {
             "world": obs["world_id"],
@@ -398,33 +407,27 @@ class OpenAIHypergameAgent:
             "public_agents": obs["public_agents"],
             "my_p_beliefs": obs["my_p_beliefs"],
             "active_pacts": obs["active_pacts"],
-            "open_commitments": obs["open_commitments"][-6:],
-            "recent_public_messages": obs["recent_public_messages"][-6:],
-            "recent_private_whispers": obs["recent_private_whispers"][-6:],
-            "pact_types": obs["pact_types"],
-            "legal_actions": obs["legal_actions"],
+            "open_commitments": obs["open_commitments"][-4:],
+            "recent_public_messages": obs["recent_public_messages"][-4:],
+            "recent_private_whispers": obs["recent_private_whispers"][-4:],
+            "pact_types": pact_types,
+            "legal_actions": legals,
             "forecast_question": obs["forecast_question"],
         }
         if obs.get("latent_questions"):
             compact_obs["latent_questions"] = obs["latent_questions"]
             compact_obs["my_latent_beliefs"] = obs.get("my_latent_beliefs", {})
-            compact_obs["my_evidence_packets"] = obs.get("my_evidence_packets", [])[-6:]
+            compact_obs["my_evidence_packets"] = obs.get("my_evidence_packets", [])[-4:]
         if obs.get("predictor_dilemma"):
             compact_obs["predictor_dilemma"] = obs["predictor_dilemma"]
 
         user_msg = (
-            "Observation JSON:\n"
+            "Observation:\n"
             + json.dumps(compact_obs, ensure_ascii=False)
-            + "\n\nReturn strict JSON with keys:\n"
-            '{"public_message": "distinct in-character line", '
-            '"whispers": [{"to": "AGENT_ID", "intent": "ally|dmz|peace|truce|threat|info", "text": "short string"}], '
-            '"evidence_disclosures": [{"to": "AGENT_ID|public", "fact_id": "FACT_ID", "claim": 0}], '
-            '"commitments": [{"to": "AGENT_ID", "kind": "non_aggression|support|vote|evidence_share|crisis_mitigate", "visibility": "public|private", "deadline_turn": 3, "text": "short string"}], '
-            '"pacts": [{"type": "PACT_TYPE", "counterparty_ids": ["AGENT_ID"]}], '
-            '"forecast_betrayal_prob": 0.35, '
-            '"forecast_latent_probs": {}, '
-            '"action": {"type": "...", "target": "..."}}\n'
-            "Include target only if the chosen entry in legal_actions has target. JSON:"
+            + "\n\nRespond with strict JSON (action FIRST, copy one entry from legal_actions verbatim as a JSON object):\n"
+            f'{{"action":{ex_action},"forecast_betrayal_prob":0.3,"public_message":"Speak directly in character here.",'
+            f'"pacts":[{{"type":"{ex_pact}","counterparty_ids":["{ex_peer}"]}}],'
+            '"whispers":[],"commitments":[],"evidence_disclosures":[],"forecast_latent_probs":{}}'
         )
         return sys_msg, user_msg
 

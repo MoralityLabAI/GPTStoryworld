@@ -282,7 +282,7 @@ class TestMultiplayerHypergame(unittest.TestCase):
 
         eng = HypergameEngine(build_theysing_hypergame(), seed=5)
         agent = OpenAIHypergameAgent(api_key="dummy-test-key", api_mode="tinker_effort0")
-        with mock.patch.object(agent, "_call_model", return_value=(raw, 100, 24)):
+        with mock.patch.object(agent, "_call_model", return_value=(raw, 100, 24, 0)):
             sub = agent.act(eng.observe("STATE"))
         self.assertEqual(sub["action"], {"type": "wait"})
         self.assertTrue(agent.last_meta["parse_ok"])
@@ -292,7 +292,7 @@ class TestMultiplayerHypergame(unittest.TestCase):
 
         # Illegal action must fall back safely & record fallback_used=True
         bad_raw = '{"public_message":"oops","action":{"type":"teleport","target":"MARS"}}'
-        with mock.patch.object(agent, "_call_model", return_value=(bad_raw, 80, 12)):
+        with mock.patch.object(agent, "_call_model", return_value=(bad_raw, 80, 12, 0)):
             sub2 = agent.act(eng.observe("STATE"))
         self.assertEqual(sub2["action"], {"type": "wait"})
         self.assertTrue(agent.last_meta["parse_ok"])
