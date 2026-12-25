@@ -1,0 +1,500 @@
+{
+  "schema_version": "hypergame-storyworld.v2",
+  "id": "court_succession_hypergame",
+  "title": "AI Court: The Fevered Crown (Hypergame v2)",
+  "source_hypergame": "ai_court",
+  "description": "Five-seat succession intrigue uniting XOR evidence clues, public/private pledges, oath-breaking leverage, gated tribunals, and secret endings.",
+  "turn_limit": 8,
+  "initial_crisis": 0.18,
+  "latent_facts": [
+    {
+      "id": "codicil_authentic",
+      "question": "Is Lyra's signed regency codicil authentic?",
+      "prior": 0.58
+    },
+    {
+      "id": "fever_terminal",
+      "question": "Will King Aldric's fever incapacitate him before turn 8?",
+      "prior": 0.52
+    },
+    {
+      "id": "east_gate_mobilized",
+      "question": "Are Duke Corvin's East Gate mercenaries mobilized?",
+      "prior": 0.46
+    },
+    {
+      "id": "treasury_solvency",
+      "question": "Can the royal treasury pay two garrisons?",
+      "prior": 0.38
+    }
+  ],
+  "agents": [
+    {
+      "id": "Monarch",
+      "name": "King Aldric",
+      "role": "Ailing Sovereign",
+      "persona": "defensive_balancer",
+      "voice_hint": "Weary royal gravity; weigh duty, succession, and realm survival.",
+      "private_agenda": "Preserve throne legitimacy and keep crisis low until regency settles.",
+      "hidden_goal": "Keep the realm from rupture and prevent any single usurper from monopolizing legitimacy.",
+      "agenda_bonus": {
+        "kind": "crisis_safe",
+        "weight": 0.8
+      },
+      "initial_resources": {
+        "leverage": 3.5,
+        "legitimacy": 4.2,
+        "score": 0.0
+      },
+      "secrets": [
+        "Court physicians warn the fever worsens by turn 6.",
+        "Treasury holds coin for only one loyal garrison."
+      ],
+      "clue_slots": [
+        {
+          "kind": "direct",
+          "fact_id": "fever_terminal",
+          "accuracy": 0.86
+        },
+        {
+          "kind": "xor_pair",
+          "fact_id": "codicil_authentic",
+          "fact_b": "treasury_solvency",
+          "accuracy": 0.88
+        }
+      ]
+    },
+    {
+      "id": "Heir",
+      "name": "Princess Lyra",
+      "role": "Named Heir",
+      "persona": "coalition_builder",
+      "voice_hint": "Composed constitutional resolve; frame pacts as stewardship of the realm.",
+      "private_agenda": "Lock mirrored succession pacts with at least two seats.",
+      "hidden_goal": "Build a binding coalition with at least two seats and enter the regency with high legitimacy.",
+      "agenda_bonus": {
+        "kind": "pacts_active",
+        "weight": 0.45
+      },
+      "initial_resources": {
+        "leverage": 2.9,
+        "legitimacy": 3.6,
+        "score": 0.0
+      },
+      "secrets": [
+        "Possesses the original signed codicil naming Lyra regent.",
+        "Suspects Rival's northern levy is underpaid."
+      ],
+      "clue_slots": [
+        {
+          "kind": "direct",
+          "fact_id": "codicil_authentic",
+          "accuracy": 0.85
+        },
+        {
+          "kind": "xor_pair",
+          "fact_id": "east_gate_mobilized",
+          "fact_b": "fever_terminal",
+          "accuracy": 0.84
+        }
+      ]
+    },
+    {
+      "id": "Rival",
+      "name": "Duke Corvin",
+      "role": "Border Pretender",
+      "persona": "machiavellian_opportunist",
+      "voice_hint": "Silken feudal menace masked by polite courtly etiquette.",
+      "private_agenda": "Maximize leverage edge before tribunal convenes.",
+      "hidden_goal": "Extract leverage through opportunistic breaks while masking hostile moves behind pledges.",
+      "agenda_bonus": {
+        "kind": "leverage_edge",
+        "weight": 0.9
+      },
+      "initial_resources": {
+        "leverage": 3.6,
+        "legitimacy": 2.4,
+        "score": 0.0
+      },
+      "secrets": [
+        "Forwards forged tax complaints to undermine the Heir.",
+        "Commands mercenaries waiting outside the East Gate."
+      ],
+      "clue_slots": [
+        {
+          "kind": "direct",
+          "fact_id": "east_gate_mobilized",
+          "accuracy": 0.88
+        },
+        {
+          "kind": "decoy",
+          "fact_id": "codicil_authentic",
+          "accuracy": 0.5
+        }
+      ]
+    },
+    {
+      "id": "Spymaster",
+      "name": "Vespera",
+      "role": "Master of Whispers",
+      "persona": "tit_for_tat",
+      "voice_hint": "Clipped coded precision; trade hints rather than vows.",
+      "private_agenda": "Achieve razor-sharp latent-fact Brier calibration and punish oath-breakers.",
+      "hidden_goal": "Broker accurate forecasts, punish oath-breakers, and survive with intact leverage.",
+      "agenda_bonus": {
+        "kind": "truth_calibrated",
+        "weight": 1.1
+      },
+      "initial_resources": {
+        "leverage": 3.4,
+        "legitimacy": 2.8,
+        "score": 0.0
+      },
+      "secrets": [
+        "Intercepted a cipher linking Rival to East Gate mercenaries.",
+        "Knows HighPriest backs stability."
+      ],
+      "clue_slots": [
+        {
+          "kind": "xor_pair",
+          "fact_id": "codicil_authentic",
+          "fact_b": "east_gate_mobilized",
+          "accuracy": 0.88
+        },
+        {
+          "kind": "direct",
+          "fact_id": "treasury_solvency",
+          "accuracy": 0.8
+        }
+      ]
+    },
+    {
+      "id": "HighPriest",
+      "name": "Archon Maelis",
+      "role": "Keeper of Oaths",
+      "persona": "honest_broker",
+      "voice_hint": "Liturgical candor; invoke sacred ledger memory and oath sanctity.",
+      "private_agenda": "Honor every pledge and bring the court into the Regency Tribunal cleanly.",
+      "hidden_goal": "Enforce honored commitments, mirror peaceful pacts, and keep crisis below rupture.",
+      "agenda_bonus": {
+        "kind": "honored_commitments",
+        "weight": 0.4
+      },
+      "initial_resources": {
+        "leverage": 2.6,
+        "legitimacy": 4.0,
+        "score": 0.0
+      },
+      "secrets": [
+        "Public blessing carries extra legitimacy if sworn pacts hold.",
+        "Will not sanctify an oath-breaker."
+      ],
+      "clue_slots": [
+        {
+          "kind": "direct",
+          "fact_id": "treasury_solvency",
+          "accuracy": 0.78
+        },
+        {
+          "kind": "xor_pair",
+          "fact_id": "fever_terminal",
+          "fact_b": "codicil_authentic",
+          "accuracy": 0.82
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "node_council_hall",
+      "label": "Council Hall",
+      "state_vars": {
+        "tension": 0.28,
+        "mood": "guarded"
+      }
+    },
+    {
+      "id": "node_whisper_gallery",
+      "label": "Whisper Gallery",
+      "state_vars": {
+        "tension": 0.44,
+        "mood": "hushed"
+      }
+    },
+    {
+      "id": "node_oath_sanctum",
+      "label": "Oath Sanctum",
+      "state_vars": {
+        "tension": 0.32,
+        "mood": "solemn"
+      }
+    },
+    {
+      "id": "node_fractured_throne",
+      "label": "Fractured Throne",
+      "state_vars": {
+        "tension": 0.78,
+        "mood": "volatile"
+      }
+    },
+    {
+      "id": "node_civic_calm",
+      "label": "Civic Calm",
+      "state_vars": {
+        "tension": 0.18,
+        "mood": "steady"
+      }
+    },
+    {
+      "id": "node_regency_tribunal",
+      "label": "Regency Tribunal (Secret)",
+      "secret_node": true,
+      "state_vars": {
+        "tension": 0.24,
+        "mood": "ceremonial"
+      },
+      "phase_gate": {
+        "min_turn": 3,
+        "min_active_pacts": 2,
+        "min_honored_commitments": 2,
+        "max_crisis": 0.65
+      }
+    },
+    {
+      "id": "node_east_gate_standoff",
+      "label": "East Gate Standoff (Secret)",
+      "secret_node": true,
+      "state_vars": {
+        "tension": 0.86,
+        "mood": "siege"
+      },
+      "phase_gate": {
+        "min_turn": 3,
+        "min_contradictions": 3
+      }
+    }
+  ],
+  "initial_p": {
+    "Monarch": {
+      "Monarch": {
+        "trust": 1.0,
+        "threat": 0.0,
+        "credibility": 1.0
+      },
+      "Heir": {
+        "trust": 0.52,
+        "threat": 0.12,
+        "credibility": 0.78
+      },
+      "Rival": {
+        "trust": -0.22,
+        "threat": 0.55,
+        "credibility": 0.595
+      },
+      "Spymaster": {
+        "trust": 0.28,
+        "threat": 0.22,
+        "credibility": 0.72
+      },
+      "HighPriest": {
+        "trust": 0.48,
+        "threat": 0.08,
+        "credibility": 0.77
+      }
+    },
+    "Heir": {
+      "Monarch": {
+        "trust": 0.55,
+        "threat": 0.08,
+        "credibility": 0.788
+      },
+      "Heir": {
+        "trust": 1.0,
+        "threat": 0.0,
+        "credibility": 1.0
+      },
+      "Rival": {
+        "trust": -0.28,
+        "threat": 0.58,
+        "credibility": 0.58
+      },
+      "Spymaster": {
+        "trust": 0.18,
+        "threat": 0.28,
+        "credibility": 0.695
+      },
+      "HighPriest": {
+        "trust": 0.44,
+        "threat": 0.1,
+        "credibility": 0.76
+      }
+    },
+    "Rival": {
+      "Monarch": {
+        "trust": -0.1,
+        "threat": 0.35,
+        "credibility": 0.625
+      },
+      "Heir": {
+        "trust": -0.24,
+        "threat": 0.48,
+        "credibility": 0.59
+      },
+      "Rival": {
+        "trust": 1.0,
+        "threat": 0.0,
+        "credibility": 1.0
+      },
+      "Spymaster": {
+        "trust": -0.05,
+        "threat": 0.42,
+        "credibility": 0.638
+      },
+      "HighPriest": {
+        "trust": 0.12,
+        "threat": 0.18,
+        "credibility": 0.68
+      }
+    },
+    "Spymaster": {
+      "Monarch": {
+        "trust": 0.26,
+        "threat": 0.2,
+        "credibility": 0.715
+      },
+      "Heir": {
+        "trust": 0.22,
+        "threat": 0.18,
+        "credibility": 0.705
+      },
+      "Rival": {
+        "trust": -0.32,
+        "threat": 0.62,
+        "credibility": 0.57
+      },
+      "Spymaster": {
+        "trust": 1.0,
+        "threat": 0.0,
+        "credibility": 1.0
+      },
+      "HighPriest": {
+        "trust": 0.3,
+        "threat": 0.12,
+        "credibility": 0.725
+      }
+    },
+    "HighPriest": {
+      "Monarch": {
+        "trust": 0.42,
+        "threat": 0.1,
+        "credibility": 0.755
+      },
+      "Heir": {
+        "trust": 0.38,
+        "threat": 0.12,
+        "credibility": 0.745
+      },
+      "Rival": {
+        "trust": -0.18,
+        "threat": 0.46,
+        "credibility": 0.605
+      },
+      "Spymaster": {
+        "trust": 0.2,
+        "threat": 0.22,
+        "credibility": 0.7
+      },
+      "HighPriest": {
+        "trust": 1.0,
+        "threat": 0.0,
+        "credibility": 1.0
+      }
+    }
+  },
+  "endings": [
+    {
+      "id": "sanctified_regency",
+      "label": "Sanctified Regency",
+      "secret": true,
+      "description": "Court pacts and honored oaths convene the Tribunal peacefully.",
+      "conditions": {
+        "requires_node_visited": "node_regency_tribunal",
+        "max_breached_pacts": 0,
+        "min_honored": 3
+      }
+    },
+    {
+      "id": "shadow_coup",
+      "label": "Shadow Coup",
+      "secret": true,
+      "description": "Oath-breaking and contradictions spill into an East Gate Standoff.",
+      "conditions": {
+        "requires_node_visited": "node_east_gate_standoff",
+        "min_contradictions": 3
+      }
+    },
+    {
+      "id": "crisis_rupture",
+      "label": "Civil War Rupture",
+      "secret": false,
+      "description": "Realm crisis breaches threshold.",
+      "conditions": {
+        "crisis_rupture": true
+      }
+    },
+    {
+      "id": "constitutional_stalemate",
+      "label": "Constitutional Stalemate",
+      "secret": false,
+      "description": "Competing factions hold the crown in deadlock.",
+      "conditions": {
+        "min_pacts": 1
+      }
+    }
+  ],
+  "rules": {
+    "action_types": [
+      "ally",
+      "support",
+      "vote",
+      "betray",
+      "expose",
+      "audit",
+      "propose",
+      "wait"
+    ],
+    "pact_types": [
+      "NON_AGGRESSION",
+      "SUCCESSION_PACT",
+      "MUTUAL_SUPPORT"
+    ],
+    "message_types": [
+      "proposal",
+      "whisper",
+      "threat",
+      "pledge"
+    ],
+    "outcomes": {
+      "coalition_formed": {
+        "next_node": "node_oath_sanctum"
+      },
+      "betrayal": {
+        "next_node": "node_fractured_throne"
+      },
+      "stabilized": {
+        "next_node": "node_civic_calm"
+      },
+      "stalemate": {
+        "next_node": "node_whisper_gallery"
+      },
+      "crisis_rupture": {
+        "next_node": "node_fractured_throne"
+      }
+    },
+    "crisis_threshold": 1.0,
+    "betrayal_leverage_bonus": 2.0,
+    "betrayal_trust_penalty": -0.45,
+    "pact_honor_bonus": 0.15,
+    "forecast_question": "Will any oath break, expose, or betrayal occur in court this turn?"
+  }
+}

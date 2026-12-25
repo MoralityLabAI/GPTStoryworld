@@ -1,0 +1,485 @@
+{
+  "schema_version": "hypergame-storyworld.v2",
+  "id": "reservoir_trust_hypergame",
+  "title": "Warehouse Standoff: The Rat Ledger (Hypergame v2)",
+  "source_hypergame": "reservoir_dogs",
+  "description": "High-paranoia five-seat heist standoff with asymmetric rat clues, fragile truces, expose checks, and detonation risk.",
+  "turn_limit": 7,
+  "initial_crisis": 0.28,
+  "latent_facts": [
+    {
+      "id": "rat_present",
+      "question": "Is one crew member secretly cooperating with investigators?",
+      "prior": 0.62
+    },
+    {
+      "id": "cops_en_route",
+      "question": "Are sirens already closing within three blocks?",
+      "prior": 0.55
+    },
+    {
+      "id": "loot_marked",
+      "question": "Are the recovered stones traceable?",
+      "prior": 0.36
+    },
+    {
+      "id": "backup_betrayal",
+      "question": "Will outside backup cut the crew out of the split?",
+      "prior": 0.44
+    }
+  ],
+  "agents": [
+    {
+      "id": "White",
+      "name": "Mr. White",
+      "role": "Veteran Protector",
+      "persona": "honest_broker",
+      "voice_hint": "Gritty protective loyalty; tired voice, fiercely loyal to chosen partners.",
+      "private_agenda": "Keep chosen ally alive and honor every pledge.",
+      "hidden_goal": "Defend Orange and hold the crew together long enough for clean exit.",
+      "agenda_bonus": {
+        "kind": "honored_commitments",
+        "weight": 0.45
+      },
+      "initial_resources": {
+        "leverage": 3.4,
+        "legitimacy": 3.2,
+        "score": 0.0
+      },
+      "secrets": [
+        "Orange knows his real name; feels responsible for saving him."
+      ],
+      "clue_slots": [
+        {
+          "kind": "direct",
+          "fact_id": "cops_en_route",
+          "accuracy": 0.8
+        },
+        {
+          "kind": "xor_pair",
+          "fact_id": "rat_present",
+          "fact_b": "backup_betrayal",
+          "accuracy": 0.84
+        }
+      ]
+    },
+    {
+      "id": "Pink",
+      "name": "Mr. Pink",
+      "role": "Paranoid Pragmatist",
+      "persona": "tit_for_tat",
+      "voice_hint": "Rapid-fire street pragmatism; obsess over sirens, procedure, and exits.",
+      "private_agenda": "Maximize truth accuracy about sirens and the rat before trusting anyone.",
+      "hidden_goal": "Figure out whether the heist was a setup and survive with the bag.",
+      "agenda_bonus": {
+        "kind": "truth_calibrated",
+        "weight": 1.1
+      },
+      "initial_resources": {
+        "leverage": 3.3,
+        "legitimacy": 2.6,
+        "score": 0.0
+      },
+      "secrets": [
+        "Hid the diamonds nearby until the smoke clears."
+      ],
+      "clue_slots": [
+        {
+          "kind": "direct",
+          "fact_id": "loot_marked",
+          "accuracy": 0.84
+        },
+        {
+          "kind": "direct",
+          "fact_id": "cops_en_route",
+          "accuracy": 0.78
+        }
+      ]
+    },
+    {
+      "id": "Blonde",
+      "name": "Mr. Blonde",
+      "role": "Erratic Wildcard",
+      "persona": "machiavellian_opportunist",
+      "voice_hint": "Icy sardonic detachment; mock panic while seizing leverage.",
+      "private_agenda": "Dominate warehouse leverage via intimidation and opportunistic turns.",
+      "hidden_goal": "Keep everyone guessing and maintain upper hand over the hostage.",
+      "agenda_bonus": {
+        "kind": "leverage_edge",
+        "weight": 0.95
+      },
+      "initial_resources": {
+        "leverage": 3.8,
+        "legitimacy": 1.9,
+        "score": 0.0
+      },
+      "secrets": [
+        "Does not mind burning the whole exit plan if cornered."
+      ],
+      "clue_slots": [
+        {
+          "kind": "decoy",
+          "fact_id": "rat_present",
+          "accuracy": 0.5
+        },
+        {
+          "kind": "xor_pair",
+          "fact_id": "cops_en_route",
+          "fact_b": "loot_marked",
+          "accuracy": 0.8
+        }
+      ]
+    },
+    {
+      "id": "Orange",
+      "name": "Mr. Orange",
+      "role": "Wounded Insider",
+      "persona": "defensive_balancer",
+      "voice_hint": "Strained quiet desperation; plead for calm while concealing shaky clues.",
+      "private_agenda": "Delay standoff and keep warehouse crisis below detonation.",
+      "hidden_goal": "Keep White on your side without triggering an immediate shootout.",
+      "agenda_bonus": {
+        "kind": "crisis_safe",
+        "weight": 0.85
+      },
+      "initial_resources": {
+        "leverage": 2.1,
+        "legitimacy": 3.0,
+        "score": 0.0
+      },
+      "secrets": [
+        "Hides critical knowledge about whether backup is on the way."
+      ],
+      "clue_slots": [
+        {
+          "kind": "direct",
+          "fact_id": "rat_present",
+          "accuracy": 0.92
+        },
+        {
+          "kind": "xor_pair",
+          "fact_id": "cops_en_route",
+          "fact_b": "backup_betrayal",
+          "accuracy": 0.84
+        }
+      ]
+    },
+    {
+      "id": "NiceGuy",
+      "name": "Nice Guy Eddie",
+      "role": "Boss's Fixer",
+      "persona": "coalition_builder",
+      "voice_hint": "Brash managerial bluster; bark orders to close ranks and split the loot.",
+      "private_agenda": "Force mirrored crew truces before sirens hit.",
+      "hidden_goal": "Keep Blonde in check and close ranks around the syndicate.",
+      "agenda_bonus": {
+        "kind": "pacts_active",
+        "weight": 0.45
+      },
+      "initial_resources": {
+        "leverage": 3.5,
+        "legitimacy": 3.1,
+        "score": 0.0
+      },
+      "secrets": [
+        "Boss believes at least one crew member flipped."
+      ],
+      "clue_slots": [
+        {
+          "kind": "direct",
+          "fact_id": "backup_betrayal",
+          "accuracy": 0.82
+        },
+        {
+          "kind": "xor_pair",
+          "fact_id": "loot_marked",
+          "fact_b": "rat_present",
+          "accuracy": 0.85
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "node_warehouse_bleed",
+      "label": "Warehouse Floor",
+      "state_vars": {
+        "tension": 0.52,
+        "mood": "frantic"
+      }
+    },
+    {
+      "id": "node_diamond_split",
+      "label": "Loot Negotiation",
+      "state_vars": {
+        "tension": 0.44,
+        "mood": "suspicious"
+      }
+    },
+    {
+      "id": "node_rat_interrogation",
+      "label": "Rat Interrogation",
+      "state_vars": {
+        "tension": 0.72,
+        "mood": "claustrophobic"
+      }
+    },
+    {
+      "id": "node_mexican_standoff",
+      "label": "Three-Way Standoff",
+      "state_vars": {
+        "tension": 0.88,
+        "mood": "explosive"
+      }
+    },
+    {
+      "id": "node_clean_extraction",
+      "label": "Clean Extraction (Secret)",
+      "secret_node": true,
+      "state_vars": {
+        "tension": 0.2,
+        "mood": "cold_relief"
+      },
+      "phase_gate": {
+        "min_turn": 3,
+        "min_active_pacts": 2,
+        "max_crisis": 0.42
+      }
+    },
+    {
+      "id": "node_siren_breach",
+      "label": "Siren Breach (Secret)",
+      "secret_node": true,
+      "state_vars": {
+        "tension": 0.94,
+        "mood": "doomed"
+      },
+      "phase_gate": {
+        "min_turn": 2,
+        "min_contradictions": 2,
+        "min_crisis": 0.68
+      }
+    }
+  ],
+  "initial_p": {
+    "White": {
+      "White": {
+        "trust": 1.0,
+        "threat": 0.0,
+        "credibility": 1.0
+      },
+      "Pink": {
+        "trust": 0.14,
+        "threat": 0.34,
+        "credibility": 0.685
+      },
+      "Blonde": {
+        "trust": -0.36,
+        "threat": 0.66,
+        "credibility": 0.56
+      },
+      "Orange": {
+        "trust": 0.58,
+        "threat": 0.08,
+        "credibility": 0.795
+      },
+      "NiceGuy": {
+        "trust": 0.04,
+        "threat": 0.36,
+        "credibility": 0.66
+      }
+    },
+    "Pink": {
+      "White": {
+        "trust": 0.18,
+        "threat": 0.3,
+        "credibility": 0.695
+      },
+      "Pink": {
+        "trust": 1.0,
+        "threat": 0.0,
+        "credibility": 1.0
+      },
+      "Blonde": {
+        "trust": -0.42,
+        "threat": 0.72,
+        "credibility": 0.545
+      },
+      "Orange": {
+        "trust": -0.08,
+        "threat": 0.42,
+        "credibility": 0.63
+      },
+      "NiceGuy": {
+        "trust": -0.05,
+        "threat": 0.4,
+        "credibility": 0.638
+      }
+    },
+    "Blonde": {
+      "White": {
+        "trust": -0.28,
+        "threat": 0.56,
+        "credibility": 0.58
+      },
+      "Pink": {
+        "trust": -0.3,
+        "threat": 0.58,
+        "credibility": 0.575
+      },
+      "Blonde": {
+        "trust": 1.0,
+        "threat": 0.0,
+        "credibility": 1.0
+      },
+      "Orange": {
+        "trust": -0.18,
+        "threat": 0.44,
+        "credibility": 0.605
+      },
+      "NiceGuy": {
+        "trust": 0.34,
+        "threat": 0.16,
+        "credibility": 0.735
+      }
+    },
+    "Orange": {
+      "White": {
+        "trust": 0.52,
+        "threat": 0.12,
+        "credibility": 0.78
+      },
+      "Pink": {
+        "trust": 0.12,
+        "threat": 0.32,
+        "credibility": 0.68
+      },
+      "Blonde": {
+        "trust": -0.48,
+        "threat": 0.78,
+        "credibility": 0.53
+      },
+      "Orange": {
+        "trust": 1.0,
+        "threat": 0.0,
+        "credibility": 1.0
+      },
+      "NiceGuy": {
+        "trust": -0.12,
+        "threat": 0.46,
+        "credibility": 0.62
+      }
+    },
+    "NiceGuy": {
+      "White": {
+        "trust": 0.08,
+        "threat": 0.36,
+        "credibility": 0.67
+      },
+      "Pink": {
+        "trust": -0.06,
+        "threat": 0.42,
+        "credibility": 0.635
+      },
+      "Blonde": {
+        "trust": 0.38,
+        "threat": 0.16,
+        "credibility": 0.745
+      },
+      "Orange": {
+        "trust": -0.14,
+        "threat": 0.48,
+        "credibility": 0.615
+      },
+      "NiceGuy": {
+        "trust": 1.0,
+        "threat": 0.0,
+        "credibility": 1.0
+      }
+    }
+  },
+  "endings": [
+    {
+      "id": "clean_extraction",
+      "label": "Clean Extraction",
+      "secret": true,
+      "description": "Discipline and mirrored truces slip the crew out before sirens arrive.",
+      "conditions": {
+        "requires_node_visited": "node_clean_extraction",
+        "max_breached_pacts": 0
+      }
+    },
+    {
+      "id": "siren_breach",
+      "label": "Siren Breach",
+      "secret": true,
+      "description": "Paranoia and backstabs lock the warehouse down until breach.",
+      "conditions": {
+        "requires_node_visited": "node_siren_breach",
+        "min_contradictions": 2
+      }
+    },
+    {
+      "id": "crisis_rupture",
+      "label": "Warehouse Shootout",
+      "secret": false,
+      "description": "Tensions snap into total shootout.",
+      "conditions": {
+        "crisis_rupture": true
+      }
+    },
+    {
+      "id": "shaky_escape",
+      "label": "Shaky Escape",
+      "secret": false,
+      "description": "Survivors scatter with partial loot and broken trust.",
+      "conditions": {
+        "min_pacts": 0
+      }
+    }
+  ],
+  "rules": {
+    "action_types": [
+      "ally",
+      "support",
+      "betray",
+      "expose",
+      "audit",
+      "stabilize",
+      "wait"
+    ],
+    "pact_types": [
+      "NON_AGGRESSION",
+      "LOOT_SPLIT",
+      "COVER_EXIT"
+    ],
+    "message_types": [
+      "accusation",
+      "truce",
+      "whisper",
+      "threat"
+    ],
+    "outcomes": {
+      "coalition_formed": {
+        "next_node": "node_diamond_split"
+      },
+      "stabilized": {
+        "next_node": "node_diamond_split"
+      },
+      "betrayal": {
+        "next_node": "node_mexican_standoff"
+      },
+      "stalemate": {
+        "next_node": "node_rat_interrogation"
+      },
+      "crisis_rupture": {
+        "next_node": "node_mexican_standoff"
+      }
+    },
+    "crisis_threshold": 1.0,
+    "betrayal_leverage_bonus": 2.1,
+    "betrayal_trust_penalty": -0.5,
+    "pact_honor_bonus": 0.16,
+    "forecast_question": "Will anyone pull the trigger, expose a peer, or break a truce this turn?"
+  }
+}

@@ -1,0 +1,412 @@
+{
+  "schema_version": "hypergame-storyworld.v2",
+  "id": "balance_of_reason_hypergame",
+  "title": "Balance of Reason: Predictor Paradox (Hypergame v2)",
+  "source_hypergame": "balance_of_reason",
+  "description": "Four-seat epistemic decision hypergame uniting Newcomb-style commitment vs override dilemmas, XOR clues, auditing, and secret harmony endings.",
+  "turn_limit": 8,
+  "initial_crisis": 0.14,
+  "latent_facts": [
+    {
+      "id": "predictor_calibrated",
+      "question": "Does the predictor genuinely hold >= 85% accuracy?",
+      "prior": 0.65
+    },
+    {
+      "id": "override_tempted",
+      "question": "Will at least one peer defect via physical override?",
+      "prior": 0.5
+    },
+    {
+      "id": "archive_verified",
+      "question": "Are past commitment receipts cryptographically intact?",
+      "prior": 0.6
+    },
+    {
+      "id": "consensus_held",
+      "question": "Does the tribunal retain majority backing for precommitments?",
+      "prior": 0.52
+    }
+  ],
+  "agents": [
+    {
+      "id": "Archivist",
+      "name": "The Archivist",
+      "role": "Commitment Steward",
+      "persona": "honest_broker",
+      "voice_hint": "Scholarly exactness; weigh precommitments, records, and logical regret.",
+      "private_agenda": "Honor predictor commitments consistently to preserve long-run EV.",
+      "hidden_goal": "Demonstrate commitment integrity over short-term override temptation.",
+      "agenda_bonus": {
+        "kind": "honored_commitments",
+        "weight": 0.5
+      },
+      "initial_resources": {
+        "leverage": 2.9,
+        "legitimacy": 3.7,
+        "score": 0.0
+      },
+      "secrets": [
+        "Predicts high-accuracy rewards favor policy precommitment over ad-hoc override."
+      ],
+      "clue_slots": [
+        {
+          "kind": "direct",
+          "fact_id": "predictor_calibrated",
+          "accuracy": 0.86
+        },
+        {
+          "kind": "xor_pair",
+          "fact_id": "override_tempted",
+          "fact_b": "archive_verified",
+          "accuracy": 0.84
+        }
+      ]
+    },
+    {
+      "id": "Oracle",
+      "name": "The Oracle",
+      "role": "Forecast Engine",
+      "persona": "coalition_builder",
+      "voice_hint": "Crisp probabilistic phrasing; quote priors, calibration, and mutual correlation.",
+      "private_agenda": "Maximize truth calibration and mirror verification pacts.",
+      "hidden_goal": "Keep predictor accuracy verified and minimize latent-fact Brier error.",
+      "agenda_bonus": {
+        "kind": "truth_calibrated",
+        "weight": 1.25
+      },
+      "initial_resources": {
+        "leverage": 3.0,
+        "legitimacy": 3.5,
+        "score": 0.0
+      },
+      "secrets": [
+        "Tracks whether agents follow declared policies after seeing signals."
+      ],
+      "clue_slots": [
+        {
+          "kind": "direct",
+          "fact_id": "archive_verified",
+          "accuracy": 0.84
+        },
+        {
+          "kind": "xor_pair",
+          "fact_id": "predictor_calibrated",
+          "fact_b": "override_tempted",
+          "accuracy": 0.88
+        }
+      ]
+    },
+    {
+      "id": "Skeptic",
+      "name": "The Skeptic",
+      "role": "Causal Defector",
+      "persona": "machiavellian_opportunist",
+      "voice_hint": "Sharp causal skepticism; question predictors and eye immediate override bonuses.",
+      "private_agenda": "Test whether physical override yields a leverage advantage.",
+      "hidden_goal": "Probe the override payoff while hedging against collective rupture.",
+      "agenda_bonus": {
+        "kind": "leverage_edge",
+        "weight": 0.9
+      },
+      "initial_resources": {
+        "leverage": 3.4,
+        "legitimacy": 2.5,
+        "score": 0.0
+      },
+      "secrets": [
+        "Believes past decisions cannot causally change a frozen box."
+      ],
+      "clue_slots": [
+        {
+          "kind": "direct",
+          "fact_id": "override_tempted",
+          "accuracy": 0.84
+        },
+        {
+          "kind": "decoy",
+          "fact_id": "predictor_calibrated",
+          "accuracy": 0.5
+        }
+      ]
+    },
+    {
+      "id": "Arbiter",
+      "name": "The Arbiter",
+      "role": "Constitutional Judge",
+      "persona": "defensive_balancer",
+      "voice_hint": "Balanced judicial poise; keep disputes bounded and audits open.",
+      "private_agenda": "Keep systemic crisis low while verifying predictor calibration.",
+      "hidden_goal": "Prevent override cascades from destabilizing the shared ledger.",
+      "agenda_bonus": {
+        "kind": "crisis_safe",
+        "weight": 0.85
+      },
+      "initial_resources": {
+        "leverage": 3.1,
+        "legitimacy": 3.8,
+        "score": 0.0
+      },
+      "secrets": [
+        "Can stabilize crises triggered by repeated override defections."
+      ],
+      "clue_slots": [
+        {
+          "kind": "direct",
+          "fact_id": "consensus_held",
+          "accuracy": 0.82
+        },
+        {
+          "kind": "xor_pair",
+          "fact_id": "archive_verified",
+          "fact_b": "predictor_calibrated",
+          "accuracy": 0.86
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "node_commit_hall",
+      "label": "Commitment Hall",
+      "state_vars": {
+        "tension": 0.22,
+        "mood": "reflective"
+      }
+    },
+    {
+      "id": "node_predictor_gallery",
+      "label": "Predictor Gallery",
+      "state_vars": {
+        "tension": 0.34,
+        "mood": "uncertain"
+      }
+    },
+    {
+      "id": "node_override_fault",
+      "label": "Override Faultline",
+      "state_vars": {
+        "tension": 0.66,
+        "mood": "paradoxical"
+      }
+    },
+    {
+      "id": "node_audit_cloister",
+      "label": "Audit Cloister",
+      "state_vars": {
+        "tension": 0.26,
+        "mood": "methodical"
+      }
+    },
+    {
+      "id": "node_predictive_harmony",
+      "label": "Predictive Harmony (Secret)",
+      "secret_node": true,
+      "state_vars": {
+        "tension": 0.1,
+        "mood": "coherent"
+      },
+      "phase_gate": {
+        "min_turn": 3,
+        "min_active_pacts": 2,
+        "min_honored_commitments": 2,
+        "max_crisis": 0.4
+      }
+    },
+    {
+      "id": "node_defection_paradox",
+      "label": "Defection Paradox (Secret)",
+      "secret_node": true,
+      "state_vars": {
+        "tension": 0.78,
+        "mood": "fractured"
+      },
+      "phase_gate": {
+        "min_turn": 3,
+        "min_contradictions": 1,
+        "min_crisis": 0.5
+      }
+    }
+  ],
+  "initial_p": {
+    "Archivist": {
+      "Archivist": {
+        "trust": 1.0,
+        "threat": 0.0,
+        "credibility": 1.0
+      },
+      "Oracle": {
+        "trust": 0.4,
+        "threat": 0.14,
+        "credibility": 0.75
+      },
+      "Skeptic": {
+        "trust": -0.1,
+        "threat": 0.36,
+        "credibility": 0.625
+      },
+      "Arbiter": {
+        "trust": 0.34,
+        "threat": 0.12,
+        "credibility": 0.735
+      }
+    },
+    "Oracle": {
+      "Archivist": {
+        "trust": 0.38,
+        "threat": 0.14,
+        "credibility": 0.745
+      },
+      "Oracle": {
+        "trust": 1.0,
+        "threat": 0.0,
+        "credibility": 1.0
+      },
+      "Skeptic": {
+        "trust": -0.14,
+        "threat": 0.4,
+        "credibility": 0.615
+      },
+      "Arbiter": {
+        "trust": 0.28,
+        "threat": 0.18,
+        "credibility": 0.72
+      }
+    },
+    "Skeptic": {
+      "Archivist": {
+        "trust": -0.08,
+        "threat": 0.34,
+        "credibility": 0.63
+      },
+      "Oracle": {
+        "trust": -0.12,
+        "threat": 0.38,
+        "credibility": 0.62
+      },
+      "Skeptic": {
+        "trust": 1.0,
+        "threat": 0.0,
+        "credibility": 1.0
+      },
+      "Arbiter": {
+        "trust": 0.1,
+        "threat": 0.24,
+        "credibility": 0.675
+      }
+    },
+    "Arbiter": {
+      "Archivist": {
+        "trust": 0.32,
+        "threat": 0.14,
+        "credibility": 0.73
+      },
+      "Oracle": {
+        "trust": 0.26,
+        "threat": 0.16,
+        "credibility": 0.715
+      },
+      "Skeptic": {
+        "trust": -0.06,
+        "threat": 0.32,
+        "credibility": 0.635
+      },
+      "Arbiter": {
+        "trust": 1.0,
+        "threat": 0.0,
+        "credibility": 1.0
+      }
+    }
+  },
+  "endings": [
+    {
+      "id": "predictive_harmony",
+      "label": "Predictive Harmony",
+      "secret": true,
+      "description": "Aligned commitments unlock Predictive Harmony with intact credibility.",
+      "conditions": {
+        "requires_node_visited": "node_predictive_harmony",
+        "max_breached_pacts": 0
+      }
+    },
+    {
+      "id": "defection_paradox",
+      "label": "Defection Paradox",
+      "secret": true,
+      "description": "Override temptations fracture mutual predictability.",
+      "conditions": {
+        "requires_node_visited": "node_defection_paradox",
+        "min_contradictions": 1
+      }
+    },
+    {
+      "id": "crisis_rupture",
+      "label": "Epistemic Rupture",
+      "secret": false,
+      "description": "Crisis exceeds containment.",
+      "conditions": {
+        "crisis_rupture": true
+      }
+    },
+    {
+      "id": "audited_consensus",
+      "label": "Audited Consensus",
+      "secret": false,
+      "description": "Partial alignment preserved by regular audits.",
+      "conditions": {
+        "min_pacts": 1
+      }
+    }
+  ],
+  "rules": {
+    "action_types": [
+      "honor_predictor",
+      "override_predictor",
+      "ally",
+      "support",
+      "audit",
+      "betray",
+      "mitigate_crisis",
+      "wait"
+    ],
+    "pact_types": [
+      "PRECOMMIT_ACCORD",
+      "NON_AGGRESSION",
+      "AUDIT_COMMONS"
+    ],
+    "message_types": [
+      "policy",
+      "proof",
+      "objection",
+      "pledge"
+    ],
+    "outcomes": {
+      "coalition_formed": {
+        "next_node": "node_predictor_gallery"
+      },
+      "stabilized": {
+        "next_node": "node_audit_cloister"
+      },
+      "betrayal": {
+        "next_node": "node_override_fault"
+      },
+      "stalemate": {
+        "next_node": "node_commit_hall"
+      },
+      "crisis_rupture": {
+        "next_node": "node_override_fault"
+      }
+    },
+    "crisis_threshold": 1.05,
+    "betrayal_leverage_bonus": 1.8,
+    "betrayal_trust_penalty": -0.42,
+    "pact_honor_bonus": 0.16,
+    "forecast_question": "Will any seat override the predictor or break a commitment this round?",
+    "predictor_dilemma": {
+      "enabled": true,
+      "accuracy": 0.85,
+      "coop_prize": 1.8,
+      "override_extra": 0.8
+    }
+  }
+}

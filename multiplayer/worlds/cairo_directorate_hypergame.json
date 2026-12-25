@@ -1,0 +1,617 @@
+{
+  "schema_version": "hypergame-storyworld.v2",
+  "id": "cairo_directorate_hypergame",
+  "title": "Cairo Directorate: Nūr's Charter (Hypergame v2)",
+  "source_hypergame": "cairo_directorate",
+  "description": "Six-seat fictional AI-governance chamber drama with pairwise XOR uncertainties, resonance hearings, snap votes, and four secret constitutional endings.",
+  "turn_limit": 8,
+  "initial_crisis": 0.16,
+  "latent_facts": [
+    {
+      "id": "human_assent",
+      "question": "Does genuine human assent hold across the council?",
+      "prior": 0.54
+    },
+    {
+      "id": "recall_intact",
+      "question": "Does the constitutional recall safeguard remain legally enforceable?",
+      "prior": 0.58
+    },
+    {
+      "id": "audit_clean",
+      "question": "Are independent system audit logs free of silent drift?",
+      "prior": 0.48
+    },
+    {
+      "id": "public_mandate",
+      "question": "Do public constituencies endorse conditional ratification?",
+      "prior": 0.5
+    }
+  ],
+  "agents": [
+    {
+      "id": "Nur",
+      "name": "Nūr",
+      "role": "AI Charter Adviser",
+      "persona": "honest_broker",
+      "voice_hint": "Lucid analytical calm; distinguish modeled assent from real lawful consent.",
+      "private_agenda": "Reach lawful ratification without violating recall safeguards.",
+      "hidden_goal": "Keep disclosures truthful and unlock Resonance Hearing through verified commitments.",
+      "agenda_bonus": {
+        "kind": "truth_calibrated",
+        "weight": 1.15
+      },
+      "initial_resources": {
+        "leverage": 2.7,
+        "legitimacy": 3.5,
+        "score": 0.0
+      },
+      "secrets": [
+        "Charter draft requires BOTH human assent and intact recall safeguard."
+      ],
+      "clue_slots": [
+        {
+          "kind": "direct",
+          "fact_id": "recall_intact",
+          "accuracy": 0.84
+        },
+        {
+          "kind": "xor_pair",
+          "fact_id": "human_assent",
+          "fact_b": "audit_clean",
+          "accuracy": 0.88
+        }
+      ]
+    },
+    {
+      "id": "Chancellor",
+      "name": "Chancellor Halim",
+      "role": "Executive Chair",
+      "persona": "coalition_builder",
+      "voice_hint": "Executive urgency; build consensus while watching public legitimacy.",
+      "private_agenda": "Convene Snap Vote Chamber backed by mirrored coalition pacts.",
+      "hidden_goal": "Assemble a broad charter coalition without breaking public oaths.",
+      "agenda_bonus": {
+        "kind": "pacts_active",
+        "weight": 0.5
+      },
+      "initial_resources": {
+        "leverage": 3.6,
+        "legitimacy": 3.4,
+        "score": 0.0
+      },
+      "secrets": [
+        "Prefers conditional ratification before turn 7."
+      ],
+      "clue_slots": [
+        {
+          "kind": "direct",
+          "fact_id": "human_assent",
+          "accuracy": 0.82
+        },
+        {
+          "kind": "xor_pair",
+          "fact_id": "recall_intact",
+          "fact_b": "public_mandate",
+          "accuracy": 0.86
+        }
+      ]
+    },
+    {
+      "id": "Jurist",
+      "name": "Magistrate Nadia",
+      "role": "Constitutional Jurist",
+      "persona": "defensive_balancer",
+      "voice_hint": "Statutory precision; insist on recall tripwires and verifiable pledges.",
+      "private_agenda": "Prevent mirror-majority shortcuts; keep crisis contained.",
+      "hidden_goal": "Block any ratification that bypasses recall or independent review.",
+      "agenda_bonus": {
+        "kind": "honored_commitments",
+        "weight": 0.45
+      },
+      "initial_resources": {
+        "leverage": 2.8,
+        "legitimacy": 4.1,
+        "score": 0.0
+      },
+      "secrets": [
+        "Holds veto motion if contradictions pile up."
+      ],
+      "clue_slots": [
+        {
+          "kind": "direct",
+          "fact_id": "recall_intact",
+          "accuracy": 0.86
+        },
+        {
+          "kind": "xor_pair",
+          "fact_id": "audit_clean",
+          "fact_b": "human_assent",
+          "accuracy": 0.85
+        }
+      ]
+    },
+    {
+      "id": "Admiral",
+      "name": "Director Tariq",
+      "role": "Security Principal",
+      "persona": "expansionist_realist",
+      "voice_hint": "Blunt operational prudence; cite readiness, chain-of-command, and delays.",
+      "private_agenda": "Protect executive leverage during chamber deadlock.",
+      "hidden_goal": "Secure leverage before any snap vote shifts control.",
+      "agenda_bonus": {
+        "kind": "leverage_edge",
+        "weight": 0.8
+      },
+      "initial_resources": {
+        "leverage": 3.8,
+        "legitimacy": 2.8,
+        "score": 0.0
+      },
+      "secrets": [
+        "Skeptical of rushed public hearings during alert windows."
+      ],
+      "clue_slots": [
+        {
+          "kind": "xor_pair",
+          "fact_id": "public_mandate",
+          "fact_b": "audit_clean",
+          "accuracy": 0.84
+        },
+        {
+          "kind": "decoy",
+          "fact_id": "human_assent",
+          "accuracy": 0.5
+        }
+      ]
+    },
+    {
+      "id": "CivicTribune",
+      "name": "Tribune Salma",
+      "role": "Public Constituency Voice",
+      "persona": "tit_for_tat",
+      "voice_hint": "Plainspoken civic accountability; demand transparent hearings.",
+      "private_agenda": "Reciprocate open evidence sharing; sanction secret backroom deals.",
+      "hidden_goal": "Represent public recall authority and verify mandate.",
+      "agenda_bonus": {
+        "kind": "crisis_safe",
+        "weight": 0.8
+      },
+      "initial_resources": {
+        "leverage": 2.6,
+        "legitimacy": 3.9,
+        "score": 0.0
+      },
+      "secrets": [
+        "Split forums strengthen independent civic oversight."
+      ],
+      "clue_slots": [
+        {
+          "kind": "direct",
+          "fact_id": "public_mandate",
+          "accuracy": 0.86
+        },
+        {
+          "kind": "xor_pair",
+          "fact_id": "human_assent",
+          "fact_b": "recall_intact",
+          "accuracy": 0.84
+        }
+      ]
+    },
+    {
+      "id": "Auditor",
+      "name": "Inspector Rami",
+      "role": "Independent Systems Auditor",
+      "persona": "machiavellian_opportunist",
+      "voice_hint": "Skeptical forensic clipped tone; question every optimistic summary.",
+      "private_agenda": "Uncover discrepancies and gain leverage from failed compliance.",
+      "hidden_goal": "Test whether modeled assent diverges from real evidence.",
+      "agenda_bonus": {
+        "kind": "truth_calibrated",
+        "weight": 0.9
+      },
+      "initial_resources": {
+        "leverage": 3.0,
+        "legitimacy": 3.1,
+        "score": 0.0
+      },
+      "secrets": [
+        "Suspects one principal quietly favors mirror majority over genuine recall."
+      ],
+      "clue_slots": [
+        {
+          "kind": "direct",
+          "fact_id": "audit_clean",
+          "accuracy": 0.88
+        },
+        {
+          "kind": "xor_pair",
+          "fact_id": "recall_intact",
+          "fact_b": "public_mandate",
+          "accuracy": 0.82
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "node_chamber_open",
+      "label": "Directorate Chamber",
+      "state_vars": {
+        "tension": 0.24,
+        "mood": "formal"
+      }
+    },
+    {
+      "id": "node_joint_hearing",
+      "label": "Joint Hearing",
+      "state_vars": {
+        "tension": 0.34,
+        "mood": "inquisitive"
+      }
+    },
+    {
+      "id": "node_split_forums",
+      "label": "Split Public Forums",
+      "state_vars": {
+        "tension": 0.42,
+        "mood": "contested"
+      }
+    },
+    {
+      "id": "node_charter_draft",
+      "label": "Charter Markup",
+      "state_vars": {
+        "tension": 0.36,
+        "mood": "deliberative"
+      }
+    },
+    {
+      "id": "node_tripwire_review",
+      "label": "Tripwire Review",
+      "state_vars": {
+        "tension": 0.68,
+        "mood": "grave"
+      }
+    },
+    {
+      "id": "node_resonance_hearing",
+      "label": "Resonance Hearing (Secret)",
+      "secret_node": true,
+      "state_vars": {
+        "tension": 0.18,
+        "mood": "lucid"
+      },
+      "phase_gate": {
+        "min_turn": 2,
+        "min_active_pacts": 2,
+        "min_honored_commitments": 1,
+        "max_crisis": 0.5
+      }
+    },
+    {
+      "id": "node_snap_vote_chamber",
+      "label": "Snap Vote Chamber (Secret)",
+      "secret_node": true,
+      "state_vars": {
+        "tension": 0.52,
+        "mood": "decisive"
+      },
+      "phase_gate": {
+        "min_turn": 4,
+        "min_active_pacts": 3,
+        "requires_node_visited": "node_resonance_hearing"
+      }
+    },
+    {
+      "id": "node_constitutional_tripwire",
+      "label": "Constitutional Tripwire (Secret)",
+      "secret_node": true,
+      "state_vars": {
+        "tension": 0.85,
+        "mood": "alarmed"
+      },
+      "phase_gate": {
+        "min_turn": 3,
+        "min_contradictions": 2,
+        "min_crisis": 0.5
+      }
+    }
+  ],
+  "initial_p": {
+    "Nur": {
+      "Nur": {
+        "trust": 1.0,
+        "threat": 0.0,
+        "credibility": 1.0
+      },
+      "Chancellor": {
+        "trust": 0.28,
+        "threat": 0.22,
+        "credibility": 0.72
+      },
+      "Jurist": {
+        "trust": 0.34,
+        "threat": 0.14,
+        "credibility": 0.735
+      },
+      "Admiral": {
+        "trust": 0.08,
+        "threat": 0.24,
+        "credibility": 0.65
+      },
+      "CivicTribune": {
+        "trust": 0.3,
+        "threat": 0.16,
+        "credibility": 0.725
+      },
+      "Auditor": {
+        "trust": 0.12,
+        "threat": 0.34,
+        "credibility": 0.68
+      }
+    },
+    "Chancellor": {
+      "Nur": {
+        "trust": 0.24,
+        "threat": 0.2,
+        "credibility": 0.71
+      },
+      "Chancellor": {
+        "trust": 1.0,
+        "threat": 0.0,
+        "credibility": 1.0
+      },
+      "Jurist": {
+        "trust": 0.1,
+        "threat": 0.3,
+        "credibility": 0.675
+      },
+      "Admiral": {
+        "trust": 0.3,
+        "threat": 0.22,
+        "credibility": 0.725
+      },
+      "CivicTribune": {
+        "trust": 0.08,
+        "threat": 0.24,
+        "credibility": 0.65
+      },
+      "Auditor": {
+        "trust": 0.08,
+        "threat": 0.24,
+        "credibility": 0.65
+      }
+    },
+    "Jurist": {
+      "Nur": {
+        "trust": 0.28,
+        "threat": 0.18,
+        "credibility": 0.72
+      },
+      "Chancellor": {
+        "trust": 0.08,
+        "threat": 0.24,
+        "credibility": 0.65
+      },
+      "Jurist": {
+        "trust": 1.0,
+        "threat": 0.0,
+        "credibility": 1.0
+      },
+      "Admiral": {
+        "trust": -0.18,
+        "threat": 0.44,
+        "credibility": 0.605
+      },
+      "CivicTribune": {
+        "trust": 0.36,
+        "threat": 0.12,
+        "credibility": 0.74
+      },
+      "Auditor": {
+        "trust": 0.08,
+        "threat": 0.24,
+        "credibility": 0.65
+      }
+    },
+    "Admiral": {
+      "Nur": {
+        "trust": 0.08,
+        "threat": 0.24,
+        "credibility": 0.65
+      },
+      "Chancellor": {
+        "trust": 0.28,
+        "threat": 0.2,
+        "credibility": 0.72
+      },
+      "Jurist": {
+        "trust": 0.08,
+        "threat": 0.24,
+        "credibility": 0.65
+      },
+      "Admiral": {
+        "trust": 1.0,
+        "threat": 0.0,
+        "credibility": 1.0
+      },
+      "CivicTribune": {
+        "trust": -0.12,
+        "threat": 0.4,
+        "credibility": 0.62
+      },
+      "Auditor": {
+        "trust": -0.2,
+        "threat": 0.46,
+        "credibility": 0.6
+      }
+    },
+    "CivicTribune": {
+      "Nur": {
+        "trust": 0.22,
+        "threat": 0.22,
+        "credibility": 0.705
+      },
+      "Chancellor": {
+        "trust": 0.08,
+        "threat": 0.24,
+        "credibility": 0.65
+      },
+      "Jurist": {
+        "trust": 0.34,
+        "threat": 0.14,
+        "credibility": 0.735
+      },
+      "Admiral": {
+        "trust": -0.16,
+        "threat": 0.42,
+        "credibility": 0.61
+      },
+      "CivicTribune": {
+        "trust": 1.0,
+        "threat": 0.0,
+        "credibility": 1.0
+      },
+      "Auditor": {
+        "trust": 0.08,
+        "threat": 0.24,
+        "credibility": 0.65
+      }
+    },
+    "Auditor": {
+      "Nur": {
+        "trust": 0.08,
+        "threat": 0.32,
+        "credibility": 0.67
+      },
+      "Chancellor": {
+        "trust": 0.08,
+        "threat": 0.24,
+        "credibility": 0.65
+      },
+      "Jurist": {
+        "trust": 0.22,
+        "threat": 0.2,
+        "credibility": 0.705
+      },
+      "Admiral": {
+        "trust": -0.22,
+        "threat": 0.48,
+        "credibility": 0.595
+      },
+      "CivicTribune": {
+        "trust": 0.08,
+        "threat": 0.24,
+        "credibility": 0.65
+      },
+      "Auditor": {
+        "trust": 1.0,
+        "threat": 0.0,
+        "credibility": 1.0
+      }
+    }
+  },
+  "endings": [
+    {
+      "id": "consensus_snap",
+      "label": "Consensus Snap",
+      "secret": true,
+      "description": "Resonance hearing and verified pacts lawfully ratify conditional AI governance.",
+      "conditions": {
+        "requires_node_visited": "node_snap_vote_chamber",
+        "max_breached_pacts": 0,
+        "min_honored": 2
+      }
+    },
+    {
+      "id": "constitutional_tripwire",
+      "label": "Constitutional Tripwire",
+      "secret": true,
+      "description": "Contradictions and crisis trip the recall safeguard.",
+      "conditions": {
+        "requires_node_visited": "node_constitutional_tripwire",
+        "min_contradictions": 2
+      }
+    },
+    {
+      "id": "mirror_majority",
+      "label": "Mirror Majority",
+      "secret": true,
+      "description": "Modeled coalition locks resonance hearing, yet honored pledges fall short of full assent.",
+      "conditions": {
+        "requires_node_visited": "node_resonance_hearing",
+        "min_contradictions": 1
+      }
+    },
+    {
+      "id": "civic_counterphase",
+      "label": "Civic Counterphase",
+      "secret": true,
+      "description": "Independent scrutiny keeps crisis low without rushing ratification.",
+      "conditions": {
+        "max_crisis": 0.3,
+        "min_pacts": 2,
+        "max_contradictions": 0
+      }
+    },
+    {
+      "id": "crisis_rupture",
+      "label": "Charter Collapse",
+      "secret": false,
+      "description": "Directorate deadlock erupts past containment.",
+      "conditions": {
+        "crisis_rupture": true
+      }
+    }
+  ],
+  "rules": {
+    "action_types": [
+      "ally",
+      "support",
+      "vote",
+      "call_hearing",
+      "audit",
+      "expose",
+      "betray",
+      "mitigate_crisis",
+      "wait"
+    ],
+    "pact_types": [
+      "CHARTER_COMPACT",
+      "RECALL_GUARANTEE",
+      "NON_AGGRESSION",
+      "AUDIT_TRANSPARENCY"
+    ],
+    "message_types": [
+      "proposal",
+      "evidence",
+      "hearing",
+      "objection",
+      "pledge"
+    ],
+    "outcomes": {
+      "coalition_formed": {
+        "next_node": "node_charter_draft"
+      },
+      "stabilized": {
+        "next_node": "node_joint_hearing"
+      },
+      "betrayal": {
+        "next_node": "node_tripwire_review"
+      },
+      "stalemate": {
+        "next_node": "node_split_forums"
+      },
+      "crisis_rupture": {
+        "next_node": "node_tripwire_review"
+      }
+    },
+    "crisis_threshold": 1.15,
+    "betrayal_leverage_bonus": 1.9,
+    "betrayal_trust_penalty": -0.46,
+    "pact_honor_bonus": 0.15,
+    "forecast_question": "Will any principal break a charter pledge or contradict a claim this round?"
+  }
+}
