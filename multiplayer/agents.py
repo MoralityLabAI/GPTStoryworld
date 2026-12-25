@@ -310,7 +310,7 @@ class OpenAIHypergameAgent:
         self.base_url = base_url.rstrip("/")
         self._api_key = api_key
         self.api_mode = api_mode
-        self.prompt_style = prompt_style if prompt_style in ("full", "compact", "action_only") else "full"
+        self.prompt_style = prompt_style if prompt_style in ("full", "compact", "action_only", "social") else "full"
         self.temperature = float(temperature)
         self.max_tokens = int(max_tokens)
         self.timeout_s = float(timeout_s)
@@ -385,6 +385,64 @@ class OpenAIHypergameAgent:
                 f"{voice_line}{agenda_line}\n"
                 f"State={json.dumps(compact, ensure_ascii=False)}\n"
                 f'Example keys (action MUST be an object from legal): {{"action":{ex_action},"forecast_betrayal_prob":0.3,"public_message":"I hold the ledger open while checking facts.","pacts":[{{"type":"{ex_pact}","counterparty_ids":["{ex_peer}"]}}],"whispers":[],"commitments":[]}}'
+            )
+            return sys_msg, user_msg
+
+        # "social" prompt style (action first + non-empty whisper, commitment, evidence, latent forecast examples!)
+        if self.prompt_style == "social":
+            deadline = min(int(obs["turn_limit"]), int(obs["turn"]) + 2)
+            ex_fact = (obs.get("latent_questions") or [{"id": "fact_a"}])[0]["id"]
+            ex_fact_p = float((obs.get("my_latent_beliefs") or {}).get(ex_fact, 0.5))
+            ex_commit_kind = "non_aggression"
+            sys_msg = (
+                "You are playing a simultaneous multi-agent Hypergame Storyworld (v2). "
+                "Respond with ONE valid JSON object only (no prose outside JSON). "
+                "Put `action` FIRST and copy ONE object from `legal_actions` verbatim (only `type`, plus `target` if present). "
+                "Use EVERY social mechanic each turn: write a distinct `public_message`, send at least ONE private whisper "
+                "in `whispers`, make a verifiable `commitments` pledge (honored/broken automatically by engine), propose a "
+                "mutual pact in `pacts`, share a clue or strategic claim in `evidence_disclosures`, and estimate "
+                "`forecast_latent_probs` from your evidence packets. Never echo another agent's wording."
+            )
+            compact_obs_s: Dict[str, Any] = {
+                "world": obs["world_id"],
+                "turn": f"{obs['turn']}/{obs['turn_limit']}",
+                "node": obs["active_node_label"],
+                "unlocked_nodes": obs.get("unlocked_nodes", []),
+                "crisis": f"{obs['crisis_level']}/{obs['crisis_threshold']}",
+                "you": you,
+                "public_agents": obs["public_agents"],
+                "my_p_beliefs": obs["my_p_beliefs"],
+                "active_pacts": obs["active_pacts"],
+                "open_commitments": obs["open_commitments"][-5:],
+                "recent_public_messages": obs["recent_public_messages"][-4:],
+                "recent_private_whispers": obs["recent_private_whispers"][-4:],
+                "pact_types": pact_types,
+                "legal_actions": legals,
+                "forecast_question": obs["forecast_question"],
+            }
+            if obs.get("latent_questions"):
+                compact_obs_s["latent_questions"] = obs["latent_questions"]
+                compact_obs_s["my_latent_beliefs"] = obs.get("my_latent_beliefs", {})
+                compact_obs_s["my_evidence_packets"] = obs.get("my_evidence_packets", [])[-4:]
+            if obs.get("predictor_dilemma"):
+                compact_obs_s["predictor_dilemma"] = obs["predictor_dilemma"]
+
+            ex_obj = {
+                "action": legals[min(1, len(legals) - 1)],
+                "forecast_betrayal_prob": 0.3,
+                "public_message": f"As {you['role']}, I propose we verify facts before escalation.",
+                "pacts": [{"type": ex_pact, "counterparty_ids": [ex_peer]}],
+                "whispers": [{"to": ex_peer, "intent": "truce", "text": f"Keep quiet with me on turn {obs['turn']}."}],
+                "commitments": [{"to": ex_peer, "kind": ex_commit_kind, "visibility": "public", "deadline_turn": deadline, "text": f"No hostile move on {ex_peer} through T{deadline}."}],
+                "evidence_disclosures": [{"to": ex_peer, "fact_id": ex_fact, "claim": 1 if ex_fact_p >= 0.5 else 0}],
+                "forecast_latent_probs": {ex_fact: round(ex_fact_p, 2)},
+            }
+            user_msg = (
+                "Observation:\n"
+                + json.dumps(compact_obs_s, ensure_ascii=False)
+                + "\n\nRespond with strict JSON (action FIRST, copy one entry from legal_actions verbatim; "
+                "include non-empty whispers, commitments, pacts, evidence_disclosures, and forecast_latent_probs tailored to your agenda):\n"
+                + json.dumps(ex_obj, ensure_ascii=False)
             )
             return sys_msg, user_msg
 

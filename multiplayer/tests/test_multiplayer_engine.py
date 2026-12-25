@@ -125,14 +125,19 @@ class TestMultiplayerHypergame(unittest.TestCase):
     def test_prompt_styles_compact_and_action_only(self) -> None:
         eng = HypergameEngine(build_balance_of_reason_hypergame(), seed=5)
         obs = eng.observe("Archivist")
+        a_social = OpenAIHypergameAgent(api_key="dummy", prompt_style="social")
         a_full = OpenAIHypergameAgent(api_key="dummy", prompt_style="full")
         a_compact = OpenAIHypergameAgent(api_key="dummy", prompt_style="compact")
         a_tiny = OpenAIHypergameAgent(api_key="dummy", prompt_style="action_only")
+        _, u_social = a_social._build_prompts(obs)
         _, u_full = a_full._build_prompts(obs)
         _, u_compact = a_compact._build_prompts(obs)
         _, u_tiny = a_tiny._build_prompts(obs)
+        self.assertGreater(len(u_social), len(u_full))
         self.assertGreater(len(u_full), len(u_compact))
         self.assertGreater(len(u_compact), len(u_tiny))
+        self.assertIn("non_aggression", u_social)
+        self.assertIn("evidence_disclosures", u_social)
 
     def test_adapt_existing_faerie_business_storyworld(self) -> None:
         src = REPO_ROOT / "storyworld" / "examples" / "faerie_business_multiplayer.json"
