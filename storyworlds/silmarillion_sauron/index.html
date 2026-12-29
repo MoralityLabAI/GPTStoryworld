@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mairon: A Silmarillion of Order and Shadow</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-sigil" aria-hidden="true">◎</div>
+      <div>
+        <div class="brand-title">Mairon: A Silmarillion of Order and Shadow</div>
+        <div class="brand-sub">Play as Sauron across the Music, Beleriand, Eregion, Númenor &amp; Orodruin · SweepWeave 0.1.9</div>
+      </div>
+    </div>
+    <div class="topbar-controls">
+      <button id="btn-toggle-beliefs" class="btn" type="button">Belief Lens: p1 &amp; p2</button>
+      <button id="btn-restart" class="btn btn-primary" type="button">Restart from the Music</button>
+    </div>
+  </header>
+
+  <nav id="era-ribbon" class="era-ribbon" aria-label="Ages of Arda">
+    <div class="era-step active" data-spool="spool_act1_ainulindale">I · Music &amp; Lamps</div>
+    <div class="era-step" data-spool="spool_act2_trees_angband">II · Angband</div>
+    <div class="era-step" data-spool="spool_act3_siege_beleriand">III · Beleriand</div>
+    <div class="era-step" data-spool="spool_act4_tol_in_gaurhoth">IV · Gaurhoth</div>
+    <div class="era-step" data-spool="spool_act5_annatar_eregion">V · Annatar</div>
+    <div class="era-step" data-spool="spool_act6_nine_and_seven">VI · Nine &amp; Seven</div>
+    <div class="era-step" data-spool="spool_act7_akallabeth">VII · Akallabêth</div>
+    <div class="era-step" data-spool="spool_act8_last_alliance">VIII · Orodruin</div>
+  </nav>
+
+  <main class="layout">
+    <section>
+      <div class="stage-card">
+        <div class="stage-wrap">
+          <canvas id="stage-canvas" width="960" height="540"></canvas>
+          <div class="stage-hud">
+            <div class="hud-row">
+              <span id="hud-era" class="hud-pill gold">ACT I · THE MUSIC AND THE TWO LAMPS</span>
+              <span id="hud-turn" class="hud-pill">TURN 1 · 1 / 134 SCENES</span>
+            </div>
+            <div class="hud-row">
+              <span id="hud-mask" class="hud-pill">GUISE: MAIRON THE ADMIRABLE</span>
+              <span id="hud-belief-count" class="hud-pill">CAST: 12 MINDS · p1 &amp; p2 ACTIVE</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <article class="story-card">
+        <div class="enc-header">
+          <h1 id="enc-title" class="enc-title">Loading the Chronicle of Arda…</h1>
+          <span id="spool-tag" class="spool-tag">Act I</span>
+        </div>
+
+        <div id="reaction-banner" class="reaction-banner hidden"></div>
+
+        <div id="enc-prose" class="prose"></div>
+
+        <div id="options-section">
+          <div class="options-heading">Choose Sauron's Course (Keys 1–4)</div>
+          <div id="options-list" class="options-list"></div>
+        </div>
+
+        <div id="ending-banner" class="ending-banner hidden">
+          <h3 id="ending-heading">Doom Sealed</h3>
+          <p id="ending-summary"></p>
+          <button id="btn-ending-restart" class="btn btn-primary" type="button">Begin Another Turning of the Ages</button>
+        </div>
+      </article>
+    </section>
+
+    <aside class="sidebar">
+      <div class="panel">
+        <div class="panel-title">
+          <span>Nature of Sauron</span>
+          <span id="sauron-epithet">Mairon</span>
+        </div>
+        <div id="trait-bars"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">
+          <span>Epistemic Belief Web</span>
+          <span id="belief-filter-label">pValue &amp; p2Value</span>
+        </div>
+        <div id="belief-grid" class="belief-grid"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">
+          <span>Chronicle of Choices</span>
+          <span id="chronicle-count">0 turns</span>
+        </div>
+        <div id="chronicle-list" class="chronicle-list"></div>
+      </div>
+    </aside>
+  </main>
+
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>
