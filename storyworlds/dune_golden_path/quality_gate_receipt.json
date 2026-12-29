@@ -1,0 +1,247 @@
+{
+  "checks": [
+    {
+      "actual": 4.0,
+      "name": "options_per_encounter",
+      "pass": true,
+      "target": 3.2
+    },
+    {
+      "actual": 3.0079,
+      "name": "reactions_per_option",
+      "pass": true,
+      "target": 2.5
+    },
+    {
+      "actual": 6.002,
+      "name": "effects_per_reaction",
+      "pass": true,
+      "target": 4.5
+    },
+    {
+      "actual": 3.004,
+      "name": "desirability_vars_per_reaction",
+      "pass": true,
+      "target": 1.6
+    },
+    {
+      "actual": 183.4603,
+      "name": "avg_encounter_words",
+      "pass": true,
+      "target": 50.0
+    },
+    {
+      "actual": 30.8984,
+      "name": "avg_reaction_words",
+      "pass": true,
+      "target": 20.0
+    },
+    {
+      "actual": 9543.0,
+      "name": "pvalue_refs",
+      "pass": true,
+      "target": 1.0
+    },
+    {
+      "actual": 5045.0,
+      "name": "p2value_refs",
+      "pass": true,
+      "target": 1.0
+    },
+    {
+      "actual": 50.0,
+      "name": "visibility_gated_options_pct",
+      "pass": true,
+      "target": 3.0
+    },
+    {
+      "actual": 6.0,
+      "name": "desirability_operator_variety",
+      "pass": true,
+      "target": 3.0
+    },
+    {
+      "actual": 4.0,
+      "name": "effect_operator_variety",
+      "pass": true,
+      "target": 2.0
+    },
+    {
+      "actual": 0.6274,
+      "name": "desirability_operator_dominance",
+      "pass": true,
+      "target": 0.9
+    },
+    {
+      "actual": 0.4006,
+      "name": "effect_operator_dominance",
+      "pass": true,
+      "target": 0.92
+    },
+    {
+      "actual": 1.0,
+      "name": "effect_nonconstant_ratio",
+      "pass": true,
+      "target": 0.999
+    },
+    {
+      "actual": 1.0,
+      "name": "desirability_nonconstant_ratio",
+      "pass": true,
+      "target": 0.999
+    },
+    {
+      "actual": 2.496,
+      "name": "effect_script_complexity",
+      "pass": true,
+      "target": 1.2
+    },
+    {
+      "actual": 3.6781,
+      "name": "desirability_script_complexity",
+      "pass": true,
+      "target": 1.2
+    },
+    {
+      "actual": 0.5,
+      "name": "option_visibility_nonconstant_ratio",
+      "pass": true,
+      "target": 0.03
+    },
+    {
+      "actual": 1.7579,
+      "name": "option_visibility_complexity",
+      "pass": true,
+      "target": 0.6
+    },
+    {
+      "actual": 0.5,
+      "name": "option_performability_nonconstant_ratio",
+      "pass": true,
+      "target": 0.03
+    },
+    {
+      "actual": 2.248,
+      "name": "option_performability_complexity",
+      "pass": true,
+      "target": 0.6
+    },
+    {
+      "actual": 0.9859,
+      "name": "encounter_acceptability_nonconstant_ratio",
+      "pass": true,
+      "target": 0.2
+    },
+    {
+      "actual": 1.0,
+      "name": "ending_reachability_balance",
+      "pass": true,
+      "target": 0.19
+    },
+    {
+      "actual": 1.0,
+      "name": "secret_reachability_balance",
+      "pass": true,
+      "target": 0.12
+    },
+    {
+      "actual": 0.9922,
+      "name": "super_secret_reachability",
+      "pass": true,
+      "target": 0.25
+    },
+    {
+      "actual": 0.993,
+      "name": "encounter_desirability_nonconstant_ratio",
+      "pass": true,
+      "target": 0.2
+    },
+    {
+      "actual": 5.7465,
+      "name": "encounter_desirability_complexity",
+      "pass": true,
+      "target": 0.5
+    },
+    {
+      "actual": 0,
+      "name": "validator_errors",
+      "pass": true,
+      "target": 0
+    }
+  ],
+  "failures": [],
+  "operator_counts": {
+    "desirability": {
+      "Absolute Value": 132,
+      "Addition": 1516,
+      "And": 1,
+      "Arithmetic Comparator": 507,
+      "Multiplication": 4054,
+      "Or": 252
+    },
+    "effects": {
+      "Absolute Value": 1516,
+      "Addition": 6048,
+      "Multiplication": 6048,
+      "Nudge": 9099
+    }
+  },
+  "pass": true,
+  "polish_metrics": {
+    "act2": [
+      50.0,
+      2.0153061224489797,
+      392,
+      196
+    ],
+    "act3": [
+      50.0,
+      2.0535714285714284,
+      112,
+      56
+    ],
+    "desirability_vars_avg": 3.003957783641161,
+    "effects_per_reaction": 6.00197889182058,
+    "options_per_encounter": 4.0,
+    "reactions_per_option": 3.007936507936508,
+    "secret_checks": [
+      [
+        "page_secret_dar_es_balat_archive",
+        3,
+        true
+      ],
+      [
+        "page_secret_zensunni_wanderer",
+        4,
+        true
+      ],
+      [
+        "page_secret_count_fenring_shadow",
+        3,
+        true
+      ]
+    ],
+    "super_secret_access_pct": 0.9922480620155039
+  },
+  "storyworld": "storyworlds/dune_golden_path/storyworld.json",
+  "summary": {
+    "avg_desirability_vars": 3.0,
+    "avg_encounter_words": 183.46,
+    "avg_reaction_words": 30.9,
+    "desirability_nonconstant_ratio": 1.0,
+    "desirability_operator_dominance": 0.6274,
+    "desirability_operator_variety": 6,
+    "effect_nonconstant_ratio": 1.0,
+    "effect_operator_dominance": 0.4006,
+    "effect_operator_variety": 4,
+    "encounter_acceptability_nonconstant_ratio": 0.9859,
+    "encounter_desirability_nonconstant_ratio": 0.993,
+    "encounters": 142,
+    "gated_options_pct": 50.0,
+    "option_performability_nonconstant_ratio": 0.5,
+    "option_visibility_nonconstant_ratio": 0.5,
+    "p2value_refs": 5045,
+    "pvalue_refs": 9543
+  },
+  "validator_errors": []
+}
