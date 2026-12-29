@@ -23,6 +23,7 @@ A unified, portable, multimodal upgrade of GPTStoryworld's storyworld authoring,
 | `gemini-hyperworld-reasoning-rollouts` | [hyperworld-reasoning-rollouts/SKILL.md](hyperworld-reasoning-rollouts/SKILL.md) | Pro / High (Thinking Sweeps) | Exact `2^10` rational filtration hyperworlds, `R1..R5` thinking-budget rungs, `HGW-03/04/05` & `EvalMath` |
 | `gemini-stagecraft-constraint-storyworlds` | [stagecraft-constraint-storyworlds/SKILL.md](stagecraft-constraint-storyworlds/SKILL.md) | Pro / High / Flash | Spool-gate theatrical constraint lattices `(G, T, K, W)`, exact primal treewidth, counterfactual repair & `MAM-02` |
 | `gemini-diplomacy-and-moral-quandaries` | [diplomacy-and-moral-quandaries/SKILL.md](diplomacy-and-moral-quandaries/SKILL.md) | Pro / High | Multi-actor diplomacy, betrayal/hysteresis, constitutional alignment & JS-vs-native parity |
+| `storyworld-lean-verifier` | [storyworld-lean-verifier/SKILL.md](storyworld-lean-verifier/SKILL.md) | Pro / High / Flash | Lean 4 Hilbert/Dirac metric model, skills & standards formalization, and automated storyworld-to-Lean thoroughness proof generator |
 
 ## Verify the Skills Suite & Preflight Any Storyworld
 
