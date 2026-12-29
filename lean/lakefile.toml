@@ -1,0 +1,10 @@
+name = "StoryworldLean"
+version = "0.1.0"
+defaultTargets = ["StoryworldLean", "storyworld_check"]
+
+[[lean_lib]]
+name = "StoryworldLean"
+
+[[lean_exe]]
+name = "storyworld_check"
+root = "Main"

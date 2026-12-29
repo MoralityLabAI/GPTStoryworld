@@ -1,0 +1,7 @@
+.lake/
+Generated/
+*.olean
+*.ilean
+*.c
+*.o
+*.swlean

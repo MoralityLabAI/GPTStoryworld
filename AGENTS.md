@@ -30,6 +30,8 @@ Before training or grading new Hypergames, Storyworld, or mechanistic-interventi
   - If you work inside a subtree that has its own `AGENTS.md` or `SKILL.md`, follow that file.
 - `storyworlds/top20_visual_suite/`
   - Curated interactive gallery and zero-dependency SweepWeave 0.1.9 runtime showcasing 20 validated storyworlds, each with its own bespoke graphical style (6 pre-rendered AI-illustrated plates, 2 pixel-art engines, 6 atmospheric 2D canvases, 5 print/mosaic/cartography/ECG engines, and 1 real-time 3D wireframe cosmology).
+- `lean/`
+  - Zero-dependency Lean 4 (`v4.35.0`) formalization (`StoryworldLean`) of GPTStoryworld's weighted Hilbert space / Dirac & L1/L∞ metric geometry, HG-01 & HGW-03 & EvalMath theorems, SweepWeave 0.1.9 semantics, skills & standards, and thoroughness checkers (`EncounterMetricAttainable`, `GatedOptionAttainable`, `OptionDecisionRelevant`, `effectsProportionate_uniform_bound`), paired with `tools/lean_storyworld_generator.py`.
 
 ## Areas To Avoid By Default
 - `Storytron.com/`
@@ -82,6 +84,10 @@ Before training or grading new Hypergames, Storyworld, or mechanistic-interventi
 - For frontend changes:
   - `cd storyworld-frontend/storyworld-frontend`
   - `npm run build`
+- For `lean/` and Lean storyworld verification changes:
+  - `cd lean && lake build && lake env lean StoryworldLean/AxiomAudit.lean`
+  - `PYTHONIOENCODING=utf-8 python -m unittest discover -s lean/tests -p "test_*.py" -v`
+  - `PYTHONIOENCODING=utf-8 python tools/lean_storyworld_generator.py <path-to-world.json>`
 
 ## Editing Guidance By Surface
 - `storyworld/`

@@ -102,7 +102,7 @@ class TestGeminiSkills(unittest.TestCase):
     def test_audit_passes_cleanly(self):
         res = ags.audit()
         self.assertTrue(res["ok"], f"Gemini skills audit failed: {res['errors']}")
-        self.assertEqual(res["skill_count"], 6)
+        self.assertEqual(res["skill_count"], 7)
 
     def test_preflight_passes_repaired_flagship_worlds(self):
         for rel in (
