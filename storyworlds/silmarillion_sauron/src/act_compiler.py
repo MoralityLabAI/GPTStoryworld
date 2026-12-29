@@ -1,27 +1,44 @@
 #!/usr/bin/env python3
-"""Compiler helpers for turning structured Act specifications into validated
-SweepWeave 0.1.9 encounters with full pValue/p2Value coupling and operator variety."""
+"""Compiler helpers for turning 20-Spool / 300-Encounter specs into validated
+SweepWeave 0.1.9 encounters with full 8-variable Depth-0/1/2 belief coupling."""
 
 from __future__ import annotations
 
-from typing import Any, Dict, List, Optional, Sequence, Tuple
+from typing import Any, Dict, List, Sequence
 
 from schema import (
-    abs_val,
     add,
     build_effects,
     build_encounter,
     build_option,
     build_reaction,
-    cmp,
-    land,
     make_desirability,
-    make_gate_and,
-    make_metric_gate,
     mul,
     num_const,
     resolve_ptr,
 )
+
+SPOOL_THEME_PAIRS: Dict[int, tuple[str, str]] = {
+    1:  ("Order_Chaos", "Craft_Sorcery"),
+    2:  ("Guile_Candor", "pAule_Craft"),
+    3:  ("Morgoth_Echo", "pMelkor_Fealty"),
+    4:  ("Autonomy_Fealty", "pGothmog_Order"),
+    5:  ("Craft_Sorcery", "pUngoliant_Anchor"),
+    6:  ("Guile_Candor", "pFingolfin_Terror"),
+    7:  ("Domination_Mercy", "pThingol_Guile"),
+    8:  ("FairForm_Terror", "pFinrod_Craft"),
+    9:  ("Morgoth_Echo", "pGlaurung_Autonomy"),
+    10: ("Autonomy_Fealty", "pMelian_Fair"),
+    11: ("Domination_Mercy", "pEonwe_Echo"),
+    12: ("FairForm_Terror", "pGaladriel_Guile"),
+    13: ("Craft_Sorcery", "pCelebrimbor_Craft"),
+    14: ("Ring_Anchor", "pCelebrimbor_Fair"),
+    15: ("Order_Chaos", "pKhamul_Anchor"),
+    16: ("Guile_Candor", "pPharazon_Dom"),
+    17: ("Guile_Candor", "pAmandil_Guile"),
+    18: ("Ring_Anchor", "pElendil_Terror"),
+    19: ("Order_Chaos", "pMelian_Order"),
+}
 
 
 def compile_act_specs(
@@ -30,29 +47,9 @@ def compile_act_specs(
     start_creation_index: int = 0,
     act_num: int = 1,
 ) -> List[Dict[str, Any]]:
-    """Compile a list of compact encounter spec dicts into full SweepWeave 0.1.9 encounters.
-
-    Each spec dict contains:
-      id: str
-      title: str
-      prose: str (110-190 words of bespoke Tolkien-cadenced narrative)
-      acceptability: optional script dict or True
-      desirability: optional script dict
-      options: list of 3-4 option dicts:
-        text: str
-        vis: optional gate script (ignored for opt 0 to guarantee 0% softlocks)
-        perf: optional gate script (ignored for opt 0)
-        secret: optional bool
-        reactions: list of 3 reaction dicts:
-          text: str (35-70 words bespoke consequence prose)
-          next: str (direct encounter id)
-          des: tuple(primary, w1, secondary, w2, bias) or 6-tuple with abs_anchor
-          effects: list of 5-6 (spec, delta) tuples
-          coupling: str (default 'Order_Chaos')
-          activate_spools: optional list[str]
-          deactivate_spools: optional list[str]
-    """
     encounters: List[Dict[str, Any]] = []
+    p_a, p_b = SPOOL_THEME_PAIRS.get(act_num, ("Order_Chaos", "Autonomy_Fealty"))
+
     for idx, spec in enumerate(specs):
         enc_id = spec["id"]
         c_idx = start_creation_index + idx
@@ -63,21 +60,16 @@ def compile_act_specs(
                 des_raw = rspec["des"]
                 if isinstance(des_raw, dict):
                     des_script = des_raw
+                elif len(des_raw) == 6:
+                    p1s, w1, p2s, w2, bias, anchor = des_raw
+                    des_script = make_desirability(p1s, w1, p2s, w2, bias, anchor)
                 else:
-                    if len(des_raw) == 6:
-                        p1s, w1, p2s, w2, bias, anchor = des_raw
-                        des_script = make_desirability(p1s, w1, p2s, w2, bias, anchor)
-                    else:
-                        p1s, w1, p2s, w2, bias = des_raw
-                        des_script = make_desirability(p1s, w1, p2s, w2, bias)
+                    p1s, w1, p2s, w2, bias = des_raw
+                    des_script = make_desirability(p1s, w1, p2s, w2, bias)
 
-                act_spools = rspec.get("activate_spools")
-                deact_spools = rspec.get("deactivate_spools")
                 effs = build_effects(
                     rspec["effects"],
                     coupling_spec=rspec.get("coupling", "Order_Chaos"),
-                    activate_spools=act_spools,
-                    deactivate_spools=deact_spools,
                 )
                 compiled_rxns.append(
                     build_reaction(
@@ -88,8 +80,8 @@ def compile_act_specs(
                         consequence_id=rspec["next"],
                         desirability_script=des_script,
                         after_effects=effs,
-                        activate_spools=act_spools,
-                        deactivate_spools=deact_spools,
+                        activate_spools=rspec.get("activate_spools"),
+                        deactivate_spools=rspec.get("deactivate_spools"),
                     )
                 )
 
@@ -105,24 +97,10 @@ def compile_act_specs(
                 )
             )
 
-        enc_acc = spec.get("acceptability", True)
         enc_des = spec.get("desirability")
         if enc_des is None:
-            # Rich multi-operator encounter desirability grounded in Act themes
-            primary_by_act = {
-                1: ("Order_Chaos", "Craft_Sorcery"),
-                2: ("Autonomy_Fealty", "pTrust_Sauron"),
-                3: ("Guile_Candor", "Domination_Mercy"),
-                4: ("FairForm_Terror", "pRepentance_Sauron"),
-                5: ("Craft_Sorcery", "pTrust_Annatar"),
-                6: ("Ring_Anchor", "Order_Chaos"),
-                7: ("Guile_Candor", "pThrall_Zigur"),
-                8: ("Morgoth_Echo", "pDread_Sauron"),
-                9: ("Order_Chaos", "pResonance_Sauron"),
-            }
-            p_a, p_b = primary_by_act.get(act_num, ("Order_Chaos", "Autonomy_Fealty"))
             enc_des = add(
-                num_const(0.30 + (idx % 3) * 0.04),
+                num_const(0.28 + (idx % 4) * 0.03),
                 mul(resolve_ptr(p_a), num_const(0.18)),
                 mul(resolve_ptr(p_b), num_const(0.12)),
             )
@@ -134,13 +112,13 @@ def compile_act_specs(
                 prose=spec["prose"],
                 spool_id=spool_id,
                 options=compiled_opts,
-                acceptability_script=enc_acc,
+                acceptability_script=spec.get("acceptability", True),
                 desirability_script=enc_des,
                 earliest_turn=spec.get("earliest_turn", 0),
                 latest_turn=spec.get("latest_turn", 999),
                 creation_index=c_idx,
-                graph_x=(act_num - 1) * 380 + (idx % 3) * 110,
-                graph_y=idx * 130,
+                graph_x=(act_num - 1) * 340 + (idx % 3) * 100,
+                graph_y=idx * 120,
             )
         )
     return encounters

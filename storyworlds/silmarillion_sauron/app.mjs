@@ -2,7 +2,7 @@ import { SweepWeaveEngine } from "../top20_visual_suite/sweepweave_engine.mjs";
 import { renderSilmarillionStage } from "./stage_renderer.mjs";
 
 const engine = new SweepWeaveEngine();
-const visitedSpools = new Set(["spool_act1_ainulindale"]);
+const visitedSpools = new Set(["spool_01_ainulindale"]);
 let beliefMode = "all"; // 'all' | 'p1' | 'p2'
 let startTime = performance.now();
 
@@ -16,6 +16,29 @@ const TRAIT_META = [
   { key: "Ring_Anchor", neg: "Unbound", pos: "Ring-Anchor", posColor: "#f5c451", negColor: "#7fa8d4" },
   { key: "Morgoth_Echo", neg: "1st Theme", pos: "Morgoth Echo", posColor: "#e0523c", negColor: "#72d4b0" },
 ];
+
+const CHAR_SHORT_LABELS = {
+  char_sauron: "Sauron",
+  char_aule: "Aulë",
+  char_melkor: "Melkor",
+  char_manwe: "Manwë",
+  char_gothmog: "Gothmog",
+  char_ungoliant: "Ungoliant",
+  char_feanor: "Fëanor",
+  char_fingolfin: "Fingolfin",
+  char_melian: "Melian",
+  char_thingol: "Thingol",
+  char_finrod: "Finrod",
+  char_luthien: "Lúthien",
+  char_glaurung: "Glaurung",
+  char_eonwe: "Eönwë",
+  char_galadriel: "Galadriel",
+  char_celebrimbor: "Celebrimbor",
+  char_khamul: "Nazgûl",
+  char_pharazon: "Pharazôn",
+  char_amandil: "Amandil",
+  char_elendil: "Elendil",
+};
 
 const els = {
   canvas: document.getElementById("stage-canvas"),
@@ -49,13 +72,48 @@ function computeGuise(props, spoolName) {
   const fair = Number(props.FairForm_Terror ?? 0);
   const dom = Number(props.Domination_Mercy ?? 0);
   const order = Number(props.Order_Chaos ?? 0);
-  if (s.includes("act viii")) return "THE DARK LORD OF MORDOR";
-  if (s.includes("act vii")) return "ZÎGUR · HIGH COUNSELLOR";
-  if (s.includes("act v")) return fair >= -0.1 ? "ANNATAR · LORD OF GIFTS" : "THE RING-MAKER";
-  if (s.includes("act iv") || s.includes("act iii")) return fair < 0 ? "GORTHAUR THE CRUEL" : "LORD OF TOL-IN-GAURHOTH";
-  if (s.includes("act ii")) return "REGENT OF ANGBAND";
-  if (dom < -0.15 && order > 0.2) return "MAIRON THE ARCHITECT";
-  return "MAIRON THE ADMIRABLE";
+
+  const actMatch = s.match(/\bact\s+(xx|xix|xviii|xvii|xvi|xv|xiv|xiii|xii|xi|x|ix|viii|vii|vi|v|iv|iii|ii|i)\b/);
+  const roman = actMatch ? actMatch[1] : "";
+
+  switch (roman) {
+    case "xviii":
+    case "xx":
+      return "THE DARK LORD OF MORDOR";
+    case "xvii":
+      return "ZÎGUR · HIGH COUNSELLOR";
+    case "xvi":
+      return fair >= 0 ? "TAR-MAIRON AT UMBAR" : "KING OF MEN";
+    case "xv":
+      return "LORD OF THE NINE & SEVEN";
+    case "xiv":
+      return "THE RING-MAKER OF MORDOR";
+    case "xiii":
+    case "xii":
+      return fair >= -0.1 ? "ANNATAR · LORD OF GIFTS" : "ARTANO THE ARTIFICER";
+    case "xi":
+      return dom <= 0 ? "THE SILENT PENITENT" : "THE HIDDEN SURVIVOR";
+    case "x":
+    case "ix":
+      return "SHADOW OF ANGBAND";
+    case "viii":
+      return fair < 0 ? "GORTHAUR THE CRUEL" : "LORD OF TOL-IN-GAURHOTH";
+    case "vii":
+    case "vi":
+      return "WARDEN OF TOL SIRION";
+    case "v":
+    case "iv":
+      return "REGENT OF ANGBAND";
+    case "iii":
+      return "LIEUTENANT OF UTUMNO";
+    case "ii":
+      return "SPY OF ALMAREN";
+    case "xix":
+      return "WEAVER OF THE UNWRITTEN CHORD";
+    default:
+      if (dom < -0.15 && order > 0.2) return "MAIRON THE ARCHITECT";
+      return "MAIRON THE ADMIRABLE";
+  }
 }
 
 function escapeHtml(str) {
@@ -66,14 +124,37 @@ function escapeHtml(str) {
     .replace(/"/g, "&quot;");
 }
 
+function shortVarName(v) {
+  const map = {
+    Order_Chaos: "Order",
+    Domination_Mercy: "Domination",
+    FairForm_Terror: "FairForm",
+    Craft_Sorcery: "Craft",
+    Guile_Candor: "Guile",
+    Autonomy_Fealty: "Autonomy",
+    Ring_Anchor: "Ring-Anchor",
+    Morgoth_Echo: "Morgoth Echo",
+  };
+  return map[v] || v.replace(/_/g, " ");
+}
+
 function cleanPropLabel(key) {
-  const base = key.split("::")[0];
-  return base.replace(/^p2/, "").replace(/^p(?=[A-Z])/, "").replace(/_/g, " ");
+  const parts = String(key || "").split("::");
+  const base = shortVarName(parts[0]);
+  if (parts.length === 2) {
+    return base;
+  }
+  if (parts.length >= 3) {
+    const b = CHAR_SHORT_LABELS[parts[1]] || parts[1].replace(/^char_/, "");
+    return `${base} via ${b}`;
+  }
+  return base;
 }
 
 function renderTraits(props) {
   els.traitBars.innerHTML = TRAIT_META.map((t) => {
-    const val = Math.max(-1, Math.min(1, Number(props[t.key] ?? 0)));
+    const raw = Math.max(-1, Math.min(1, Number(props[t.key] ?? 0)));
+    const val = Math.abs(raw) < 0.005 ? 0 : raw;
     const pct = Math.abs(val) * 50;
     const left = val >= 0 ? 50 : 50 - pct;
     const color = val >= 0 ? t.posColor : t.negColor;
@@ -94,12 +175,13 @@ function renderTraits(props) {
   }).join("");
 }
 
-function shortCastName(name) {
+function shortCastName(name, id = "") {
+  if (id && CHAR_SHORT_LABELS[id]) return CHAR_SHORT_LABELS[id];
   return String(name || "")
     .replace(/^(The|A|An)\s+/i, "")
     .split(/[,(]|\s+of\s+/i)[0]
     .trim()
-    .slice(0, 18);
+    .slice(0, 16);
 }
 
 function renderBeliefs(characters) {
@@ -107,12 +189,12 @@ function renderBeliefs(characters) {
   let p1Total = 0;
   let p2Total = 0;
   for (const ch of characters) {
-    const shortHolder = shortCastName(ch.name);
+    const shortHolder = shortCastName(ch.name, ch.id);
     for (const [k, v] of Object.entries(ch.properties || {})) {
       if (typeof v !== "number") continue;
-      if (!k.includes("::")) continue; // show canonical multi-element keyring entries
+      if (!k.includes("::")) continue;
       const depth = k.split("::").length;
-      const kind = depth >= 3 || k.startsWith("p2") ? "p2" : "p1";
+      const kind = depth >= 3 ? "p2" : "p1";
       if (kind === "p2") p2Total++;
       else p1Total++;
       if (beliefMode !== "all" && beliefMode !== kind) continue;
@@ -126,7 +208,7 @@ function renderBeliefs(characters) {
   }
   rows.sort((a, b) => Math.abs(b.val) - Math.abs(a.val));
   els.beliefGrid.innerHTML = rows
-    .slice(0, 18)
+    .slice(0, 20)
     .map((r) => {
       const sign = r.val > 0 ? "+" : "";
       const color = r.val >= 0 ? "#8ee5b8" : "#f4a298";
@@ -151,7 +233,7 @@ function renderChronicle() {
   els.chronicleList.innerHTML = hist
     .slice()
     .reverse()
-    .slice(0, 20)
+    .slice(0, 24)
     .map(
       (h) => `
       <div class="chronicle-item">
@@ -184,7 +266,6 @@ function renderState() {
   els.hudEra.textContent = (tel.spoolName || "CHRONICLE OF ARDA").toUpperCase();
   els.hudTurn.textContent = `TURN ${tel.turn} · ${tel.visitedCount} / ${tel.totalEncounters} SCENES`;
   els.hudMask.textContent = `GUISE: ${guise}`;
-  els.hudBeliefCount.textContent = `CAST: ${tel.characters.length} MINDS · ${tel.p1Count} p1 · ${tel.p2Count} p2`;
   els.sauronEpithet.textContent = guise.split("·")[0].trim();
 
   els.encTitle.textContent = enc.title || enc.id;
@@ -201,7 +282,7 @@ function renderState() {
       .map((d) => {
         const sign = d.delta > 0 ? "+" : "";
         const cls = d.delta >= 0 ? "pos" : "neg";
-        const shortName = shortCastName(d.characterName).split(" ")[0].slice(0, 12);
+        const shortName = shortCastName(d.characterName, d.characterId);
         return `<span class="delta-chip ${cls}">${escapeHtml(shortName)} · ${escapeHtml(cleanPropLabel(d.key))} ${sign}${d.delta.toFixed(2)}</span>`;
       })
       .join("");
@@ -246,7 +327,7 @@ function renderState() {
 
   renderTraits(props);
   const { p1Total, p2Total } = renderBeliefs(tel.characters);
-  els.hudBeliefCount.textContent = `CAST: ${tel.characters.length} MINDS · ${p1Total} p1 · ${p2Total} p2`;
+  els.hudBeliefCount.textContent = `CAST: ${tel.characters.length} MINDS · 8 VARS · ${p1Total} p1 · ${p2Total} p2`;
   renderChronicle();
 }
 
@@ -264,7 +345,7 @@ function startStageAnimation() {
 
 function restartWorld() {
   visitedSpools.clear();
-  visitedSpools.add("spool_act1_ainulindale");
+  visitedSpools.add("spool_01_ainulindale");
   engine.reset();
   renderState();
   window.scrollTo({ top: 0, behavior: "smooth" });

@@ -1,422 +1,227 @@
 #!/usr/bin/env python3
-"""Core SweepWeave 0.1.9 schema, cast, belief network, and expression builders
-for 'Mairon: A Silmarillion of Order and Shadow'."""
+"""Core SweepWeave 0.1.9 schema for the 300-Encounter Edition of
+'Mairon: A Silmarillion of Order and Shadow'.
+
+Exact architectural invariants:
+  - 20 Spools (18 chronological Silmarillion Acts + 1 Secret Crucibles spool + 1 Endings spool)
+  - 300 Encounters (276 chronological + 12 Secret Crucibles + 12 Terminal Endings)
+  - 20 Characters spanning all five books of The Silmarillion
+  - 12 Terminal Endings (9 major + 2 Absolute Value secret + 1 universal fallback)
+  - 8 Authored Variables (depth: 2), powering Depth-0 traits, Depth-1 pValues, and Depth-2 p2Values
+"""
 
 from __future__ import annotations
 
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
-CREATED_TS = 1798550400.0  # Fixed deterministic timestamp for reproducible builds
+CREATED_TS = 1798550400.0
 
 # ---------------------------------------------------------------------------
-# 12-Character Cast spanning all five books of The Silmarillion
+# EXACTLY 8 AUTHORED VARIABLES (depth: 2)
+# Every Depth-0 trait, Depth-1 pValue ([var, target]), and Depth-2 p2Value
+# ([var, believer, target]) across all 300 encounters uses ONLY these 8 variables.
 # ---------------------------------------------------------------------------
 
-CORE_TRAITS = [
+CORE_VARIABLES: List[str] = [
     "Order_Chaos",       # +1 architectural order & law; -1 Morgothian nihilism & ruin
     "Domination_Mercy",  # +1 subjugation of wills; -1 restraint, forbearance, remorse
     "FairForm_Terror",   # +1 luminous fair guise & persuasion; -1 iron dread & monstrous form
-    "Craft_Sorcery",     # +1 Aulëan smithcraft & engineering; -1 necromancy, phantoms, wraiths
-    "Guile_Candor",      # +1 masks, half-truths, subversion; -1 open proclamation & stark candor
+    "Craft_Sorcery",     # +1 Aulëan smithcraft & masonry; -1 necromancy, phantoms, wraith-craft
+    "Guile_Candor",      # +1 layered half-truths, masks, subversion; -1 open proclamation & candor
     "Autonomy_Fealty",   # +1 independent sovereignty; -1 submission to Melkor or the Valar
-    "Ring_Anchor",       # +1 power bound into external works & rings; -1 unbound native fëa
+    "Ring_Anchor",       # +1 power bound into rings, vaults & matter; -1 conserved unbound fëa
     "Morgoth_Echo",      # +1 resonance with Arda Marred & the Void; -1 harmony with the First Theme
 ]
 
-# First-order beliefs (pValue): len-2 keyrings [prop_name, target_id]
-# Notice each prop_name is unique so BOTH :: -joined engines (sweepweave_engine.mjs,
-# storyworld_reader.html, preflight_first_pass.py) AND keyring[0] simulators
-# (monte_carlo_rehearsal.py) preserve 100% distinct belief slots without collision.
-P1_BELIEFS: List[Tuple[str, str, str, float]] = [
-    # (holder_char, prop_name, target_char, initial_val)
-    ("char_melkor", "pTrust_Sauron", "char_sauron", 0.20),
-    ("char_aule", "pRemorse_Sauron", "char_sauron", 0.45),
-    ("char_gothmog", "pRivalry_Sauron", "char_sauron", 0.15),
-    ("char_melian", "pResonance_Sauron", "char_sauron", 0.10),
-    ("char_finrod", "pAwe_Sauron", "char_sauron", 0.00),
-    ("char_luthien", "pDefiance_Sauron", "char_sauron", 0.10),
-    ("char_eonwe", "pRepentance_Sauron", "char_sauron", 0.15),
-    ("char_celebrimbor", "pTrust_Annatar", "char_sauron", 0.25),
-    ("char_galadriel", "pSuspicion_Annatar", "char_sauron", 0.35),
-    ("char_pharazon", "pThrall_Zigur", "char_sauron", 0.05),
-    ("char_elendil", "pDread_Sauron", "char_sauron", 0.20),
-    ("char_sauron", "pRead_Melkor", "char_melkor", 0.30),
-    ("char_sauron", "pRead_Celebrimbor", "char_celebrimbor", 0.25),
-    ("char_sauron", "pRead_Pharazon", "char_pharazon", 0.20),
-    ("char_sauron", "pRead_Elendil", "char_elendil", 0.15),
-]
+# ---------------------------------------------------------------------------
+# Canonical Depth-1 (pValue) and Depth-2 (p2Value) belief slots built strictly
+# from the 8 CORE_VARIABLES across the 20-character Silmarillion cast.
+#
+# Notice: All Depth-1 and Depth-2 beliefs are held on the 19 non-player cast
+# members (or distinct (holder, var) pairs) so:
+#   - Full keyring engines (sweepweave_engine.mjs, storyworld_reader.html,
+#     preflight_first_pass.py) track every :: -joined Depth-0/1/2 slot distinctly.
+#   - storyworld_quality_gate.py recognizes len(keyring)==2 as pValue and
+#     len(keyring)==3 as p2Value.
+#   - Legacy keyring[0] simulators (monte_carlo_rehearsal.py) NEVER collide with
+#     char_sauron's 8 core Depth-0 variables!
+# ---------------------------------------------------------------------------
 
-# Second-order beliefs (p2Value): len-3 keyrings [prop_name, believer_id, target_id]
-P2_BELIEFS: List[Tuple[str, str, str, str, float]] = [
-    # (holder_char, prop_name, believer_char, target_char, initial_val)
-    ("char_sauron", "p2Melkor_Fealty_Sauron", "char_melkor", "char_sauron", 0.25),
-    ("char_sauron", "p2Aule_Hope_Mairon", "char_aule", "char_sauron", 0.40),
-    ("char_sauron", "p2Eonwe_Mercy_Sauron", "char_eonwe", "char_sauron", 0.15),
-    ("char_sauron", "p2Galadriel_Doubt_Celebrimbor", "char_galadriel", "char_celebrimbor", 0.30),
-    ("char_sauron", "p2Celebrimbor_Motive_Annatar", "char_celebrimbor", "char_sauron", 0.25),
-    ("char_sauron", "p2Pharazon_Fear_Valar", "char_pharazon", "char_eonwe", 0.20),
-    ("char_sauron", "p2Elendil_Weakness_Sauron", "char_elendil", "char_sauron", 0.10),
-    ("char_galadriel", "p2Sauron_Mask_Eregion", "char_sauron", "char_celebrimbor", 0.30),
-]
+# Shorthand -> (holder_char, var_name, target_char, init_val)
+P1_BELIEFS: Dict[str, Tuple[str, str, str, float]] = {
+    "pMelkor_Fealty":       ("char_melkor",      "Autonomy_Fealty",  "char_sauron",       -0.15),
+    "pMelkor_Order":        ("char_melkor",      "Order_Chaos",      "char_sauron",        0.20),
+    "pAule_Mercy":          ("char_aule",        "Domination_Mercy", "char_sauron",       -0.30),
+    "pAule_Craft":          ("char_aule",        "Craft_Sorcery",    "char_sauron",        0.40),
+    "pManwe_Echo":          ("char_manwe",       "Morgoth_Echo",     "char_sauron",       -0.15),
+    "pGothmog_Order":       ("char_gothmog",     "Order_Chaos",      "char_sauron",        0.20),
+    "pGothmog_Terror":      ("char_gothmog",     "FairForm_Terror",  "char_sauron",        0.15),
+    "pUngoliant_Anchor":    ("char_ungoliant",   "Ring_Anchor",      "char_sauron",        0.05),
+    "pFeanor_Craft":        ("char_feanor",      "Craft_Sorcery",    "char_sauron",        0.10),
+    "pFingolfin_Terror":    ("char_fingolfin",   "FairForm_Terror",  "char_sauron",       -0.10),
+    "pMelian_Fair":         ("char_melian",      "FairForm_Terror",  "char_sauron",        0.15),
+    "pMelian_Order":        ("char_melian",      "Order_Chaos",      "char_sauron",        0.20),
+    "pThingol_Guile":       ("char_thingol",     "Guile_Candor",     "char_sauron",        0.10),
+    "pFinrod_Craft":        ("char_finrod",      "Craft_Sorcery",    "char_sauron",        0.05),
+    "pLuthien_Mercy":       ("char_luthien",     "Domination_Mercy", "char_sauron",        0.15),
+    "pGlaurung_Autonomy":   ("char_glaurung",    "Autonomy_Fealty",  "char_sauron",        0.10),
+    "pEonwe_Echo":          ("char_eonwe",       "Morgoth_Echo",     "char_sauron",       -0.10),
+    "pEonwe_Mercy":         ("char_eonwe",       "Domination_Mercy", "char_sauron",       -0.10),
+    "pGaladriel_Guile":     ("char_galadriel",   "Guile_Candor",     "char_sauron",        0.30),
+    "pCelebrimbor_Craft":   ("char_celebrimbor", "Craft_Sorcery",    "char_sauron",        0.25),
+    "pCelebrimbor_Fair":    ("char_celebrimbor", "FairForm_Terror",  "char_sauron",        0.25),
+    "pKhamul_Anchor":       ("char_khamul",      "Ring_Anchor",      "char_sauron",        0.10),
+    "pKhamul_Autonomy":     ("char_khamul",      "Autonomy_Fealty",  "char_sauron",        0.10),
+    "pPharazon_Dom":        ("char_pharazon",    "Domination_Mercy", "char_sauron",        0.10),
+    "pPharazon_Guile":      ("char_pharazon",    "Guile_Candor",     "char_sauron",        0.10),
+    "pAmandil_Guile":       ("char_amandil",     "Guile_Candor",     "char_sauron",        0.20),
+    "pElendil_Terror":      ("char_elendil",     "FairForm_Terror",  "char_sauron",       -0.15),
+    "pElendil_Anchor":      ("char_elendil",     "Ring_Anchor",      "char_sauron",        0.10),
+}
+
+# Shorthand -> (holder_char, var_name, believer_char, target_char, init_val)
+P2_BELIEFS: Dict[str, Tuple[str, str, str, str, float]] = {
+    "p2Aule_Manwe_Sauron":        ("char_aule",        "Morgoth_Echo",     "char_manwe",       "char_sauron",       -0.20),
+    "p2Gothmog_Melkor_Sauron":    ("char_gothmog",     "Autonomy_Fealty",  "char_melkor",      "char_sauron",        0.15),
+    "p2Melkor_Gothmog_Sauron":    ("char_melkor",      "Domination_Mercy", "char_gothmog",     "char_sauron",        0.15),
+    "p2Melian_Thingol_Feanor":    ("char_melian",      "Guile_Candor",     "char_thingol",     "char_feanor",        0.10),
+    "p2Finrod_Melian_Sauron":     ("char_finrod",      "FairForm_Terror",  "char_melian",      "char_sauron",        0.10),
+    "p2Glaurung_Melkor_Sauron":   ("char_glaurung",    "Ring_Anchor",      "char_melkor",      "char_sauron",        0.10),
+    "p2Eonwe_Aule_Sauron":        ("char_eonwe",       "Order_Chaos",      "char_aule",        "char_sauron",        0.20),
+    "p2Galadriel_Cel_Sauron":     ("char_galadriel",   "Craft_Sorcery",    "char_celebrimbor", "char_sauron",        0.25),
+    "p2Cel_Galadriel_Sauron":     ("char_celebrimbor", "Guile_Candor",     "char_galadriel",   "char_sauron",        0.20),
+    "p2Khamul_Elendil_Sauron":    ("char_khamul",      "FairForm_Terror",  "char_elendil",     "char_sauron",       -0.15),
+    "p2Amandil_Pharazon_Manwe":   ("char_amandil",     "Domination_Mercy", "char_pharazon",    "char_manwe",         0.15),
+    "p2Pharazon_Manwe_Sauron":    ("char_pharazon",    "Order_Chaos",      "char_manwe",       "char_sauron",        0.10),
+    "p2Elendil_Sauron_Anchor":    ("char_elendil",     "Ring_Anchor",      "char_sauron",      "char_elendil",       0.10),
+    "p2Manwe_Eonwe_Sauron":       ("char_manwe",       "Domination_Mercy", "char_eonwe",       "char_sauron",       -0.10),
+}
 
 
 def build_characters() -> List[Dict[str, Any]]:
+    """Build EXACTLY 20 canonical Silmarillion characters."""
     cast_specs = [
-        (
-            "char_sauron",
-            "Mairon (Sauron)",
-            "he",
-            {
-                "Order_Chaos": 0.20,
-                "Domination_Mercy": 0.00,
-                "FairForm_Terror": 0.35,
-                "Craft_Sorcery": 0.35,
-                "Guile_Candor": 0.10,
-                "Autonomy_Fealty": 0.00,
-                "Ring_Anchor": -0.10,
-                "Morgoth_Echo": -0.10,
-            },
-        ),
-        (
-            "char_aule",
-            "Aulë the Smith",
-            "he",
-            {
-                "Order_Chaos": 0.70,
-                "Domination_Mercy": -0.75,
-                "FairForm_Terror": 0.65,
-                "Craft_Sorcery": 0.95,
-                "Guile_Candor": -0.80,
-                "Autonomy_Fealty": -0.60,
-                "Ring_Anchor": 0.15,
-                "Morgoth_Echo": -0.90,
-            },
-        ),
-        (
-            "char_melkor",
-            "Melkor (Morgoth)",
-            "he",
-            {
-                "Order_Chaos": -0.80,
-                "Domination_Mercy": 0.95,
-                "FairForm_Terror": -0.85,
-                "Craft_Sorcery": -0.55,
-                "Guile_Candor": 0.40,
-                "Autonomy_Fealty": 0.95,
-                "Ring_Anchor": 0.70,
-                "Morgoth_Echo": 1.00,
-            },
-        ),
-        (
-            "char_gothmog",
-            "Gothmog, Lord of Balrogs",
-            "he",
-            {
-                "Order_Chaos": -0.65,
-                "Domination_Mercy": 0.85,
-                "FairForm_Terror": -0.95,
-                "Craft_Sorcery": -0.45,
-                "Guile_Candor": -0.60,
-                "Autonomy_Fealty": -0.45,
-                "Ring_Anchor": -0.20,
-                "Morgoth_Echo": 0.90,
-            },
-        ),
-        (
-            "char_melian",
-            "Melian of Doriath",
-            "she",
-            {
-                "Order_Chaos": 0.55,
-                "Domination_Mercy": -0.70,
-                "FairForm_Terror": 0.85,
-                "Craft_Sorcery": 0.40,
-                "Guile_Candor": -0.30,
-                "Autonomy_Fealty": 0.25,
-                "Ring_Anchor": 0.10,
-                "Morgoth_Echo": -0.85,
-            },
-        ),
-        (
-            "char_finrod",
-            "Finrod Felagund",
-            "he",
-            {
-                "Order_Chaos": 0.45,
-                "Domination_Mercy": -0.80,
-                "FairForm_Terror": 0.80,
-                "Craft_Sorcery": 0.55,
-                "Guile_Candor": -0.45,
-                "Autonomy_Fealty": 0.15,
-                "Ring_Anchor": -0.15,
-                "Morgoth_Echo": -0.80,
-            },
-        ),
-        (
-            "char_luthien",
-            "Lúthien Tinúviel & Huan",
-            "she",
-            {
-                "Order_Chaos": 0.25,
-                "Domination_Mercy": -0.85,
-                "FairForm_Terror": 0.90,
-                "Craft_Sorcery": -0.15,
-                "Guile_Candor": 0.10,
-                "Autonomy_Fealty": 0.65,
-                "Ring_Anchor": -0.40,
-                "Morgoth_Echo": -0.95,
-            },
-        ),
-        (
-            "char_eonwe",
-            "Eönwë, Herald of Manwë",
-            "he",
-            {
-                "Order_Chaos": 0.75,
-                "Domination_Mercy": -0.60,
-                "FairForm_Terror": 0.85,
-                "Craft_Sorcery": 0.35,
-                "Guile_Candor": -0.85,
-                "Autonomy_Fealty": -0.90,
-                "Ring_Anchor": -0.50,
-                "Morgoth_Echo": -0.95,
-            },
-        ),
-        (
-            "char_galadriel",
-            "Galadriel of the Noldor",
-            "she",
-            {
-                "Order_Chaos": 0.50,
-                "Domination_Mercy": -0.35,
-                "FairForm_Terror": 0.80,
-                "Craft_Sorcery": 0.45,
-                "Guile_Candor": 0.35,
-                "Autonomy_Fealty": 0.75,
-                "Ring_Anchor": 0.20,
-                "Morgoth_Echo": -0.75,
-            },
-        ),
-        (
-            "char_celebrimbor",
-            "Celebrimbor of Eregion",
-            "he",
-            {
-                "Order_Chaos": 0.60,
-                "Domination_Mercy": -0.45,
-                "FairForm_Terror": 0.65,
-                "Craft_Sorcery": 0.95,
-                "Guile_Candor": -0.25,
-                "Autonomy_Fealty": 0.40,
-                "Ring_Anchor": 0.65,
-                "Morgoth_Echo": -0.60,
-            },
-        ),
-        (
-            "char_pharazon",
-            "Ar-Pharazôn the Golden",
-            "he",
-            {
-                "Order_Chaos": 0.30,
-                "Domination_Mercy": 0.70,
-                "FairForm_Terror": 0.20,
-                "Craft_Sorcery": 0.35,
-                "Guile_Candor": 0.10,
-                "Autonomy_Fealty": 0.85,
-                "Ring_Anchor": 0.25,
-                "Morgoth_Echo": 0.35,
-            },
-        ),
-        (
-            "char_elendil",
-            "Elendil & Gil-galad",
-            "they",
-            {
-                "Order_Chaos": 0.65,
-                "Domination_Mercy": -0.65,
-                "FairForm_Terror": 0.70,
-                "Craft_Sorcery": 0.30,
-                "Guile_Candor": -0.50,
-                "Autonomy_Fealty": -0.35,
-                "Ring_Anchor": -0.25,
-                "Morgoth_Echo": -0.85,
-            },
-        ),
+        ("char_sauron",      "Mairon (Sauron)",               "he",   {"Order_Chaos": 0.15, "Domination_Mercy": 0.00, "FairForm_Terror": 0.25, "Craft_Sorcery": 0.25, "Guile_Candor": 0.05, "Autonomy_Fealty": 0.00, "Ring_Anchor": -0.05, "Morgoth_Echo": -0.05}),
+        ("char_aule",        "Aulë the Smith",                "he",   {"Order_Chaos": 0.70, "Domination_Mercy": -0.75, "FairForm_Terror": 0.65, "Craft_Sorcery": 0.95, "Guile_Candor": -0.80, "Autonomy_Fealty": -0.60, "Ring_Anchor": 0.15, "Morgoth_Echo": -0.90}),
+        ("char_melkor",      "Melkor (Morgoth)",              "he",   {"Order_Chaos": -0.80, "Domination_Mercy": 0.95, "FairForm_Terror": -0.85, "Craft_Sorcery": -0.55, "Guile_Candor": 0.40, "Autonomy_Fealty": 0.95, "Ring_Anchor": 0.70, "Morgoth_Echo": 1.00}),
+        ("char_manwe",       "Manwë Súlimo & Varda",          "they", {"Order_Chaos": 0.85, "Domination_Mercy": -0.90, "FairForm_Terror": 0.95, "Craft_Sorcery": 0.60, "Guile_Candor": -0.90, "Autonomy_Fealty": -0.85, "Ring_Anchor": -0.60, "Morgoth_Echo": -1.00}),
+        ("char_gothmog",     "Gothmog, Lord of Balrogs",      "he",   {"Order_Chaos": -0.65, "Domination_Mercy": 0.85, "FairForm_Terror": -0.95, "Craft_Sorcery": -0.45, "Guile_Candor": -0.60, "Autonomy_Fealty": -0.45, "Ring_Anchor": -0.20, "Morgoth_Echo": 0.90}),
+        ("char_ungoliant",   "Ungoliant & Thuringwethil",     "she",  {"Order_Chaos": -0.90, "Domination_Mercy": 0.80, "FairForm_Terror": -0.90, "Craft_Sorcery": -0.85, "Guile_Candor": 0.65, "Autonomy_Fealty": 0.90, "Ring_Anchor": 0.25, "Morgoth_Echo": 0.85}),
+        ("char_feanor",      "Fëanor & Maedhros",             "he",   {"Order_Chaos": 0.40, "Domination_Mercy": 0.20, "FairForm_Terror": 0.60, "Craft_Sorcery": 0.95, "Guile_Candor": -0.40, "Autonomy_Fealty": 0.85, "Ring_Anchor": 0.75, "Morgoth_Echo": -0.50}),
+        ("char_fingolfin",   "Fingolfin, High King",          "he",   {"Order_Chaos": 0.65, "Domination_Mercy": -0.55, "FairForm_Terror": 0.80, "Craft_Sorcery": 0.45, "Guile_Candor": -0.65, "Autonomy_Fealty": 0.20, "Ring_Anchor": -0.20, "Morgoth_Echo": -0.85}),
+        ("char_melian",      "Melian of Doriath",             "she",  {"Order_Chaos": 0.55, "Domination_Mercy": -0.70, "FairForm_Terror": 0.85, "Craft_Sorcery": 0.40, "Guile_Candor": -0.30, "Autonomy_Fealty": 0.25, "Ring_Anchor": 0.10, "Morgoth_Echo": -0.85}),
+        ("char_thingol",     "Elu Thingol of Menegroth",      "he",   {"Order_Chaos": 0.45, "Domination_Mercy": -0.15, "FairForm_Terror": 0.65, "Craft_Sorcery": 0.30, "Guile_Candor": -0.25, "Autonomy_Fealty": 0.65, "Ring_Anchor": 0.20, "Morgoth_Echo": -0.65}),
+        ("char_finrod",      "Finrod Felagund",               "he",   {"Order_Chaos": 0.45, "Domination_Mercy": -0.80, "FairForm_Terror": 0.80, "Craft_Sorcery": 0.55, "Guile_Candor": -0.45, "Autonomy_Fealty": 0.15, "Ring_Anchor": -0.15, "Morgoth_Echo": -0.80}),
+        ("char_luthien",     "Lúthien Tinúviel & Huan",       "she",  {"Order_Chaos": 0.25, "Domination_Mercy": -0.85, "FairForm_Terror": 0.90, "Craft_Sorcery": -0.15, "Guile_Candor": 0.10, "Autonomy_Fealty": 0.65, "Ring_Anchor": -0.40, "Morgoth_Echo": -0.95}),
+        ("char_glaurung",    "Glaurung, Father of Dragons",   "he",   {"Order_Chaos": -0.55, "Domination_Mercy": 0.90, "FairForm_Terror": -0.90, "Craft_Sorcery": -0.70, "Guile_Candor": 0.70, "Autonomy_Fealty": 0.40, "Ring_Anchor": 0.30, "Morgoth_Echo": 0.95}),
+        ("char_eonwe",       "Eönwë, Herald of Manwë",        "he",   {"Order_Chaos": 0.75, "Domination_Mercy": -0.60, "FairForm_Terror": 0.85, "Craft_Sorcery": 0.35, "Guile_Candor": -0.85, "Autonomy_Fealty": -0.90, "Ring_Anchor": -0.50, "Morgoth_Echo": -0.95}),
+        ("char_galadriel",   "Galadriel of the Noldor",       "she",  {"Order_Chaos": 0.50, "Domination_Mercy": -0.35, "FairForm_Terror": 0.80, "Craft_Sorcery": 0.45, "Guile_Candor": 0.35, "Autonomy_Fealty": 0.75, "Ring_Anchor": 0.20, "Morgoth_Echo": -0.75}),
+        ("char_celebrimbor", "Celebrimbor of Eregion",        "he",   {"Order_Chaos": 0.60, "Domination_Mercy": -0.45, "FairForm_Terror": 0.65, "Craft_Sorcery": 0.95, "Guile_Candor": -0.25, "Autonomy_Fealty": 0.40, "Ring_Anchor": 0.65, "Morgoth_Echo": -0.60}),
+        ("char_khamul",      "Witch-king & Khamûl",           "they", {"Order_Chaos": 0.20, "Domination_Mercy": 0.80, "FairForm_Terror": -0.80, "Craft_Sorcery": -0.65, "Guile_Candor": 0.45, "Autonomy_Fealty": -0.30, "Ring_Anchor": 0.85, "Morgoth_Echo": 0.65}),
+        ("char_pharazon",    "Ar-Pharazôn the Golden",        "he",   {"Order_Chaos": 0.30, "Domination_Mercy": 0.70, "FairForm_Terror": 0.20, "Craft_Sorcery": 0.35, "Guile_Candor": 0.10, "Autonomy_Fealty": 0.85, "Ring_Anchor": 0.25, "Morgoth_Echo": 0.35}),
+        ("char_amandil",     "Amandil & Isildur",             "they", {"Order_Chaos": 0.55, "Domination_Mercy": -0.60, "FairForm_Terror": 0.65, "Craft_Sorcery": 0.35, "Guile_Candor": 0.15, "Autonomy_Fealty": -0.30, "Ring_Anchor": -0.20, "Morgoth_Echo": -0.80}),
+        ("char_elendil",     "Elendil & Gil-galad",           "they", {"Order_Chaos": 0.65, "Domination_Mercy": -0.65, "FairForm_Terror": 0.70, "Craft_Sorcery": 0.30, "Guile_Candor": -0.50, "Autonomy_Fealty": -0.35, "Ring_Anchor": -0.25, "Morgoth_Echo": -0.85}),
     ]
 
     chars: Dict[str, Dict[str, Any]] = {}
-    for cid, name, pronoun, props in cast_specs:
+    for idx, (cid, name, pronoun, props) in enumerate(cast_specs):
         chars[cid] = {
             "id": cid,
             "name": name,
             "pronoun": pronoun,
+            "creation_index": idx,
+            "creation_time": CREATED_TS,
+            "modified_time": CREATED_TS,
             "bnumber_properties": dict(props),
         }
 
-    # Materialize pValue (len-2) and p2Value (len-3) initial entries on character dicts
-    # Both as :: keys (for sweepweave_engine / storyworld_reader / preflight) and plain
-    # prop_name keys (for keyring[0] fallback compatibility).
-    for holder, prop, target, val in P1_BELIEFS:
-        chars[holder]["bnumber_properties"][f"{prop}::{target}"] = val
-        chars[holder]["bnumber_properties"][prop] = val
-
-    for holder, prop, believer, target, val in P2_BELIEFS:
-        chars[holder]["bnumber_properties"][f"{prop}::{believer}::{target}"] = val
-        chars[holder]["bnumber_properties"][prop] = val
+    # Materialize initial Depth-1 and Depth-2 belief slots on holders via :: keys
+    for holder, var, target, val in P1_BELIEFS.values():
+        chars[holder]["bnumber_properties"][f"{var}::{target}"] = val
+    for holder, var, believer, target, val in P2_BELIEFS.values():
+        chars[holder]["bnumber_properties"][f"{var}::{believer}::{target}"] = val
 
     return [chars[spec[0]] for spec in cast_specs]
 
 
 def build_authored_properties() -> List[Dict[str, Any]]:
-    props: List[Dict[str, Any]] = []
-    idx = 0
-    for name in CORE_TRAITS:
-        props.append(
-            {
-                "id": name,
-                "property_name": name,
-                "property_type": "bounded number",
-                "default_value": 0.0,
-                "depth": 0,
-                "attribution_target": "all cast members",
-                "affected_characters": [],
-                "creation_index": idx,
-                "creation_time": CREATED_TS,
-                "modified_time": CREATED_TS,
-            }
-        )
-        idx += 1
-
-    seen_p1 = set()
-    for holder, name, target, val in P1_BELIEFS:
-        if name in seen_p1:
-            continue
-        seen_p1.add(name)
-        props.append(
-            {
-                "id": name,
-                "property_name": name,
-                "property_type": "bounded number",
-                "default_value": val,
-                "depth": 1,
-                "attribution_target": "selected cast members",
-                "affected_characters": [holder, target],
-                "creation_index": idx,
-                "creation_time": CREATED_TS,
-                "modified_time": CREATED_TS,
-            }
-        )
-        idx += 1
-
-    seen_p2 = set()
-    for holder, name, believer, target, val in P2_BELIEFS:
-        if name in seen_p2:
-            continue
-        seen_p2.add(name)
-        props.append(
-            {
-                "id": name,
-                "property_name": name,
-                "property_type": "bounded number",
-                "default_value": val,
-                "depth": 2,
-                "attribution_target": "selected cast members",
-                "affected_characters": [holder, believer, target],
-                "creation_index": idx,
-                "creation_time": CREATED_TS,
-                "modified_time": CREATED_TS,
-            }
-        )
-        idx += 1
-
-    return props
+    """Build EXACTLY 8 depth-2 bounded number variables."""
+    return [
+        {
+            "id": name,
+            "property_name": name,
+            "property_type": "bounded number",
+            "default_value": 0.0,
+            "depth": 2,
+            "attribution_target": "all cast members",
+            "affected_characters": [],
+            "creation_index": idx,
+            "creation_time": CREATED_TS,
+            "modified_time": CREATED_TS,
+        }
+        for idx, name in enumerate(CORE_VARIABLES)
+    ]
 
 
 # ---------------------------------------------------------------------------
-# Universal SweepWeave 0.1.9 Script Builders
-# Every operator emitted here is supported identically across:
-#   - storyworlds/top20_visual_suite/sweepweave_engine.mjs
-#   - storyworld_reader.html
-#   - gemini-skills/scripts/preflight_first_pass.py
-#   - codex-skills/storyworld-building/scripts/monte_carlo_rehearsal.py
+# Universal SweepWeave 0.1.9 Script Builders (100% engine parity)
 # ---------------------------------------------------------------------------
 
 def str_const(text: str) -> Dict[str, Any]:
-    return {
-        "pointer_type": "String Constant",
-        "script_element_type": "Pointer",
-        "value": text,
-    }
+    return {"pointer_type": "String Constant", "script_element_type": "Pointer", "value": text}
 
 
 def num_const(val: float) -> Dict[str, Any]:
-    return {
-        "pointer_type": "Bounded Number Constant",
-        "script_element_type": "Pointer",
-        "value": round(float(val), 4),
-    }
+    return {"pointer_type": "Bounded Number Constant", "script_element_type": "Pointer", "value": round(float(val), 4)}
 
 
 def bool_const(val: bool) -> Dict[str, Any]:
-    return {
-        "pointer_type": "Boolean Constant",
-        "script_element_type": "Pointer",
-        "value": bool(val),
-    }
+    return {"pointer_type": "Boolean Constant", "script_element_type": "Pointer", "value": bool(val)}
 
 
-def ptr(char: str, prop: str, coeff: float = 1.0) -> Dict[str, Any]:
+def ptr(char: str, var: str, coeff: float = 1.0) -> Dict[str, Any]:
+    assert var in CORE_VARIABLES, f"Invalid variable {var!r}"
     return {
         "pointer_type": "Bounded Number Pointer",
         "script_element_type": "Pointer",
         "character": char,
-        "keyring": [prop],
+        "keyring": [var],
         "coefficient": round(float(coeff), 4),
     }
 
 
-def p1(holder: str, prop: str, target: str, coeff: float = 1.0) -> Dict[str, Any]:
+def p1(holder: str, var: str, target: str, coeff: float = 1.0) -> Dict[str, Any]:
+    assert var in CORE_VARIABLES, f"Invalid variable {var!r}"
     return {
         "pointer_type": "Bounded Number Pointer",
         "script_element_type": "Pointer",
         "character": holder,
-        "keyring": [prop, target],
+        "keyring": [var, target],
         "coefficient": round(float(coeff), 4),
     }
 
 
-def p2(holder: str, prop: str, believer: str, target: str, coeff: float = 1.0) -> Dict[str, Any]:
+def p2(holder: str, var: str, believer: str, target: str, coeff: float = 1.0) -> Dict[str, Any]:
+    assert var in CORE_VARIABLES, f"Invalid variable {var!r}"
     return {
         "pointer_type": "Bounded Number Pointer",
         "script_element_type": "Pointer",
         "character": holder,
-        "keyring": [prop, believer, target],
+        "keyring": [var, believer, target],
         "coefficient": round(float(coeff), 4),
     }
 
 
 def add(*operands: Dict[str, Any]) -> Dict[str, Any]:
-    return {
-        "operator_type": "Addition",
-        "script_element_type": "Operator",
-        "operands": list(operands),
-    }
+    return {"operator_type": "Addition", "script_element_type": "Operator", "operands": list(operands)}
 
 
 def mul(*operands: Dict[str, Any]) -> Dict[str, Any]:
-    return {
-        "operator_type": "Multiplication",
-        "script_element_type": "Operator",
-        "operands": list(operands),
-    }
+    return {"operator_type": "Multiplication", "script_element_type": "Operator", "operands": list(operands)}
 
 
 def abs_val(operand: Dict[str, Any]) -> Dict[str, Any]:
-    return {
-        "operator_type": "Absolute Value",
-        "script_element_type": "Operator",
-        "operands": [operand],
-    }
+    return {"operator_type": "Absolute Value", "script_element_type": "Operator", "operands": [operand]}
 
 
 def cmp(subtype: str, left: Dict[str, Any], right: Dict[str, Any]) -> Dict[str, Any]:
@@ -429,39 +234,23 @@ def cmp(subtype: str, left: Dict[str, Any], right: Dict[str, Any]) -> Dict[str, 
 
 
 def land(*operands: Dict[str, Any]) -> Dict[str, Any]:
-    return {
-        "operator_type": "And",
-        "script_element_type": "Operator",
-        "operands": list(operands),
-    }
+    return {"operator_type": "And", "script_element_type": "Operator", "operands": list(operands)}
 
 
 def lor(*operands: Dict[str, Any]) -> Dict[str, Any]:
-    return {
-        "operator_type": "Or",
-        "script_element_type": "Operator",
-        "operands": list(operands),
-    }
+    return {"operator_type": "Or", "script_element_type": "Operator", "operands": list(operands)}
 
 
 def nudge(target_ptr: Dict[str, Any], delta_expr: Dict[str, Any]) -> Dict[str, Any]:
-    return {
-        "operator_type": "Nudge",
-        "script_element_type": "Operator",
-        "operands": [target_ptr, delta_expr],
-    }
+    return {"operator_type": "Nudge", "script_element_type": "Operator", "operands": [target_ptr, delta_expr]}
 
 
 def coupled_effect(
     target_ptr: Dict[str, Any],
     base_delta: float,
     coupling_ptr: Dict[str, Any],
-    coupling_scale: float = 0.04,
+    coupling_scale: float = -0.05,
 ) -> Dict[str, Any]:
-    """Bounded Number Effect with state-coupled hysteresis:
-    Nudge(target, Addition(base_delta, Multiplication(coupling_ptr, coupling_scale))).
-    Guarantees 3 operators per effect (Nudge, Addition, Multiplication), balanced operator
-    variety (dominance ~0.33), nonconstant_ratio = 1.0, and universal engine parity."""
     return {
         "effect_type": "Bounded Number Effect",
         "Set": {
@@ -484,39 +273,17 @@ def coupled_effect(
     }
 
 
-def spool_effect(spool_id: str, activate: bool = True) -> Dict[str, Any]:
-    return {
-        "effect_type": "Spool Effect",
-        "Set": spool_id,
-        "to": bool(activate),
-    }
-
-
-# Shorthand pointer registry for clean act authoring
-P1_LOOKUP: Dict[str, Tuple[str, str, str]] = {
-    prop: (holder, prop, target) for holder, prop, target, _ in P1_BELIEFS
-}
-P2_LOOKUP: Dict[str, Tuple[str, str, str, str]] = {
-    prop: (holder, prop, believer, target) for holder, prop, believer, target, _ in P2_BELIEFS
-}
-
-
 def resolve_ptr(spec: str, coeff: float = 1.0) -> Dict[str, Any]:
-    """Resolve shorthand trait/belief specs:
-      - 'Order_Chaos' -> ptr('char_sauron', 'Order_Chaos', coeff)
-      - 'char_melkor.Order_Chaos' -> ptr('char_melkor', 'Order_Chaos', coeff)
-      - 'pTrust_Annatar' -> p1('char_celebrimbor', 'pTrust_Annatar', 'char_sauron', coeff)
-      - 'p2Melkor_Fealty_Sauron' -> p2('char_sauron', 'p2Melkor_Fealty_Sauron', 'char_melkor', 'char_sauron', coeff)
-    """
-    if spec in P2_LOOKUP:
-        h, prop, b, t = P2_LOOKUP[spec]
-        return p2(h, prop, b, t, coeff)
-    if spec in P1_LOOKUP:
-        h, prop, t = P1_LOOKUP[spec]
-        return p1(h, prop, t, coeff)
+    """Resolve shorthand trait/belief specs strictly onto our 8 CORE_VARIABLES."""
+    if spec in P2_BELIEFS:
+        h, var, b, t, _ = P2_BELIEFS[spec]
+        return p2(h, var, b, t, coeff)
+    if spec in P1_BELIEFS:
+        h, var, t, _ = P1_BELIEFS[spec]
+        return p1(h, var, t, coeff)
     if "." in spec:
-        ch, prop = spec.split(".", 1)
-        return ptr(ch, prop, coeff)
+        ch, var = spec.split(".", 1)
+        return ptr(ch, var, coeff)
     return ptr("char_sauron", spec, coeff)
 
 
@@ -532,38 +299,20 @@ def make_desirability(
     bias: float = 0.0,
     abs_anchor: Optional[Tuple[str, float, float]] = None,
 ) -> Dict[str, Any]:
-    """Build a multi-variable, multi-operator reaction desirability script.
-    Optionally includes an Absolute Value resonance term: -scale * |ptr - target|."""
     terms: List[Dict[str, Any]] = [
         mul(resolve_ptr(primary), num_const(primary_w)),
         mul(resolve_ptr(secondary), num_const(secondary_w)),
     ]
     if abs_anchor is not None:
         a_spec, a_target, a_w = abs_anchor
-        terms.append(
-            mul(
-                abs_val(add(resolve_ptr(a_spec), num_const(-a_target))),
-                num_const(a_w),
-            )
-        )
+        terms.append(mul(abs_val(add(resolve_ptr(a_spec), num_const(-a_target))), num_const(a_w)))
     if abs(bias) > 1e-6:
         terms.append(num_const(bias))
     return add(*terms)
 
 
-def make_gate_and(
-    spec1: str,
-    op1: str,
-    val1: float,
-    spec2: str,
-    op2: str,
-    val2: float,
-) -> Dict[str, Any]:
-    """2-variable, 3-operator visibility/performability/acceptability gate."""
-    return land(
-        cmp(op1, resolve_ptr(spec1), num_const(val1)),
-        cmp(op2, resolve_ptr(spec2), num_const(val2)),
-    )
+def make_gate_and(spec1: str, op1: str, val1: float, spec2: str, op2: str, val2: float) -> Dict[str, Any]:
+    return land(cmp(op1, resolve_ptr(spec1), num_const(val1)), cmp(op2, resolve_ptr(spec2), num_const(val2)))
 
 
 def make_metric_gate(
@@ -576,7 +325,6 @@ def make_metric_gate(
     extra_op: str = "Greater Than or Equal To",
     extra_val: float = -0.5,
 ) -> Dict[str, Any]:
-    """Absolute-Value Manhattan metric-distance gate for secret routes and endings."""
     dist_expr = add(
         abs_val(add(resolve_ptr(spec1), num_const(-target1))),
         abs_val(add(resolve_ptr(spec2), num_const(-target2))),
@@ -590,25 +338,17 @@ def make_metric_gate(
 def build_effects(
     deltas: Sequence[Tuple[str, float]],
     coupling_spec: str = "Order_Chaos",
-    activate_spools: Optional[Sequence[str]] = None,
-    deactivate_spools: Optional[Sequence[str]] = None,
 ) -> List[Dict[str, Any]]:
-    """Convert [(trait_or_belief_spec, delta), ...] into >=5 state-coupled effects.
-    Spool transitions are emitted on the reaction's activate_spools/deactivate_spools
-    fields so every after_effects entry has a non-constant Bounded Number script."""
     effs: List[Dict[str, Any]] = []
     for i, (spec, delta) in enumerate(deltas):
         t_ptr = resolve_ptr(spec)
-        # Gentle Ornstein-Uhlenbeck self-restoring term (-0.055 * x) on even effects
-        # prevents 64-turn monotonic boundary pinning at +/-1.0, while cross-trait
-        # coupling on odd effects preserves multi-variable hysteresis.
         if i % 2 == 0:
-            effs.append(coupled_effect(t_ptr, delta, t_ptr, -0.055))
+            effs.append(coupled_effect(t_ptr, delta, t_ptr, -0.075))
         else:
             c_spec = coupling_spec if spec != coupling_spec else (
                 "Guile_Candor" if coupling_spec != "Guile_Candor" else "Craft_Sorcery"
             )
-            effs.append(coupled_effect(t_ptr, delta, resolve_ptr(c_spec), 0.025))
+            effs.append(coupled_effect(t_ptr, delta, resolve_ptr(c_spec), 0.02))
     return effs
 
 
@@ -621,7 +361,6 @@ def build_option(
     performability_script: Any = True,
     secret: bool = False,
 ) -> Dict[str, Any]:
-    # Invariant: Option 0 is ALWAYS unconditional to guarantee 0% softlocks.
     if opt_idx == 0:
         visibility_script = True
         performability_script = True
@@ -726,8 +465,8 @@ def build_ending(
         "creation_index": creation_index,
         "creation_time": CREATED_TS,
         "modified_time": CREATED_TS,
-        "graph_position_x": 3200,
+        "graph_position_x": 6400,
         "graph_position_y": creation_index * 120,
-        "connected_spools": ["spool_endings"],
+        "connected_spools": ["spool_20_endings"],
         "options": [],
     }

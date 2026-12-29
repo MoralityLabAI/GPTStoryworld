@@ -116,21 +116,21 @@ body {
   font-weight: 600;
 }
 
-/* Era Progress Ribbon */
+/* Era Progress Ribbon (18 Acts in 2 balanced 9-column rows) */
 .era-ribbon {
   display: grid;
-  grid-template-columns: repeat(8, 1fr);
+  grid-template-columns: repeat(9, 1fr);
   gap: 4px;
-  padding: 8px 22px;
-  background: rgba(22, 19, 26, 0.85);
+  padding: 7px 22px;
+  background: rgba(22, 19, 26, 0.88);
   border-bottom: 1px solid rgba(224, 173, 79, 0.14);
 }
 
 .era-step {
-  padding: 5px 8px;
+  padding: 4px 5px;
   border-radius: 3px;
-  font-size: 0.71rem;
-  letter-spacing: 0.04em;
+  font-size: 0.65rem;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
   color: var(--muted);
   border: 1px solid transparent;
@@ -540,11 +540,20 @@ body {
   font-size: 0.75rem;
 }
 
+@media (max-width: 1120px) {
+  .era-ribbon {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+
 @media (max-width: 1020px) {
   .layout {
     grid-template-columns: 1fr;
   }
+}
+
+@media (max-width: 680px) {
   .era-ribbon {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
   }
 }

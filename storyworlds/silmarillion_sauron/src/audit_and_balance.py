@@ -50,7 +50,7 @@ def run_deep_rehearsal(data: Dict[str, Any], runs: int = 10000, seed: int = 2026
         visited_ever.add(cur)
         turns = 0
         done = False
-        while turns < 100 and cur in enc_by:
+        while turns < 150 and cur in enc_by:
             e = enc_by[cur]
             if cur.startswith("page_secret_") and (e.get("options") or []):
                 secret_crucibles[cur] += 1
@@ -102,7 +102,7 @@ def run_deep_rehearsal(data: Dict[str, Any], runs: int = 10000, seed: int = 2026
         if not done:
             timeouts += 1
 
-    # Compute Gini across all 16 endings
+    # Compute Gini across all 12 endings
     counts = sorted(ended.get(eid, 0) for eid in all_endings)
     n = len(counts)
     tot = sum(counts) or 1
@@ -160,6 +160,7 @@ def main() -> int:
     rep_path = WORLD_DIR / "reports" / "audit_report.json"
     rep_path.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
+    print("=== INVARIANTS ===", f"spools={len(data['spools'])} encounters={len(data['encounters'])} characters={len(data['characters'])} endings={deep_res['total_endings']} variables={len(data['authored_properties'])}")
     print("=== VALIDATOR ===", "OK" if not val_errs else f"ERRORS: {len(val_errs)}")
     print("=== PREFLIGHT ===", pf_res["ok"], "warnings:", pf_res["warnings"])
     print("=== QUALITY GATE ===", qg_res["pass"], "failures:", qg_res["failures"])

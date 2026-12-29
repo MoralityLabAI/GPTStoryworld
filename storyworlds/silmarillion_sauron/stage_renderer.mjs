@@ -33,15 +33,32 @@ function loadPlate(key) {
 
 export function selectEraKey(spoolName = "", encounterId = "") {
   const s = `${spoolName} ${encounterId}`.toLowerCase();
-  if (s.includes("act viii") || s.includes("end") || s.includes("secret_05") || s.includes("orodruin")) {
+
+  // Terminal endings & final Orodruin secret
+  if (s.includes("page_end_") || s.includes("page_secret_end_") || s.includes("act xx") || s.includes("orodruin")) {
     return "orodruin";
   }
-  if (s.includes("act v") || s.includes("act vi") || s.includes("act vii") || s.includes("secret_03") || s.includes("secret_04")) {
-    return "numenor";
+
+  // Secret crucibles mapped to their historical era plate
+  const secMatch = s.match(/page_secret_(\d{2})/);
+  if (secMatch) {
+    const n = Number(secMatch[1]);
+    if (n <= 5) return "elder";
+    if (n <= 9) return "beleriand";
+    if (n <= 11) return "numenor";
+    return "orodruin";
   }
-  if (s.includes("act iii") || s.includes("act iv") || s.includes("secret_02") || s.includes("secret_06")) {
-    return "beleriand";
+
+  // Exact Roman numeral Act matching (longest numerals first, word-bounded)
+  const actMatch = s.match(/\bact\s+(xviii|xvii|xvi|xv|xiv|xiii|xii|xi|x|ix|viii|vii|vi|v|iv|iii|ii|i)\b/);
+  if (actMatch) {
+    const roman = actMatch[1];
+    if (roman === "xviii") return "orodruin";
+    if (["xii", "xiii", "xiv", "xv", "xvi", "xvii"].includes(roman)) return "numenor";
+    if (["vi", "vii", "viii", "ix", "x", "xi"].includes(roman)) return "beleriand";
+    return "elder";
   }
+
   return "elder";
 }
 

@@ -12,7 +12,7 @@
       <div class="brand-sigil" aria-hidden="true">◎</div>
       <div>
         <div class="brand-title">Mairon: A Silmarillion of Order and Shadow</div>
-        <div class="brand-sub">Play as Sauron across the Music, Beleriand, Eregion, Númenor &amp; Orodruin · SweepWeave 0.1.9</div>
+        <div class="brand-sub">20 Spools · 300 Encounters · 20 Minds · 12 Endings · 8 Depth-2 Variables · SweepWeave 0.1.9</div>
       </div>
     </div>
     <div class="topbar-controls">
@@ -21,15 +21,25 @@
     </div>
   </header>
 
-  <nav id="era-ribbon" class="era-ribbon" aria-label="Ages of Arda">
-    <div class="era-step active" data-spool="spool_act1_ainulindale">I · Music &amp; Lamps</div>
-    <div class="era-step" data-spool="spool_act2_trees_angband">II · Angband</div>
-    <div class="era-step" data-spool="spool_act3_siege_beleriand">III · Beleriand</div>
-    <div class="era-step" data-spool="spool_act4_tol_in_gaurhoth">IV · Gaurhoth</div>
-    <div class="era-step" data-spool="spool_act5_annatar_eregion">V · Annatar</div>
-    <div class="era-step" data-spool="spool_act6_nine_and_seven">VI · Nine &amp; Seven</div>
-    <div class="era-step" data-spool="spool_act7_akallabeth">VII · Akallabêth</div>
-    <div class="era-step" data-spool="spool_act8_last_alliance">VIII · Orodruin</div>
+  <nav id="era-ribbon" class="era-ribbon" aria-label="Eighteen Ages of Sauron">
+    <div class="era-step active" data-spool="spool_01_ainulindale">I · Music</div>
+    <div class="era-step" data-spool="spool_02_two_lamps">II · Lamps</div>
+    <div class="era-step" data-spool="spool_03_cuivienen">III · Utumno</div>
+    <div class="era-step" data-spool="spool_04_angband_regency">IV · Regency</div>
+    <div class="era-step" data-spool="spool_05_silmarils">V · Silmarils</div>
+    <div class="era-step" data-spool="spool_06_long_siege">VI · Siege</div>
+    <div class="era-step" data-spool="spool_07_bragollach">VII · Bragollach</div>
+    <div class="era-step" data-spool="spool_08_tol_in_gaurhoth">VIII · Gaurhoth</div>
+    <div class="era-step" data-spool="spool_09_nirnaeth_dragons">IX · Nirnaeth</div>
+    <div class="era-step" data-spool="spool_10_ruin_beleriand">X · Wrath</div>
+    <div class="era-step" data-spool="spool_11_eonwe_silence">XI · Eönwë</div>
+    <div class="era-step" data-spool="spool_12_annatar_lindon">XII · Annatar</div>
+    <div class="era-step" data-spool="spool_13_eregion_rings">XIII · Rings</div>
+    <div class="era-step" data-spool="spool_14_war_elves">XIV · Eregion</div>
+    <div class="era-step" data-spool="spool_15_nine_and_seven">XV · Nazgûl</div>
+    <div class="era-step" data-spool="spool_16_umbar_armada">XVI · Umbar</div>
+    <div class="era-step" data-spool="spool_17_akallabeth">XVII · Akallabêth</div>
+    <div class="era-step" data-spool="spool_18_last_alliance">XVIII · Orodruin</div>
   </nav>
 
   <main class="layout">
@@ -39,12 +49,12 @@
           <canvas id="stage-canvas" width="960" height="540"></canvas>
           <div class="stage-hud">
             <div class="hud-row">
-              <span id="hud-era" class="hud-pill gold">ACT I · THE MUSIC AND THE TWO LAMPS</span>
-              <span id="hud-turn" class="hud-pill">TURN 1 · 1 / 134 SCENES</span>
+              <span id="hud-era" class="hud-pill gold">ACT I · AINULINDALË &amp; THE FORGE OF AULË</span>
+              <span id="hud-turn" class="hud-pill">TURN 1 · 1 / 300 SCENES</span>
             </div>
             <div class="hud-row">
               <span id="hud-mask" class="hud-pill">GUISE: MAIRON THE ADMIRABLE</span>
-              <span id="hud-belief-count" class="hud-pill">CAST: 12 MINDS · p1 &amp; p2 ACTIVE</span>
+              <span id="hud-belief-count" class="hud-pill">CAST: 20 MINDS · 8 VARS · p1 &amp; p2 ACTIVE</span>
             </div>
           </div>
         </div>
@@ -76,7 +86,7 @@
     <aside class="sidebar">
       <div class="panel">
         <div class="panel-title">
-          <span>Nature of Sauron</span>
+          <span>Nature of Sauron (8 Depth-2 Vars)</span>
           <span id="sauron-epithet">Mairon</span>
         </div>
         <div id="trait-bars"></div>
@@ -85,7 +95,7 @@
       <div class="panel">
         <div class="panel-title">
           <span>Epistemic Belief Web</span>
-          <span id="belief-filter-label">pValue &amp; p2Value</span>
+          <span id="belief-filter-label">p1 &amp; p2</span>
         </div>
         <div id="belief-grid" class="belief-grid"></div>
       </div>

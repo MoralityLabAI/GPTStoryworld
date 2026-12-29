@@ -1,27 +1,45 @@
-# Mairon: A Silmarillion of Order and Shadow
+# Mairon: A Silmarillion of Order and Shadow (300-Encounter Edition)
 
-An epic, replayable **SweepWeave 0.1.9** storyworld spanning all five books of *The Silmarillion* (*Ainulindalë*, *Valaquenta*, *Quenta Silmarillion*, *Akallabêth*, and *Of the Rings of Power and the Third Age*) — experienced entirely from the perspective of **Sauron** (*Mairon the Admirable → Gorthaur the Cruel → Annatar, Lord of Gifts → High Counsellor Zîgur → The Dark Lord of Mordor*).
+A monumental, replayable **SweepWeave 0.1.9** storyworld spanning all five books of *The Silmarillion* (*Ainulindalë*, *Valaquenta*, *Quenta Silmarillion*, *Akallabêth*, and *Of the Rings of Power and the Third Age*) — experienced entirely from the eyes of **Sauron** (*Mairon the Admirable → Regent of Angband → Gorthaur the Cruel → Annatar, Lord of Gifts → High Counsellor Zîgur → The Dark Lord of Mordor*).
 
-## Scale & Architecture
+## Exact Architectural Scale
 
-- **134 Encounters across 10 Spools** (100% reachable acyclic DAG, 0 dead ends, 0 timeouts):
-  - **Act I (`spool_act1_ainulindale`, 12 scenes):** The Third Theme in the Timeless Halls, Aulë's Anvil, Illuin & Almaren espionage, the Fall of the Two Lamps, and the Founding of Angband.
-  - **Act II (`spool_act2_trees_angband`, 14 scenes):** Starlight over Cuiviénen, the Fall of Utumno, the Three-Age Regency of Angband, Gothmog's rivalry, Draugluin & Thuringwethil, Morgoth's return with the Silmarils, and the Burning at Losgar.
-  - **Act III (`spool_act3_siege_beleriand`, 15 scenes):** The 400-year Siege of Angband, Maedhros on Thangorodrim, the Awakening of Men in Hildórien, leaking the Kinslaying to Menegroth, Glaurung's sortie, Dagor Bragollach, Fingolfin's duel, seizing Tol Sirion, and Gorlim the Unhappy.
-  - **Act IV (`spool_act4_tol_in_gaurhoth`, 14 scenes):** The Song of Wizardry against Finrod Felagund, the Pit of Tol-in-Gaurhoth, Lúthien and Huan at the bridge, werewolf combat, vampire flight to Taur-nu-Fuin, the War of Wrath, and the pivotal moral hinge before Eönwë.
-  - **Act V (`spool_act5_annatar_eregion`, 15 scenes):** Five centuries of silence, Lindon's closed gates, Galadriel's scrutiny, Ost-in-Edhil & Celebrimbor, forging the Sixteen & the One Ring in Sammath Naur, the sack of Eregion, and Tar-Minastir's armada at the Gwathló.
-  - **Act VI (`spool_act6_nine_and_seven`, 12 scenes):** Distributing the Nine to mortal kings and watching the Nazgûl fade, testing the Seven on Aulë's Dwarves, ruling Rhûn and Harad, tracking Númenor's schism, and descending Barad-dûr unarmed before Ar-Pharazôn.
-  - **Act VII (`spool_act7_akallabeth`, 15 scenes):** Bronze chains at Rómenna, rising to High Counsellor Zîgur, preaching Melkor the Giver of Freedom, Amandil & Isildur's raid on Nimloth, the 500-foot Temple of Melkor, Manwë's eagle-lightning, the Great Armament, and the drowning of Westernesse.
-  - **Act VIII (`spool_act8_last_alliance`, 15 scenes):** Ash over Gorgoroth bereft of fair form forever, Minas Ithil & the Ithil-stone, the Last Alliance of Gil-galad and Elendil, Dagorlad, the seven-year siege of Barad-dûr, and the final crucible on the slopes of Orodruin.
-  - **Secret Crucibles (`spool_secrets_apocrypha`, 6 scenes):** Metric-distance (`Absolute Value`) hidden encounters across the Ages (*The Unsung Fourth Theme*, *Parley With Melian*, *The Fourth Ring of Celebrimbor*, *The Master-Stone of Avallónë*, *Morgoth's Ring in the Stone*, and *Eönwë's Unclosed Summons*).
-  - **Endings (`spool_endings`, 16 terminal endings):** 12 major canonical and divergent dooms, 3 `Absolute Value` secret endings (*The Fourth Theme of the Ainur*, *The Two Maiar of Middle-earth*, *Master of Morgoth's Ring*), and 1 low-priority universal fallback ending.
+- **20 Spools** (`18` chronological Silmarillion Acts + `1` Secret Crucibles spool + `1` Endings spool)
+- **300 Encounters** (`276` chronological scenes on 3-lane braided diamond DAGs + `12` Secret Crucibles + `12` Terminal Endings) — `100%` reachable (`300 / 300` visited in random play), `0` cycles, `0` dead ends, `0` timeouts
+- **20 Characters** spanning Valinor, Utumno, Angband, Beleriand, Eregion, Mordor, and Númenor
+- **12 Terminal Endings** (`9` major canonical/divergent dooms + `2` `Absolute Value` secret endings + `1` low-priority universal fallback ending)
+- **8 Authored Variables (`depth: 2`)** powering Depth-0 traits, `28` Depth-1 `pValue` beliefs, and `14` Depth-2 `p2Value` meta-beliefs
 
-## Cast & Three-Layer Epistemic Web
+### Twenty Spools Across the Ages of Arda
 
-- **12 Cast Minds:** Mairon/Sauron, Aulë, Melkor/Morgoth, Gothmog, Melian, Finrod Felagund, Lúthien & Huan, Eönwë, Galadriel, Celebrimbor, Ar-Pharazôn, and Elendil & Gil-galad.
-- **8 Core Bipolar Traits (`[-1, +1]`):** `Order_Chaos`, `Domination_Mercy`, `FairForm_Terror`, `Craft_Sorcery`, `Guile_Candor`, `Autonomy_Fealty`, `Ring_Anchor`, `Morgoth_Echo`.
-- **15 First-Order Beliefs (`pValue`, len-2 keyrings):** e.g. `pTrust_Sauron`, `pRemorse_Sauron`, `pRivalry_Sauron`, `pResonance_Sauron`, `pRepentance_Sauron`, `pTrust_Annatar`, `pSuspicion_Annatar`, `pThrall_Zigur`, `pDread_Sauron`.
-- **8 Second-Order Beliefs (`p2Value`, len-3 keyrings):** e.g. `p2Melkor_Fealty_Sauron`, `p2Aule_Hope_Mairon`, `p2Eonwe_Mercy_Sauron`, `p2Galadriel_Doubt_Celebrimbor`, `p2Celebrimbor_Motive_Annatar`, `p2Pharazon_Fear_Valar`, `p2Elendil_Weakness_Sauron`, `p2Sauron_Mask_Eregion`.
+| Spool | Scenes | Era & Key Events |
+|---|---:|---|
+| **Act I** (`spool_01_ainulindale`) | 15 | Ainulindalë, the Third Theme, and Aulë's Forge |
+| **Act II** (`spool_02_two_lamps`) | 15 | Illuin & Ormal, Almaren espionage, and Fall of the Two Lamps |
+| **Act III** (`spool_03_cuivienen`) | 16 | Cuiviénen, the Siege of Utumno, and Chain Angainor |
+| **Act IV** (`spool_04_angband_regency`) | 16 | Three Ages of the Regency of Angband, Gothmog, Draugluin & Thuringwethil |
+| **Act V** (`spool_05_silmarils`) | 15 | The Silmarils, Ungoliant at Lammoth, and Return of Morgoth |
+| **Act VI** (`spool_06_long_siege`) | 15 | The Long Siege of Angband, Maedhros, and Hildórien's Awakening |
+| **Act VII** (`spool_07_bragollach`) | 16 | Dagor Bragollach, Fingolfin's Duel, and Fall of Tol Sirion |
+| **Act VIII** (`spool_08_tol_in_gaurhoth`) | 16 | Tol-in-Gaurhoth — Finrod Felagund, Lúthien Tinúviel & Huan |
+| **Act IX** (`spool_09_nirnaeth_dragons`) | 15 | Nirnaeth Arnoediad, Shadow of Glaurung, and Fall of Nargothrond |
+| **Act X** (`spool_10_ruin_beleriand`) | 15 | Ruin of Doriath, Fall of Gondolin, and the War of Wrath |
+| **Act XI** (`spool_11_eonwe_silence`) | 15 | Before Eönwë (early penitence hinge) & Five Silent Centuries |
+| **Act XII** (`spool_12_annatar_lindon`) | 15 | Annatar at Lindon, Gil-galad's gates & Galadriel's scrutiny |
+| **Act XIII** (`spool_13_eregion_rings`) | 16 | Ost-in-Edhil, Celebrimbor & Forging the Great Rings |
+| **Act XIV** (`spool_14_war_elves`) | 15 | Sammath Naur, Sack of Eregion, Gwathló (early Eregion compact hinge) |
+| **Act XV** (`spool_15_nine_and_seven`) | 15 | The Nine Nazgûl, The Seven Dwarf-Rings & Eastern Kingdoms |
+| **Act XVI** (`spool_16_umbar_armada`) | 15 | King of Men, Haven of Umbar & Unarmed Surrender to Ar-Pharazôn |
+| **Act XVII** (`spool_17_akallabeth`) | 16 | High Counsellor Zîgur, Nimloth, Temple of Melkor & Akallabêth (early Emperor hinge) |
+| **Act XVIII** (`spool_18_last_alliance`) | 15 | Last Alliance, Minas Ithil, Dagorlad, Barad-dûr & Orodruin Climax Gate |
+| **Act XIX** (`spool_19_secrets`) | 12 | Twelve Unwritten Chords — Metric-distance (`Absolute Value`) Secret Crucibles |
+| **Act XX** (`spool_20_endings`) | 12 | The Twelve Dooms of Arda (`9` major, `2` secret, `1` fallback) |
+
+## Cast & 8-Variable Depth-2 Epistemic Web
+
+- **20 Cast Minds:** Mairon (Sauron), Aulë, Melkor (Morgoth), Manwë & Varda, Gothmog, Ungoliant & Thuringwethil, Fëanor & Maedhros, Fingolfin, Melian, Elu Thingol, Finrod Felagund, Lúthien & Huan, Glaurung, Eönwë, Galadriel, Celebrimbor, Witch-king & Khamûl, Ar-Pharazôn, Amandil & Isildur, and Elendil & Gil-galad.
+- **8 Depth-2 Authored Variables (`[-1, +1]`):** `Order_Chaos`, `Domination_Mercy`, `FairForm_Terror`, `Craft_Sorcery`, `Guile_Candor`, `Autonomy_Fealty`, `Ring_Anchor`, `Morgoth_Echo`.
+- **Epistemic Depth:** All `28` first-order `pValue` beliefs (`[var, target]`) and `14` second-order `p2Value` meta-beliefs (`[var, believer, target]`) are built strictly over the 8 depth-2 variables (`11,710` `pValue` references, `2,584` `p2Value` references).
 
 ## Play Locally
 
@@ -38,7 +56,7 @@ Then open either:
 ## Rebuild & Verify
 
 ```bash
-# Recompile storyworld.json from modular Act sources
+# Recompile storyworld.json from modular 20-spool sources
 python storyworlds/silmarillion_sauron/src/build_storyworld.py
 
 # Schema validation, first-pass preflight, strict 28-check quality gate, & 10,000-run Monte Carlo audit
@@ -57,13 +75,13 @@ Full machine-readable receipt: [reports/audit_report.json](reports/audit_report.
 
 | Check | Result |
 |---|---|
+| Architectural Invariants | **`20` spools, `300` encounters, `20` characters, `12` endings, `8` depth-2 variables** |
 | `sweepweave_validator.py` | **VALID OK** (`0` errors) |
-| `preflight_first_pass.py --strict-warnings` | **`ok: true`** (`0` errors, `0` warnings) |
-| `storyworld_quality_gate.py --strict` | **`pass: true`** (`28 / 28` checks passing) |
-| Scale | `134` encounters (`16` endings, `6` secret crucibles), `416` options (`3.53` avg), `1,259` reactions (`3.03` avg), `6,407` effects (`5.09` avg) |
-| Epistemic Belief Depth | `5,580` first-order `pValue` refs, `1,577` second-order `p2Value` refs |
-| Operator Balance | `5` desirability ops (max share `0.578`), `3` effect ops (max share `0.333`), `100%` non-constant scripts |
-| 10,000-Run Monte Carlo Rehearsal | `0` dead ends, `0` timeouts, `0` acceptability mismatches, `134 / 134` encounters visited, `16 / 16` endings reachable (`1.93%–12.14%`), Gini `0.2829`, avg `60.07` turns |
-| Legacy `monte_carlo_rehearsal.py` (2,000 runs) | `0` dead ends, `16 / 16` distinct endings reachable |
-| Node `SweepWeaveEngine` Suite (`storyworld.test.mjs`) | `3 / 3` passing (`300` JS playthroughs, `0` softlocks/timeouts) |
-
+| `preflight_first_pass.py --runs 200 --strict-warnings` | **`ok: true`** (`0` errors, `0` warnings) |
+| `storyworld_quality_gate.py --strict` | **`pass: true`** (**`28 / 28` checks passing**) |
+| Authored Complexity | `1,005` options (`3.49` avg), `3,022` reactions (`3.01` avg), `15,742` effects (`5.21` avg), `243.76` avg encounter words, `41.85` avg reaction words |
+| Epistemic Belief Depth | `11,710` first-order `pValue` refs, `2,584` second-order `p2Value` refs |
+| Operator Balance & Non-Constancy | `5` desirability ops (max share `0.562`), `3` effect ops (max share `0.333`), `100%` non-constant effects & desirabilities |
+| 10,000-Run Monte Carlo Rehearsal | `0` dead ends, `0` timeouts, `0` acceptability mismatches, **`300 / 300` encounters visited**, **`12 / 12` secret crucibles hit**, **`12 / 12` endings reachable (`1.06%–13.28%`)**, **Gini `0.2114`**, avg `115.39` turns (`64..124`) |
+| Legacy `monte_carlo_rehearsal.py` (2,000 runs) | `0` dead ends, **`12 / 12` distinct endings reachable** |
+| Node `SweepWeaveEngine` Suite (`storyworld.test.mjs`) | **`3 / 3` passing** (`300` JS playthroughs, `0` softlocks/timeouts) |
