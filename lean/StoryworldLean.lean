@@ -3,4 +3,8 @@ import StoryworldLean.HilbertMetric
 import StoryworldLean.SweepWeave
 import StoryworldLean.Standards
 import StoryworldLean.Thoroughness
+import StoryworldLean.EpistemicAuth
+import StoryworldLean.EpistemicReachability
+import StoryworldLean.BayesianHypergame
+import StoryworldLean.Compactification
 import StoryworldLean.Codec
