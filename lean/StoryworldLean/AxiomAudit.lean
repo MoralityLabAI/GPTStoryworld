@@ -50,3 +50,48 @@ open StoryworldLean
 #print axioms StoryworldLean.effectMaxAbsDelta_sound
 #print axioms StoryworldLean.effectsProportionate_uniform_bound
 #print axioms StoryworldLean.verifyFullThoroughness_sound
+-- HG-LEAN-01: Principal Authorization, Noninterference & Reached-Legal Reaction Flips
+#print axioms StoryworldLean.verifyOptionReachableLegalFlip_sound
+#print axioms StoryworldLean.illegalFlipCounterexample_weak_holds
+#print axioms StoryworldLean.illegalFlipCounterexample_legal_fails
+#print axioms StoryworldLean.stepAuthorized_missing_principal_rejected
+#print axioms StoryworldLean.stepAuthorized_wrong_principal_rejected
+#print axioms StoryworldLean.stepAuthorized_err_preserves_state
+#print axioms StoryworldLean.stepAuthorized_ok_preserves_inBounds
+#print axioms StoryworldLean.hidden_state_noninterference
+#print axioms StoryworldLean.randomized_policy_noninterference
+#print axioms StoryworldLean.authorizedPackets_append_unauthorized
+#print axioms StoryworldLean.authorized_filtration_noninterference
+#print axioms StoryworldLean.multi_turn_history_noninterference
+-- HG-LEAN-01: Epistemic Reachability Three-Way Separation & Counterexamples
+#print axioms StoryworldLean.guaranteed_implies_omniscient
+#print axioms StoryworldLean.guaranteed_implies_reachProb_one
+#print axioms StoryworldLean.guaranteed_implies_posProb
+#print axioms StoryworldLean.noninterference_obstruction_to_guarantee
+#print axioms StoryworldLean.epistemic_reachability_separation_witness
+#print axioms StoryworldLean.partialSupportGap_not_omniscient
+#print axioms StoryworldLean.partialSupportGap_posProb_holds
+#print axioms StoryworldLean.swEpistemicCounterexample_separation
+-- HG-LEAN-01: Exact Bayes, Provenance Dedup, Slot Retraction, Pointer Graph, 3rd-Order & Joint EU
+#print axioms StoryworldLean.bayesUpdate_sum_one
+#print axioms StoryworldLean.bayesUpdate_nonneg
+#print axioms StoryworldLean.bayesUpdate_comm
+#print axioms StoryworldLean.bayesUpdate_uninformative_id
+#print axioms StoryworldLean.dedupBySourceRoot_duplicate_invariant
+#print axioms StoryworldLean.filterRetracted_slot_noninterference
+#print axioms StoryworldLean.echo_dedup_exact_9_14
+#print axioms StoryworldLean.echo_naive_double_count_243_868
+#print axioms StoryworldLean.echo_double_counting_flips_decision
+#print axioms StoryworldLean.pointerGraph_distractor_noninterference
+#print axioms StoryworldLean.thirdOrderBelief_unauthorized_noninterference
+#print axioms StoryworldLean.tshg03_correlation_bug_exact_21_64
+#print axioms StoryworldLean.tshg03_twin_regime0_matched_posterior
+#print axioms StoryworldLean.tshg03_twin_regime1_matched_posterior
+#print axioms StoryworldLean.tshg03_third_order_belief_hierarchy_and_isolation
+-- HG-LEAN-01: Certified Compactification Quotient, Value-Loss Bounds & PP2 KITE Lemma
+#print axioms StoryworldLean.exact_compactification_zero_value_loss
+#print axioms StoryworldLean.exact_compactification_merged_zero_loss
+#print axioms StoryworldLean.approx_compactification_value_loss_bound
+#print axioms StoryworldLean.greedy_quotient_policy_regret_bound
+#print axioms StoryworldLean.pp2_kite_projection_sound
+#print axioms StoryworldLean.pp2_strategic_summary_fixtures_certified

@@ -31,7 +31,7 @@ Before training or grading new Hypergames, Storyworld, or mechanistic-interventi
 - `storyworlds/top20_visual_suite/`
   - Curated interactive gallery and zero-dependency SweepWeave 0.1.9 runtime showcasing 20 validated storyworlds, each with its own bespoke graphical style (6 pre-rendered AI-illustrated plates, 2 pixel-art engines, 6 atmospheric 2D canvases, 5 print/mosaic/cartography/ECG engines, and 1 real-time 3D wireframe cosmology).
 - `lean/`
-  - Zero-dependency Lean 4 (`v4.35.0`) formalization (`StoryworldLean`) of GPTStoryworld's weighted Hilbert space / Dirac & L1/L∞ metric geometry, HG-01 & HGW-03 & EvalMath theorems, SweepWeave 0.1.9 semantics, skills & standards, and thoroughness checkers (`EncounterMetricAttainable`, `GatedOptionAttainable`, `OptionDecisionRelevant`, `effectsProportionate_uniform_bound`), paired with `tools/lean_storyworld_generator.py`.
+  - Zero-dependency Lean 4 (`v4.35.0`) formalization (`StoryworldLean`, **80 kernel-audited theorems**, zero `sorry`/`native_decide`/custom axioms) of GPTStoryworld's weighted Hilbert space / Dirac & L1/L∞ metric geometry, HG-01 & HGW-03 & EvalMath theorems, SweepWeave 0.1.9 semantics, thoroughness checkers (`EncounterMetricAttainable`, `GatedOptionAttainable`, `OptionDecisionRelevant`, `OptionReachableLegalFlip`, `effectsProportionate_uniform_bound`), and **HG-LEAN-01** epistemic attainability, principal authorization, hidden-state noninterference, exact Bayesian hypergames, certified compactification quotients, and PP2 KITE strategic reduction (`EpistemicAuth`, `EpistemicReachability`, `BayesianHypergame`, `Compactification`), paired with `tools/lean_storyworld_generator.py` and `tools/hg_lean_01_replay.py`.
 
 ## Areas To Avoid By Default
 - `Storytron.com/`

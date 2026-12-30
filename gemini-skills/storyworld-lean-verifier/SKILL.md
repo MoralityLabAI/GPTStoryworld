@@ -27,8 +27,13 @@ This skill adds a **5th, kernel-checked formal verification bar** alongside sche
 4. **The Four Thoroughness Checks (`StoryworldLean/Thoroughness.lean`):**
    - **Check 1 — Encounter Metric Attainability (`EncounterMetricAttainable`):** Every encounter is reached from `initExec` via a legal trajectory satisfying turn bounds, `acceptability_script`, and `InBounds` metric distance — OR proved unattainable via `encounter_metric_obstruction` using a sound inductive DAG interval enclosure (`checkSoundEnclosure_sound`).
    - **Check 2 — Gated Option Attainability (`GatedOptionAttainable`):** Every option with non-trivial `visibility_script` or `performability_script` is legally reached and unlocked — OR proved unattainable via `gatedOption_metric_obstruction`. Also flags vacuously always-true gates (e.g., `|x| <= 1.0`).
-   - **Check 3 — Inclination Formula Relevance (`OptionDecisionRelevant` & `checkAllInclinationsWellScoped`):** Every inclination formula references only declared, mutated state variables (no dead/template ghost references), multi-reaction options avoid constant inclinations, and every multi-reaction option has a concrete bounded-state (and preferably reachable-trace) winner-flip witness selecting different reactions.
+   - **Check 3 — Inclination Formula Relevance (`OptionDecisionRelevant`, `OptionReachableLegalFlip` & `checkAllInclinationsWellScoped`):** Every inclination formula references only declared, mutated state variables (no dead/template ghost references), multi-reaction options avoid constant inclinations, and reaction-flip witnesses extend to **reached states where the same option is actually legal** (`OptionReachableLegalFlip`, rejecting illegal-state flips).
    - **Check 4 — Effects Proportionate to Metric Distance Along the DAG (`effectsProportionate_uniform_bound`):** The explicit encounter graph is certified acyclic via topological ranks (`checkDagRanks`), and uniformly across ALL `InBounds` states `[-1, 1]^d`, every BNumber effect's worst-case coordinate displacement satisfies `H * |Δ| * maxCoordDen <= maxCoordNum * span * SCALE` (anti-clipping/overshoot), reaction Dirac energy satisfies the horizon-scaled Hilbert ceiling, and non-empty effect reactions clear the anti-stagnation floor.
+5. **HG-LEAN-01 Certified Epistemic Attainability, Hypergame Bayes & Compactification (`EpistemicAuth`, `EpistemicReachability`, `BayesianHypergame`, `Compactification`):**
+   - **Principal Authorization & Hidden-State Noninterference (`EpistemicAuth.lean`):** Mandatory `agent_id` authorization (`MISSING_AGENT_ID`, `UNAUTHORIZED_AGENT`, `ILLEGAL_OPTION` fail-closed state preservation), recipient-filtered private observation histories, information-set-consistent policies, and universal hidden-state noninterference (`hidden_state_noninterference`, `multi_turn_history_noninterference`).
+   - **Three-Way Epistemic Reachability Separation (`EpistemicReachability.lean`):** Formally separates `OmniscientPathReachable`, `PosProbPolicyReachable`, and `GuaranteedPolicyReachable`, with kernel-checked counterexamples (`epistemicTwinGapGame`, `partialSupportGapGame`, `swEpistemicCounterexample`).
+   - **Exact Hypergame Bayes & Joint EU (`BayesianHypergame.lean`):** Certifies probability simplex preservation (`bayesUpdate_sum_one`), commutativity (`bayesUpdate_comm`), sham invariance (`bayesUpdate_uninformative_id`), provenance deduplication (`dedupBySourceRoot_duplicate_invariant`, `echo_double_counting_flips_decision`), slot retraction & pointer-graph distractor noninterference, 1st/2nd/3rd-order beliefs (`1/2 < b3 < b2 < b1`, zero `(j,k)` leak), and exact correlated joint expected utility (`45/32` vs factorized `69/64`, exact `21/64` bias; matched-posterior twins Regimes 0 & 1).
+   - **Certified Compactification Quotient & PP2 KITE Lemma (`Compactification.lean`):** Proves zero value loss for exact bisimulation quotients (`exact_compactification_zero_value_loss`), horizon value-loss bounds for approximate ε-compactification (`approx_compactification_value_loss_bound`), `2·ε_Q` greedy policy regret (`greedy_quotient_policy_regret_bound`), and PP2-BAL-02 KITE projection soundness (`pp2_kite_projection_sound`).
 
 ## 2. Three Verification Tiers (`--mode auto|kernel|compiled|native`)
 
@@ -61,6 +66,10 @@ PYTHONIOENCODING=utf-8 python -m unittest discover -s lean/tests -p "test_*.py" 
 
 # 6. Run the multi-world repository corpus audit
 PYTHONIOENCODING=utf-8 python tools/run_lean_corpus_audit.py
+
+# 7. Run HG-LEAN-01 TS-HG-03 / Cairo / PP2 replay, compactification benchmark & fresh R1-R5 export
+PYTHONIOENCODING=utf-8 python tools/hg_lean_01_replay.py
+(cd lean && lake env lean Examples/HgLean01Certificates.lean)
 ```
 
 ## 4. Repairing Each Lean Failure Class

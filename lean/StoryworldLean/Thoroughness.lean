@@ -719,6 +719,174 @@ theorem verifyOptionReachableFlip_sound (w : Storyworld) (encIdx optIdx : Nat)
           rcases h with ⟨⟨hc1, hc2⟩, hne⟩
           exact ⟨enc, opt, henc, hopt, p1, p2, ex1, ex2, hr1, hc1, hr2, hc2, hne⟩
 
+/-- (3e) **HG-LEAN-01 Legality-Preserving Reachable Reaction Flip**:
+    Two actual legal traces `p1, p2` reach `encIdx` at states `ex1, ex2` where the
+    **SAME option `opt` is actually legal (`isOptionLegal = true`) at BOTH states**,
+    and `opt` selects strictly different winning reactions (`selectReactionIdx`).
+    Eliminates vacuous reaction flips where the option is gated off / illegal at one witness! -/
+def OptionReachableLegalFlip (w : Storyworld) (encIdx optIdx : Nat) : Prop :=
+  ∃ enc opt,
+    w.encounters[encIdx]? = some enc ∧
+    enc.options[optIdx]? = some opt ∧
+    ∃ p1 p2 ex1 ex2,
+      runTrace w w.initExec p1 = some ex1 ∧ ex1.currentEnc = encIdx ∧
+      runTrace w w.initExec p2 = some ex2 ∧ ex2.currentEnc = encIdx ∧
+      isOptionLegal ex1.state opt = true ∧
+      isOptionLegal ex2.state opt = true ∧
+      selectReactionIdx ex1.state opt.reactions ≠ selectReactionIdx ex2.state opt.reactions
+
+def verifyOptionReachableLegalFlip (w : Storyworld) (encIdx optIdx : Nat)
+    (p1 p2 : List Nat) : Bool :=
+  match w.encounters[encIdx]?, runTrace w w.initExec p1, runTrace w w.initExec p2 with
+  | some enc, some ex1, some ex2 =>
+    match enc.options[optIdx]? with
+    | some opt =>
+      ex1.currentEnc == encIdx &&
+      ex2.currentEnc == encIdx &&
+      isOptionLegal ex1.state opt &&
+      isOptionLegal ex2.state opt &&
+      decide (selectReactionIdx ex1.state opt.reactions ≠ selectReactionIdx ex2.state opt.reactions)
+    | none => false
+  | _, _, _ => false
+
+theorem verifyOptionReachableLegalFlip_sound (w : Storyworld) (encIdx optIdx : Nat)
+    (p1 p2 : List Nat) (h : verifyOptionReachableLegalFlip w encIdx optIdx p1 p2 = true) :
+    OptionReachableLegalFlip w encIdx optIdx := by
+  unfold verifyOptionReachableLegalFlip at h
+  cases henc : w.encounters[encIdx]? with
+  | none => simp [henc] at h
+  | some enc =>
+    cases hr1 : runTrace w w.initExec p1 with
+    | none => simp [henc, hr1] at h
+    | some ex1 =>
+      cases hr2 : runTrace w w.initExec p2 with
+      | none => simp [henc, hr1, hr2] at h
+      | some ex2 =>
+        simp only [henc, hr1, hr2] at h
+        cases hopt : enc.options[optIdx]? with
+        | none => simp [hopt] at h
+        | some opt =>
+          simp only [hopt, Bool.and_eq_true, beq_iff_eq, decide_eq_true_eq] at h
+          rcases h with ⟨⟨⟨⟨hc1, hc2⟩, hl1⟩, hl2⟩, hne⟩
+          exact ⟨enc, opt, henc, hopt, p1, p2, ex1, ex2, hr1, hc1, hr2, hc2, hl1, hl2, hne⟩
+
+theorem optionReachableLegalFlip_implies_reachable (w : Storyworld) (encIdx optIdx : Nat)
+    (h : OptionReachableLegalFlip w encIdx optIdx) :
+    OptionReachableDecisionRelevant w encIdx optIdx := by
+  rcases h with ⟨enc, opt, henc, hopt, p1, p2, ex1, ex2, hr1, hc1, hr2, hc2, _, _, hne⟩
+  exact ⟨enc, opt, henc, hopt, p1, p2, ex1, ex2, hr1, hc1, hr2, hc2, hne⟩
+
+theorem optionReachableLegalFlip_implies_decisionRelevant (w : Storyworld) (encIdx optIdx : Nat)
+    (enc : Encounter) (opt : OptionSpec)
+    (henc : w.encounters[encIdx]? = some enc)
+    (hopt : enc.options[optIdx]? = some opt)
+    (h : OptionReachableLegalFlip w encIdx optIdx) :
+    OptionDecisionRelevant opt := by
+  rcases h with ⟨enc', opt', henc', hopt', p1, p2, ex1, ex2, hr1, _, hr2, _, _, _, hne⟩
+  have he1 : enc' = enc := Option.some.inj (henc'.symm.trans henc)
+  rw [he1] at hopt'
+  have he2 : opt' = opt := Option.some.inj (hopt'.symm.trans hopt)
+  rw [he2] at hne
+  exact ⟨ex1.state, ex2.state,
+         runTrace_preserves_inBounds w p1 w.initExec ex1 w.initState_inBounds hr1,
+         runTrace_preserves_inBounds w p2 w.initExec ex2 w.initState_inBounds hr2,
+         hne⟩
+
+/-- Batch checker verifying a list of `(encIdx, optIdx, path1, path2)` legality-preserving
+    reachable reaction-flip witnesses. -/
+def verifyReachableLegalFlipBatch (w : Storyworld)
+    (witnesses : List (Nat × Nat × List Nat × List Nat)) : Bool :=
+  witnesses.all (fun wItem =>
+    verifyOptionReachableLegalFlip w wItem.1 wItem.2.1 wItem.2.2.1 wItem.2.2.2)
+
+theorem verifyReachableLegalFlipBatch_sound (w : Storyworld)
+    (witnesses : List (Nat × Nat × List Nat × List Nat))
+    (h : verifyReachableLegalFlipBatch w witnesses = true) :
+    ∀ item ∈ witnesses, OptionReachableLegalFlip w item.1 item.2.1 := by
+  intro item hmem
+  unfold verifyReachableLegalFlipBatch at h
+  have h1 := List.all_eq_true.mp h item hmem
+  exact verifyOptionReachableLegalFlip_sound w item.1 item.2.1 item.2.2.1 item.2.2.2 h1
+
+/-- **Counterexample separating `OptionReachableDecisionRelevant` from `OptionReachableLegalFlip`**:
+    Encounter 0 sets var 0 to `+5000` (option 0) or `-5000` (option 1), both leading to encounter 1.
+    At encounter 1, option 0 is gated by `var 0 ≥ 0` (legal ONLY when `var 0 ≥ 0`), yet its two
+    reactions compare `var 0` vs `-var 0`. Thus the two paths `[0]` and `[1]` reach encounter 1
+    with distinct reaction indices (`OptionReachableDecisionRelevant` HOLDS), yet option 0 is
+    ILLEGAL at path `[1]`, and on every legal reached state (`var 0 ≥ 0`) reaction 0 ALWAYS wins
+    (`¬ OptionReachableLegalFlip`)! -/
+def illegalFlipOpt : OptionSpec :=
+  { id := "gated_opt",
+    visibility := .cmp .gte (.var 0 SCALE) (.const 0),
+    performability := .bconst true,
+    reactions := [
+      { id := "rxn_hi", desirability := .var 0 SCALE, effects := [], consequence := some 2 },
+      { id := "rxn_lo", desirability := .var 0 (-SCALE), effects := [], consequence := some 2 }
+    ] }
+
+def illegalFlipEnc1 : Encounter :=
+  { id := "e1", title := "GatedCheck", isEnding := false, isSecret := false,
+    earliestTurn := 1, latestTurn := 5, spools := [],
+    acceptability := .bconst true, desirability := .const 0,
+    options := [illegalFlipOpt] }
+
+def illegalFlipCounterexampleWorld : Storyworld :=
+  { title := "IllegalFlipSeparationWitness"
+    vars := [{ id := "trust", character := "a", keyring := ["trust"],
+               layer := .actual, weight := 4, initVal := 0 }]
+    spools := []
+    encounters := [
+      { id := "e0", title := "Entry", isEnding := false, isSecret := false,
+        earliestTurn := 1, latestTurn := 1, spools := [],
+        acceptability := .bconst true, desirability := .const 0,
+        options := [
+          { id := "go_pos", visibility := .bconst true, performability := .bconst true,
+            reactions := [{ id := "r_pos", desirability := .const 0,
+                            effects := [.setBNumber 0 (.const 5000)], consequence := some 1 }] },
+          { id := "go_neg", visibility := .bconst true, performability := .bconst true,
+            reactions := [{ id := "r_neg", desirability := .const 0,
+                            effects := [.setBNumber 0 (.const (-5000))], consequence := some 1 }] }
+        ] },
+      illegalFlipEnc1,
+      { id := "e2", title := "End", isEnding := true, isSecret := false,
+        earliestTurn := 1, latestTurn := 5, spools := [],
+        acceptability := .bconst true, desirability := .const 0, options := [] }
+    ]
+    startEncounter := 0 }
+
+theorem illegalFlipCounterexample_weak_holds :
+    OptionReachableDecisionRelevant illegalFlipCounterexampleWorld 1 0 :=
+  verifyOptionReachableFlip_sound illegalFlipCounterexampleWorld 1 0 [0] [1] (by decide)
+
+theorem illegalFlipCounterexample_legal_fails :
+    ¬ OptionReachableLegalFlip illegalFlipCounterexampleWorld 1 0 := by
+  rintro ⟨enc, opt, henc, hopt, p1, p2, ex1, ex2, _, _, _, _, hl1, hl2, hne⟩
+  simp only [illegalFlipCounterexampleWorld] at henc
+  have henc_eq : enc = illegalFlipEnc1 := Option.some.inj henc.symm
+  rw [henc_eq] at hopt
+  simp only [illegalFlipEnc1] at hopt
+  have hopt_eq : opt = illegalFlipOpt := Option.some.inj hopt.symm
+  rw [hopt_eq] at hl1 hl2 hne
+  -- Whenever `isOptionLegal s illegalFlipOpt = true`, `stateGet s 0 ≥ 0`, so reaction 0 ALWAYS wins!
+  have hwin : ∀ s : State, isOptionLegal s illegalFlipOpt = true →
+      selectReactionIdx s illegalFlipOpt.reactions = some 0 := by
+    intro s hl
+    have hsc : mulScaled (stateGet s 0) SCALE = stateGet s 0 :=
+      Int.mul_tdiv_cancel (stateGet s 0) (Int.ne_of_gt SCALE_pos)
+    unfold illegalFlipOpt isOptionLegal evalBool evalCmp evalNum at hl
+    simp only [Bool.and_true, decide_eq_true_eq, hsc] at hl
+    unfold illegalFlipOpt selectReactionIdx selectReactionIdx.go evalNum
+    simp only [hsc]
+    have hneg : mulScaled (stateGet s 0) (-SCALE) = -stateGet s 0 := by
+      unfold mulScaled
+      rw [Int.mul_neg, Int.neg_tdiv]
+      exact congrArg Neg.neg (Int.mul_tdiv_cancel (stateGet s 0) (Int.ne_of_gt SCALE_pos))
+    rw [hneg]
+    have hnotgt : ¬ (stateGet s 0 < -stateGet s 0) := by omega
+    simp [hnotgt, selectReactionIdx.go]
+  rw [hwin ex1.state hl1, hwin ex2.state hl2] at hne
+  exact hne rfl
+
 /-- Verify that EVERY multi-reaction option in `w` has a valid decision-relevance witness
     AND every inclination formula in `w` is well-scoped & causally live. -/
 def verifyAllOptionsDecisionRelevant (w : Storyworld)
