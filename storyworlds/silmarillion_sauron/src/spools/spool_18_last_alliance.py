@@ -2247,11 +2247,57 @@ SPOOL_18_SPECS: List[Dict[str, Any]] = [
                     },
                 ],
             },
+            {
+                "text": "Halt along the smoking ash-road to parley with Gandalf the Grey — come alone under Nienna's truce-staff before the High Kings reach the summit.",
+                "reactions": [
+                    {
+                        "text": "Ash falls like silver snow upon Gandalf's weathered cloak as you lay out the final Grey Compact: strip the Ring's slave-claw, preserve Middle-earth's highways and craft, and place Narya's flame and moral veto forever in Gandalf's keeping. He inclines his head and climbs beside you toward Sammath Naur.",
+                        "next": "enc_276",
+                        "des": ("Order_Chaos", 0.50, "pGandalf_Order", 0.45, 0.12),
+                        "coupling": "Order_Chaos",
+                        "effects": [
+                            ("pGandalf_Order", 0.14),
+                            ("Order_Chaos", 0.12),
+                            ("pGandalf_Mercy", -0.08),
+                            ("p2Gandalf_Aule_Sauron", 0.12),
+                            ("Domination_Mercy", -0.06),
+                        ],
+                    },
+                    {
+                        "text": "For the first time since the War of Wrath, you lower your black iron visor before a peer without pride or stratagem, asking Gandalf to help you unmake the Ring unforced and mend what three Ages broke. Tears catch the firelight in the Grey Pilgrim's eyes as he clasps your hand.",
+                        "next": "enc_276",
+                        "des": ("Domination_Mercy", -0.50, "pGandalf_Mercy", -0.45, 0.10, ("pGandalf_Guile", -0.10, -0.30)),
+                        "coupling": "Craft_Sorcery",
+                        "effects": [
+                            ("pGandalf_Mercy", -0.14),
+                            ("Domination_Mercy", -0.14),
+                            ("pGandalf_Guile", -0.14),
+                            ("Morgoth_Echo", -0.12),
+                            ("pAule_Mercy", -0.10),
+                            ("p2Gandalf_Manwe_Sauron", -0.12),
+                        ],
+                    },
+                    {
+                        "text": "Gandalf listens intently as the Cracks of Doom groan overhead, warning that only what you surrender at the very rim of fire will prove whether Grey Order or true Reformation rules your heart. Together you ascend the final obsidian steps into the glare of Aeglos and Narsil.",
+                        "next": "enc_276",
+                        "des": ("FairForm_Terror", 0.40, "Craft_Sorcery", 0.40, 0.05),
+                        "coupling": "Order_Chaos",
+                        "effects": [
+                            ("pGandalf_Order", 0.10),
+                            ("pGandalf_Mercy", -0.10),
+                            ("Order_Chaos", 0.08),
+                            ("Craft_Sorcery", 0.08),
+                            ("pMelian_Fair", 0.08),
+                        ],
+                    },
+                ],
+            },
         ],
     },
 
     # =========================================================================
     # LAYER 6: GRAND CONVERGENCE GATE (enc_276) -> ALL 12 ENDINGS (spool_20_endings)
+    # Balanced 4 x (3 + fallback) pure-min architecture (0 mismatches, Gini < 0.18)
     # =========================================================================
     {
         "id": "enc_276",
@@ -2261,22 +2307,22 @@ SPOOL_18_SPECS: List[Dict[str, Any]] = [
             "Upon the blistering obsidian scree beside the glowing throat of Sammath Naur, three Ages "
             "of the world narrow to a single smoking ledge. Before you stands Gil-galad, High King of "
             "the Noldor, lifting silver-flaming Aeglos; beside him towers Elendil the Tall with Narsil "
-            "blazing white like starlight upon the sea; and close at their backs press Elrond, Círdan "
-            "of the Havens, and grim-eyed Isildur. Behind your shoulder the Cracks of Doom roar with "
-            "the primordial fire in which you bound the One Ring — while every chord since the Timeless "
-            "Halls, from Aulë's clean anvil and Melkor's unison to Melian's Girdle, Celebrimbor's forge, "
-            "and drowned Westernesse, trembles in balance upon your scorching hand. Strike, vanish, "
-            "yield, or sound the deep counter-harmony: the Second Age ends here."
+            "blazing white like starlight upon the sea; close behind press Elrond, Círdan, and grim-eyed "
+            "Isildur — while at the edge of the ash-wind stands grey-cloaked Olórin, Gandalf the Grey, "
+            "bearing Nienna's staff and the quiet ember of the Secret Fire. Behind your shoulder the "
+            "Cracks of Doom roar around the Ring's birthplace as every chord since the Timeless Halls "
+            "trembles in balance upon your hand. Conquer in iron, vanish into shadow, seal the Grey "
+            "Compact with Gandalf, or lay down the Ring in genuine reformation: the Second Age ends here."
         ),
         "options": [
-            # Option 0 (unconditional): Iron mace & Ring-blazing hand on Orodruin's scree
+            # Option 0 (unconditional): Iron & Dominion on Orodruin (Dark Sovereignty)
             {
-                "text": "Step forth with iron mace and Ring-blazing hand upon Orodruin's scree to decide the Second Age against Gil-galad and Elendil.",
+                "text": "Step forth with iron mace and Ring-blazing hand upon Orodruin's scree to decide the Second Age in blood and steel.",
                 "reactions": [
                     {
                         "text": "Cold Aulëan geometry governs every step across the lava scree: you slip cleanly inside Aeglos's silver arc, shatter Narsil against your fluted mithril-iron plate, and break both High Kings before Isildur can strike. Across Gorgoroth the Alliance recoils as Middle-earth bends at last beneath Tar-Mairon's iron harmony.",
                         "next": "page_end_lord_of_the_earth",
-                        "des": _conj_des("Order_Chaos", 1.0, 0.00, "Domination_Mercy", 1.0, 0.00, bias=0.05),
+                        "des": _conj_des("Order_Chaos", 1.0, -0.19, "Domination_Mercy", 1.0, -0.19, bias=0.10),
                         "coupling": "Order_Chaos",
                         "activate_spools": ["spool_20_endings"],
                         "deactivate_spools": ["spool_18_last_alliance"],
@@ -2291,7 +2337,7 @@ SPOOL_18_SPECS: List[Dict[str, Any]] = [
                     {
                         "text": "You cast away every lingering measure of Valinor and loose the roaring furnace of Angband straight through your blackened mail. Volcanic hurricane and blinding terror engulf Orodruin's ridge, breaking spear and king alike as Gorthaur ascends unchained over an empire of sterile ash.",
                         "next": "page_end_heir_of_angband",
-                        "des": _conj_des("Morgoth_Echo", 1.0, 0.00, "FairForm_Terror", -1.0, -0.25, bias=-0.08),
+                        "des": _conj_des("Morgoth_Echo", 1.0, 0.00, "FairForm_Terror", -1.0, -0.25, bias=-0.28),
                         "coupling": "Morgoth_Echo",
                         "activate_spools": ["spool_20_endings"],
                         "deactivate_spools": ["spool_18_last_alliance"],
@@ -2306,7 +2352,7 @@ SPOOL_18_SPECS: List[Dict[str, Any]] = [
                     {
                         "text": "Your burning hand seizes Gil-galad to silver ash and your iron mace breaks Elendil beside shattered Narsil — yet their final blades bleed your Ring-bound shell onto the cinders. Isildur strikes with the broken hilt-shard and cuts the One Ring free, scattering your screaming spirit eastward even as his heart yields to gold.",
                         "next": "page_end_canon_shattered_ring",
-                        "des": _conj_des("Ring_Anchor", 1.0, -0.18, "pElendil_Terror", -1.0, -0.28, bias=-0.16),
+                        "des": _conj_des("Ring_Anchor", 1.0, -0.18, "pElendil_Terror", -1.0, -0.28, bias=-0.24),
                         "coupling": "Ring_Anchor",
                         "activate_spools": ["spool_20_endings"],
                         "deactivate_spools": ["spool_18_last_alliance"],
@@ -2319,24 +2365,9 @@ SPOOL_18_SPECS: List[Dict[str, Any]] = [
                         ],
                     },
                     {
-                        "text": "Though Gil-galad falls and Narsil breaks beneath Elendil, your shadow fails to cow the quiet clarity standing beside Isildur at Sammath Naur's lip. Heeding Elrond and Círdan's stern plea, the prince hurls the severed Ring straight into the chasm — unmaking Barad-dûr and scattering your spirit on a clean western wind.",
-                        "next": "page_end_unmaking_in_fire",
-                        "des": _conj_des("pElendil_Terror", 1.0, -0.38, "Domination_Mercy", -1.0, -0.38, bias=-0.20),
-                        "coupling": "FairForm_Terror",
-                        "activate_spools": ["spool_20_endings"],
-                        "deactivate_spools": ["spool_18_last_alliance"],
-                        "effects": [
-                            ("pElendil_Terror", 0.10),
-                            ("Domination_Mercy", -0.10),
-                            ("Ring_Anchor", -0.10),
-                            ("Morgoth_Echo", -0.08),
-                            ("pElendil_Anchor", 0.06),
-                        ],
-                    },
-                    {
                         "text": "Iron mace clashes against silver spear and star-forged sword until Orodruin's sudden tremor splits the ridge in blinding smoke. Both High Kings and Dark Lord recoil down opposite flanks of the smoking mountain, locking Middle-earth into an exhausted copper twilight.",
                         "next": "page_end_fallback",
-                        "des": ("Order_Chaos", 0.015, "Autonomy_Fealty", -0.015, -0.015),
+                        "des": ("Order_Chaos", 0.015, "Autonomy_Fealty", -0.015, -0.05),
                         "coupling": "Order_Chaos",
                         "activate_spools": ["spool_20_endings"],
                         "deactivate_spools": ["spool_18_last_alliance"],
@@ -2349,14 +2380,14 @@ SPOOL_18_SPECS: List[Dict[str, Any]] = [
                     },
                 ],
             },
-            # Option 1 (unconditional): Unseen World / Rhûn & Harad / Arda's bedrock / Zîgur
+            # Option 1 (unconditional): Shadow, Masks & Arda's Bedrock
             {
-                "text": "Refuse mortal combat — dissolve into the Unseen World beside the Nine, withdraw east to Rhûn and Harad, or bend the Morgoth-element in Arda's bedrock.",
+                "text": "Refuse mortal combat — dissolve into the Unseen World beside the Nine, assert Zîgur's imperial charters, or wake the Morgoth-element in Arda's bedrock.",
                 "reactions": [
                     {
                         "text": "You refuse to stake eternity upon one fragile circle of gold or one duel on bare stone. Pressing your palm to the volcanic rock, you tune your Aulëan equations directly to the primordial Morgoth-element diffused through Middle-earth's crust — tilting the mountain itself beneath the High Kings' boots.",
                         "next": "page_secret_end_ring_of_arda",
-                        "des": _metric_des("Morgoth_Echo", 0.20, "Ring_Anchor", 0.20, 1.05, "Autonomy_Fealty", 1.0, -0.08, bias=0.01),
+                        "des": _metric_des("Morgoth_Echo", 0.20, "Ring_Anchor", 0.20, 1.05, "Autonomy_Fealty", 1.0, -0.08, bias=0.04),
                         "coupling": "Autonomy_Fealty",
                         "activate_spools": ["spool_20_endings"],
                         "deactivate_spools": ["spool_18_last_alliance"],
@@ -2371,7 +2402,7 @@ SPOOL_18_SPECS: List[Dict[str, Any]] = [
                     {
                         "text": "Inverting the Ring's necromantic tether completely, you shed perishable flesh like charred ash and step wholly into the Unseen World beside the Witch-king and Khamûl. Aeglos and Narsil cleave empty smoke as an untouchable phantom sovereign glides out across the thrones of Men.",
                         "next": "page_end_wraith_of_the_nine",
-                        "des": _conj_des("Craft_Sorcery", -1.0, -0.32, "Ring_Anchor", 1.0, -0.04, bias=0.02),
+                        "des": _conj_des("Craft_Sorcery", -1.0, -0.32, "Ring_Anchor", 1.0, -0.04, bias=-0.04),
                         "coupling": "Ring_Anchor",
                         "activate_spools": ["spool_20_endings"],
                         "deactivate_spools": ["spool_18_last_alliance"],
@@ -2384,24 +2415,9 @@ SPOOL_18_SPECS: List[Dict[str, Any]] = [
                         ],
                     },
                     {
-                        "text": "Raising a blinding wall of volcanic soot across Sammath Naur's path, you slip unseen down the hidden Nurnen vents with your seals and census-ledgers intact. Conceding smoking Gorgoroth to exhausted western kings, you ride eastward to reign for millennia over Rhûn and Harad.",
-                        "next": "page_end_shadow_of_the_east",
-                        "des": _conj_des("Autonomy_Fealty", 1.0, 0.00, "Guile_Candor", 1.0, 0.04, bias=0.05),
-                        "coupling": "Autonomy_Fealty",
-                        "activate_spools": ["spool_20_endings"],
-                        "deactivate_spools": ["spool_18_last_alliance"],
-                        "effects": [
-                            ("Autonomy_Fealty", 0.12),
-                            ("Guile_Candor", 0.10),
-                            ("Order_Chaos", 0.08),
-                            ("pKhamul_Autonomy", 0.08),
-                            ("pElendil_Anchor", -0.06),
-                        ],
-                    },
-                    {
                         "text": "Across the burning scree you unveil the deep maritime charters and gilded oaths still binding Umbar and the old lords of Westernesse — fracturing mortal resolve before steel can settle the hour and restoring the gilded autocracy of High Counsellor Zîgur.",
                         "next": "page_end_priest_king_numenor",
-                        "des": _conj_des("Guile_Candor", 1.0, 0.08, "pPharazon_Dom", 1.0, 0.04, bias=0.04),
+                        "des": _conj_des("Guile_Candor", 1.0, 0.08, "pPharazon_Dom", 1.0, 0.04, bias=-0.08),
                         "coupling": "Guile_Candor",
                         "activate_spools": ["spool_20_endings"],
                         "deactivate_spools": ["spool_18_last_alliance"],
@@ -2416,7 +2432,7 @@ SPOOL_18_SPECS: List[Dict[str, Any]] = [
                     {
                         "text": "Choking ash-clouds and shifting volcanic rock frustrate every covert withdrawal alike: Elendil's watchful outriders seal the southern passes even as your Ring-anchored towers defy final assault, suspending West and East in an uneasy, smoldering copper stalemate.",
                         "next": "page_end_fallback",
-                        "des": ("Guile_Candor", 0.015, "Ring_Anchor", -0.015, -0.015),
+                        "des": ("Guile_Candor", 0.015, "Ring_Anchor", -0.015, -0.05),
                         "coupling": "Guile_Candor",
                         "activate_spools": ["spool_20_endings"],
                         "deactivate_spools": ["spool_18_last_alliance"],
@@ -2429,44 +2445,29 @@ SPOOL_18_SPECS: List[Dict[str, Any]] = [
                     },
                 ],
             },
-            # Option 2 (unconditional): Lower burning hand — Fourth Theme / Penitent / Architect / Unmaking
+            # Option 2 (unconditional): Recruit Gandalf the Grey — Grey Compact / Eregion Craft / Reformed Fellowship
             {
-                "text": "Lower your burning hand at the rim of Sammath Naur and weigh what remains of Mairon — repentance, unbroken craft, or the Fourth Theme.",
+                "text": "Turn to Gandalf the Grey beside the ash-wind — recruiting him into a solemn Grey Compact of stewardship, an unbroken Eregion craft-covenant, or open reformation.",
                 "reactions": [
                     {
-                        "text": "Setting down the iron mace upon bare basalt, you strike aloud the hushed Fourth Theme guarded across three Ages — Aulë's bright proportion wedded at last to uncoerced mercy. Even Orodruin's roar stills as Elrond, Círdan, and distant Taniquetil recognize the prodigal Maia healing Arda without chains.",
-                        "next": "page_secret_end_fourth_theme",
-                        "des": _metric_des("Order_Chaos", 0.25, "Domination_Mercy", -0.20, 1.05, "pMelian_Fair", 1.0, -0.08, bias=-0.16),
-                        "coupling": "Craft_Sorcery",
-                        "activate_spools": ["spool_20_endings"],
-                        "deactivate_spools": ["spool_18_last_alliance"],
-                        "effects": [
-                            ("pMelian_Fair", 0.12),
-                            ("Craft_Sorcery", 0.10),
-                            ("Morgoth_Echo", -0.10),
-                            ("pAule_Mercy", -0.08),
-                            ("pEonwe_Mercy", -0.08),
-                        ],
-                    },
-                    {
-                        "text": "Unclasping the iron helm and laying the burning band unforced upon the ash between you, you ask Círdan for passage aboard a white ship to the Máhanaxar. Pride breaks at last before the stillness of the West, and Mairon returns to Aulë's humblest bellows.",
-                        "next": "page_end_penitent_of_valinor",
-                        "des": _conj_des("Domination_Mercy", -1.0, -0.25, "pAule_Mercy", -1.0, -0.20, bias=-0.06),
+                        "text": "Unfastening the coercive slave-claw from the One Ring without dismantling its structural harmony, you lay the grey balance before Gandalf: your order and highways checked forever by Narya's flame and his absolute veto of pity. After a long volcanic silence, the Grey Pilgrim clasps your forearm — sealing the Grey Compact.",
+                        "next": "page_end_grey_compact_gandalf",
+                        "des": _conj_des("Order_Chaos", 1.0, -0.05, "pGandalf_Order", 1.0, 0.08, bias=0.05),
                         "coupling": "Order_Chaos",
                         "activate_spools": ["spool_20_endings"],
                         "deactivate_spools": ["spool_18_last_alliance"],
                         "effects": [
-                            ("Domination_Mercy", -0.12),
-                            ("pAule_Mercy", -0.12),
-                            ("Morgoth_Echo", -0.10),
-                            ("pEonwe_Mercy", -0.08),
-                            ("p2Manwe_Eonwe_Sauron", -0.08),
+                            ("Order_Chaos", 0.12),
+                            ("pGandalf_Order", 0.12),
+                            ("Domination_Mercy", -0.08),
+                            ("pGandalf_Mercy", -0.08),
+                            ("Autonomy_Fealty", 0.06),
                         ],
                     },
                     {
                         "text": "Instead of raising iron, you lift the unmarred silver calibration-key wrought beside Celebrimbor in Ost-in-Edhil — offering to strip every coercive hook from the Great Rings and halt the Fading in open covenant. Stunned by the alloy's pure harmony, the Noldor lower their spears to parley with Lord Annatar.",
                         "next": "page_end_architect_of_eregion",
-                        "des": _conj_des("Craft_Sorcery", 1.0, 0.08, "pCelebrimbor_Craft", 1.0, 0.08, bias=0.05),
+                        "des": _conj_des("Craft_Sorcery", 1.0, 0.08, "pCelebrimbor_Craft", 1.0, 0.08, bias=-0.02),
                         "coupling": "Craft_Sorcery",
                         "activate_spools": ["spool_20_endings"],
                         "deactivate_spools": ["spool_18_last_alliance"],
@@ -2479,24 +2480,24 @@ SPOOL_18_SPECS: List[Dict[str, Any]] = [
                         ],
                     },
                     {
-                        "text": "Too much blood stains Dagorlad and Anárion's broken helm for late restraint to stay western steel. As you falter in rare remorse, Gil-galad and Elendil strike home, and Isildur — steadied by Elrond and Círdan at the chasm's rim — hurls the severed Ring into Sammath Naur's fire.",
-                        "next": "page_end_unmaking_in_fire",
-                        "des": _conj_des("pElendil_Terror", 1.0, -0.38, "Domination_Mercy", -1.0, -0.38, bias=-0.16),
-                        "coupling": "FairForm_Terror",
+                        "text": "Casting aside all remaining pride, you drop the iron gauntlet and draw the One Ring free without coercion — handing it beside Gandalf into Sammath Naur's roaring throat. As Barad-dûr crumbles harmlessly behind you, Gandalf sets a plain grey pilgrim cloak upon Mairon's shoulders to heal Middle-earth together.",
+                        "next": "page_end_reformed_fellowship",
+                        "des": _conj_des("Domination_Mercy", -1.0, -0.25, "pGandalf_Mercy", -1.0, -0.20, bias=-0.08),
+                        "coupling": "Craft_Sorcery",
                         "activate_spools": ["spool_20_endings"],
                         "deactivate_spools": ["spool_18_last_alliance"],
                         "effects": [
-                            ("pElendil_Terror", 0.10),
-                            ("Domination_Mercy", -0.10),
-                            ("Ring_Anchor", -0.10),
-                            ("Morgoth_Echo", -0.08),
-                            ("pElendil_Anchor", 0.06),
+                            ("Domination_Mercy", -0.12),
+                            ("pGandalf_Mercy", -0.12),
+                            ("pGandalf_Guile", -0.10),
+                            ("Morgoth_Echo", -0.10),
+                            ("pAule_Mercy", -0.08),
                         ],
                     },
                     {
-                        "text": "Your quiet gesture pauses the spears for one startled breath without melting seven winters of blood-grief. Both sides draw back across the glowing cinders into a bitter, watchful twilight where neither mercy nor iron claims the day.",
+                        "text": "Your quiet gesture pauses both Gandalf's staff and the Alliance's spears for one startled breath without melting seven winters of blood-grief. Both sides draw back across the glowing cinders into a bitter, watchful twilight where neither mercy nor iron claims the day.",
                         "next": "page_end_fallback",
-                        "des": ("Craft_Sorcery", 0.015, "Domination_Mercy", -0.015, -0.015),
+                        "des": ("Craft_Sorcery", 0.015, "Domination_Mercy", -0.015, -0.05),
                         "coupling": "Craft_Sorcery",
                         "activate_spools": ["spool_20_endings"],
                         "deactivate_spools": ["spool_18_last_alliance"],
@@ -2504,20 +2505,50 @@ SPOOL_18_SPECS: List[Dict[str, Any]] = [
                             ("Craft_Sorcery", 0.04),
                             ("Domination_Mercy", -0.04),
                             ("Order_Chaos", 0.04),
-                            ("pAule_Mercy", -0.04),
+                            ("pGandalf_Order", 0.04),
                         ],
                     },
                 ],
             },
-            # Option 3 (gated): Deep counter-harmony of the Ages — final wager
+            # Option 3 (gated): Lay Down the Ring — Reformed Good Fellowship / Penitent of Valinor / Fourth Theme
             {
-                "text": "Invoke the deep counter-harmony of the Ages in one final wager — summoning either the unwritten Fourth Theme or the sleeping Ring of Arda.",
-                "vis": make_gate_and("Order_Chaos", "Greater Than or Equal To", -0.45, "Autonomy_Fealty", "Greater Than or Equal To", -0.45),
+                "text": "Lower your burning hand at the rim of Sammath Naur — embracing Gandalf's reformed fellowship, Manwë's pardon in Valinor, or the unwritten Fourth Theme.",
+                "vis": make_gate_and("Order_Chaos", "Greater Than or Equal To", -0.55, "Domination_Mercy", "Less Than or Equal To", 0.65),
                 "reactions": [
                     {
-                        "text": "Striking the luminous interval born upon Almaren's drowned shore and tempered beside Melian and Eönwë, you unbind the iron knot inside your own heart without surrendering Aulë's genius. High above the clouds of Orodruin, the unwritten Fourth Theme opens a gentle, sovereign peace across Middle-earth.",
+                        "text": "In plain, unvarnished humility you cast the One Ring into the Cracks of Doom yourself beside Gandalf the Grey. Before the stunned gaze of Elrond, Gil-galad, and Elendil, the shadow of Mordor lifts cleanly — and Mairon walks out of Gorgoroth in grey wool beside Olórin to mend a wounded world.",
+                        "next": "page_end_reformed_fellowship",
+                        "des": _conj_des("Domination_Mercy", -1.0, -0.25, "pGandalf_Mercy", -1.0, -0.20, bias=0.06),
+                        "coupling": "Craft_Sorcery",
+                        "activate_spools": ["spool_20_endings"],
+                        "deactivate_spools": ["spool_18_last_alliance"],
+                        "effects": [
+                            ("Domination_Mercy", -0.12),
+                            ("pGandalf_Mercy", -0.12),
+                            ("pGandalf_Guile", -0.10),
+                            ("Morgoth_Echo", -0.10),
+                            ("p2Gandalf_Aule_Sauron", 0.10),
+                        ],
+                    },
+                    {
+                        "text": "Unclasping the iron helm and laying the burning band unforced upon the ash between you, you ask Círdan for passage aboard a white ship to the Máhanaxar. Pride breaks at last before the stillness of the West, and Mairon returns to Aulë's humblest bellows.",
+                        "next": "page_end_penitent_of_valinor",
+                        "des": _conj_des("Domination_Mercy", -1.0, -0.25, "pAule_Mercy", -1.0, -0.20, bias=-0.22),
+                        "coupling": "Order_Chaos",
+                        "activate_spools": ["spool_20_endings"],
+                        "deactivate_spools": ["spool_18_last_alliance"],
+                        "effects": [
+                            ("Domination_Mercy", -0.12),
+                            ("pAule_Mercy", -0.12),
+                            ("Morgoth_Echo", -0.10),
+                            ("pEonwe_Mercy", -0.08),
+                            ("p2Manwe_Eonwe_Sauron", -0.08),
+                        ],
+                    },
+                    {
+                        "text": "Striking the luminous interval born upon Almaren's drowned shore and tempered beside Melian, Eönwë, and Gandalf, you unbind the iron knot inside your own heart without surrendering Aulë's genius. High above Orodruin, the unwritten Fourth Theme opens a gentle, sovereign peace across Middle-earth.",
                         "next": "page_secret_end_fourth_theme",
-                        "des": _metric_des("Order_Chaos", 0.25, "Domination_Mercy", -0.20, 1.05, "pMelian_Fair", 1.0, -0.08, bias=-0.12),
+                        "des": _metric_des("Order_Chaos", 0.25, "Domination_Mercy", -0.20, 1.05, "pMelian_Fair", 1.0, -0.08, bias=-0.05),
                         "coupling": "Craft_Sorcery",
                         "activate_spools": ["spool_20_endings"],
                         "deactivate_spools": ["spool_18_last_alliance"],
@@ -2530,39 +2561,9 @@ SPOOL_18_SPECS: List[Dict[str, Any]] = [
                         ],
                     },
                     {
-                        "text": "Instead of fighting for a single ring of gold, your resonant command wakes the vast mineral vein Melkor poured into Arda's bones before the Sun rose. Beneath Elendil and Gil-galad's stunned boots, the continent itself bows to the sovereign equations of Sauron.",
-                        "next": "page_secret_end_ring_of_arda",
-                        "des": _metric_des("Morgoth_Echo", 0.20, "Ring_Anchor", 0.20, 1.05, "Autonomy_Fealty", 1.0, -0.08, bias=0.03),
-                        "coupling": "Autonomy_Fealty",
-                        "activate_spools": ["spool_20_endings"],
-                        "deactivate_spools": ["spool_18_last_alliance"],
-                        "effects": [
-                            ("Autonomy_Fealty", 0.12),
-                            ("Order_Chaos", 0.08),
-                            ("pKhamul_Anchor", 0.08),
-                            ("p2Elendil_Sauron_Anchor", 0.08),
-                            ("pElendil_Terror", -0.08),
-                        ],
-                    },
-                    {
-                        "text": "The grand counter-chord breaks half-sung as Aeglos and Narsil crash home together against your Ring-bound mail. You cast down both High Kings in fire and iron before falling across the obsidian scree — where Isildur's broken blade severs the One Ring and opens the long patience of the Third Age.",
-                        "next": "page_end_canon_shattered_ring",
-                        "des": _conj_des("Ring_Anchor", 1.0, -0.18, "pElendil_Terror", -1.0, -0.28, bias=-0.16),
-                        "coupling": "Ring_Anchor",
-                        "activate_spools": ["spool_20_endings"],
-                        "deactivate_spools": ["spool_18_last_alliance"],
-                        "effects": [
-                            ("Ring_Anchor", 0.10),
-                            ("pElendil_Terror", -0.10),
-                            ("Morgoth_Echo", 0.08),
-                            ("pElendil_Anchor", 0.08),
-                            ("p2Elendil_Sauron_Anchor", 0.06),
-                        ],
-                    },
-                    {
                         "text": "Orodruin answers your invocation with a single blinding cataract of ash that drives both hosts choking down the mountain's flanks — leaving the Ring upon your hand, Elendil's realms scarred yet standing, and the reckoning deferred into a long copper twilight.",
                         "next": "page_end_fallback",
-                        "des": ("Morgoth_Echo", 0.015, "Order_Chaos", -0.015, -0.01),
+                        "des": ("Morgoth_Echo", 0.015, "Order_Chaos", -0.015, -0.05),
                         "coupling": "Morgoth_Echo",
                         "activate_spools": ["spool_20_endings"],
                         "deactivate_spools": ["spool_18_last_alliance"],

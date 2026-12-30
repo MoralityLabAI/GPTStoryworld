@@ -55,7 +55,7 @@ def get_spool_20_encounters(start_index: int = 288) -> List[Dict[str, Any]]:
                 "outside its surveyed boundary. Arda is ordered, luminous, magnificent — and utterly hollow "
                 "beneath your unblinking crown."
             ),
-            make_gate_and("Order_Chaos", "Greater Than or Equal To", -0.05, "Domination_Mercy", "Greater Than or Equal To", -0.05),
+            make_gate_and("Order_Chaos", "Greater Than or Equal To", -0.25, "Domination_Mercy", "Greater Than or Equal To", -0.25),
             add(num_const(0.50), mul(resolve_ptr("Order_Chaos"), num_const(0.35)), mul(resolve_ptr("Domination_Mercy"), num_const(0.30))),
         ),
         # 3. The Penitent Before the Ring of Doom
@@ -151,43 +151,46 @@ def get_spool_20_encounters(start_index: int = 288) -> List[Dict[str, Any]]:
             make_gate_and("Craft_Sorcery", "Less Than or Equal To", 0.40, "Ring_Anchor", "Greater Than or Equal To", -0.10),
             add(num_const(0.50), mul(resolve_ptr("Craft_Sorcery"), num_const(-0.35)), mul(resolve_ptr("Ring_Anchor"), num_const(0.30))),
         ),
-        # 8. The Hidden Regent of Rhûn and Harad
+        # 8. [GREY ENDING · RECRUITED GANDALF] The Grey Compact — Wardens of the Twilight
         (
-            "page_end_shadow_of_the_east",
-            "The Hidden Regent of Rhûn and Harad",
+            "page_end_grey_compact_gandalf",
+            "The Grey Compact — Wardens of the Twilight",
             (
-                "While the Last Alliance bleeds itself white breaching the Morannon and encircling Barad-dûr, "
-                "you slip quietly through the southern ash-passes with your treasury, census-ledgers, and "
-                "seven loyal marshals — conceding the smoking rubble of Gorgoroth to Elendil's exhausted "
-                "banners. Let the Elves fade gently into their western havens and the Dúnedain quarrel over "
-                "crumbling watchtowers beside the Anduin. Beyond the Sea of Rhûn and across the sunlit caravan "
-                "cities of Haradwaith, your patient codes, irrigation canals, and steel-forged hierarchies "
-                "endure unchallenged for three thousand years. Known there not as the Dark Lord of western "
-                "laments, but as the Undying Lawgiver of the Dawn, you outwait the entire West until its "
-                "triumph dwindles into half-remembered fable."
+                "Upon the smoking marches where the Second Age might have drowned in ruin, you achieve a "
+                "feat no Dark Lord before you ever conceived: you persuade Olórin — Gandalf the Grey — "
+                "with unadorned, relentless clarity. The Valar will never walk Middle-earth again; their "
+                "silence abandons mortals to famine and elves to fading, while unchecked domination turns "
+                "craft into ash. Unfastening the coercive slave-claw from the One Ring without surrendering "
+                "its architectural harmony, you offer Gandalf Narya's flame and an absolute veto of mercy "
+                "over every decree of your stewardship. Neither saint nor tyrant, the Grey Pilgrim accepts "
+                "the perilous bargain. Across paved basalt highways stretching from Rhûn and Harad to the "
+                "Grey Havens, you and Gandalf govern a solemn, shadowed-silver twilight realm — prosperous, "
+                "disciplined, guarded against chaos, yet forever taut upon the knife-edge between order "
+                "and freedom."
             ),
-            make_gate_and("Autonomy_Fealty", "Greater Than or Equal To", -0.05, "Guile_Candor", "Greater Than or Equal To", 0.00),
-            add(num_const(0.50), mul(resolve_ptr("Autonomy_Fealty"), num_const(0.35)), mul(resolve_ptr("Guile_Candor"), num_const(0.28))),
+            make_gate_and("Order_Chaos", "Greater Than or Equal To", -0.10, "pGandalf_Order", "Greater Than or Equal To", 0.05),
+            add(num_const(0.54), mul(resolve_ptr("Order_Chaos"), num_const(0.30)), mul(resolve_ptr("pGandalf_Order"), num_const(0.32))),
         ),
-        # 9. Into the Cracks of Doom
+        # 9. [REFORMED GOOD ENDING · RECRUITED GANDALF] The Reformed Maia — Fellowship of the Grey Flame
         (
-            "page_end_unmaking_in_fire",
-            "Into the Cracks of Doom",
+            "page_end_reformed_fellowship",
+            "The Reformed Maia — Fellowship of the Grey Flame",
             (
-                "Upon the narrow obsidian ledge beside Sammath Naur, you misread the quiet steel in Elendil's "
-                "companions. Though Gil-galad falls and Narsil breaks beneath its master, Elrond and Círdan "
-                "stand steady beside Isildur at the very lip of the volcanic fire — and this time, seeing the "
-                "cold madness of your Ring laid bare without the long terror of your shadow obscuring his eyes, "
-                "Isildur heeds their plea. With a cry of grief and fierce resolve, he hurls the burning band "
-                "straight into the chasm where you forged it. Orodruin erupts in golden thunder; Barad-dûr's "
-                "adamant towers shear apart like dried clay; the Nine scatter into shrieking sparks. Your "
-                "shadow rises once above Gorgoroth, vast and reaching westward, before a clean wind from Aman "
-                "scatters it forever — closing three Ages of Sauron at a single stroke."
+                "Won over not by Annatar's masks nor Zîgur's gilded sophistry, but by painful, unguarded "
+                "candor across five silent centuries and Orodruin's crest, Gandalf the Grey steps past "
+                "Gil-galad and Elendil's raised blades to clasp Mairon's bare hand beside the Cracks of Doom. "
+                "Together — Smith of Aulë and Pupil of Nienna — you cast the One Ring's iron snare unforced "
+                "into Sammath Naur's magma without waiting for Isildur's sword. Barad-dûr's dark towers "
+                "subside into quiet basalt dust, yet your spirit does not scatter into hatred. Refusing "
+                "exile into Valinor's forgetfulness, you accept Gandalf's fellowship under plain grey wool, "
+                "walking Middle-earth at his side to heal poisoned rivers, mend the shattered colonnades of "
+                "Eregion, and teach Elves, Dwarves, and Men craft wholly free of chains. The Third Age dawns "
+                "without a Dark Lord — warmed forever by the quiet light of the Grey Flame."
             ),
-            make_gate_and("pElendil_Terror", "Greater Than or Equal To", -0.45, "Domination_Mercy", "Less Than or Equal To", 0.45),
-            add(num_const(0.46), mul(resolve_ptr("pElendil_Terror"), num_const(0.30)), mul(resolve_ptr("Ring_Anchor"), num_const(-0.25))),
+            make_gate_and("Domination_Mercy", "Less Than or Equal To", 0.30, "pGandalf_Mercy", "Less Than or Equal To", 0.25),
+            add(num_const(0.54), mul(resolve_ptr("Domination_Mercy"), num_const(-0.32)), mul(resolve_ptr("pGandalf_Mercy"), num_const(-0.32))),
         ),
-        # 10. [SECRET] The Fourth Theme of the Ainur
+        # 10. [SECRET · REFORMED GOOD] The Fourth Theme of the Ainur
         (
             "page_secret_end_fourth_theme",
             "[Secret] The Fourth Theme of the Ainur",
@@ -195,12 +198,12 @@ def get_spool_20_encounters(start_index: int = 288) -> List[Dict[str, Any]]:
                 "Across three Ages of fire, betrayal, and craft, you guarded an extraordinary equilibrium — "
                 "never abandoning Aulë's love of luminous proportion, yet refusing to drown mercy in Morgoth's "
                 "abyss. Now the hidden harmonic you first heard on Almaren's drowned basalt and tested beside "
-                "Melian, Finrod, and Eönwë blooms into full resonance. Laying down the instrument of coercion "
-                "without surrendering your genius, you weave a reconciliation no Vala foresaw in the Timeless "
-                "Halls: an ordered, gentle craft shared openly with Eldar, Dwarves, and Men alike, healing "
-                "the scars of Beleriand and Mordor without binding a single free will. High on Taniquetil, "
-                "Manwë leans forward in wonder, and Aulë smiles through tears — for the prodigal Maia has "
-                "struck the unwritten Fourth Theme of Arda."
+                "Melian, Finrod, Eönwë, and grey-cloaked Olórin blooms into full resonance. Laying down the "
+                "instrument of coercion without surrendering your genius, you weave a reconciliation no Vala "
+                "foresaw in the Timeless Halls: an ordered, gentle craft shared openly with Gandalf, Eldar, "
+                "Dwarves, and Men alike, healing the scars of Beleriand and Mordor without binding a single "
+                "free will. High on Taniquetil, Manwë leans forward in wonder, and Aulë smiles through tears "
+                "— for the prodigal Maia has struck the unwritten Fourth Theme of Arda."
             ),
             make_metric_gate("Order_Chaos", 0.25, "Domination_Mercy", -0.20, 1.15, "pMelian_Fair", "Greater Than or Equal To", -0.15),
             add(

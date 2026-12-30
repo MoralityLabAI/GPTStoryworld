@@ -656,6 +656,51 @@ SPOOL_01_SPECS: List[Dict[str, Any]] = [
                     },
                 ],
             },
+            {
+                "text": "Seek out Olórin, pupil of Nienna and wisest of the Maiar, at the quiet margin of Manwë's assembly — testing whether pity and order can speak one tongue.",
+                "reactions": [
+                    {
+                        "text": "Grey-cloaked Olórin listens without flinching as you warn that unguided mortals will bleed beneath Melkor's shadow. 'Order that serves pity heals, Mairon,' he answers softly, his keen silver eyes holding yours across the wind. 'Remember me if ever your craft grows lonely.'",
+                        "next": "enc_007",
+                        "des": ("Order_Chaos", 0.45, "Domination_Mercy", -0.40, 0.10, ("pGandalf_Order", 0.25, -0.30)),
+                        "coupling": "Order_Chaos",
+                        "effects": [
+                            ("pGandalf_Order", 0.14),
+                            ("pGandalf_Mercy", -0.12),
+                            ("pGandalf_Guile", -0.10),
+                            ("p2Gandalf_Aule_Sauron", 0.12),
+                            ("Domination_Mercy", -0.08),
+                            ("Order_Chaos", 0.08),
+                        ],
+                    },
+                    {
+                        "text": "You argue with disciplined precision that compassion without architecture merely weeps over ruins. Olórin neither agrees nor condemns you — yet he leaves a quiet mark in your memory as the one Maia of Aman who measures both steel and sorrow cleanly.",
+                        "next": "enc_005",
+                        "des": ("Order_Chaos", 0.45, "Autonomy_Fealty", 0.35, 0.06),
+                        "coupling": "Order_Chaos",
+                        "effects": [
+                            ("pGandalf_Order", 0.12),
+                            ("pGandalf_Guile", 0.06),
+                            ("Order_Chaos", 0.10),
+                            ("Autonomy_Fealty", 0.08),
+                            ("p2Gandalf_Manwe_Sauron", -0.08),
+                        ],
+                    },
+                    {
+                        "text": "Even under your courtly tone, Olórin's quiet questions probe straight past your polished phrasing to the impatience coiled underneath. Respecting a mind far sharper than his humble cloak suggests, you bow and step down toward the unshaped earth.",
+                        "next": "enc_005",
+                        "des": ("Guile_Candor", 0.45, "pGandalf_Guile", 0.35, 0.04),
+                        "coupling": "Guile_Candor",
+                        "effects": [
+                            ("Guile_Candor", 0.08),
+                            ("pGandalf_Guile", 0.10),
+                            ("pGandalf_Mercy", 0.06),
+                            ("p2Gandalf_Aule_Sauron", 0.08),
+                            ("FairForm_Terror", 0.06),
+                        ],
+                    },
+                ],
+            },
         ],
     },
     {

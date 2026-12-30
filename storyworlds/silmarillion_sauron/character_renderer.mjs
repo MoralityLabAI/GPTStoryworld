@@ -172,25 +172,25 @@ export const CHARACTER_DESIGN_CATALOG = [
   },
   {
     id: "char_melian",
-    name: "Melian of Doriath",
-    role: "Maia Queen of the Girdle",
+    name: "Melian & Thingol of Doriath",
+    role: "Maia Queen & Sindarin King of Menegroth",
     faction: "Doriath",
     primary: "#c5a3f5",
     secondary: "#221a38",
     accent: "#f5dc9b",
-    motif: "Ethereal starlit Maia queen wrapped in woven golden-violet rune rings of the Girdle of Melian",
-    scale: 1.03,
+    motif: "Starlit Maia queen wrapped in the woven Girdle of Melian beside Thingol's silver antler-crown",
+    scale: 1.04,
   },
   {
-    id: "char_thingol",
-    name: "Elu Thingol of Menegroth",
-    role: "King of Doriath",
-    faction: "Doriath",
-    primary: "#c9d4e3",
-    secondary: "#2d3840",
-    accent: "#a5e0c2",
-    motif: "Tallest silver-haired Sindarin king, branching silver antler-crown, grey forest cloak & Aranrúth",
-    scale: 1.09,
+    id: "char_gandalf",
+    name: "Olórin (Gandalf the Grey)",
+    role: "Wisest of the Maiar · Grey Pilgrim & Keeper of Narya",
+    faction: "Lórien / Istari",
+    primary: "#b8cadb",
+    secondary: "#28303b",
+    accent: "#ff9b54",
+    motif: "Storm-grey pilgrim mantle, pointed wanderer hat, silver beard & gnarled staff blazing with the Secret Fire",
+    scale: 1.05,
   },
   {
     id: "char_finrod",
@@ -997,10 +997,32 @@ function drawMelian(ctx, t, opts) {
   const sway = Math.sin(t * 1.5) * 4;
   const breath = Math.sin(t * 1.9) * 1.5;
   drawGlowHalo(ctx, 0, -108, 78, "rgba(197, 163, 245, 0.34)");
-  // Woven rune-rings of the Girdle of Melian orbiting her silhouette
+  // Thingol's towering silver antler-crowned silhouette guarding behind Melian
+  ctx.save();
+  ctx.translate(24, -4);
+  ctx.scale(0.92, 0.92);
+  drawCloakedBody(ctx, {
+    shoulderW: 32, hemW: 48, bodyH: 126, sway: -sway * 0.5,
+    cloakColor: "#36444d", innerColor: "#7e8e9c", trimColor: "#c8e6d8",
+    rimColor: opts.rimColor, rimSide: 1,
+  });
+  drawHeadAndEyes(ctx, -142 + breath, 12.5, "#efe2d6", "#d6f5eb", false);
+  ctx.strokeStyle = "#e3eef7";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(-9, -150 + breath);
+  ctx.lineTo(-19, -170 + breath);
+  ctx.moveTo(9, -150 + breath);
+  ctx.lineTo(19, -170 + breath);
+  ctx.stroke();
+  ctx.restore();
+
+  // Woven rune-rings of the Girdle of Melian orbiting Melian in front-left
+  ctx.save();
+  ctx.translate(-12, 0);
   ctx.save();
   ctx.translate(0, -82);
-  ctx.strokeStyle = "rgba(232, 198, 255, 0.52)";
+  ctx.strokeStyle = "rgba(232, 198, 255, 0.55)";
   ctx.lineWidth = 1.4;
   ctx.beginPath();
   ctx.ellipse(0, 0, 56, 20, Math.sin(t * 0.5) * 0.25, 0, Math.PI * 2);
@@ -1011,48 +1033,82 @@ function drawMelian(ctx, t, opts) {
   ctx.stroke();
   ctx.restore();
   drawCloakedBody(ctx, {
-    shoulderW: 30, hemW: 56, bodyH: 120, sway,
+    shoulderW: 29, hemW: 54, bodyH: 118, sway,
     cloakColor: "#291e47", innerColor: "#4b3878", trimColor: "#f2d68a",
     rimColor: opts.rimColor, rimSide: opts.rimSide,
   });
-  drawHeadAndEyes(ctx, -136 + breath, 13, "#f4e6d8", "#f7e6ff", true);
-  drawStarBurst(ctx, 0, -152 + breath, 7, 2.5, 6, "#f7e2a8");
+  drawHeadAndEyes(ctx, -134 + breath, 12.5, "#f4e6d8", "#f7e6ff", true);
+  drawStarBurst(ctx, 0, -150 + breath, 7, 2.5, 6, "#f7e2a8");
+  ctx.restore();
 }
 
-function drawThingol(ctx, t, opts) {
-  const sway = Math.sin(t * 1.4) * 3.5;
-  const breath = Math.sin(t * 1.8) * 1.4;
+function drawGandalf(ctx, t, opts) {
+  const sway = Math.sin(t * 1.5) * 4;
+  const breath = Math.sin(t * 1.9) * 1.4;
+  // Warm silver-grey aura & Secret Fire halo around staff tip
+  drawGlowHalo(ctx, 0, -112, 74, "rgba(184, 206, 228, 0.30)");
   drawCloakedBody(ctx, {
-    shoulderW: 35, hemW: 56, bodyH: 128, sway,
-    cloakColor: "#36444d", innerColor: "#8998a3", trimColor: "#c8e6d8",
+    shoulderW: 35, hemW: 58, bodyH: 120, sway,
+    cloakColor: "#3c4552", innerColor: "#637082", trimColor: "#cbd9e8",
     rimColor: opts.rimColor, rimSide: opts.rimSide,
   });
-  // Long cascading silver hair
-  poly(ctx, [[-15, -148], [15, -148], [21, -104], [-21, -104]]);
-  ctx.fillStyle = "#d9e3ed";
-  ctx.fill();
-  drawHeadAndEyes(ctx, -144 + breath, 13.5, "#f0e4d8", "#d6f5eb", false);
-  // Branching silver antler-crown of Doriath
-  ctx.strokeStyle = "#e3eef7";
+  // Flowing silver-grey scarf & star-hem accents
+  ctx.strokeStyle = "rgba(218, 232, 248, 0.65)";
   ctx.lineWidth = 2.2;
   ctx.beginPath();
-  ctx.moveTo(-10, -152 + breath);
-  ctx.lineTo(-20, -172 + breath);
-  ctx.moveTo(-15, -162 + breath);
-  ctx.lineTo(-24, -164 + breath);
-  ctx.moveTo(10, -152 + breath);
-  ctx.lineTo(20, -172 + breath);
-  ctx.moveTo(15, -162 + breath);
-  ctx.lineTo(24, -164 + breath);
+  ctx.moveTo(-14, -116);
+  ctx.quadraticCurveTo(0, -104, 16, -114);
+  ctx.lineTo(12 + sway * 0.5, -54);
   ctx.stroke();
-  // Aranrúth sword planted upright
-  ctx.strokeStyle = "#d4e4f0";
-  ctx.lineWidth = 2.8;
+
+  // Expressive Maia-pilgrim head & long flowing silver-white beard
+  drawHeadAndEyes(ctx, -136 + breath, 13.5, "#eedcc8", "#d8f0ff", true);
+  poly(ctx, [
+    [-11, -130 + breath], [11, -130 + breath], [14, -102 + breath],
+    [0, -80 + breath], [-14, -102 + breath],
+  ]);
+  ctx.fillStyle = "#e2eaf2";
+  ctx.fill();
+  ctx.strokeStyle = "#b4c6d9";
+  ctx.lineWidth = 1.1;
+  ctx.stroke();
+
+  // Iconic wide-brimmed pointed grey wizard's hat of Olórin / Gandalf the Grey
+  poly(ctx, [
+    [-28, -142 + breath], [28, -142 + breath], [14, -149 + breath],
+    [4, -182 + breath], [-10, -172 + breath], [-14, -149 + breath],
+  ]);
+  ctx.fillStyle = "#2f3845";
+  ctx.fill();
+  ctx.strokeStyle = "#a6bdd6";
+  ctx.lineWidth = 1.4;
+  ctx.stroke();
+
+  // Gnarled pilgrim's ash-staff crowned with Secret Fire crystal + Narya ruby glow!
+  ctx.strokeStyle = "#7a634c";
+  ctx.lineWidth = 3.6;
   ctx.beginPath();
-  ctx.moveTo(38, -2);
-  ctx.lineTo(38, -110);
-  ctx.moveTo(28, -90);
-  ctx.lineTo(48, -90);
+  ctx.moveTo(40, 0);
+  ctx.quadraticCurveTo(44, -76, 46, -148 + breath);
+  ctx.stroke();
+  // Forked wooden crown cradling crystal
+  ctx.lineWidth = 2.2;
+  ctx.beginPath();
+  ctx.moveTo(46, -146 + breath);
+  ctx.lineTo(39, -158 + breath);
+  ctx.moveTo(46, -146 + breath);
+  ctx.lineTo(53, -158 + breath);
+  ctx.stroke();
+  drawGlowHalo(ctx, 46, -158 + breath, 26, "rgba(218, 240, 255, 0.78)");
+  drawGlowHalo(ctx, 46, -158 + breath, 14, "rgba(255, 168, 92, 0.72)");
+  drawStarBurst(ctx, 46, -158 + breath, 9, 3.2, 6, "#ffffff");
+
+  // Warm ruby spark of Narya on left raised hand
+  drawGlowHalo(ctx, -34, -90 + breath, 15, "rgba(255, 108, 66, 0.62)");
+  ctx.strokeStyle = "#ff8552";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.arc(-34, -90 + breath, 4.5, 0, Math.PI * 2);
   ctx.stroke();
 }
 
@@ -1439,7 +1495,7 @@ const CHARACTER_PAINTERS = {
   char_feanor: drawFeanor,
   char_fingolfin: drawFingolfin,
   char_melian: drawMelian,
-  char_thingol: drawThingol,
+  char_gandalf: drawGandalf,
   char_finrod: drawFinrod,
   char_luthien: drawLuthien,
   char_glaurung: drawGlaurung,

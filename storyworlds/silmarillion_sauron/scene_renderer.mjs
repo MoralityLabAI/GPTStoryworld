@@ -1270,7 +1270,7 @@ export function renderEncounterScene(ctx, w, h, t, scene, telemetry, plateImg = 
   // Positioned cleanly above the bottom HUD bar so nameplates never collide with HUD pills.
   const rimColor = `${glow}b8`;
   const cast = Array.isArray(scene.cast) ? scene.cast.slice(0, 2) : [];
-  const floorY = Math.round(h * 0.81);
+  const floorY = Math.round(h * 0.75);
   const guise = scene.sauronGuise || "mairon";
 
   if (cast.length === 0 || scene.staging === "solitary") {

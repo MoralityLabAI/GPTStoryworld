@@ -2615,6 +2615,52 @@ SPOOL_13_SPECS: List[Dict[str, Any]] = [
                     },
                 ],
             },
+            {
+                "text": "Invite grey-cloaked Olórin — Gandalf, destined keeper of Narya's Secret Fire — into an open Ring-Covenant beside Celebrimbor instead of forging chains.",
+                "vis": make_gate_and("Order_Chaos", "Greater Than or Equal To", -0.35, "pGandalf_Order", "Greater Than or Equal To", -0.10),
+                "reactions": [
+                    {
+                        "text": "Under the frost-silver eaves of Ost-in-Edhil, you unveil your true name to Gandalf without disguise and ask him to anchor Narya's flame as an unbreakable check against any Master Ring. Astonished by your candor, Gandalf pledges to stand beside you when the final reckoning falls.",
+                        "next": "enc_200",
+                        "des": ("Domination_Mercy", -0.45, "pGandalf_Mercy", -0.40, 0.14, ("pGandalf_Guile", -0.10, -0.30)),
+                        "coupling": "Craft_Sorcery",
+                        "effects": [
+                            ("pGandalf_Mercy", -0.14),
+                            ("pGandalf_Order", 0.14),
+                            ("pGandalf_Guile", -0.14),
+                            ("Domination_Mercy", -0.12),
+                            ("Guile_Candor", -0.10),
+                            ("pCelebrimbor_Craft", 0.12),
+                        ],
+                    },
+                    {
+                        "text": "You lay out a grey balance-sheet before Gandalf: let the Three heal, let the Sixteen order mortal and dwarven realms, and let neither Sauron nor Valinor rule unopposed. Gandalf weighs the fire of Narya and agrees to test your Grey Compact against the coming storm.",
+                        "next": "enc_200",
+                        "des": ("Order_Chaos", 0.50, "pGandalf_Order", 0.45, 0.10),
+                        "coupling": "Order_Chaos",
+                        "effects": [
+                            ("pGandalf_Order", 0.14),
+                            ("Order_Chaos", 0.12),
+                            ("Craft_Sorcery", 0.10),
+                            ("pGandalf_Mercy", -0.08),
+                            ("p2Gandalf_Aule_Sauron", 0.12),
+                        ],
+                    },
+                    {
+                        "text": "Gandalf studies the glowing resonance of Vilya, Narya, and Nenya with deep gravity, warning that no ring wrought in pride remains grey for long. Even so, his willingness to speak to Annatar as a fellow Maia plants a quiet alternative to war.",
+                        "next": "enc_200",
+                        "des": ("Craft_Sorcery", 0.45, "FairForm_Terror", 0.40, 0.04),
+                        "coupling": "FairForm_Terror",
+                        "effects": [
+                            ("pGandalf_Order", 0.10),
+                            ("p2Gandalf_Manwe_Sauron", -0.10),
+                            ("FairForm_Terror", 0.08),
+                            ("Craft_Sorcery", 0.08),
+                            ("Morgoth_Echo", -0.08),
+                        ],
+                    },
+                ],
+            },
         ],
     },
     {
