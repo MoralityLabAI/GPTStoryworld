@@ -3,29 +3,47 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Golden Path: Dune Quartet (1,200 Encounters · 300/Book)</title>
+  <title>The Golden Path: Dune Quartet (1,200 Encounters · Canvas Cast &amp; Scenes)</title>
   <style>
     :root {
       --bg: #0c0a09;
-      --surface: #171310;
-      --surface-2: #211b16;
-      --border: rgba(226, 178, 92, 0.24);
+      --surface: rgba(21, 17, 14, 0.86);
+      --surface-2: rgba(33, 27, 22, 0.88);
+      --border: rgba(226, 178, 92, 0.26);
       --accent: #e4b259;
       --accent-2: #5cc9f5;
-      --power: #a78bfa;
       --danger: #d9573b;
       --text: #f3ead8;
-      --muted: #b0a188;
+      --muted: #b5a68d;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: Georgia, "Times New Roman", serif;
-      background: radial-gradient(circle at top, #1d140f 0%, var(--bg) 62%);
+      background: var(--bg);
       color: var(--text);
       min-height: 100vh;
       line-height: 1.65;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Full-Viewport Per-Encounter Procedural Background Canvas */
+    canvas#bg-scene-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.72;
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
     }
 
     .topbar {
@@ -35,23 +53,23 @@
       justify-content: space-between;
       gap: 12px;
       padding: 12px 22px;
-      background: rgba(12, 10, 9, 0.94);
+      background: rgba(12, 10, 9, 0.88);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
       z-index: 20;
-      backdrop-filter: blur(8px);
+      backdrop-filter: blur(12px);
     }
 
     .brand h1 {
-      font-size: 1.18rem;
+      font-size: 1.15rem;
       letter-spacing: 0.08em;
       color: var(--accent);
       font-weight: 600;
     }
 
     .brand p {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       color: var(--muted);
       letter-spacing: 0.06em;
       text-transform: uppercase;
@@ -64,14 +82,14 @@
       align-items: center;
       gap: 8px;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
     }
 
     .pill {
       padding: 5px 10px;
       border: 1px solid var(--border);
       border-radius: 999px;
-      background: var(--surface);
+      background: rgba(23, 19, 16, 0.9);
       color: var(--accent);
     }
 
@@ -80,10 +98,10 @@
       padding: 6px 12px;
       border-radius: 4px;
       border: 1px solid var(--accent);
-      background: transparent;
+      background: rgba(16, 13, 10, 0.65);
       color: var(--accent);
       font-family: inherit;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       letter-spacing: 0.04em;
       transition: background 0.18s, color 0.18s;
     }
@@ -95,11 +113,11 @@
     }
 
     .layout {
-      max-width: 1420px;
+      max-width: 1440px;
       margin: 0 auto;
       padding: 18px 20px 28px;
       display: grid;
-      grid-template-columns: minmax(0, 1.72fr) minmax(320px, 0.98fr);
+      grid-template-columns: minmax(0, 1.74fr) minmax(320px, 0.96fr);
       gap: 18px;
     }
 
@@ -109,17 +127,19 @@
 
     .stage-card {
       background: var(--surface);
+      backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: 8px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.52);
     }
 
     .canvas-wrap {
       position: relative;
       width: 100%;
-      aspect-ratio: 16 / 7;
+      aspect-ratio: 16 / 8.2;
       background: #0a0807;
       border-bottom: 1px solid var(--border);
     }
@@ -130,27 +150,30 @@
       display: block;
     }
 
-    .stage-hud {
-      position: absolute;
-      left: 16px;
-      right: 16px;
-      bottom: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 10px;
-      pointer-events: none;
+    .spool-kicker {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-2);
+      margin-bottom: 6px;
     }
 
-    .spool-badge {
+    .scene-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 16px;
+      background: rgba(12, 10, 9, 0.88);
+      border-bottom: 1px solid rgba(226, 178, 92, 0.16);
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.74rem;
-      color: var(--accent);
-      background: rgba(12, 10, 9, 0.82);
-      padding: 4px 10px;
-      border: 1px solid var(--border);
-      border-radius: 4px;
+      font-size: 0.69rem;
+      color: var(--muted);
     }
+
+    .scene-meta-bar strong { color: var(--accent-2); font-weight: 600; }
 
     .delta-bar {
       display: flex;
@@ -159,7 +182,7 @@
       gap: 6px;
       padding: 8px 18px;
       min-height: 36px;
-      background: rgba(14, 11, 9, 0.92);
+      background: rgba(14, 11, 9, 0.88);
       border-bottom: 1px solid rgba(226, 178, 92, 0.14);
     }
 
@@ -199,7 +222,7 @@
       display: none;
       margin-bottom: 18px;
       padding: 14px 16px;
-      background: rgba(228, 178, 89, 0.08);
+      background: rgba(228, 178, 89, 0.09);
       border-left: 3px solid var(--accent);
       border-radius: 0 6px 6px 0;
       color: #f6e7c8;
@@ -240,18 +263,18 @@
 
     .option-btn:hover {
       border-color: var(--accent);
-      background: rgba(228, 178, 89, 0.12);
+      background: rgba(228, 178, 89, 0.15);
       transform: translateX(3px);
     }
 
     .option-btn.power-option {
-      border-color: rgba(92, 201, 245, 0.5);
-      background: linear-gradient(90deg, rgba(92, 201, 245, 0.12) 0%, rgba(33, 27, 22, 0.95) 55%);
+      border-color: rgba(92, 201, 245, 0.52);
+      background: linear-gradient(90deg, rgba(92, 201, 245, 0.15) 0%, rgba(33, 27, 22, 0.92) 55%);
     }
 
     .option-btn.power-option:hover {
       border-color: var(--accent-2);
-      background: rgba(92, 201, 245, 0.18);
+      background: rgba(92, 201, 245, 0.22);
     }
 
     .opt-idx {
@@ -282,9 +305,9 @@
       font-size: 0.72rem;
       color: var(--muted);
       padding: 6px 10px;
-      border: 1px dashed rgba(226, 178, 92, 0.22);
+      border: 1px dashed rgba(226, 178, 92, 0.24);
       border-radius: 4px;
-      background: rgba(14, 11, 9, 0.55);
+      background: rgba(14, 11, 9, 0.62);
     }
 
     .ending-banner {
@@ -293,7 +316,7 @@
       padding: 18px;
       border: 1px solid var(--accent);
       border-radius: 6px;
-      background: rgba(228, 178, 89, 0.1);
+      background: rgba(228, 178, 89, 0.12);
       text-align: center;
     }
 
@@ -305,14 +328,16 @@
 
     .panel {
       background: var(--surface);
+      backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 14px 16px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
     }
 
     .panel h2 {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       letter-spacing: 0.09em;
       text-transform: uppercase;
       color: var(--accent);
@@ -343,7 +368,7 @@
     .book-btn:hover { border-color: var(--accent); color: var(--text); }
     .book-btn.active {
       border-color: var(--accent);
-      background: rgba(228, 178, 89, 0.16);
+      background: rgba(228, 178, 89, 0.18);
       color: var(--accent);
       font-weight: 700;
     }
@@ -358,7 +383,7 @@
 
     .power-meter {
       background: var(--surface-2);
-      border: 1px solid rgba(92, 201, 245, 0.22);
+      border: 1px solid rgba(92, 201, 245, 0.24);
       border-radius: 5px;
       padding: 6px 8px;
     }
@@ -401,7 +426,7 @@
     .char-tab.active {
       border-color: var(--accent);
       color: var(--accent);
-      background: rgba(228, 178, 89, 0.14);
+      background: rgba(228, 178, 89, 0.16);
     }
 
     .axis-row { margin-bottom: 8px; }
@@ -437,7 +462,7 @@
     .axis-fill { position: absolute; top: 0; bottom: 0; border-radius: 3px; }
 
     .history-list {
-      max-height: 180px;
+      max-height: 170px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -452,82 +477,184 @@
     }
 
     .history-item strong { color: var(--accent); }
+
+    /* Interactive Cast Design Gallery Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(8, 6, 5, 0.86);
+      backdrop-filter: blur(10px);
+      padding: 24px;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open { display: block; }
+
+    .modal-sheet {
+      max-width: 1220px;
+      margin: 0 auto;
+      background: #15110e;
+      border: 1px solid var(--accent);
+      border-radius: 10px;
+      padding: 20px 24px 24px;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .modal-head h2 {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.92rem;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .cast-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 12px;
+    }
+
+    .cast-card {
+      background: #1d1713;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .cast-card canvas {
+      width: 100%;
+      height: 160px;
+      display: block;
+    }
+
+    .cast-card-meta {
+      padding: 7px 8px 9px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .cast-card-meta strong {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--accent);
+    }
+
+    .cast-card-meta span {
+      display: block;
+      font-size: 0.63rem;
+      color: var(--muted);
+    }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">
-      <h1>THE GOLDEN PATH: DUNE QUARTET (1,200 ENCOUNTERS)</h1>
-      <p>300 Encounters / Book · Metric Distance · HGW-04 Causal Inclinations · Power-Gated Options</p>
-    </div>
-    <div class="controls">
-      <span class="pill" id="turn-pill">Loading Book I…</span>
-      <button class="btn" id="restart-btn" type="button">Restart Book</button>
-    </div>
-  </header>
+  <canvas id="bg-scene-canvas"></canvas>
 
-  <main class="layout">
-    <section class="stage-card">
-      <div class="canvas-wrap">
-        <canvas id="dune-canvas"></canvas>
-        <div class="stage-hud">
-          <div class="spool-badge" id="spool-badge">Loading Arrakis…</div>
-        </div>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <h1>THE GOLDEN PATH: DUNE QUARTET (1,200 ENCOUNTERS)</h1>
+        <p>1,329 Bespoke Encounter Scene Backgrounds · 17 Canvas Character Designs · Metric Distance &amp; Dune Powers</p>
       </div>
-      <div class="delta-bar" id="delta-chips"></div>
+      <div class="controls">
+        <span class="pill" id="turn-pill">Loading Book I…</span>
+        <button class="btn" id="cast-gallery-btn" type="button">Cast Designs (17)</button>
+        <button class="btn" id="restart-btn" type="button">Restart Book</button>
+      </div>
+    </header>
 
-      <div class="narrative-body">
-        <h2 class="enc-title" id="enc-title">Loading Chronicle…</h2>
-        <div class="reaction-box" id="reaction-box">
-          <span class="reaction-label">Consequence of Prior Choice</span>
-          <span id="reaction-text"></span>
+    <main class="layout">
+      <section class="stage-card">
+        <div class="canvas-wrap">
+          <canvas id="dune-canvas"></canvas>
         </div>
-        <div class="enc-prose" id="enc-prose"></div>
-        <div class="options-list" id="options-list"></div>
-        <div class="locked-hint" id="locked-hint" style="display:none;"></div>
-        <div class="ending-banner" id="ending-banner">
-          <h3 id="ending-heading">Book Epilogue Reached</h3>
-          <p id="ending-sub" style="color: var(--muted); font-size: 0.9rem;"></p>
-          <div class="ending-actions">
-            <button class="btn primary" id="carry-next-btn" type="button" style="display:none;">Continue to Next Book (Carry Powers &amp; Beliefs →)</button>
-            <button class="btn" id="ending-restart-btn" type="button">Replay This Book</button>
+        <div class="scene-meta-bar" id="scene-meta-bar">
+          <span>Scene Design: <strong>Loading Atlas…</strong></span>
+          <span id="scene-cast-bar">Cast on Stage: —</span>
+        </div>
+        <div class="delta-bar" id="delta-chips"></div>
+
+        <div class="narrative-body">
+          <div class="spool-kicker" id="spool-badge">Loading Arrakis…</div>
+          <h2 class="enc-title" id="enc-title">Loading Chronicle…</h2>
+          <div class="reaction-box" id="reaction-box">
+            <span class="reaction-label">Consequence of Prior Choice</span>
+            <span id="reaction-text"></span>
+          </div>
+          <div class="enc-prose" id="enc-prose"></div>
+          <div class="options-list" id="options-list"></div>
+          <div class="locked-hint" id="locked-hint" style="display:none;"></div>
+          <div class="ending-banner" id="ending-banner">
+            <h3 id="ending-heading">Book Epilogue Reached</h3>
+            <p id="ending-sub" style="color: var(--muted); font-size: 0.9rem;"></p>
+            <div class="ending-actions">
+              <button class="btn primary" id="carry-next-btn" type="button" style="display:none;">Continue to Next Book (Carry Powers &amp; Beliefs →)</button>
+              <button class="btn" id="ending-restart-btn" type="button">Replay This Book</button>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <aside class="sidebar">
-      <div class="panel">
-        <h2>Quartet Books (4 × 300 = 1,200 Encounters)</h2>
-        <div class="book-switcher" id="book-switcher">
-          <button type="button" class="book-btn active" data-book="1">I. Dune<small>300 enc · 10,191 AG</small></button>
-          <button type="button" class="book-btn" data-book="2">II. Dune Messiah<small>300 enc · 10,205 AG</small></button>
-          <button type="button" class="book-btn" data-book="3">III. Children of Dune<small>300 enc · 10,216 AG</small></button>
-          <button type="button" class="book-btn" data-book="4">IV. God Emperor<small>300 enc · 13,724 AG</small></button>
+      <aside class="sidebar">
+        <div class="panel">
+          <h2>Quartet Books (4 × 300 = 1,200 Encounters)</h2>
+          <div class="book-switcher" id="book-switcher">
+            <button type="button" class="book-btn active" data-book="1">I. Dune<small>300 enc · 10,191 AG</small></button>
+            <button type="button" class="book-btn" data-book="2">II. Dune Messiah<small>300 enc · 10,205 AG</small></button>
+            <button type="button" class="book-btn" data-book="3">III. Children of Dune<small>300 enc · 10,216 AG</small></button>
+            <button type="button" class="book-btn" data-book="4">IV. God Emperor<small>300 enc · 13,724 AG</small></button>
+          </div>
         </div>
-      </div>
 
-      <div class="panel">
-        <h2>Dune Powers &amp; Training Disciplines</h2>
-        <div class="powers-grid" id="powers-grid"></div>
-      </div>
+        <div class="panel">
+          <h2>Dune Powers &amp; Training Disciplines</h2>
+          <div class="powers-grid" id="powers-grid"></div>
+        </div>
 
-      <div class="panel">
-        <h2>Cast &amp; Epistemic Belief State (Actual / p1 / p2)</h2>
-        <div class="char-tabs" id="char-tabs"></div>
-        <div id="axes-list"></div>
-      </div>
+        <div class="panel">
+          <h2>Cast &amp; Epistemic Belief State (Actual / p1 / p2)</h2>
+          <div class="char-tabs" id="char-tabs"></div>
+          <div id="axes-list"></div>
+        </div>
 
-      <div class="panel">
-        <h2>Chronicle Record</h2>
-        <div class="history-list" id="history-list"></div>
+        <div class="panel">
+          <h2>Chronicle Record</h2>
+          <div class="history-list" id="history-list"></div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Interactive Canvas Cast Design Gallery Modal -->
+  <div class="modal-backdrop" id="cast-modal">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h2>Dune Quartet · 17 Procedural Canvas Character Designs</h2>
+        <button class="btn" id="close-modal-btn" type="button">Close Gallery</button>
       </div>
-    </aside>
-  </main>
+      <div class="cast-grid" id="cast-grid"></div>
+    </div>
+  </div>
 
   <script type="module">
     import { SweepWeaveEngine } from "../top20_visual_suite/sweepweave_engine.mjs";
-    import { renderDuneStage } from "./dune_stage.mjs";
+    import {
+      CHARACTER_CATALOG,
+      loadSceneAtlas,
+      renderCharacterPortraitCard,
+      renderDuneStage,
+      renderEncounterBackdrop,
+      resolveSceneSpec,
+    } from "./dune_stage.mjs";
 
     const BOOK_FILES = {
       1: { url: "./books/book1_dune.json", name: "Book I: Dune" },
@@ -577,15 +704,20 @@
       Power_DesertWay: "Sandrider",
     };
 
+    const CATALOG_NAME = Object.fromEntries(CHARACTER_CATALOG.map((c) => [c.key, c.name]));
+
     const engine = new SweepWeaveEngine();
     const bookCache = new Map();
     let currentBook = 1;
     let selectedCharId = "char_atreides";
+    let galleryCanvases = [];
 
     const els = {
+      bgCanvas: document.getElementById("bg-scene-canvas"),
       canvas: document.getElementById("dune-canvas"),
       turnPill: document.getElementById("turn-pill"),
       spoolBadge: document.getElementById("spool-badge"),
+      sceneMetaBar: document.getElementById("scene-meta-bar"),
       deltaChips: document.getElementById("delta-chips"),
       encTitle: document.getElementById("enc-title"),
       encProse: document.getElementById("enc-prose"),
@@ -604,6 +736,10 @@
       restartBtn: document.getElementById("restart-btn"),
       endingRestartBtn: document.getElementById("ending-restart-btn"),
       bookSwitcher: document.getElementById("book-switcher"),
+      castGalleryBtn: document.getElementById("cast-gallery-btn"),
+      castModal: document.getElementById("cast-modal"),
+      closeModalBtn: document.getElementById("close-modal-btn"),
+      castGrid: document.getElementById("cast-grid"),
     };
 
     function shortName(idOrName, maybeName) {
@@ -616,6 +752,22 @@
       if (k.startsWith("p2")) return "p² " + (AXIS_LABELS[k.slice(2)] || k.slice(2).replace(/_/g, " "));
       if (k.startsWith("p") && AXIS_LABELS[k.slice(1)]) return "p·" + AXIS_LABELS[k.slice(1)];
       return AXIS_LABELS[k] || k.replace(/_/g, " ");
+    }
+
+    function prettyToken(tok) {
+      return String(tok || "").replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+    }
+
+    function renderSceneMeta(enc, spoolName) {
+      const spec = resolveSceneSpec(enc.id, enc.title, spoolName, currentBook);
+      const castNames = [CATALOG_NAME[spec.protag] || spec.protag, CATALOG_NAME[spec.npc] || spec.npc];
+      if (spec.ally && spec.ally !== spec.npc && spec.ally !== "char_atreides") {
+        castNames.push(CATALOG_NAME[spec.ally] || spec.ally);
+      }
+      els.sceneMetaBar.innerHTML = `
+        <span>Scene: <strong>${prettyToken(spec.biome)}</strong> · Prop: <strong>${prettyToken(spec.prop)}</strong> · ${prettyToken(spec.tod)} / ${prettyToken(spec.weather)}</span>
+        <span>On Stage: <strong>${castNames.join(" · ")}</strong></span>
+      `;
     }
 
     function renderDeltas(deltas) {
@@ -714,6 +866,7 @@
       els.spoolBadge.textContent = spoolName;
       els.encTitle.textContent = enc.title || enc.id;
       els.encProse.textContent = engine.getEncounterText(enc);
+      renderSceneMeta(enc, spoolName);
 
       document.querySelectorAll(".book-btn").forEach((b) => {
         b.classList.toggle("active", Number(b.dataset.book) === currentBook);
@@ -780,6 +933,25 @@
       renderHistory();
     }
 
+    function buildCastGallery() {
+      if (galleryCanvases.length) return;
+      els.castGrid.innerHTML = "";
+      for (const c of CHARACTER_CATALOG) {
+        const card = document.createElement("div");
+        card.className = "cast-card";
+        const cv = document.createElement("canvas");
+        cv.width = 240;
+        cv.height = 200;
+        const meta = document.createElement("div");
+        meta.className = "cast-card-meta";
+        meta.innerHTML = `<strong>${c.name}</strong><span>${c.era} · ${c.faction}</span>`;
+        card.appendChild(cv);
+        card.appendChild(meta);
+        els.castGrid.appendChild(card);
+        galleryCanvases.push({ canvas: cv, key: c.key });
+      }
+    }
+
     async function loadBook(bookNum, carryCharacters = null) {
       currentBook = bookNum;
       els.encTitle.textContent = `Loading ${BOOK_FILES[bookNum].name} (300 Encounters)…`;
@@ -797,7 +969,6 @@
       }
 
       engine.load(data);
-      // Optionally carry over accumulated powers, ideological axes, and p1/p2 beliefs from prior Book!
       if (carryCharacters) {
         for (const [cid, prevCh] of Object.entries(carryCharacters)) {
           const dst = engine.state.characters[cid];
@@ -830,6 +1001,15 @@
       }
     });
 
+    els.castGalleryBtn.addEventListener("click", () => {
+      buildCastGallery();
+      els.castModal.classList.add("open");
+    });
+    els.closeModalBtn.addEventListener("click", () => els.castModal.classList.remove("open"));
+    els.castModal.addEventListener("click", (ev) => {
+      if (ev.target === els.castModal) els.castModal.classList.remove("open");
+    });
+
     function restartBook() {
       engine.reset();
       selectedCharId = "char_atreides";
@@ -841,26 +1021,57 @@
     els.endingRestartBtn.addEventListener("click", restartBook);
 
     const ctx = els.canvas.getContext("2d");
+    const bgCtx = els.bgCanvas.getContext("2d");
+
     function animate(nowMs) {
+      const t = nowMs / 1000;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      // 1. Full-viewport per-encounter background canvas
+      const vw = Math.max(320, window.innerWidth);
+      const vh = Math.max(240, window.innerHeight);
+      if (els.bgCanvas.width !== Math.round(vw * 0.75) || els.bgCanvas.height !== Math.round(vh * 0.75)) {
+        els.bgCanvas.width = Math.round(vw * 0.75);
+        els.bgCanvas.height = Math.round(vh * 0.75);
+      }
+      bgCtx.save();
+      bgCtx.scale(0.75, 0.75);
+      const telemetry = engine.state ? engine.getVisualTelemetry() : null;
+      if (telemetry) {
+        renderEncounterBackdrop(bgCtx, vw, vh, t, telemetry, currentBook);
+      }
+      bgCtx.restore();
+
+      // 2. Hero stage canvas (scene + focal prop + animated Canvas Character Designs)
       const rect = els.canvas.getBoundingClientRect();
       const targetW = Math.max(320, Math.round(rect.width * dpr));
-      const targetH = Math.max(160, Math.round(rect.height * dpr));
+      const targetH = Math.max(180, Math.round(rect.height * dpr));
       if (els.canvas.width !== targetW || els.canvas.height !== targetH) {
         els.canvas.width = targetW;
         els.canvas.height = targetH;
       }
       ctx.save();
       ctx.scale(dpr, dpr);
-      if (engine.state) {
-        renderDuneStage(ctx, rect.width, rect.height, nowMs / 1000, engine.getVisualTelemetry(), currentBook);
+      if (telemetry) {
+        renderDuneStage(ctx, rect.width, rect.height, t, telemetry, currentBook);
       }
       ctx.restore();
+
+      // 3. Animate Cast Design Gallery portraits when open
+      if (els.castModal.classList.contains("open")) {
+        for (const item of galleryCanvases) {
+          renderCharacterPortraitCard(item.canvas, item.key, t);
+        }
+      }
+
       requestAnimationFrame(animate);
     }
 
-    loadBook(1, null)
-      .then(() => requestAnimationFrame(animate))
+    Promise.all([loadSceneAtlas("./scene_atlas.json"), loadBook(1, null)])
+      .then(() => {
+        renderScene();
+        requestAnimationFrame(animate);
+      })
       .catch((err) => {
         els.encTitle.textContent = "Failed to load Quartet Book";
         els.encProse.textContent = String(err);

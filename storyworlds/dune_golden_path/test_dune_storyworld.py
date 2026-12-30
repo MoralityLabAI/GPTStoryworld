@@ -104,6 +104,27 @@ class TestDuneQuartet1200(unittest.TestCase):
             self.assertGreaterEqual(mc["shannon_entropy_bits"], 3.30, f"Book {b} entropy too low")
             self.assertGreaterEqual(mc["reaction_sensitivity"]["multi_winner_pct"], 82.0, f"Book {b} low flip rate")
 
+    def test_scene_atlas_100pct_coverage_and_unique_seeds(self):
+        atlas_path = HERE / "scene_atlas.json"
+        self.assertTrue(atlas_path.exists(), "scene_atlas.json missing")
+        atlas = json.loads(atlas_path.read_text(encoding="utf-8"))
+        scenes = atlas.get("scenes", {})
+        self.assertGreaterEqual(len(scenes), 1200)
+        seeds = [v["seed"] for v in scenes.values()]
+        self.assertEqual(len(seeds), len(set(seeds)), "Duplicate visual seeds in scene_atlas.json")
+        biomes = {v["biome"] for v in scenes.values()}
+        props = {v["prop"] for v in scenes.values()}
+        self.assertGreaterEqual(len(biomes), 20)
+        self.assertGreaterEqual(len(props), 20)
+        for b, data in self.book_data.items():
+            missing = [e["id"] for e in data["encounters"] if e["id"] not in scenes]
+            self.assertEqual(missing, [], f"Book {b} encounters missing from scene_atlas.json: {missing[:5]}")
+        # Spot-check iconic Book I & Book IV scene accuracy
+        self.assertEqual(scenes["b1_a01_e01"]["biome"], "caladan_storm")
+        self.assertEqual(scenes["b1_a01_e02"]["prop"], "gom_jabbar_box")
+        self.assertEqual(scenes["b4_a01_e01"]["biome"], "sareer_citadel")
+        self.assertEqual(scenes["b4_a01_e01"]["protag"], "leto_god_emperor")
+
 
 class TestDuneCompactPreview142(unittest.TestCase):
     """Legacy 142-encounter single-file Tetralogy Preview regression checks."""

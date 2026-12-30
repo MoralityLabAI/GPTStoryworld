@@ -504,10 +504,42 @@
         max-height: none;
       }
     }
+
+    /* Per-Encounter Procedural Background & Character Stage Canvases */
+    #encounter-bg-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.45s ease;
+    }
+
+    #encounter-bg-canvas.active {
+      opacity: 0.78;
+    }
+
+    #encounter-stage-canvas {
+      display: none;
+      width: 100%;
+      aspect-ratio: 16 / 7.8;
+      border-radius: 6px;
+      margin-bottom: 18px;
+      border: 1px solid rgba(200, 170, 110, 0.25);
+      background: #0c0a09;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    #encounter-stage-canvas.visible {
+      display: block;
+    }
   </style>
 </head>
 <body>
   <div id="three-container"></div>
+  <canvas id="encounter-bg-canvas"></canvas>
 
   <div id="app">
     <div id="loading-screen">
@@ -542,6 +574,7 @@
 
           <div id="narrative-content">
             <img id="encounter-image" src="" alt="Scene illustration">
+            <canvas id="encounter-stage-canvas"></canvas>
             <div id="encounter-text"></div>
             <div id="reaction-text"></div>
           </div>
@@ -1269,6 +1302,192 @@
     // Expose for console usage
     window.engine = engine;
     window.setEncounterImage = (encounterId, imageUrl) => engine.setImage(encounterId, imageUrl);
+  </script>
+  <script type="module">
+    // ========== ENCOUNTER CANVAS SCENE & CHARACTER DESIGN ENGINE ==========
+    const bgCanvas = document.getElementById('encounter-bg-canvas');
+    const stageCanvas = document.getElementById('encounter-stage-canvas');
+    const encounterImg = document.getElementById('encounter-image');
+    const bgCtx = bgCanvas.getContext('2d');
+    const stageCtx = stageCanvas.getContext('2d');
+
+    let duneModule = null;
+    let duneLoadStarted = false;
+
+    function isDuneStoryworld(sw) {
+      if (!sw) return false;
+      const chars = sw.characters || [];
+      if (chars.some((c) => c.id === 'char_atreides')) return true;
+      const t = String(sw.title || sw.storyworld_title || '').toLowerCase();
+      return t.includes('dune') || t.includes('golden path');
+    }
+
+    function ensureDuneStageLoaded() {
+      if (duneLoadStarted) return;
+      duneLoadStarted = true;
+      import('./storyworlds/dune_golden_path/dune_stage.mjs')
+        .then(async (mod) => {
+          await mod.loadSceneAtlas('./storyworlds/dune_golden_path/scene_atlas.json');
+          duneModule = mod;
+        })
+        .catch((err) => console.warn('Optional Dune canvas module unavailable:', err));
+    }
+
+    function buildReaderTelemetry(eng) {
+      const enc = eng.getCurrentEncounter();
+      const sw = eng.storyworld;
+      const chars = Object.entries(eng.state.characters || {}).map(([id, c]) => ({
+        id,
+        name: c.name,
+        properties: c.properties || {},
+      }));
+      const totalEnc = Math.max(1, (sw?.encounters || []).length);
+      return {
+        turn: eng.state.turn || 1,
+        visitedCount: eng.state.visitedEncounters?.size || 1,
+        totalEncounters: totalEnc,
+        tension: Math.min(1, 0.25 + (eng.state.turn || 1) * 0.03),
+        isEnding: eng.isEnding(enc?.id),
+        encounterId: enc?.id || '',
+        encounterTitle: enc?.title || '',
+        spoolName: eng.getEncounterSpool(enc?.id) || '',
+        characters: chars,
+      };
+    }
+
+    function hash32(str) {
+      let h = 2166136261 >>> 0;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619) >>> 0;
+      }
+      return h >>> 0;
+    }
+
+    function renderGenericScene(ctx, w, h, t, tel, backdrop) {
+      const seed = hash32(`${tel.encounterId}::${tel.encounterTitle}`);
+      const hue = (seed % 360);
+      const sky = ctx.createLinearGradient(0, 0, 0, h);
+      sky.addColorStop(0, `hsl(${hue}, 34%, 9%)`);
+      sky.addColorStop(0.55, `hsl(${(hue + 26) % 360}, 36%, 18%)`);
+      sky.addColorStop(1, `hsl(${(hue + 48) % 360}, 44%, 26%)`);
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, w, h);
+
+      // Procedural distant mountain / architectural ridge unique to encounter seed
+      for (let layer = 0; layer < 3; layer++) {
+        ctx.fillStyle = `hsla(${hue}, 28%, ${14 - layer * 3}%, ${0.65 + layer * 0.12})`;
+        ctx.beginPath();
+        ctx.moveTo(0, h);
+        const baseY = h * (0.58 + layer * 0.12);
+        for (let x = 0; x <= w + 16; x += 16) {
+          const u = x / w;
+          const y = baseY + Math.sin(u * Math.PI * (2 + layer) + (seed % 17) + t * 0.02 * (layer + 1)) * (22 - layer * 4);
+          ctx.lineTo(x, y);
+        }
+        ctx.lineTo(w, h);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      if (backdrop) {
+        ctx.fillStyle = 'rgba(10, 10, 15, 0.56)';
+        ctx.fillRect(0, 0, w, h);
+        return;
+      }
+
+      // Crisp paired character bust silhouettes for any generic SweepWeave storyworld
+      const cast = (tel.characters || []).slice(0, 2);
+      cast.forEach((ch, idx) => {
+        const cx = idx === 0 ? w * 0.24 : w * 0.76;
+        const cy = h * 0.92;
+        ctx.save();
+        ctx.translate(cx, cy + Math.sin(t * 2 + idx) * 1.5);
+        ctx.fillStyle = idx === 0 ? `hsl(${(hue + 35) % 360}, 28%, 22%)` : `hsl(${(hue + 195) % 360}, 28%, 22%)`;
+        ctx.beginPath();
+        ctx.moveTo(-42, 0);
+        ctx.quadraticCurveTo(-36, -68, 0, -76);
+        ctx.quadraticCurveTo(36, -68, 42, 0);
+        ctx.closePath();
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(0, -104, 21, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = 'rgba(240, 226, 198, 0.9)';
+        ctx.font = '600 11px ui-monospace, Menlo, monospace';
+        const nm = String(ch.name || ch.id).slice(0, 20);
+        ctx.fillText(nm, -ctx.measureText(nm).width / 2, -6);
+        ctx.restore();
+      });
+
+      ctx.fillStyle = 'rgba(240, 224, 186, 0.85)';
+      ctx.font = '600 11px ui-monospace, Menlo, monospace';
+      ctx.fillText(`${tel.spoolName || 'SCENE'} · #${seed.toString(16).slice(0, 6).toUpperCase()}`, 14, 20);
+    }
+
+    function tickReaderCanvas(nowMs) {
+      const eng = window.engine;
+      const enc = eng?.storyworld ? eng.getCurrentEncounter() : null;
+      const t = nowMs / 1000;
+
+      if (enc) {
+        const isDune = isDuneStoryworld(eng.storyworld);
+        if (isDune) ensureDuneStageLoaded();
+
+        bgCanvas.classList.add('active');
+        const threeEl = document.getElementById('three-container');
+        if (threeEl) threeEl.style.opacity = '0';
+        const hasStaticImg = encounterImg.classList.contains('visible');
+        stageCanvas.classList.toggle('visible', !hasStaticImg);
+
+        const tel = buildReaderTelemetry(eng);
+        const bookHint = tel.encounterId.startsWith('b4_') ? 4 : tel.encounterId.startsWith('b3_') ? 3 : tel.encounterId.startsWith('b2_') ? 2 : 1;
+
+        // 1. Full-viewport background canvas
+        const vw = Math.max(320, window.innerWidth);
+        const vh = Math.max(240, window.innerHeight);
+        if (bgCanvas.width !== Math.round(vw * 0.7) || bgCanvas.height !== Math.round(vh * 0.7)) {
+          bgCanvas.width = Math.round(vw * 0.7);
+          bgCanvas.height = Math.round(vh * 0.7);
+        }
+        bgCtx.save();
+        bgCtx.scale(0.7, 0.7);
+        if (isDune && duneModule) {
+          duneModule.renderEncounterBackdrop(bgCtx, vw, vh, t, tel, bookHint);
+        } else {
+          renderGenericScene(bgCtx, vw, vh, t, tel, true);
+        }
+        bgCtx.restore();
+
+        // 2. Encounter Stage Canvas (Scene + Characters) inside narrative panel
+        if (!hasStaticImg) {
+          const rect = stageCanvas.getBoundingClientRect();
+          if (rect.width > 60 && rect.height > 60) {
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const tw = Math.round(rect.width * dpr);
+            const th = Math.round(rect.height * dpr);
+            if (stageCanvas.width !== tw || stageCanvas.height !== th) {
+              stageCanvas.width = tw;
+              stageCanvas.height = th;
+            }
+            stageCtx.save();
+            stageCtx.scale(dpr, dpr);
+            if (isDune && duneModule) {
+              duneModule.renderDuneStage(stageCtx, rect.width, rect.height, t, tel, bookHint);
+            } else {
+              renderGenericScene(stageCtx, rect.width, rect.height, t, tel, false);
+            }
+            stageCtx.restore();
+          }
+        }
+      } else {
+        bgCanvas.classList.remove('active');
+        stageCanvas.classList.remove('visible');
+      }
+      requestAnimationFrame(tickReaderCanvas);
+    }
+
+    requestAnimationFrame(tickReaderCanvas);
   </script>
 </body>
 </html>
