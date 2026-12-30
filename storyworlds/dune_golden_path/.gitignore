@@ -1,0 +1,7 @@
+# Unified 1,200-encounter JSON exceeds GitHub's 100 MB file ceiling;
+# hosted on Hugging Face and indexed in QUARTET_MANIFEST.json
+books/dune_quartet_1200.json
+__pycache__/
+quartet/__pycache__/
+quartet/*/__pycache__/
+chapters/__pycache__/

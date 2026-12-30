@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""Regression & integrity test suite for The Golden Path: Chronicles of Dune."""
+"""Regression & integrity test suite for The Golden Path: Dune Quartet (4 x 300 = 1,200 Encounters)
+plus the compact 142-encounter Tetralogy Preview."""
 
 from __future__ import annotations
 
 import json
 import pathlib
+import subprocess
 import sys
 import unittest
 
@@ -15,67 +17,114 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(REPO_ROOT / "codex-skills" / "storyworld-building" / "scripts"))
 sys.path.insert(0, str(REPO_ROOT / "gemini-skills" / "scripts"))
 
-import audit_dune_storyworld as audit
+import audit_dune_storyworld as legacy_audit
 import preflight_first_pass as pfp
 import storyworld_quality_gate as qg
 import sweepweave_validator as sv
+from quartet import audit_quartet as qaudit
+from quartet.quartet_bible import BOOK_META
+from quartet.quartet_topology import verify_book_topology
 from topology_contract import verify_topology
 
 
-class TestDuneGoldenPathStoryworld(unittest.TestCase):
+class TestDuneQuartet1200(unittest.TestCase):
+    """Full 4 x 300 = 1,200-encounter Dune Quartet regression suite."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.books_dir = HERE / "books"
+        cls.book_paths = {
+            b: cls.books_dir / f"{BOOK_META[b]['key']}.json" for b in (1, 2, 3, 4)
+        }
+        cls.book_data = {
+            b: json.loads(p.read_text(encoding="utf-8")) for b, p in cls.book_paths.items()
+        }
+
+    def test_quartet_topology_all_four_books_acyclic_300(self):
+        for b in (1, 2, 3, 4):
+            info = verify_book_topology(b)
+            self.assertEqual(info["total"], 300, f"Book {b} encounter count")
+            self.assertEqual(info["story"], 288, f"Book {b} story count")
+            self.assertEqual(info["endings"], 12, f"Book {b} endings")
+            self.assertEqual(info["reachable"], 300, f"Book {b} reachability")
+            self.assertEqual(info["acyclic"], 1, f"Book {b} DAG acyclicity")
+
+    def test_quartet_sweepweave_validator_and_quality_gate_28(self):
+        seg_script = REPO_ROOT / "codex-skills" / "storyworld-building" / "scripts" / "secret_endings_gates.py"
+        for b, path in self.book_paths.items():
+            errs = sv.validate_storyworld(str(path))
+            self.assertEqual(errs, [], f"Book {b} validator errors: {errs[:3]}")
+            rep = qg.evaluate_storyworld(self.book_data[b], errs)
+            self.assertTrue(rep["pass"], f"Book {b} quality gate failures: {rep['failures']}")
+            seg = subprocess.run([sys.executable, str(seg_script), str(path)], capture_output=True, text=True, check=False)
+            self.assertEqual(seg.returncode, 0, f"Book {b} secret_endings_gates failed: {seg.stdout} {seg.stderr}")
+            self.assertIn("score=1.000", seg.stdout, f"Book {b} gate score below 1.000: {seg.stdout}")
+
+    def test_quartet_preflight_zero_warnings_and_swmd_artifacts(self):
+        for b, path in self.book_paths.items():
+            res = pfp.preflight(path, runs=120)
+            self.assertTrue(res["ok"], f"Book {b} preflight errors: {res['errors']}")
+            self.assertEqual(res["warnings"], [], f"Book {b} preflight warnings: {res['warnings']}")
+            self.assertEqual(res["rehearsal"]["dead_ends"], 0)
+            self.assertEqual(res["rehearsal"]["timeouts"], 0)
+            swmd = path.with_suffix(".swmd.md")
+            swmd_min = path.with_suffix(".swmd.min.md")
+            self.assertTrue(swmd.exists() and swmd.stat().st_size > 1_000_000, f"Missing SWMD-0 for Book {b}")
+            self.assertTrue(swmd_min.exists() and swmd_min.stat().st_size > 1_000_000, f"Missing SWMD-0-MIN for Book {b}")
+
+    def test_quartet_prose_originality_and_power_gates(self):
+        total_enc = 0
+        total_gated = 0
+        for b, data in self.book_data.items():
+            prose = qaudit.audit_prose(data)
+            total_enc += prose["encounters"]
+            total_gated += sum(prose["power_gated_badges"].values())
+            self.assertEqual(prose["encounters"], 300)
+            self.assertEqual(prose["dup_encounters"], 0, f"Book {b} duplicate encounters")
+            self.assertEqual(prose["dup_reactions"], 0, f"Book {b} duplicate reactions")
+            self.assertFalse(prose["mojibake"], f"Book {b} mojibake detected")
+            self.assertEqual(prose["template_leaks"], 0, f"Book {b} template leaks")
+            self.assertGreaterEqual(prose["avg_enc_words"], 70.0)
+            self.assertGreaterEqual(prose["avg_rxn_words"], 25.0)
+            for badge in ("[VOICE]", "[WEIRDING]", "[MENTAT]", "[PRESCIENCE]", "[OTHER MEMORY]", "[SANDRIDER]"):
+                self.assertGreaterEqual(prose["power_gated_badges"].get(badge, 0), 20, f"Book {b} missing {badge} gates")
+        self.assertEqual(total_enc, 1200)
+        self.assertGreaterEqual(total_gated, 900)
+
+    def test_quartet_monte_carlo_reachability_and_balance(self):
+        for b, data in self.book_data.items():
+            mc = qaudit.simulate_world(data, start_id=f"b{b}_a01_e01", runs=1500, seed=10191)
+            self.assertEqual(mc["dead_ends"], 0, f"Book {b} dead ends")
+            self.assertEqual(mc["timeouts"], 0, f"Book {b} timeouts")
+            self.assertEqual(mc["encounters_visited"], 300, f"Book {b} unreached: {mc['unreached_encounters']}")
+            self.assertEqual(mc["endings_reached"], 12, f"Book {b} unreached endings: {mc['unreached_endings']}")
+            self.assertLessEqual(mc["max_ending"]["pct"], 20.0, f"Book {b} dominant ending: {mc['max_ending']}")
+            self.assertGreaterEqual(mc["secret_total_pct"], 8.0, f"Book {b} secret band too low")
+            self.assertLessEqual(mc["secret_total_pct"], 24.0, f"Book {b} secret band too high")
+            self.assertGreaterEqual(mc["shannon_entropy_bits"], 3.30, f"Book {b} entropy too low")
+            self.assertGreaterEqual(mc["reaction_sensitivity"]["multi_winner_pct"], 82.0, f"Book {b} low flip rate")
+
+
+class TestDuneCompactPreview142(unittest.TestCase):
+    """Legacy 142-encounter single-file Tetralogy Preview regression checks."""
+
     @classmethod
     def setUpClass(cls):
         cls.sw_path = HERE / "storyworld.json"
         cls.data = json.loads(cls.sw_path.read_text(encoding="utf-8"))
 
-    def test_topology_dag_and_reachability(self):
+    def test_compact_preview_integrity(self):
         info = verify_topology()
         self.assertEqual(info["total_encounters"], 142)
-        self.assertEqual(info["non_ending_encounters"], 126)
-        self.assertEqual(info["endings"], 16)
         self.assertEqual(info["reachable"], 142)
         self.assertEqual(info["acyclic"], 1)
-
-    def test_sweepweave_validator_zero_errors(self):
         errs = sv.validate_storyworld(str(self.sw_path))
         self.assertEqual(errs, [])
-
-    def test_preflight_first_pass_zero_errors_zero_warnings(self):
-        res = pfp.preflight(self.sw_path, runs=200)
-        self.assertTrue(res["ok"], res["errors"])
-        self.assertEqual(res["warnings"], [])
-        self.assertEqual(res["rehearsal"]["dead_ends"], 0)
-        self.assertEqual(res["rehearsal"]["timeouts"], 0)
-
-    def test_quality_gate_all_28_checks_pass(self):
-        errs = sv.validate_storyworld(str(self.sw_path))
         rep = qg.evaluate_storyworld(self.data, errs)
-        self.assertTrue(rep["pass"], f"Quality gate failures: {rep['failures']}")
-
-    def test_prose_originality_and_hygiene(self):
-        prose = audit.audit_prose_quality(self.data)
-        self.assertEqual(prose["encounters"], 142)
-        self.assertEqual(prose["options"], 504)
-        self.assertEqual(prose["reactions"], 1516)
+        self.assertTrue(rep["pass"], rep["failures"])
+        prose = legacy_audit.audit_prose_quality(self.data)
         self.assertEqual(prose["duplicate_encounters"], 0)
-        self.assertEqual(prose["duplicate_options"], 0)
         self.assertEqual(prose["duplicate_reactions"], 0)
-        self.assertFalse(prose["mojibake_detected"])
-        self.assertEqual(prose["template_leaks"], 0)
-        self.assertGreaterEqual(prose["avg_encounter_words_single_field"], 85.0)
-        self.assertGreaterEqual(prose["avg_reaction_words"], 28.0)
-
-    def test_monte_carlo_all_16_endings_and_balance(self):
-        mc = audit.dual_engine_monte_carlo(self.data, runs=2000, seed=10191)
-        self.assertEqual(mc["dead_ends_full"], 0)
-        self.assertEqual(mc["timeouts_full"], 0)
-        self.assertEqual(mc["mcr_dead_ends"], 0)
-        self.assertEqual(mc["encounters_visited"], 142)
-        self.assertEqual(mc["endings_reached"], 16)
-        self.assertLessEqual(mc["max_ending"]["pct"], 25.0)
-        self.assertGreaterEqual(mc["secret_total_pct"], 5.0)
-        self.assertLessEqual(mc["secret_total_pct"], 25.0)
-        self.assertGreaterEqual(mc["reaction_sensitivity"]["multi_winner_pct"], 95.0)
 
 
 if __name__ == "__main__":

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Golden Path: Chronicles of Dune (I–IV)</title>
+  <title>The Golden Path: Dune Quartet (1,200 Encounters · 300/Book)</title>
   <style>
     :root {
       --bg: #0c0a09;
@@ -12,6 +12,7 @@
       --border: rgba(226, 178, 92, 0.24);
       --accent: #e4b259;
       --accent-2: #5cc9f5;
+      --power: #a78bfa;
       --danger: #d9573b;
       --text: #f3ead8;
       --muted: #b0a188;
@@ -33,8 +34,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 14px 24px;
-      background: rgba(12, 10, 9, 0.92);
+      padding: 12px 22px;
+      background: rgba(12, 10, 9, 0.94);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
@@ -43,14 +44,14 @@
     }
 
     .brand h1 {
-      font-size: 1.25rem;
+      font-size: 1.18rem;
       letter-spacing: 0.08em;
       color: var(--accent);
       font-weight: 600;
     }
 
     .brand p {
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       color: var(--muted);
       letter-spacing: 0.06em;
       text-transform: uppercase;
@@ -59,14 +60,15 @@
 
     .controls {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.8rem;
+      font-size: 0.76rem;
     }
 
     .pill {
-      padding: 5px 11px;
+      padding: 5px 10px;
       border: 1px solid var(--border);
       border-radius: 999px;
       background: var(--surface);
@@ -75,29 +77,30 @@
 
     .btn {
       cursor: pointer;
-      padding: 6px 13px;
+      padding: 6px 12px;
       border-radius: 4px;
       border: 1px solid var(--accent);
       background: transparent;
       color: var(--accent);
       font-family: inherit;
-      font-size: 0.78rem;
-      letter-spacing: 0.05em;
-      transition: background 0.2s, color 0.2s;
+      font-size: 0.76rem;
+      letter-spacing: 0.04em;
+      transition: background 0.18s, color 0.18s;
     }
 
-    .btn:hover {
+    .btn:hover, .btn.primary {
       background: var(--accent);
       color: #120d09;
+      font-weight: 700;
     }
 
     .layout {
-      max-width: 1380px;
+      max-width: 1420px;
       margin: 0 auto;
-      padding: 20px;
+      padding: 18px 20px 28px;
       display: grid;
-      grid-template-columns: minmax(0, 1.75fr) minmax(300px, 0.95fr);
-      gap: 20px;
+      grid-template-columns: minmax(0, 1.72fr) minmax(320px, 0.98fr);
+      gap: 18px;
     }
 
     @media (max-width: 980px) {
@@ -141,9 +144,9 @@
 
     .spool-badge {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--accent);
-      background: rgba(12, 10, 9, 0.78);
+      background: rgba(12, 10, 9, 0.82);
       padding: 4px 10px;
       border: 1px solid var(--border);
       border-radius: 4px;
@@ -164,7 +167,7 @@
 
     .delta-chip {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       padding: 3px 8px;
       border-radius: 4px;
       background: rgba(24, 19, 15, 0.92);
@@ -175,29 +178,27 @@
     .delta-chip.pos { border-color: rgba(92, 201, 245, 0.55); color: #bfeaff; }
     .delta-chip.neg { border-color: rgba(217, 87, 59, 0.55); color: #ffc5b8; }
 
-    .narrative-body {
-      padding: 24px 28px 28px;
-    }
+    .narrative-body { padding: 22px 26px 26px; }
 
     .enc-title {
-      font-size: 1.55rem;
+      font-size: 1.5rem;
       font-weight: 500;
       color: var(--accent);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       letter-spacing: 0.02em;
     }
 
     .enc-prose {
-      font-size: 1.07rem;
+      font-size: 1.05rem;
       color: var(--text);
       white-space: pre-line;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .reaction-box {
       display: none;
-      margin-bottom: 20px;
-      padding: 16px 18px;
+      margin-bottom: 18px;
+      padding: 14px 16px;
       background: rgba(228, 178, 89, 0.08);
       border-left: 3px solid var(--accent);
       border-radius: 0 6px 6px 0;
@@ -211,28 +212,28 @@
       display: block;
       font-style: normal;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--accent-2);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     .options-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
     }
 
     .option-btn {
       text-align: left;
-      padding: 14px 16px;
+      padding: 13px 15px;
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 6px;
       color: var(--text);
       font-family: inherit;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       cursor: pointer;
       transition: transform 0.12s ease, border-color 0.2s, background 0.2s;
     }
@@ -243,11 +244,47 @@
       transform: translateX(3px);
     }
 
-    .option-btn .opt-idx {
+    .option-btn.power-option {
+      border-color: rgba(92, 201, 245, 0.5);
+      background: linear-gradient(90deg, rgba(92, 201, 245, 0.12) 0%, rgba(33, 27, 22, 0.95) 55%);
+    }
+
+    .option-btn.power-option:hover {
+      border-color: var(--accent-2);
+      background: rgba(92, 201, 245, 0.18);
+    }
+
+    .opt-idx {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--accent);
       margin-right: 8px;
+    }
+
+    .power-badge {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.69rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 2px 6px;
+      border-radius: 3px;
+      margin-right: 8px;
+      background: rgba(92, 201, 245, 0.18);
+      border: 1px solid rgba(92, 201, 245, 0.55);
+      color: #a8e4ff;
+      vertical-align: middle;
+    }
+
+    .locked-hint {
+      margin-top: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+      padding: 6px 10px;
+      border: 1px dashed rgba(226, 178, 92, 0.22);
+      border-radius: 4px;
+      background: rgba(14, 11, 9, 0.55);
     }
 
     .ending-banner {
@@ -262,66 +299,98 @@
 
     .ending-banner.visible { display: block; }
     .ending-banner h3 { color: var(--accent); margin-bottom: 8px; font-size: 1.15rem; }
+    .ending-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 12px; }
 
-    .sidebar {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
+    .sidebar { display: flex; flex-direction: column; gap: 14px; }
 
     .panel {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 16px 18px;
+      padding: 14px 16px;
     }
 
     .panel h2 {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.76rem;
-      letter-spacing: 0.1em;
+      font-size: 0.73rem;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
       color: var(--accent);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       border-bottom: 1px solid rgba(226, 178, 92, 0.16);
-      padding-bottom: 6px;
+      padding-bottom: 5px;
     }
 
-    .epoch-track {
+    .book-switcher {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 6px;
     }
 
-    .epoch-step {
-      text-align: center;
-      padding: 7px 4px;
-      border-radius: 4px;
-      border: 1px solid rgba(226, 178, 92, 0.18);
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.68rem;
-      color: var(--muted);
+    .book-btn {
+      cursor: pointer;
+      text-align: left;
+      padding: 8px 9px;
+      border-radius: 5px;
+      border: 1px solid rgba(226, 178, 92, 0.22);
       background: var(--surface-2);
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.7rem;
+      transition: border-color 0.15s, color 0.15s;
     }
 
-    .epoch-step.active {
+    .book-btn:hover { border-color: var(--accent); color: var(--text); }
+    .book-btn.active {
       border-color: var(--accent);
+      background: rgba(228, 178, 89, 0.16);
       color: var(--accent);
-      background: rgba(228, 178, 89, 0.14);
       font-weight: 700;
     }
 
-    .char-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      margin-bottom: 12px;
+    .book-btn small { display: block; font-weight: 400; color: var(--muted); font-size: 0.64rem; margin-top: 2px; }
+
+    .powers-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
     }
+
+    .power-meter {
+      background: var(--surface-2);
+      border: 1px solid rgba(92, 201, 245, 0.22);
+      border-radius: 5px;
+      padding: 6px 8px;
+    }
+
+    .power-head {
+      display: flex;
+      justify-content: space-between;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.68rem;
+      color: #a8e4ff;
+      margin-bottom: 4px;
+    }
+
+    .power-track {
+      height: 5px;
+      background: #14181e;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .power-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #5cc9f5, #e4b259);
+      border-radius: 3px;
+    }
+
+    .char-tabs { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
 
     .char-tab {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.7rem;
-      padding: 4px 8px;
+      font-size: 0.69rem;
+      padding: 4px 7px;
       border-radius: 4px;
       border: 1px solid rgba(226, 178, 92, 0.2);
       background: var(--surface-2);
@@ -335,15 +404,13 @@
       background: rgba(228, 178, 89, 0.14);
     }
 
-    .axis-row {
-      margin-bottom: 9px;
-    }
+    .axis-row { margin-bottom: 8px; }
 
     .axis-head {
       display: flex;
       justify-content: space-between;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       color: var(--muted);
       margin-bottom: 3px;
     }
@@ -352,7 +419,7 @@
 
     .axis-bar {
       position: relative;
-      height: 7px;
+      height: 6px;
       background: #27201a;
       border-radius: 4px;
       overflow: hidden;
@@ -367,24 +434,19 @@
       background: rgba(255, 255, 255, 0.28);
     }
 
-    .axis-fill {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      border-radius: 3px;
-    }
+    .axis-fill { position: absolute; top: 0; bottom: 0; border-radius: 3px; }
 
     .history-list {
-      max-height: 220px;
+      max-height: 180px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      font-size: 0.82rem;
+      gap: 7px;
+      font-size: 0.8rem;
     }
 
     .history-item {
-      padding-bottom: 8px;
+      padding-bottom: 7px;
       border-bottom: 1px solid rgba(226, 178, 92, 0.1);
       color: var(--muted);
     }
@@ -395,12 +457,12 @@
 <body>
   <header class="topbar">
     <div class="brand">
-      <h1>THE GOLDEN PATH: CHRONICLES OF DUNE</h1>
-      <p>Dune · Dune Messiah · Children of Dune · God Emperor of Dune · SweepWeave 0.1.9</p>
+      <h1>THE GOLDEN PATH: DUNE QUARTET (1,200 ENCOUNTERS)</h1>
+      <p>300 Encounters / Book · Metric Distance · HGW-04 Causal Inclinations · Power-Gated Options</p>
     </div>
     <div class="controls">
-      <span class="pill" id="turn-pill">Turn 1 · 142 Scenes</span>
-      <button class="btn" id="restart-btn" type="button">Restart Chronicle</button>
+      <span class="pill" id="turn-pill">Loading Book I…</span>
+      <button class="btn" id="restart-btn" type="button">Restart Book</button>
     </div>
   </header>
 
@@ -422,29 +484,36 @@
         </div>
         <div class="enc-prose" id="enc-prose"></div>
         <div class="options-list" id="options-list"></div>
+        <div class="locked-hint" id="locked-hint" style="display:none;"></div>
         <div class="ending-banner" id="ending-banner">
-          <h3>Chronicle Concluded</h3>
-          <p style="color: var(--muted); font-size: 0.92rem; margin-bottom: 12px;">
-            One thread of the Golden Path has closed. Fifteen other destinies—and more than a hundred unseen scenes—await across Arrakis and Rakis.
-          </p>
-          <button class="btn" id="ending-restart-btn" type="button">Walk the Path Again</button>
+          <h3 id="ending-heading">Book Epilogue Reached</h3>
+          <p id="ending-sub" style="color: var(--muted); font-size: 0.9rem;"></p>
+          <div class="ending-actions">
+            <button class="btn primary" id="carry-next-btn" type="button" style="display:none;">Continue to Next Book (Carry Powers &amp; Beliefs →)</button>
+            <button class="btn" id="ending-restart-btn" type="button">Replay This Book</button>
+          </div>
         </div>
       </div>
     </section>
 
     <aside class="sidebar">
       <div class="panel">
-        <h2>Tetralogy Epoch</h2>
-        <div class="epoch-track">
-          <div class="epoch-step" data-epoch="1">I. Dune</div>
-          <div class="epoch-step" data-epoch="2">II. Messiah</div>
-          <div class="epoch-step" data-epoch="3">III. Children</div>
-          <div class="epoch-step" data-epoch="4">IV. Emperor</div>
+        <h2>Quartet Books (4 × 300 = 1,200 Encounters)</h2>
+        <div class="book-switcher" id="book-switcher">
+          <button type="button" class="book-btn active" data-book="1">I. Dune<small>300 enc · 10,191 AG</small></button>
+          <button type="button" class="book-btn" data-book="2">II. Dune Messiah<small>300 enc · 10,205 AG</small></button>
+          <button type="button" class="book-btn" data-book="3">III. Children of Dune<small>300 enc · 10,216 AG</small></button>
+          <button type="button" class="book-btn" data-book="4">IV. God Emperor<small>300 enc · 13,724 AG</small></button>
         </div>
       </div>
 
       <div class="panel">
-        <h2>Cast &amp; Belief State (Actual / p1 / p2)</h2>
+        <h2>Dune Powers &amp; Training Disciplines</h2>
+        <div class="powers-grid" id="powers-grid"></div>
+      </div>
+
+      <div class="panel">
+        <h2>Cast &amp; Epistemic Belief State (Actual / p1 / p2)</h2>
         <div class="char-tabs" id="char-tabs"></div>
         <div id="axes-list"></div>
       </div>
@@ -458,28 +527,23 @@
 
   <script type="module">
     import { SweepWeaveEngine } from "../top20_visual_suite/sweepweave_engine.mjs";
-    import { detectBookEpoch, renderDuneStage } from "./dune_stage.mjs";
+    import { renderDuneStage } from "./dune_stage.mjs";
 
-    const engine = new SweepWeaveEngine();
-    let selectedCharId = "char_atreides";
-
-    const els = {
-      canvas: document.getElementById("dune-canvas"),
-      turnPill: document.getElementById("turn-pill"),
-      spoolBadge: document.getElementById("spool-badge"),
-      deltaChips: document.getElementById("delta-chips"),
-      encTitle: document.getElementById("enc-title"),
-      encProse: document.getElementById("enc-prose"),
-      reactionBox: document.getElementById("reaction-box"),
-      reactionText: document.getElementById("reaction-text"),
-      optionsList: document.getElementById("options-list"),
-      endingBanner: document.getElementById("ending-banner"),
-      charTabs: document.getElementById("char-tabs"),
-      axesList: document.getElementById("axes-list"),
-      historyList: document.getElementById("history-list"),
-      restartBtn: document.getElementById("restart-btn"),
-      endingRestartBtn: document.getElementById("ending-restart-btn"),
+    const BOOK_FILES = {
+      1: { url: "./books/book1_dune.json", name: "Book I: Dune" },
+      2: { url: "./books/book2_messiah.json", name: "Book II: Dune Messiah" },
+      3: { url: "./books/book3_children.json", name: "Book III: Children of Dune" },
+      4: { url: "./books/book4_god_emperor.json", name: "Book IV: God Emperor of Dune" },
     };
+
+    const POWER_SPECS = [
+      ["Power_Voice", "The Voice"],
+      ["Power_Weirding", "Weirding Way"],
+      ["Power_Mentat", "Mentat"],
+      ["Power_Prescience", "Prescience"],
+      ["Power_OtherMemory", "Other Memory"],
+      ["Power_DesertWay", "Sandrider"],
+    ];
 
     const CHAR_SHORT_LABELS = {
       char_atreides: "Atreides",
@@ -505,12 +569,46 @@
       Bene_Gesserit_Autonomy: "Autonomy / Sisterhood",
       Ecology_Spice: "Ecology / Spice",
       Tyranny_Scattering: "Scattering / Stasis",
+      Power_Voice: "Voice",
+      Power_Weirding: "Weirding",
+      Power_Mentat: "Mentat",
+      Power_Prescience: "Prescience",
+      Power_OtherMemory: "Other Memory",
+      Power_DesertWay: "Sandrider",
+    };
+
+    const engine = new SweepWeaveEngine();
+    const bookCache = new Map();
+    let currentBook = 1;
+    let selectedCharId = "char_atreides";
+
+    const els = {
+      canvas: document.getElementById("dune-canvas"),
+      turnPill: document.getElementById("turn-pill"),
+      spoolBadge: document.getElementById("spool-badge"),
+      deltaChips: document.getElementById("delta-chips"),
+      encTitle: document.getElementById("enc-title"),
+      encProse: document.getElementById("enc-prose"),
+      reactionBox: document.getElementById("reaction-box"),
+      reactionText: document.getElementById("reaction-text"),
+      optionsList: document.getElementById("options-list"),
+      lockedHint: document.getElementById("locked-hint"),
+      endingBanner: document.getElementById("ending-banner"),
+      endingHeading: document.getElementById("ending-heading"),
+      endingSub: document.getElementById("ending-sub"),
+      carryNextBtn: document.getElementById("carry-next-btn"),
+      powersGrid: document.getElementById("powers-grid"),
+      charTabs: document.getElementById("char-tabs"),
+      axesList: document.getElementById("axes-list"),
+      historyList: document.getElementById("history-list"),
+      restartBtn: document.getElementById("restart-btn"),
+      endingRestartBtn: document.getElementById("ending-restart-btn"),
+      bookSwitcher: document.getElementById("book-switcher"),
     };
 
     function shortName(idOrName, maybeName) {
       if (CHAR_SHORT_LABELS[idOrName]) return CHAR_SHORT_LABELS[idOrName];
-      const raw = String(maybeName || idOrName || "");
-      return raw.replace(/^(The|A|An|St\.|Naib|Lady|Princess|House)\s+/i, "").split(/[,(]/)[0].trim().slice(0, 14);
+      return String(maybeName || idOrName || "").replace(/^(The|A|An|St\.|Naib|Lady|Princess|House)\s+/i, "").split(/[,(]/)[0].trim().slice(0, 14);
     }
 
     function formatPropLabel(key) {
@@ -528,6 +626,22 @@
         const sign = d.delta >= 0 ? "+" : "";
         chip.textContent = `${shortName(d.characterId, d.characterName)} · ${formatPropLabel(d.key)} ${sign}${d.delta.toFixed(2)}`;
         els.deltaChips.appendChild(chip);
+      }
+    }
+
+    function renderPowers() {
+      const props = engine.state?.characters?.char_atreides?.properties || {};
+      els.powersGrid.innerHTML = "";
+      for (const [key, label] of POWER_SPECS) {
+        const val = Number(props[key] ?? 0);
+        const pct = Math.max(0, Math.min(100, ((val + 0.1) / 1.1) * 100));
+        const card = document.createElement("div");
+        card.className = "power-meter";
+        card.innerHTML = `
+          <div class="power-head"><span>${label}</span><span>${val.toFixed(2)}</span></div>
+          <div class="power-track"><div class="power-fill" style="width:${pct.toFixed(1)}%"></div></div>
+        `;
+        els.powersGrid.appendChild(card);
       }
     }
 
@@ -551,18 +665,20 @@
     function renderAxes() {
       const ch = engine.state?.characters?.[selectedCharId];
       if (!ch) return;
-      const coreProps = (engine.data.authored_properties || []).filter((p) => (p.depth ?? 0) === 0);
+      const ideolProps = (engine.data.authored_properties || []).filter(
+        (p) => (p.depth ?? 0) === 0 && !String(p.property_name || "").startsWith("Power_")
+      );
       els.axesList.innerHTML = "";
-      for (const prop of coreProps) {
+      for (const prop of ideolProps) {
         const k = prop.property_name;
         const val = Number(ch.properties[k] ?? 0);
         const p1 = Number(ch.properties["p" + k] ?? 0);
         const p2 = Number(ch.properties["p2" + k] ?? 0);
-        const row = document.createElement("div");
-        row.className = "axis-row";
         const pct = Math.abs(val) * 50;
         const left = val >= 0 ? 50 : 50 - pct;
         const color = val >= 0 ? "#e4b259" : "#5cc9f5";
+        const row = document.createElement("div");
+        row.className = "axis-row";
         row.innerHTML = `
           <div class="axis-head">
             <span>${AXIS_LABELS[k] || k.replace(/_/g, " ")}</span>
@@ -580,14 +696,11 @@
     function renderHistory() {
       const hist = (engine.state?.history || []).slice(-10).reverse();
       if (!hist.length) {
-        els.historyList.innerHTML = `<div class="history-item">The chronicle begins on Caladan.</div>`;
+        els.historyList.innerHTML = `<div class="history-item">Chronicle open: ${BOOK_FILES[currentBook].name}.</div>`;
         return;
       }
       els.historyList.innerHTML = hist
-        .map(
-          (h) =>
-            `<div class="history-item"><strong>Turn ${h.turn}:</strong> ${h.encounterTitle}<br/><em>${h.choiceText}</em></div>`
-        )
+        .map((h) => `<div class="history-item"><strong>Turn ${h.turn}:</strong> ${h.encounterTitle}<br/><em>${h.choiceText}</em></div>`)
         .join("");
     }
 
@@ -596,15 +709,14 @@
       if (!enc) return;
       const total = (engine.data.encounters || []).length;
       const spoolName = engine.getEncounterSpoolName(enc.id);
-      const epoch = detectBookEpoch(enc.id, spoolName);
 
-      els.turnPill.textContent = `Turn ${engine.state.turn} · ${engine.state.visitedEncounters.size}/${total} Visited`;
+      els.turnPill.textContent = `Book ${currentBook} · Turn ${engine.state.turn} · ${engine.state.visitedEncounters.size}/${total} Scenes`;
       els.spoolBadge.textContent = spoolName;
       els.encTitle.textContent = enc.title || enc.id;
       els.encProse.textContent = engine.getEncounterText(enc);
 
-      document.querySelectorAll(".epoch-step").forEach((el) => {
-        el.classList.toggle("active", Number(el.dataset.epoch) === epoch);
+      document.querySelectorAll(".book-btn").forEach((b) => {
+        b.classList.toggle("active", Number(b.dataset.book) === currentBook);
       });
 
       if (engine.state.lastReaction?.text) {
@@ -616,18 +728,38 @@
 
       renderDeltas(engine.state.lastDeltas);
 
-      const opts = engine.getVisibleOptions(enc);
+      const allOpts = enc.options || [];
+      const visOpts = engine.getVisibleOptions(enc);
+      const lockedCount = Math.max(0, allOpts.length - visOpts.length);
       els.optionsList.innerHTML = "";
-      if (engine.isEnding(enc) || opts.length === 0) {
+
+      if (engine.isEnding(enc) || visOpts.length === 0) {
+        els.lockedHint.style.display = "none";
         els.endingBanner.classList.add("visible");
+        els.endingHeading.textContent = `${BOOK_FILES[currentBook].name} — Epilogue Reached`;
+        if (currentBook < 4) {
+          els.endingSub.textContent = `Carry your exact Atreides powers, ideological state, and epistemic beliefs directly into ${BOOK_FILES[currentBook + 1].name} (300 encounters).`;
+          els.carryNextBtn.style.display = "inline-block";
+          els.carryNextBtn.textContent = `Continue to ${BOOK_FILES[currentBook + 1].name} (Carry State →)`;
+        } else {
+          els.endingSub.textContent = "All four books of the 1,200-encounter Dune Quartet conclude at the Idaho River. Eleven other Book IV destinies and hundreds of unseen branches await.";
+          els.carryNextBtn.style.display = "none";
+        }
       } else {
         els.endingBanner.classList.remove("visible");
-        opts.forEach((opt, idx) => {
+        visOpts.forEach((opt, idx) => {
           const btn = document.createElement("button");
           btn.type = "button";
-          btn.className = "option-btn";
+          const rawTxt = engine.getText(opt.text_script);
+          const isPower = opt.visibility_script !== true && opt.visibility_script !== undefined;
+          btn.className = "option-btn" + (isPower ? " power-option" : "");
           btn.dataset.optionId = opt.id;
-          btn.innerHTML = `<span class="opt-idx">[${idx + 1}]</span>${engine.getText(opt.text_script)}`;
+          const m = rawTxt.match(/^(\[[A-Z ]+\])\s*(.*)$/);
+          if (m) {
+            btn.innerHTML = `<span class="opt-idx">[${idx + 1}]</span><span class="power-badge">${m[1]}</span>${m[2]}`;
+          } else {
+            btn.innerHTML = `<span class="opt-idx">[${idx + 1}]</span>${rawTxt}`;
+          }
           btn.onclick = () => {
             engine.chooseOption(opt.id);
             renderScene();
@@ -635,23 +767,79 @@
           };
           els.optionsList.appendChild(btn);
         });
+        if (lockedCount > 0) {
+          els.lockedHint.style.display = "block";
+          els.lockedHint.textContent = `${lockedCount} esoteric Dune Power option currently locked by mastery threshold or L1 metric distance — cultivate Voice, Weirding, Mentat, Prescience, Other Memory, or Sandrider to unlock.`;
+        } else {
+          els.lockedHint.style.display = "none";
+        }
       }
 
+      renderPowers();
       renderAxes();
       renderHistory();
     }
 
-    function restart() {
+    async function loadBook(bookNum, carryCharacters = null) {
+      currentBook = bookNum;
+      els.encTitle.textContent = `Loading ${BOOK_FILES[bookNum].name} (300 Encounters)…`;
+      els.encProse.textContent = "";
+      els.optionsList.innerHTML = "";
+      els.lockedHint.style.display = "none";
+      els.endingBanner.classList.remove("visible");
+
+      let data = bookCache.get(bookNum);
+      if (!data) {
+        const resp = await fetch(BOOK_FILES[bookNum].url);
+        if (!resp.ok) throw new Error(`HTTP ${resp.status} loading ${BOOK_FILES[bookNum].url}`);
+        data = await resp.json();
+        bookCache.set(bookNum, data);
+      }
+
+      engine.load(data);
+      // Optionally carry over accumulated powers, ideological axes, and p1/p2 beliefs from prior Book!
+      if (carryCharacters) {
+        for (const [cid, prevCh] of Object.entries(carryCharacters)) {
+          const dst = engine.state.characters[cid];
+          if (!dst || !prevCh?.properties) continue;
+          for (const [k, v] of Object.entries(prevCh.properties)) {
+            if (typeof v === "number" && Number.isFinite(v)) {
+              dst.properties[k] = Math.max(-1, Math.min(1, v));
+            }
+          }
+        }
+      }
+
+      selectedCharId = "char_atreides";
+      window.duneEngine = engine;
+      renderCharTabs();
+      renderScene();
+    }
+
+    els.bookSwitcher.addEventListener("click", (ev) => {
+      const btn = ev.target.closest(".book-btn");
+      if (!btn) return;
+      const b = Number(btn.dataset.book);
+      if (b >= 1 && b <= 4) loadBook(b, null).catch(console.error);
+    });
+
+    els.carryNextBtn.addEventListener("click", () => {
+      if (currentBook < 4) {
+        const snap = JSON.parse(JSON.stringify(engine.state.characters));
+        loadBook(currentBook + 1, snap).catch(console.error);
+      }
+    });
+
+    function restartBook() {
       engine.reset();
       selectedCharId = "char_atreides";
       renderCharTabs();
       renderScene();
     }
 
-    els.restartBtn.addEventListener("click", restart);
-    els.endingRestartBtn.addEventListener("click", restart);
+    els.restartBtn.addEventListener("click", restartBook);
+    els.endingRestartBtn.addEventListener("click", restartBook);
 
-    // Live 60 FPS canvas loop
     const ctx = els.canvas.getContext("2d");
     function animate(nowMs) {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -665,28 +853,19 @@
       ctx.save();
       ctx.scale(dpr, dpr);
       if (engine.state) {
-        renderDuneStage(ctx, rect.width, rect.height, nowMs / 1000, engine.getVisualTelemetry());
+        renderDuneStage(ctx, rect.width, rect.height, nowMs / 1000, engine.getVisualTelemetry(), currentBook);
       }
       ctx.restore();
       requestAnimationFrame(animate);
     }
 
-    async function boot() {
-      const resp = await fetch("./storyworld.json");
-      if (!resp.ok) throw new Error(`HTTP ${resp.status} loading storyworld.json`);
-      const data = await resp.json();
-      engine.load(data);
-      window.duneEngine = engine;
-      renderCharTabs();
-      renderScene();
-      requestAnimationFrame(animate);
-    }
-
-    boot().catch((err) => {
-      els.encTitle.textContent = "Failed to load Chronicle";
-      els.encProse.textContent = String(err);
-      console.error(err);
-    });
+    loadBook(1, null)
+      .then(() => requestAnimationFrame(animate))
+      .catch((err) => {
+        els.encTitle.textContent = "Failed to load Quartet Book";
+        els.encProse.textContent = String(err);
+        console.error(err);
+      });
   </script>
 </body>
 </html>

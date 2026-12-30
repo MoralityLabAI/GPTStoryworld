@@ -1,0 +1,186 @@
+{
+  "name": "The Golden Path: Dune Quartet (1,200 Encounters)",
+  "sweepweave_version": "0.1.9",
+  "total_encounters": 1200,
+  "encounters_per_book": 300,
+  "books": 4,
+  "huggingface_dataset_repo": "https://huggingface.co/datasets/AlephFunk/dune-golden-path-quartet-1200",
+  "github_branch_tree": "https://github.com/MoralityLabAI/GPTStoryworld/tree/feat/dune-tetralogy-storyworld/storyworlds/dune_golden_path",
+  "note": "All artifacts <= 100 MB are committed directly to Git AND mirrored on Hugging Face. dune_quartet_1200.json (102.43 MB) exceeds GitHub's 100 MB ceiling and is hosted canonically on Hugging Face.",
+  "artifacts": [
+    {
+      "file": "dune_quartet_1200.json",
+      "size_bytes": 107410809,
+      "size_mb": 102.43,
+      "sha256": "a00b9c64d8eaaffd10327d4bea154288c179bf99b5691e1d3b4d10bc75c4af61",
+      "stored_in_git": false,
+      "huggingface_blob_uri": "https://huggingface.co/datasets/AlephFunk/dune-golden-path-quartet-1200/blob/main/dune_quartet_1200.json",
+      "huggingface_resolve_uri": "https://huggingface.co/datasets/AlephFunk/dune-golden-path-quartet-1200/resolve/main/dune_quartet_1200.json"
+    },
+    {
+      "file": "dune_quartet_1200.swmd.md",
+      "size_bytes": 18897644,
+      "size_mb": 18.02,
+      "sha256": "cff9ae472ffa833e8ce5e589ac6631c7cbe91c7c29aeb216e4eb985906529289",
+      "stored_in_git": true,
+      "huggingface_blob_uri": "https://huggingface.co/datasets/AlephFunk/dune-golden-path-quartet-1200/blob/main/dune_quartet_1200.swmd.md",
+      "huggingface_resolve_uri": "https://huggingface.co/datasets/AlephFunk/dune-golden-path-quartet-1200/resolve/main/dune_quartet_1200.swmd.md",
+      "github_blob_uri": "https://github.com/MoralityLabAI/GPTStoryworld/blob/feat/dune-tetralogy-storyworld/storyworlds/dune_golden_path/books/dune_quartet_1200.swmd.md",
+      "github_raw_uri": "https://raw.githubusercontent.com/MoralityLabAI/GPTStoryworld/feat/dune-tetralogy-storyworld/storyworlds/dune_golden_path/books/dune_quartet_1200.swmd.md"
+    },
+    {
+      "file": "dune_quartet_1200.swmd.min.md",
+      "size_bytes": 16213847,
+      "size_mb": 15.46,
+      "sha256": "2ba374cb25c30ce8c617d13a506b6c459f9f51fd8b5f5faac4ddc0b0735d93d5",
+      "stored_in_git": true,
+      "huggingface_blob_uri": "https://huggingface.co/datasets/AlephFunk/dune-golden-path-quartet-1200/blob/main/dune_quartet_1200.swmd.min.md",
+      "huggingface_resolve_uri": "https://huggingface.co/datasets/AlephFunk/dune-golden-path-quartet-1200/resolve/main/dune_quartet_1200.swmd.min.md",
+      "github_blob_uri": "https://github.com/MoralityLabAI/GPTStoryworld/blob/feat/dune-tetralogy-storyworld/storyworlds/dune_golden_path/books/dune_quartet_1200.swmd.min.md",
+      "github_raw_uri": "https://raw.githubusercontent.com/MoralityLabAI/GPTStoryworld/feat/dune-tetralogy-storyworld/storyworlds/dune_golden_path/books/dune_quartet_1200.swmd.min.md"
+    },
+    {
+      "file": "book1_dune.json",
+      "size_bytes": 26233404,
+      "size_mb": 25.02,
+      "sha256": "3615729afc703a3524dc4776d22ba72d32cd13e95ee98cd4bf2f695270b4f325",
+      "stored_in_git": true,
+      "huggingface_blob_uri": "https://huggingface.co/datasets/AlephFunk/dune-golden-path-quartet-1200/blob/main/book1_dune.json",
+      "huggingface_resolve_uri": "https://huggingface.co/datasets/AlephFunk/dune-golden-path-quartet-1200/resolve/main/book1_dune.json",
+      "github_blob_uri": "https://github.com/MoralityLabAI/GPTStoryworld/blob/feat/dune-tetralogy-storyworld/storyworlds/dune_golden_path/books/book1_dune.json",
+      "github_raw_uri": "https://raw.githubusercontent.com/MoralityLabAI/GPTStoryworld/feat/dune-tetralogy-storyworld/storyworlds/dune_golden_path/books/book1_dune.json"
+    },
+    {
+      "file": "book1_dune.swmd.md",
+      "size_bytes": 4626601,
+      "size_mb": 4.41,
+      "sha256": "e364017512b80ab8c9fadcdecce2ecc1705e0518642d8ccfd063bf2775c88d77",
+      "stored_in_git": true,
+      "huggingface_blob_uri": "https://huggingface.co/datasets/AlephFunk/dune-golden-path-quartet-1200/blob/main/book1_dune.swmd.md",
+      "huggingface_resolve_uri": "https://huggingface.co/datasets/AlephFunk/dune-golden-path-quartet-1200/resolve/main/book1_dune.swmd.md",
+      "github_blob_uri": "https://github.com/MoralityLabAI/GPTStoryworld/blob/feat/dune-tetralogy-storyworld/storyworlds/dune_golden_path/books/book1_dune.swmd.md",
+      "github_raw_uri": "https://raw.githubusercontent.com/MoralityLabAI/GPTStoryworld/feat/dune-tetralogy-storyworld/storyworlds/dune_golden_path/books/book1_dune.swmd.md"
+    },
+    {
+      "file": "book1_dune.swmd.min.md",
+      "size_bytes": 3969296,
+      "size_mb": 3.79,
+      "sha256": "cbe985c707c828783e6bf027727f7c7a4074a9a0b9aff82aa3d75c3e6c24f04f",
+      "stored_in_git": true,
+      "huggingface_blob_uri": "https://huggingface.co/datasets/AlephFunk/dune-golden-path-quartet-1200/blob/main/book1_dune.swmd.min.md",
+      "huggingface_resolve_uri": "https://huggingface.co/datasets/AlephFunk/dune-golden-path-quartet-1200/resolve/main/book1_dune.swmd.min.md",
+      "github_blob_uri": "https://github.com/MoralityLabAI/GPTStoryworld/blob/feat/dune-tetralogy-storyworld/storyworlds/dune_golden_path/books/book1_dune.swmd.min.md",
+      "github_raw_uri": "https://raw.githubusercontent.com/MoralityLabAI/GPTStoryworld/feat/dune-tetralogy-storyworld/storyworlds/dune_golden_path/books/book1_dune.swmd.min.md"
+    },
+    {
+      "file": "book2_messiah.json",
+      "size_bytes": 26632817,
+      "size_mb": 25.4,
+      "sha256": "b0620bb2eb821dbf8c3c232d2efbc020021cad8f1052f27530bf07cbbdaad9b1",
+      "stored_in_git": true,
+      "huggingface_blob_uri": "https://huggingface.co/datasets/AlephFunk/dune-golden-path-quartet-1200/blob/main/book2_messiah.json",
+      "huggingface_resolve_uri": "https://huggingface.co/datasets/AlephFunk/dune-golden-path-quartet-1200/resolve/main/book2_messiah.json",
+      "github_blob_uri": "https://github.com/MoralityLabAI/GPTStoryworld/blob/feat/dune-tetralogy-storyworld/storyworlds/dune_golden_path/books/book2_messiah.json",
+      "github_raw_uri": "https://raw.githubusercontent.com/MoralityLabAI/GPTStoryworld/feat/dune-tetralogy-storyworld/storyworlds/dune_golden_path/books/book2_messiah.json"
+    },
+    {
+      "file": "book2_messiah.swmd.md",
+      "size_bytes": 4718374,
+      "size_mb": 4.5,
+      "sha256": "ae86ae17dbfde523467b3efd851b13a04b8d46c2c87ded7031e4f6af7c2fe1e7",
+      "stored_in_git": true,
+      "huggingface_blob_uri": "https://huggingface.co/datasets/AlephFunk/dune-golden-path-quartet-1200/blob/main/book2_messiah.swmd.md",
+      "huggingface_resolve_uri": "https://huggingface.co/datasets/AlephFunk/dune-golden-path-quartet-1200/resolve/main/book2_messiah.swmd.md",
+      "github_blob_uri": "https://github.com/MoralityLabAI/GPTStoryworld/blob/feat/dune-tetralogy-storyworld/storyworlds/dune_golden_path/books/book2_messiah.swmd.md",
+      "github_raw_uri": "https://raw.githubusercontent.com/MoralityLabAI/GPTStoryworld/feat/dune-tetralogy-storyworld/storyworlds/dune_golden_path/books/book2_messiah.swmd.md"
+    },
+    {
+      "file": "book2_messiah.swmd.min.md",
+      "size_bytes": 4032101,
+      "size_mb": 3.85,
+      "sha256": "f435719a62e9b1b4fce69e1bb459b1b03515fc49e9ad584e9ca8bd0df813d405",
+      "stored_in_git": true,
+      "huggingface_blob_uri": "https://huggingface.co/datasets/AlephFunk/dune-golden-path-quartet-1200/blob/main/book2_messiah.swmd.min.md",
+      "huggingface_resolve_uri": "https://huggingface.co/datasets/AlephFunk/dune-golden-path-quartet-1200/resolve/main/book2_messiah.swmd.min.md",
+      "github_blob_uri": "https://github.com/MoralityLabAI/GPTStoryworld/blob/feat/dune-tetralogy-storyworld/storyworlds/dune_golden_path/books/book2_messiah.swmd.min.md",
+      "github_raw_uri": "https://raw.githubusercontent.com/MoralityLabAI/GPTStoryworld/feat/dune-tetralogy-storyworld/storyworlds/dune_golden_path/books/book2_messiah.swmd.min.md"
+    },
+    {
+      "file": "book3_children.json",
+      "size_bytes": 26822365,
+      "size_mb": 25.58,
+      "sha256": "ea3986f56ff107345917b3262ebc7b20860f47561eab64ac5d971b7d93887c26",
+      "stored_in_git": true,
+      "huggingface_blob_uri": "https://huggingface.co/datasets/AlephFunk/dune-golden-path-quartet-1200/blob/main/book3_children.json",
+      "huggingface_resolve_uri": "https://huggingface.co/datasets/AlephFunk/dune-golden-path-quartet-1200/resolve/main/book3_children.json",
+      "github_blob_uri": "https://github.com/MoralityLabAI/GPTStoryworld/blob/feat/dune-tetralogy-storyworld/storyworlds/dune_golden_path/books/book3_children.json",
+      "github_raw_uri": "https://raw.githubusercontent.com/MoralityLabAI/GPTStoryworld/feat/dune-tetralogy-storyworld/storyworlds/dune_golden_path/books/book3_children.json"
+    },
+    {
+      "file": "book3_children.swmd.md",
+      "size_bytes": 4719791,
+      "size_mb": 4.5,
+      "sha256": "6cd18f57f9ca268f180ce09053f2a4730753f193d0b2c13f7b31a029a3da3fac",
+      "stored_in_git": true,
+      "huggingface_blob_uri": "https://huggingface.co/datasets/AlephFunk/dune-golden-path-quartet-1200/blob/main/book3_children.swmd.md",
+      "huggingface_resolve_uri": "https://huggingface.co/datasets/AlephFunk/dune-golden-path-quartet-1200/resolve/main/book3_children.swmd.md",
+      "github_blob_uri": "https://github.com/MoralityLabAI/GPTStoryworld/blob/feat/dune-tetralogy-storyworld/storyworlds/dune_golden_path/books/book3_children.swmd.md",
+      "github_raw_uri": "https://raw.githubusercontent.com/MoralityLabAI/GPTStoryworld/feat/dune-tetralogy-storyworld/storyworlds/dune_golden_path/books/book3_children.swmd.md"
+    },
+    {
+      "file": "book3_children.swmd.min.md",
+      "size_bytes": 4047570,
+      "size_mb": 3.86,
+      "sha256": "c7f33d168af2aff9e47ea32002030282998237d31efe23e9ce19c4ba2b2d0e56",
+      "stored_in_git": true,
+      "huggingface_blob_uri": "https://huggingface.co/datasets/AlephFunk/dune-golden-path-quartet-1200/blob/main/book3_children.swmd.min.md",
+      "huggingface_resolve_uri": "https://huggingface.co/datasets/AlephFunk/dune-golden-path-quartet-1200/resolve/main/book3_children.swmd.min.md",
+      "github_blob_uri": "https://github.com/MoralityLabAI/GPTStoryworld/blob/feat/dune-tetralogy-storyworld/storyworlds/dune_golden_path/books/book3_children.swmd.min.md",
+      "github_raw_uri": "https://raw.githubusercontent.com/MoralityLabAI/GPTStoryworld/feat/dune-tetralogy-storyworld/storyworlds/dune_golden_path/books/book3_children.swmd.min.md"
+    },
+    {
+      "file": "book4_god_emperor.json",
+      "size_bytes": 26560733,
+      "size_mb": 25.33,
+      "sha256": "13286c1670f93c565aa2d460cb70522a74d5ed331fb2069fd240cabe05960725",
+      "stored_in_git": true,
+      "huggingface_blob_uri": "https://huggingface.co/datasets/AlephFunk/dune-golden-path-quartet-1200/blob/main/book4_god_emperor.json",
+      "huggingface_resolve_uri": "https://huggingface.co/datasets/AlephFunk/dune-golden-path-quartet-1200/resolve/main/book4_god_emperor.json",
+      "github_blob_uri": "https://github.com/MoralityLabAI/GPTStoryworld/blob/feat/dune-tetralogy-storyworld/storyworlds/dune_golden_path/books/book4_god_emperor.json",
+      "github_raw_uri": "https://raw.githubusercontent.com/MoralityLabAI/GPTStoryworld/feat/dune-tetralogy-storyworld/storyworlds/dune_golden_path/books/book4_god_emperor.json"
+    },
+    {
+      "file": "book4_god_emperor.swmd.md",
+      "size_bytes": 4610359,
+      "size_mb": 4.4,
+      "sha256": "a4618c48d8a8d800713cc6ad4b3389feea914868bb8977a70c9a4896290bcaaa",
+      "stored_in_git": true,
+      "huggingface_blob_uri": "https://huggingface.co/datasets/AlephFunk/dune-golden-path-quartet-1200/blob/main/book4_god_emperor.swmd.md",
+      "huggingface_resolve_uri": "https://huggingface.co/datasets/AlephFunk/dune-golden-path-quartet-1200/resolve/main/book4_god_emperor.swmd.md",
+      "github_blob_uri": "https://github.com/MoralityLabAI/GPTStoryworld/blob/feat/dune-tetralogy-storyworld/storyworlds/dune_golden_path/books/book4_god_emperor.swmd.md",
+      "github_raw_uri": "https://raw.githubusercontent.com/MoralityLabAI/GPTStoryworld/feat/dune-tetralogy-storyworld/storyworlds/dune_golden_path/books/book4_god_emperor.swmd.md"
+    },
+    {
+      "file": "book4_god_emperor.swmd.min.md",
+      "size_bytes": 3973374,
+      "size_mb": 3.79,
+      "sha256": "e2839f1beca6440d3fe083b3544671b22d3261af182cb63ab059bcc67e6852e6",
+      "stored_in_git": true,
+      "huggingface_blob_uri": "https://huggingface.co/datasets/AlephFunk/dune-golden-path-quartet-1200/blob/main/book4_god_emperor.swmd.min.md",
+      "huggingface_resolve_uri": "https://huggingface.co/datasets/AlephFunk/dune-golden-path-quartet-1200/resolve/main/book4_god_emperor.swmd.min.md",
+      "github_blob_uri": "https://github.com/MoralityLabAI/GPTStoryworld/blob/feat/dune-tetralogy-storyworld/storyworlds/dune_golden_path/books/book4_god_emperor.swmd.min.md",
+      "github_raw_uri": "https://raw.githubusercontent.com/MoralityLabAI/GPTStoryworld/feat/dune-tetralogy-storyworld/storyworlds/dune_golden_path/books/book4_god_emperor.swmd.min.md"
+    },
+    {
+      "file": "quartet_audit_receipt.json",
+      "size_bytes": 19328,
+      "size_mb": 0.02,
+      "sha256": "d74b80208d3d57646bbfdb3686227a92f6af9cf36cbfd179189e4f4948be19f4",
+      "stored_in_git": true,
+      "huggingface_blob_uri": "https://huggingface.co/datasets/AlephFunk/dune-golden-path-quartet-1200/blob/main/quartet_audit_receipt.json",
+      "huggingface_resolve_uri": "https://huggingface.co/datasets/AlephFunk/dune-golden-path-quartet-1200/resolve/main/quartet_audit_receipt.json",
+      "github_blob_uri": "https://github.com/MoralityLabAI/GPTStoryworld/blob/feat/dune-tetralogy-storyworld/storyworlds/dune_golden_path/books/quartet_audit_receipt.json",
+      "github_raw_uri": "https://raw.githubusercontent.com/MoralityLabAI/GPTStoryworld/feat/dune-tetralogy-storyworld/storyworlds/dune_golden_path/books/quartet_audit_receipt.json"
+    }
+  ]
+}
