@@ -1,10 +1,20 @@
 import { SweepWeaveEngine } from "../top20_visual_suite/sweepweave_engine.mjs";
-import { renderSilmarillionStage } from "./stage_renderer.mjs";
+import { renderSilmarillionStage, getSceneDesign } from "./stage_renderer.mjs";
+import {
+  CHARACTER_DESIGN_CATALOG,
+  SAURON_GUISES,
+  renderCharacterPortraitCard,
+} from "./character_renderer.mjs";
+import { SCENE_MANIFEST } from "./scene_manifest.mjs";
 
 const engine = new SweepWeaveEngine();
 const visitedSpools = new Set(["spool_01_ainulindale"]);
 let beliefMode = "all"; // 'all' | 'p1' | 'p2'
 let startTime = performance.now();
+let atlasOpen = false;
+let atlasTab = "cast"; // 'cast' | 'scenes'
+let atlasSelectedSceneId = "enc_001";
+let atlasCastBuilt = false;
 
 const TRAIT_META = [
   { key: "Order_Chaos", neg: "Chaos", pos: "Order", posColor: "#e0ad4f", negColor: "#c9472b" },
@@ -65,6 +75,21 @@ const els = {
   btnRestart: document.getElementById("btn-restart"),
   btnEndingRestart: document.getElementById("btn-ending-restart"),
   btnToggleBeliefs: document.getElementById("btn-toggle-beliefs"),
+  btnAtlas: document.getElementById("btn-atlas"),
+  atlasModal: document.getElementById("atlas-modal"),
+  btnAtlasClose: document.getElementById("btn-atlas-close"),
+  tabAtlasCast: document.getElementById("tab-atlas-cast"),
+  tabAtlasScenes: document.getElementById("tab-atlas-scenes"),
+  atlasCastView: document.getElementById("atlas-cast-view"),
+  atlasScenesView: document.getElementById("atlas-scenes-view"),
+  atlasGuisesGrid: document.getElementById("atlas-guises-grid"),
+  atlasCharsGrid: document.getElementById("atlas-chars-grid"),
+  atlasSpoolFilter: document.getElementById("atlas-spool-filter"),
+  atlasSceneSearch: document.getElementById("atlas-scene-search"),
+  atlasSceneCount: document.getElementById("atlas-scene-count"),
+  atlasSceneList: document.getElementById("atlas-scene-list"),
+  atlasPreviewCanvas: document.getElementById("atlas-preview-canvas"),
+  atlasPreviewMeta: document.getElementById("atlas-preview-meta"),
 };
 
 function computeGuise(props, spoolName) {
@@ -141,9 +166,7 @@ function shortVarName(v) {
 function cleanPropLabel(key) {
   const parts = String(key || "").split("::");
   const base = shortVarName(parts[0]);
-  if (parts.length === 2) {
-    return base;
-  }
+  if (parts.length === 2) return base;
   if (parts.length >= 3) {
     const b = CHAR_SHORT_LABELS[parts[1]] || parts[1].replace(/^char_/, "");
     return `${base} via ${b}`;
@@ -198,12 +221,7 @@ function renderBeliefs(characters) {
       if (kind === "p2") p2Total++;
       else p1Total++;
       if (beliefMode !== "all" && beliefMode !== kind) continue;
-      rows.push({
-        kind,
-        holder: shortHolder,
-        label: cleanPropLabel(k),
-        val: v,
-      });
+      rows.push({ kind, holder: shortHolder, label: cleanPropLabel(k), val: v });
     }
   }
   rows.sort((a, b) => Math.abs(b.val) - Math.abs(a.val));
@@ -262,10 +280,11 @@ function renderState() {
   const sauron = (tel.characters || []).find((c) => c.id === "char_sauron");
   const props = sauron?.properties || {};
   const guise = computeGuise(props, tel.spoolName);
+  const scene = getSceneDesign(enc.id);
 
   els.hudEra.textContent = (tel.spoolName || "CHRONICLE OF ARDA").toUpperCase();
   els.hudTurn.textContent = `TURN ${tel.turn} · ${tel.visitedCount} / ${tel.totalEncounters} SCENES`;
-  els.hudMask.textContent = `GUISE: ${guise}`;
+  els.hudMask.textContent = `SCENE: ${(scene?.sceneLabel || guise).toUpperCase()}`;
   els.sauronEpithet.textContent = guise.split("·")[0].trim();
 
   els.encTitle.textContent = enc.title || enc.id;
@@ -331,12 +350,153 @@ function renderState() {
   renderChronicle();
 }
 
+// ---------------------------------------------------------------------------
+// Interactive Art Atlas (20 Characters + 7 Sauron Guises + 300 Scenes)
+// ---------------------------------------------------------------------------
+
+function buildCastAtlas() {
+  if (atlasCastBuilt) return;
+  atlasCastBuilt = true;
+
+  els.atlasGuisesGrid.innerHTML = "";
+  for (const g of Object.values(SAURON_GUISES)) {
+    const card = document.createElement("div");
+    card.className = "atlas-card";
+    const cv = document.createElement("canvas");
+    cv.width = 220;
+    cv.height = 275;
+    renderCharacterPortraitCard(cv.getContext("2d"), "char_sauron", cv.width, cv.height, 0.8, g.id);
+    card.appendChild(cv);
+    card.insertAdjacentHTML(
+      "beforeend",
+      `<div class="atlas-card-meta">
+        <div class="atlas-card-name">${escapeHtml(g.label)}</div>
+        <div class="atlas-card-role">${escapeHtml(g.era)}</div>
+        <div class="atlas-card-motif">${escapeHtml(g.motif)}</div>
+      </div>`
+    );
+    els.atlasGuisesGrid.appendChild(card);
+  }
+
+  els.atlasCharsGrid.innerHTML = "";
+  for (const ch of CHARACTER_DESIGN_CATALOG) {
+    const card = document.createElement("div");
+    card.className = "atlas-card";
+    const cv = document.createElement("canvas");
+    cv.width = 220;
+    cv.height = 275;
+    renderCharacterPortraitCard(cv.getContext("2d"), ch.id, cv.width, cv.height, 0.8, ch.id === "char_sauron" ? "darklord" : null);
+    card.appendChild(cv);
+    card.insertAdjacentHTML(
+      "beforeend",
+      `<div class="atlas-card-meta">
+        <div class="atlas-card-name">${escapeHtml(ch.name)}</div>
+        <div class="atlas-card-role">${escapeHtml(ch.role)} · ${escapeHtml(ch.faction)}</div>
+        <div class="atlas-card-motif">${escapeHtml(ch.motif)}</div>
+      </div>`
+    );
+    els.atlasCharsGrid.appendChild(card);
+  }
+}
+
+function populateSpoolFilter() {
+  if (!engine.data) return;
+  els.atlasSpoolFilter.innerHTML = `<option value="all">All 20 Spools (300 Encounters)</option>` +
+    engine.data.spools
+      .map((s) => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.spool_name)} (${(s.encounters || []).length})</option>`)
+      .join("");
+}
+
+function renderAtlasSceneList() {
+  if (!engine.data) return;
+  const sp = els.atlasSpoolFilter.value || "all";
+  const q = (els.atlasSceneSearch.value || "").trim().toLowerCase();
+  const encs = engine.data.encounters.filter((e) => {
+    const sc = SCENE_MANIFEST[e.id];
+    if (sp !== "all" && sc?.spoolId !== sp) return false;
+    if (!q) return true;
+    const hay = `${e.id} ${e.title} ${sc?.sceneLabel || ""} ${sc?.biome || ""} ${sc?.landmark || ""} ${(sc?.cast || []).join(" ")}`.toLowerCase();
+    return hay.includes(q);
+  });
+
+  els.atlasSceneCount.textContent = `${encs.length} / ${engine.data.encounters.length} unique scene designs`;
+  els.atlasSceneList.innerHTML = "";
+  encs.forEach((e) => {
+    const sc = SCENE_MANIFEST[e.id];
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = `atlas-scene-btn${e.id === atlasSelectedSceneId ? " active" : ""}`;
+    btn.innerHTML = `<span class="sid">${escapeHtml(e.id)} · ${escapeHtml(sc?.biome || "")}</span><span class="stitle">${escapeHtml(e.title)}</span>`;
+    btn.addEventListener("click", () => {
+      atlasSelectedSceneId = e.id;
+      for (const b of els.atlasSceneList.querySelectorAll(".atlas-scene-btn")) b.classList.remove("active");
+      btn.classList.add("active");
+      updateAtlasPreviewMeta();
+    });
+    els.atlasSceneList.appendChild(btn);
+  });
+}
+
+function updateAtlasPreviewMeta() {
+  const sc = SCENE_MANIFEST[atlasSelectedSceneId] || SCENE_MANIFEST.enc_001;
+  const enc = engine.data?.encounters?.find((e) => e.id === atlasSelectedSceneId);
+  const castLabels = ["Sauron (" + sc.sauronGuise + ")", ...(sc.cast || []).map((cid) => CHAR_SHORT_LABELS[cid] || cid)];
+  const swatches = (sc.palette || [])
+    .map((hex) => `<span class="atlas-swatch" style="background:${hex};" title="${hex}"></span>`)
+    .join("");
+  els.atlasPreviewMeta.innerHTML = `
+    <div style="font-family:var(--font-serif);font-size:1rem;color:#f8ecd2;margin-bottom:4px;">${escapeHtml(enc?.title || sc.id)}</div>
+    <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--accent);margin-bottom:6px;">
+      ${escapeHtml(sc.id)} · Biome: ${escapeHtml(sc.biome)} · Landmark: ${escapeHtml(sc.landmark)} · Celestial: ${escapeHtml(sc.celestial)} · Weather: ${escapeHtml(sc.weather)}
+    </div>
+    <div style="font-size:0.78rem;color:var(--muted);">
+      Staged Cast: <strong style="color:var(--text);">${escapeHtml(castLabels.join(" · "))}</strong> · Camera: ${escapeHtml(sc.camera)} · Staging: ${escapeHtml(sc.staging)}
+    </div>
+    <div class="atlas-swatches">${swatches}</div>
+  `;
+}
+
+function openAtlas(tab = "cast") {
+  atlasOpen = true;
+  atlasTab = tab;
+  els.atlasModal.classList.remove("hidden");
+  buildCastAtlas();
+  if (els.atlasSpoolFilter.options.length === 0) populateSpoolFilter();
+  atlasSelectedSceneId = engine.getCurrentEncounter()?.id || "enc_001";
+  switchAtlasTab(tab);
+}
+
+function switchAtlasTab(tab) {
+  atlasTab = tab;
+  els.tabAtlasCast.classList.toggle("btn-primary", tab === "cast");
+  els.tabAtlasScenes.classList.toggle("btn-primary", tab === "scenes");
+  els.atlasCastView.classList.toggle("hidden", tab !== "cast");
+  els.atlasScenesView.classList.toggle("hidden", tab !== "scenes");
+  if (tab === "scenes") {
+    renderAtlasSceneList();
+    updateAtlasPreviewMeta();
+  }
+}
+
+function closeAtlas() {
+  atlasOpen = false;
+  els.atlasModal.classList.add("hidden");
+}
+
 function startStageAnimation() {
   const ctx = els.canvas.getContext("2d");
+  const previewCtx = els.atlasPreviewCanvas.getContext("2d");
   const frame = (now) => {
     if (engine.data) {
       const t = (now - startTime) / 1000;
-      renderSilmarillionStage(ctx, els.canvas.width, els.canvas.height, t, engine.getVisualTelemetry());
+      const tel = engine.getVisualTelemetry();
+      renderSilmarillionStage(ctx, els.canvas.width, els.canvas.height, t, tel);
+      if (atlasOpen && atlasTab === "scenes") {
+        renderSilmarillionStage(previewCtx, els.atlasPreviewCanvas.width, els.atlasPreviewCanvas.height, t, {
+          ...tel,
+          encounterId: atlasSelectedSceneId,
+        });
+      }
     }
     requestAnimationFrame(frame);
   };
@@ -353,6 +513,16 @@ function restartWorld() {
 
 els.btnRestart.addEventListener("click", restartWorld);
 els.btnEndingRestart.addEventListener("click", restartWorld);
+els.btnAtlas.addEventListener("click", () => openAtlas("cast"));
+els.btnAtlasClose.addEventListener("click", closeAtlas);
+els.tabAtlasCast.addEventListener("click", () => switchAtlasTab("cast"));
+els.tabAtlasScenes.addEventListener("click", () => switchAtlasTab("scenes"));
+els.atlasSpoolFilter.addEventListener("change", renderAtlasSceneList);
+els.atlasSceneSearch.addEventListener("input", renderAtlasSceneList);
+els.atlasModal.addEventListener("click", (e) => {
+  if (e.target === els.atlasModal) closeAtlas();
+});
+
 els.btnToggleBeliefs.addEventListener("click", () => {
   beliefMode = beliefMode === "all" ? "p1" : beliefMode === "p1" ? "p2" : "all";
   const label = beliefMode === "all" ? "p1 & p2" : beliefMode === "p1" ? "p1 only" : "p2 only";
@@ -362,7 +532,12 @@ els.btnToggleBeliefs.addEventListener("click", () => {
 });
 
 window.addEventListener("keydown", (e) => {
-  if (e.target && ["INPUT", "TEXTAREA"].includes(e.target.tagName)) return;
+  if (e.key === "Escape" && atlasOpen) {
+    closeAtlas();
+    return;
+  }
+  if (atlasOpen) return;
+  if (e.target && ["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)) return;
   const n = Number(e.key);
   if (n >= 1 && n <= 9) {
     const btns = els.optionsList.querySelectorAll(".option-btn");

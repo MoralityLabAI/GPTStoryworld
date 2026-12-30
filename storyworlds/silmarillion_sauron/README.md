@@ -41,6 +41,12 @@ A monumental, replayable **SweepWeave 0.1.9** storyworld spanning all five books
 - **8 Depth-2 Authored Variables (`[-1, +1]`):** `Order_Chaos`, `Domination_Mercy`, `FairForm_Terror`, `Craft_Sorcery`, `Guile_Candor`, `Autonomy_Fealty`, `Ring_Anchor`, `Morgoth_Echo`.
 - **Epistemic Depth:** All `28` first-order `pValue` beliefs (`[var, target]`) and `14` second-order `p2Value` meta-beliefs (`[var, believer, target]`) are built strictly over the 8 depth-2 variables (`11,710` `pValue` references, `2,584` `p2Value` references).
 
+## Bespoke Canvas Character & Per-Encounter Scene Design System
+
+- **20 Hand-Crafted Canvas Characters + 7 Sauron Transformations (`character_renderer.mjs`):** Every cast member has a distinct multi-layered animated canvas design with iconic weapons, crowns, cloaks, auras, and directional scene rim-lighting — from Golden Mairon, Aulë's Hammer, Melkor's Silmaril-crowned Grond, Manwë's eagle wings, Gothmog's Balrog flame-whip, Ungoliant's eight-legged Unlight aura, Finrod's harp, Lúthien & Huan, and Glaurung to Annatar, Galadriel's Mirror, Celebrimbor's Three Rings, the twin Nazgûl, Ar-Pharazôn, Amandil's Palantír/Nimloth bough, Elendil & Gil-galad, and the Dark Lord of Mordor.
+- **300 Unique Per-Encounter Backgrounds (`scene_manifest.mjs` + `scene_renderer.mjs`):** Generated and curated 1:1 from `storyworld.json` via `src/generate_scene_manifest.py` across **24 Silmarillion architectural/landscape biomes**, **28 bespoke focal landmarks**, **12 celestial sky formations**, **12 weather/particle engines**, **6 camera framings**, and **7 staging layouts**, overlaid with subtle painterly WebP patina and live SweepWeave telemetry.
+- **Interactive Art Atlas Modal:** Open `Art Atlas: 20 Cast · 300 Scenes` in `index.html` to browse all 27 live character/guise portraits and filter/preview every one of the 300 encounter backgrounds live.
+
 ## Play Locally
 
 Serve from the repository root so relative imports (`../top20_visual_suite/sweepweave_engine.mjs`) resolve cleanly:

@@ -557,3 +557,254 @@ body {
     grid-template-columns: repeat(3, 1fr);
   }
 }
+
+/* Interactive Canvas Art Atlas Modal */
+.atlas-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(6, 5, 10, 0.86);
+  backdrop-filter: blur(8px);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.atlas-modal.hidden,
+.atlas-body.hidden {
+  display: none;
+}
+
+.atlas-dialog {
+  width: min(1320px, 96vw);
+  height: min(860px, 92vh);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75);
+}
+
+.atlas-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(12, 10, 15, 0.9);
+}
+
+.atlas-title {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.atlas-sub {
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.atlas-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.atlas-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px 20px;
+}
+
+.atlas-section-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+.atlas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+  gap: 12px;
+}
+
+.atlas-card {
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.atlas-card canvas {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  display: block;
+}
+
+.atlas-card-meta {
+  padding: 8px 10px;
+}
+
+.atlas-card-name {
+  font-family: var(--font-serif);
+  font-size: 0.88rem;
+  color: #f8ecd2;
+  font-weight: 600;
+}
+
+.atlas-card-role {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--accent);
+  margin: 2px 0 4px;
+}
+
+.atlas-card-motif {
+  font-size: 0.71rem;
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+.atlas-scene-layout {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  gap: 16px;
+  height: 100%;
+}
+
+.atlas-scene-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+}
+
+.atlas-scene-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.atlas-input {
+  background: rgba(12, 10, 15, 0.9);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 7px 10px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+}
+
+.atlas-count {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.atlas-scene-list {
+  flex: 1;
+  min-height: 220px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-right: 4px;
+  max-height: 540px;
+}
+
+.atlas-scene-btn {
+  text-align: left;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(224, 173, 79, 0.16);
+  border-radius: 4px;
+  padding: 7px 9px;
+  color: var(--text);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.atlas-scene-btn:hover,
+.atlas-scene-btn.active {
+  border-color: var(--accent);
+  background: rgba(224, 173, 79, 0.14);
+}
+
+.atlas-scene-btn .sid {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--accent);
+}
+
+.atlas-scene-btn .stitle {
+  font-family: var(--font-serif);
+  font-size: 0.82rem;
+  color: #f5ead3;
+}
+
+.atlas-scene-preview-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.atlas-preview-wrap {
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  overflow: hidden;
+  background: #08070c;
+  aspect-ratio: 16 / 9;
+}
+
+#atlas-preview-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.atlas-preview-meta {
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 12px 14px;
+  font-size: 0.82rem;
+}
+
+.atlas-swatches {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.atlas-swatch {
+  width: 24px;
+  height: 14px;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+@media (max-width: 900px) {
+  .atlas-scene-layout {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+  .atlas-scene-sidebar {
+    min-height: auto;
+  }
+  .atlas-scene-list {
+    flex: none;
+    height: 220px;
+    max-height: 220px;
+  }
+}

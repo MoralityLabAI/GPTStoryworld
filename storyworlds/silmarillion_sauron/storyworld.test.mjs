@@ -4,10 +4,69 @@ import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 import { SweepWeaveEngine } from "../top20_visual_suite/sweepweave_engine.mjs";
-import { selectEraKey } from "./stage_renderer.mjs";
+import { selectEraKey, renderSilmarillionStage } from "./stage_renderer.mjs";
+import {
+  CHARACTER_DESIGN_CATALOG,
+  SAURON_GUISES,
+  drawCharacter,
+  renderCharacterPortraitCard,
+} from "./character_renderer.mjs";
+import {
+  SCENE_BIOMES,
+  SCENE_LANDMARKS,
+  SCENE_CELESTIALS,
+  SCENE_WEATHERS,
+  SCENE_MANIFEST,
+} from "./scene_manifest.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const WORLD_PATH = path.join(__dirname, "storyworld.json");
+
+function createMockCanvasContext() {
+  let ops = 0;
+  let nanHits = 0;
+  const checkNums = (args) => {
+    for (const a of args) {
+      if (typeof a === "number" && !Number.isFinite(a)) nanHits++;
+    }
+  };
+  const grad = { addColorStop() {} };
+  const ctx = {
+    fillStyle: "",
+    strokeStyle: "",
+    lineWidth: 1,
+    lineCap: "butt",
+    globalAlpha: 1,
+    font: "",
+    textAlign: "left",
+    save() { ops++; },
+    restore() { ops++; },
+    translate(...a) { checkNums(a); ops++; },
+    scale(...a) { checkNums(a); ops++; },
+    rotate(...a) { checkNums(a); ops++; },
+    beginPath() { ops++; },
+    closePath() { ops++; },
+    moveTo(...a) { checkNums(a); ops++; },
+    lineTo(...a) { checkNums(a); ops++; },
+    quadraticCurveTo(...a) { checkNums(a); ops++; },
+    bezierCurveTo(...a) { checkNums(a); ops++; },
+    arc(...a) { checkNums(a); ops++; },
+    ellipse(...a) { checkNums(a); ops++; },
+    rect(...a) { checkNums(a); ops++; },
+    fillRect(...a) { checkNums(a); ops++; },
+    strokeRect(...a) { checkNums(a); ops++; },
+    fill() { ops++; },
+    stroke() { ops++; },
+    fillText(txt, x, y) { checkNums([x, y]); ops++; },
+    measureText(txt) { return { width: String(txt || "").length * 6 }; },
+    setLineDash() {},
+    drawImage() { ops++; },
+    createLinearGradient(...a) { checkNums(a); return grad; },
+    createRadialGradient(...a) { checkNums(a); return grad; },
+    getStats() { return { ops, nanHits }; },
+  };
+  return ctx;
+}
 
 test("Silmarillion Sauron 300-Encounter Edition meets exact architectural invariants", () => {
   const data = JSON.parse(fs.readFileSync(WORLD_PATH, "utf-8"));
@@ -35,6 +94,69 @@ test("Silmarillion Sauron 300-Encounter Edition meets exact architectural invari
     assert.ok(fs.existsSync(full), `Missing key art WebP plate: ${rel}`);
     assert.ok(fs.statSync(full).size > 20_000, `Art plate looks unexpectedly small: ${rel}`);
   }
+});
+
+test("All 20 cast characters + 7 Sauron guises and all 300 encounter backgrounds render cleanly with 0 NaNs", () => {
+  const data = JSON.parse(fs.readFileSync(WORLD_PATH, "utf-8"));
+  const encIds = data.encounters.map((e) => e.id);
+  const manifestIds = Object.keys(SCENE_MANIFEST);
+
+  assert.equal(manifestIds.length, 300, `Expected 300 scene designs, got ${manifestIds.length}`);
+  for (const id of encIds) {
+    assert.ok(SCENE_MANIFEST[id], `Missing bespoke scene design for encounter ${id}`);
+  }
+
+  // Verify 20/20 characters in catalog + 7/7 Sauron guises render cleanly
+  assert.equal(CHARACTER_DESIGN_CATALOG.length, 20);
+  assert.equal(Object.keys(SAURON_GUISES).length, 7);
+  const charIdsInStory = new Set(data.characters.map((c) => c.id));
+  for (const ch of CHARACTER_DESIGN_CATALOG) {
+    assert.ok(charIdsInStory.has(ch.id), `Catalog char ${ch.id} missing from storyworld`);
+    const ctx = createMockCanvasContext();
+    renderCharacterPortraitCard(ctx, ch.id, 220, 275, 1.25);
+    const st = ctx.getStats();
+    assert.equal(st.nanHits, 0, `NaN coordinate drawing character ${ch.id}`);
+    assert.ok(st.ops >= 20, `Character ${ch.id} emitted unexpectedly few draw ops: ${st.ops}`);
+  }
+  for (const guiseId of Object.keys(SAURON_GUISES)) {
+    const ctx = createMockCanvasContext();
+    drawCharacter(ctx, "char_sauron", 110, 240, 1.0, 1.25, { guise: guiseId, showLabel: true });
+    const st = ctx.getStats();
+    assert.equal(st.nanHits, 0, `NaN coordinate drawing Sauron guise ${guiseId}`);
+    assert.ok(st.ops >= 20, `Sauron guise ${guiseId} emitted too few draw ops: ${st.ops}`);
+  }
+
+  // Render ALL 300 encounter scenes end-to-end and verify 100% coverage & 0 NaNs!
+  const stagedChars = new Set(["char_sauron"]);
+  const seenBiomes = new Set();
+  const seenLandmarks = new Set();
+  const seenCelestials = new Set();
+  const seenWeathers = new Set();
+  const baseTel = {
+    characters: [{ id: "char_sauron", properties: { Order_Chaos: 0.2, FairForm_Terror: 0.15, Ring_Anchor: 0.1 } }],
+    tension: 0.45,
+  };
+
+  for (const eid of encIds) {
+    const sc = SCENE_MANIFEST[eid];
+    seenBiomes.add(sc.biome);
+    seenLandmarks.add(sc.landmark);
+    seenCelestials.add(sc.celestial);
+    seenWeathers.add(sc.weather);
+    for (const c of sc.cast || []) stagedChars.add(c);
+
+    const ctx = createMockCanvasContext();
+    renderSilmarillionStage(ctx, 960, 540, 2.5, { ...baseTel, encounterId: eid });
+    const st = ctx.getStats();
+    assert.equal(st.nanHits, 0, `NaN coordinate rendering scene ${eid}`);
+    assert.ok(st.ops >= 80, `Scene ${eid} emitted unexpectedly few draw ops: ${st.ops}`);
+  }
+
+  assert.equal(stagedChars.size, 20, `Expected all 20 characters staged across 300 scenes, got ${stagedChars.size}`);
+  assert.equal(seenBiomes.size, SCENE_BIOMES.length);
+  assert.equal(seenLandmarks.size, SCENE_LANDMARKS.length);
+  assert.equal(seenCelestials.size, SCENE_CELESTIALS.length);
+  assert.equal(seenWeathers.size, SCENE_WEATHERS.length);
 });
 
 test("SweepWeaveEngine completes 300 seeded playthroughs with 0 dead ends, 0 timeouts, and balanced endings", () => {

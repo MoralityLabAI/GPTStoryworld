@@ -12,10 +12,11 @@
       <div class="brand-sigil" aria-hidden="true">◎</div>
       <div>
         <div class="brand-title">Mairon: A Silmarillion of Order and Shadow</div>
-        <div class="brand-sub">20 Spools · 300 Encounters · 20 Minds · 12 Endings · 8 Depth-2 Variables · SweepWeave 0.1.9</div>
+        <div class="brand-sub">20 Spools · 300 Encounters · 20 Bespoke Canvas Characters · 300 Scene Designs · 8 Depth-2 Variables</div>
       </div>
     </div>
     <div class="topbar-controls">
+      <button id="btn-atlas" class="btn" type="button">Art Atlas: 20 Cast · 300 Scenes</button>
       <button id="btn-toggle-beliefs" class="btn" type="button">Belief Lens: p1 &amp; p2</button>
       <button id="btn-restart" class="btn btn-primary" type="button">Restart from the Music</button>
     </div>
@@ -53,7 +54,7 @@
               <span id="hud-turn" class="hud-pill">TURN 1 · 1 / 300 SCENES</span>
             </div>
             <div class="hud-row">
-              <span id="hud-mask" class="hud-pill">GUISE: MAIRON THE ADMIRABLE</span>
+              <span id="hud-mask" class="hud-pill">SCENE: TIMELESS HALLS · CHOIR OF EÄ</span>
               <span id="hud-belief-count" class="hud-pill">CAST: 20 MINDS · 8 VARS · p1 &amp; p2 ACTIVE</span>
             </div>
           </div>
@@ -109,6 +110,49 @@
       </div>
     </aside>
   </main>
+
+  <!-- Interactive Canvas Art Atlas Modal (20 Cast Designs + 7 Sauron Guises + 300 Encounter Scenes) -->
+  <div id="atlas-modal" class="atlas-modal hidden" role="dialog" aria-modal="true" aria-labelledby="atlas-title">
+    <div class="atlas-dialog">
+      <div class="atlas-header">
+        <div>
+          <h2 id="atlas-title" class="atlas-title">Canvas Character &amp; Scene Design Atlas</h2>
+          <div class="atlas-sub">20 Bespoke Characters · 7 Sauron Transformations · 300 Unique Encounter Backgrounds</div>
+        </div>
+        <div class="atlas-tabs">
+          <button id="tab-atlas-cast" class="btn btn-primary" type="button">Cast Designs (27)</button>
+          <button id="tab-atlas-scenes" class="btn" type="button">300 Scene Designs</button>
+          <button id="btn-atlas-close" class="btn" type="button">Close</button>
+        </div>
+      </div>
+
+      <div id="atlas-cast-view" class="atlas-body">
+        <div class="atlas-section-label">Sauron Across the Ages — 7 Canvas Transformations</div>
+        <div id="atlas-guises-grid" class="atlas-grid"></div>
+        <div class="atlas-section-label" style="margin-top:20px;">Full Cast of Arda — 20 Bespoke Canvas Character Designs</div>
+        <div id="atlas-chars-grid" class="atlas-grid"></div>
+      </div>
+
+      <div id="atlas-scenes-view" class="atlas-body hidden">
+        <div class="atlas-scene-layout">
+          <div class="atlas-scene-sidebar">
+            <div class="atlas-scene-controls">
+              <select id="atlas-spool-filter" class="atlas-input" aria-label="Filter by spool"></select>
+              <input id="atlas-scene-search" class="atlas-input" type="search" placeholder="Filter 300 scenes by title, biome, or cast…" />
+            </div>
+            <div id="atlas-scene-count" class="atlas-count">300 / 300 scenes</div>
+            <div id="atlas-scene-list" class="atlas-scene-list"></div>
+          </div>
+          <div class="atlas-scene-preview-pane">
+            <div class="atlas-preview-wrap">
+              <canvas id="atlas-preview-canvas" width="800" height="450"></canvas>
+            </div>
+            <div id="atlas-preview-meta" class="atlas-preview-meta"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <script type="module" src="./app.mjs"></script>
 </body>
