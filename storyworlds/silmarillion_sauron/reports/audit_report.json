@@ -1,0 +1,293 @@
+{
+  "validator_errors": [],
+  "preflight_ok": true,
+  "preflight_warnings": [],
+  "quality_gate_pass": true,
+  "quality_gate_failures": [],
+  "quality_gate_summary": {
+    "encounters": 300,
+    "avg_encounter_words": 243.81,
+    "avg_reaction_words": 41.86,
+    "avg_desirability_vars": 2.16,
+    "pvalue_refs": 11810,
+    "p2value_refs": 2610,
+    "gated_options_pct": 27.72,
+    "desirability_operator_variety": 5,
+    "effect_operator_variety": 3,
+    "desirability_operator_dominance": 0.5626,
+    "effect_operator_dominance": 0.3333,
+    "effect_nonconstant_ratio": 1.0,
+    "desirability_nonconstant_ratio": 1.0,
+    "option_visibility_nonconstant_ratio": 0.2772,
+    "option_performability_nonconstant_ratio": 0.2525,
+    "encounter_acceptability_nonconstant_ratio": 0.98,
+    "encounter_desirability_nonconstant_ratio": 0.9967
+  },
+  "quality_gate_checks": [
+    {
+      "name": "options_per_encounter",
+      "actual": 3.5069,
+      "target": 3.2,
+      "pass": true
+    },
+    {
+      "name": "reactions_per_option",
+      "actual": 3.004,
+      "target": 2.5,
+      "pass": true
+    },
+    {
+      "name": "effects_per_reaction",
+      "actual": 5.21,
+      "target": 4.5,
+      "pass": true
+    },
+    {
+      "name": "desirability_vars_per_reaction",
+      "actual": 2.1608,
+      "target": 1.6,
+      "pass": true
+    },
+    {
+      "name": "avg_encounter_words",
+      "actual": 243.8116,
+      "target": 50.0,
+      "pass": true
+    },
+    {
+      "name": "avg_reaction_words",
+      "actual": 41.8649,
+      "target": 20.0,
+      "pass": true
+    },
+    {
+      "name": "pvalue_refs",
+      "actual": 11810.0,
+      "target": 1.0,
+      "pass": true
+    },
+    {
+      "name": "p2value_refs",
+      "actual": 2610.0,
+      "target": 1.0,
+      "pass": true
+    },
+    {
+      "name": "visibility_gated_options_pct",
+      "actual": 27.7228,
+      "target": 3.0,
+      "pass": true
+    },
+    {
+      "name": "desirability_operator_variety",
+      "actual": 5.0,
+      "target": 3.0,
+      "pass": true
+    },
+    {
+      "name": "effect_operator_variety",
+      "actual": 3.0,
+      "target": 2.0,
+      "pass": true
+    },
+    {
+      "name": "desirability_operator_dominance",
+      "actual": 0.5626,
+      "target": 0.9,
+      "pass": true
+    },
+    {
+      "name": "effect_operator_dominance",
+      "actual": 0.3333,
+      "target": 0.92,
+      "pass": true
+    },
+    {
+      "name": "effect_nonconstant_ratio",
+      "actual": 1.0,
+      "target": 0.999,
+      "pass": true
+    },
+    {
+      "name": "desirability_nonconstant_ratio",
+      "actual": 1.0,
+      "target": 0.999,
+      "pass": true
+    },
+    {
+      "name": "effect_script_complexity",
+      "actual": 3.0,
+      "target": 1.2,
+      "pass": true
+    },
+    {
+      "name": "desirability_script_complexity",
+      "actual": 3.5475,
+      "target": 1.2,
+      "pass": true
+    },
+    {
+      "name": "option_visibility_nonconstant_ratio",
+      "actual": 0.2772,
+      "target": 0.03,
+      "pass": true
+    },
+    {
+      "name": "option_visibility_complexity",
+      "actual": 1.0347,
+      "target": 0.6,
+      "pass": true
+    },
+    {
+      "name": "option_performability_nonconstant_ratio",
+      "actual": 0.2525,
+      "target": 0.03,
+      "pass": true
+    },
+    {
+      "name": "option_performability_complexity",
+      "actual": 0.7723,
+      "target": 0.6,
+      "pass": true
+    },
+    {
+      "name": "encounter_acceptability_nonconstant_ratio",
+      "actual": 0.98,
+      "target": 0.2,
+      "pass": true
+    },
+    {
+      "name": "ending_reachability_balance",
+      "actual": 1.0,
+      "target": 0.19,
+      "pass": true
+    },
+    {
+      "name": "secret_reachability_balance",
+      "actual": 1.0,
+      "target": 0.12,
+      "pass": true
+    },
+    {
+      "name": "super_secret_reachability",
+      "actual": 0.9885,
+      "target": 0.25,
+      "pass": true
+    },
+    {
+      "name": "encounter_desirability_nonconstant_ratio",
+      "actual": 0.9967,
+      "target": 0.2,
+      "pass": true
+    },
+    {
+      "name": "encounter_desirability_complexity",
+      "actual": 3.0167,
+      "target": 0.5,
+      "pass": true
+    },
+    {
+      "name": "validator_errors",
+      "actual": 0,
+      "target": 0,
+      "pass": true
+    }
+  ],
+  "deep_monte_carlo_10k": {
+    "runs": 10000,
+    "dead_ends": 0,
+    "timeouts": 0,
+    "ending_acceptability_mismatches": 0,
+    "visited_encounters_count": 300,
+    "total_encounters": 300,
+    "unvisited_in_random_play": [],
+    "reachable_endings": 12,
+    "total_endings": 12,
+    "ending_gini": 0.2013,
+    "avg_turns": 115.34,
+    "min_turns": 63,
+    "max_turns": 124,
+    "secret_crucible_hits": {
+      "page_secret_01": 481,
+      "page_secret_02": 702,
+      "page_secret_03": 78,
+      "page_secret_04": 521,
+      "page_secret_05": 1318,
+      "page_secret_06": 415,
+      "page_secret_07": 117,
+      "page_secret_08": 376,
+      "page_secret_09": 679,
+      "page_secret_10": 414,
+      "page_secret_11": 590,
+      "page_secret_12": 1153
+    },
+    "ending_distribution": {
+      "page_end_fallback": {
+        "count": 1556,
+        "pct": 15.56
+      },
+      "page_end_grey_compact_gandalf": {
+        "count": 1102,
+        "pct": 11.02
+      },
+      "page_end_penitent_of_valinor": {
+        "count": 1050,
+        "pct": 10.5
+      },
+      "page_end_priest_king_numenor": {
+        "count": 1005,
+        "pct": 10.05
+      },
+      "page_secret_end_ring_of_arda": {
+        "count": 883,
+        "pct": 8.83
+      },
+      "page_end_heir_of_angband": {
+        "count": 833,
+        "pct": 8.33
+      },
+      "page_end_wraith_of_the_nine": {
+        "count": 815,
+        "pct": 8.15
+      },
+      "page_end_architect_of_eregion": {
+        "count": 742,
+        "pct": 7.42
+      },
+      "page_secret_end_fourth_theme": {
+        "count": 561,
+        "pct": 5.61
+      },
+      "page_end_canon_shattered_ring": {
+        "count": 537,
+        "pct": 5.37
+      },
+      "page_end_lord_of_the_earth": {
+        "count": 472,
+        "pct": 4.72
+      },
+      "page_end_reformed_fellowship": {
+        "count": 444,
+        "pct": 4.44
+      }
+    }
+  },
+  "legacy_mcr_2k": {
+    "dead_ends": 0,
+    "distinct_endings": 12,
+    "ending_counts": {
+      "page_end_fallback": 485,
+      "page_end_heir_of_angband": 497,
+      "page_secret_end_ring_of_arda": 243,
+      "page_end_reformed_fellowship": 127,
+      "page_end_grey_compact_gandalf": 102,
+      "page_end_wraith_of_the_nine": 330,
+      "page_end_penitent_of_valinor": 38,
+      "page_end_priest_king_numenor": 47,
+      "page_end_lord_of_the_earth": 80,
+      "page_end_canon_shattered_ring": 22,
+      "page_end_architect_of_eregion": 10,
+      "page_secret_end_fourth_theme": 19
+    }
+  }
+}

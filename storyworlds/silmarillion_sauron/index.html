@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mairon: A Silmarillion of Order and Shadow</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-sigil" aria-hidden="true">◎</div>
+      <div>
+        <div class="brand-title">Mairon: A Silmarillion of Order and Shadow</div>
+        <div class="brand-sub">20 Spools · 300 Encounters · 20 Bespoke Canvas Characters · 300 Scene Designs · 8 Depth-2 Variables</div>
+      </div>
+    </div>
+    <div class="topbar-controls">
+      <button id="btn-atlas" class="btn" type="button">Art Atlas: 20 Cast · 300 Scenes</button>
+      <button id="btn-toggle-beliefs" class="btn" type="button">Belief Lens: p1 &amp; p2</button>
+      <button id="btn-restart" class="btn btn-primary" type="button">Restart from the Music</button>
+    </div>
+  </header>
+
+  <nav id="era-ribbon" class="era-ribbon" aria-label="Eighteen Ages of Sauron">
+    <div class="era-step active" data-spool="spool_01_ainulindale">I · Music</div>
+    <div class="era-step" data-spool="spool_02_two_lamps">II · Lamps</div>
+    <div class="era-step" data-spool="spool_03_cuivienen">III · Utumno</div>
+    <div class="era-step" data-spool="spool_04_angband_regency">IV · Regency</div>
+    <div class="era-step" data-spool="spool_05_silmarils">V · Silmarils</div>
+    <div class="era-step" data-spool="spool_06_long_siege">VI · Siege</div>
+    <div class="era-step" data-spool="spool_07_bragollach">VII · Bragollach</div>
+    <div class="era-step" data-spool="spool_08_tol_in_gaurhoth">VIII · Gaurhoth</div>
+    <div class="era-step" data-spool="spool_09_nirnaeth_dragons">IX · Nirnaeth</div>
+    <div class="era-step" data-spool="spool_10_ruin_beleriand">X · Wrath</div>
+    <div class="era-step" data-spool="spool_11_eonwe_silence">XI · Eönwë</div>
+    <div class="era-step" data-spool="spool_12_annatar_lindon">XII · Annatar</div>
+    <div class="era-step" data-spool="spool_13_eregion_rings">XIII · Rings</div>
+    <div class="era-step" data-spool="spool_14_war_elves">XIV · Eregion</div>
+    <div class="era-step" data-spool="spool_15_nine_and_seven">XV · Nazgûl</div>
+    <div class="era-step" data-spool="spool_16_umbar_armada">XVI · Umbar</div>
+    <div class="era-step" data-spool="spool_17_akallabeth">XVII · Akallabêth</div>
+    <div class="era-step" data-spool="spool_18_last_alliance">XVIII · Orodruin</div>
+  </nav>
+
+  <main class="layout">
+    <section>
+      <div class="stage-card">
+        <div class="stage-wrap">
+          <canvas id="stage-canvas" width="960" height="540"></canvas>
+          <div class="stage-hud">
+            <div class="hud-row">
+              <span id="hud-era" class="hud-pill gold">ACT I · AINULINDALË &amp; THE FORGE OF AULË</span>
+              <span id="hud-turn" class="hud-pill">TURN 1 · 1 / 300 SCENES</span>
+            </div>
+            <div class="hud-row">
+              <span id="hud-mask" class="hud-pill">SCENE: TIMELESS HALLS · CHOIR OF EÄ</span>
+              <span id="hud-belief-count" class="hud-pill">CAST: 20 MINDS · 8 VARS · p1 &amp; p2 ACTIVE</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <article class="story-card">
+        <div class="enc-header">
+          <h1 id="enc-title" class="enc-title">Loading the Chronicle of Arda…</h1>
+          <span id="spool-tag" class="spool-tag">Act I</span>
+        </div>
+
+        <div id="reaction-banner" class="reaction-banner hidden"></div>
+
+        <div id="enc-prose" class="prose"></div>
+
+        <div id="options-section">
+          <div class="options-heading">Choose Sauron's Course (Keys 1–4)</div>
+          <div id="options-list" class="options-list"></div>
+        </div>
+
+        <div id="ending-banner" class="ending-banner hidden">
+          <h3 id="ending-heading">Doom Sealed</h3>
+          <p id="ending-summary"></p>
+          <button id="btn-ending-restart" class="btn btn-primary" type="button">Begin Another Turning of the Ages</button>
+        </div>
+      </article>
+    </section>
+
+    <aside class="sidebar">
+      <div class="panel">
+        <div class="panel-title">
+          <span>Nature of Sauron (8 Depth-2 Vars)</span>
+          <span id="sauron-epithet">Mairon</span>
+        </div>
+        <div id="trait-bars"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">
+          <span>Epistemic Belief Web</span>
+          <span id="belief-filter-label">p1 &amp; p2</span>
+        </div>
+        <div id="belief-grid" class="belief-grid"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">
+          <span>Chronicle of Choices</span>
+          <span id="chronicle-count">0 turns</span>
+        </div>
+        <div id="chronicle-list" class="chronicle-list"></div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Interactive Canvas Art Atlas Modal (20 Cast Designs + 7 Sauron Guises + 300 Encounter Scenes) -->
+  <div id="atlas-modal" class="atlas-modal hidden" role="dialog" aria-modal="true" aria-labelledby="atlas-title">
+    <div class="atlas-dialog">
+      <div class="atlas-header">
+        <div>
+          <h2 id="atlas-title" class="atlas-title">Canvas Character &amp; Scene Design Atlas</h2>
+          <div class="atlas-sub">20 Bespoke Characters · 7 Sauron Transformations · 300 Unique Encounter Backgrounds</div>
+        </div>
+        <div class="atlas-tabs">
+          <button id="tab-atlas-cast" class="btn btn-primary" type="button">Cast Designs (27)</button>
+          <button id="tab-atlas-scenes" class="btn" type="button">300 Scene Designs</button>
+          <button id="btn-atlas-close" class="btn" type="button">Close</button>
+        </div>
+      </div>
+
+      <div id="atlas-cast-view" class="atlas-body">
+        <div class="atlas-section-label">Sauron Across the Ages — 7 Canvas Transformations</div>
+        <div id="atlas-guises-grid" class="atlas-grid"></div>
+        <div class="atlas-section-label" style="margin-top:20px;">Full Cast of Arda — 20 Bespoke Canvas Character Designs</div>
+        <div id="atlas-chars-grid" class="atlas-grid"></div>
+      </div>
+
+      <div id="atlas-scenes-view" class="atlas-body hidden">
+        <div class="atlas-scene-layout">
+          <div class="atlas-scene-sidebar">
+            <div class="atlas-scene-controls">
+              <select id="atlas-spool-filter" class="atlas-input" aria-label="Filter by spool"></select>
+              <input id="atlas-scene-search" class="atlas-input" type="search" placeholder="Filter 300 scenes by title, biome, or cast…" />
+            </div>
+            <div id="atlas-scene-count" class="atlas-count">300 / 300 scenes</div>
+            <div id="atlas-scene-list" class="atlas-scene-list"></div>
+          </div>
+          <div class="atlas-scene-preview-pane">
+            <div class="atlas-preview-wrap">
+              <canvas id="atlas-preview-canvas" width="800" height="450"></canvas>
+            </div>
+            <div id="atlas-preview-meta" class="atlas-preview-meta"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>
