@@ -15,7 +15,7 @@ from __future__ import annotations
 from collections import deque
 from typing import Dict, List, Tuple
 
-from quartet.quartet_bible import BOOK_ENDING_IDS, book_encounter_ids
+from quartet.quartet_bible import BOOK_ALT_ENDING_IDS, BOOK_ENDING_IDS, book_encounter_ids
 
 
 def _eid(prefix: str, arc: int, scene: int) -> str:
@@ -128,7 +128,17 @@ def build_book_topology(book_num: int) -> Dict[str, List[str]]:
     a12_pre = [_eid(prefix, 12, 23)]
     a12_end_router = _eid(prefix, 12, 24)
 
-    _connect_layers(topo, a11_out, a12_l1, fanout=3)
+    # --- ACT III-C: Arc 13 (Butlerian Charter & AI-Legislation Moral Branch: 3 -> 4 -> 4 -> 1) ---
+    a13_l1 = arc_slice(13, 1, 3)
+    a13_l2 = arc_slice(13, 4, 7)
+    a13_l3 = arc_slice(13, 8, 11)
+    a13_end_router = _eid(prefix, 13, 12)
+
+    # Wire Arc 11 exit cleanly (~2/3 into canonical Arc 12 climax, ~1/3 into Arc 13 Legislative Convocation)
+    # so all 12 original endings AND all 6 AI-Legislation Alternative Endings receive ~5.5% equal share!
+    for i, src in enumerate(a11_out):
+        topo[src] = [a12_l1[i % 8], a12_l1[(i + 1) % 8], a13_l1[i % 3]]
+
     _connect_layers(topo, a12_l1, a12_l2, fanout=3)
     _connect_layers(topo, a12_l2, a12_l3, fanout=3)
     for src in a12_l3:
@@ -136,13 +146,19 @@ def build_book_topology(book_num: int) -> Dict[str, List[str]]:
     topo[a12_pre[0]] = [a12_end_router]
     topo[a12_end_router] = list(BOOK_ENDING_IDS[book_num])
 
+    _connect_layers(topo, a13_l1, a13_l2, fanout=3)
+    _connect_layers(topo, a13_l2, a13_l3, fanout=3)
+    for src in a13_l3:
+        topo[src] = [a13_end_router]
+    topo[a13_end_router] = list(BOOK_ALT_ENDING_IDS[book_num])
+
     return topo
 
 
 def verify_book_topology(book_num: int) -> Dict[str, int]:
     all_ids, _, _ = book_encounter_ids(book_num)
     topo = build_book_topology(book_num)
-    story_ids = [eid for eid in all_ids if not eid.startswith(("page_end_", "page_secret_"))]
+    story_ids = [eid for eid in all_ids if not eid.startswith(("page_end_", "page_secret_", "page_alt_"))]
     assert set(topo.keys()) == set(story_ids), f"Book {book_num}: key mismatch"
 
     all_set = set(all_ids)
@@ -161,7 +177,7 @@ def verify_book_topology(book_num: int) -> Dict[str, int]:
             if v not in seen:
                 seen.add(v)
                 q.append(v)
-    assert len(seen) == 300, f"Book {book_num}: only {len(seen)}/300 reachable (missing {sorted(all_set - seen)[:10]})"
+    assert len(seen) == 318, f"Book {book_num}: only {len(seen)}/318 reachable (missing {sorted(all_set - seen)[:10]})"
 
     # Kahn topological sort (strict DAG acyclicity)
     indeg = {eid: 0 for eid in all_ids}
@@ -177,7 +193,7 @@ def verify_book_topology(book_num: int) -> Dict[str, int]:
             indeg[v] -= 1
             if indeg[v] == 0:
                 q2.append(v)
-    assert len(order) == 300, f"Book {book_num}: cycle detected!"
+    assert len(order) == 318, f"Book {book_num}: cycle detected!"
 
     # Compute min/max turn depth to ending
     min_d = {start: 0}
@@ -188,7 +204,7 @@ def verify_book_topology(book_num: int) -> Dict[str, int]:
         for v in topo.get(u, []):
             min_d[v] = min(min_d.get(v, 9999), min_d[u] + 1)
             max_d[v] = max(max_d.get(v, 0), max_d[u] + 1)
-    end_ids = BOOK_ENDING_IDS[book_num]
+    end_ids = BOOK_ENDING_IDS[book_num] + BOOK_ALT_ENDING_IDS[book_num]
     return {
         "book": book_num,
         "total": len(all_ids),

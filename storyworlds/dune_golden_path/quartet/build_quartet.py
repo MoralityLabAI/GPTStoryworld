@@ -37,6 +37,7 @@ from quartet.quartet_bible import (
 )
 from quartet.quartet_compiler import compile_story_encounter
 from quartet.quartet_endings import build_book_endings, build_book_reckoning_router
+from quartet.quartet_governance_endings import build_book_alt_endings, build_charter_reckoning_router
 from quartet.quartet_topology import build_book_topology, verify_book_topology
 from quartet.verify_arc import load_arc_specs
 
@@ -55,6 +56,12 @@ BOOK_ENDING_BIASES: Dict[int, Dict[str, float]] = {
         "page_secret_b1_fenring_blindspot": -0.083,
         "page_secret_b1_voice_of_the_maker": 0.087,
         "page_secret_b1_zensunni_balance": -0.004,
+        "page_alt_b1_frontier_compute_accord": -0.016,
+        "page_alt_b1_cognitive_rights_charter": -0.036,
+        "page_alt_b1_open_sietch_pluralism": -0.005,
+        "page_alt_b1_great_convention_treaty": 0.002,
+        "page_alt_b1_caladan_moral_parliament": 0.047,
+        "page_alt_b1_butlerian_symbiotic_amendment": 0.009,
     },
     2: {
         "page_end_b2_blind_walk_legacy": -0.119,
@@ -69,6 +76,12 @@ BOOK_ENDING_BIASES: Dict[int, Dict[str, float]] = {
         "page_secret_b2_sight_through_leto": 0.078,
         "page_secret_b2_eyeless_zensunni": -0.025,
         "page_secret_b2_conspiracy_unmasked": -0.053,
+        "page_alt_b2_oracular_redteam_tribunal": -0.017,
+        "page_alt_b2_anti_manipulation_edict": -0.006,
+        "page_alt_b2_decentralized_navigation_commons": 0.023,
+        "page_alt_b2_four_powers_verification_pact": -0.035,
+        "page_alt_b2_blind_emperors_constitution": -0.008,
+        "page_alt_b2_hayt_aligned_autonomy": 0.043,
     },
     3: {
         "page_end_b3_sandtrout_ascension": -0.086,
@@ -83,6 +96,12 @@ BOOK_ENDING_BIASES: Dict[int, Dict[str, float]] = {
         "page_secret_b3_harum_inner_council": 0.036,
         "page_secret_b3_secher_nbiw_equilibrium": 0.003,
         "page_secret_b3_sabiha_mortal_mercy": -0.040,
+        "page_alt_b3_preborn_safety_containment": -0.031,
+        "page_alt_b3_ecological_fiduciary_law": 0.010,
+        "page_alt_b3_open_memory_federation": 0.064,
+        "page_alt_b3_salusa_arrakis_verification_court": -0.051,
+        "page_alt_b3_harum_deliberative_republic": -0.049,
+        "page_alt_b3_living_tool_covenant": 0.057,
     },
     4: {
         "page_end_the_scattering": 0.001,
@@ -97,6 +116,12 @@ BOOK_ENDING_BIASES: Dict[int, Dict[str, float]] = {
         "page_secret_dar_es_balat_archive": -0.031,
         "page_secret_zensunni_wanderer": 0.058,
         "page_secret_count_fenring_shadow": -0.027,
+        "page_alt_b4_siona_auditable_frontier_compact": -0.023,
+        "page_alt_b4_unmonitorable_human_rights": 0.044,
+        "page_alt_b4_open_scattering_commons": 0.050,
+        "page_alt_b4_interstellar_nonproliferation_accord": -0.078,
+        "page_alt_b4_hwi_moral_commonwealth": -0.032,
+        "page_alt_b4_ixian_human_coevolution": 0.038,
     },
 }
 
@@ -126,7 +151,7 @@ def compile_standalone_book(book_num: int) -> OrderedDict[str, Any]:
     topo = build_book_topology(book_num)
 
     encounters: List[Dict[str, Any]] = []
-    for arc_num in range(1, 13):
+    for arc_num in range(1, 14):
         arc_path = HERE / f"book{book_num}" / f"arc_{arc_num:02d}.py"
         specs = load_arc_specs(arc_path)
         for sp in specs:
@@ -142,17 +167,26 @@ def compile_standalone_book(book_num: int) -> OrderedDict[str, Any]:
                     continue_to_next_book=None,
                 )
             )
+        elif arc_num == 13:
+            encounters.append(
+                build_charter_reckoning_router(
+                    book_num=book_num,
+                    creation_index=len(encounters),
+                    biases=BOOK_ENDING_BIASES.get(book_num, {}),
+                )
+            )
 
     encounters.extend(build_book_endings(book_num, start_index=len(encounters)))
-    assert len(encounters) == 300, f"Book {book_num}: expected 300 encounters, got {len(encounters)}"
+    encounters.extend(build_book_alt_endings(book_num, start_index=len(encounters)))
+    assert len(encounters) == 318, f"Book {book_num}: expected 318 encounters, got {len(encounters)}"
     assert [e["id"] for e in encounters] == all_ids
 
     sw = OrderedDict()
-    sw["IFID"] = f"SW-DUNE-QUARTET-B{book_num}-300"
+    sw["IFID"] = f"SW-DUNE-QUARTET-B{book_num}-318"
     sw["storyworld_title"] = meta["title"]
     sw["title"] = meta["title"]
     sw["about_text"] = meta["about"]
-    sw["storyworld_author"] = "GPTStoryworld · Dune Quartet 1200 Edition"
+    sw["storyworld_author"] = "GPTStoryworld · Dune Quartet Governance Edition"
     sw["sweepweave_version"] = "0.1.9"
     sw["css_theme"] = "dark"
     sw["debug_mode"] = False
@@ -187,7 +221,7 @@ def compile_unified_quartet() -> OrderedDict[str, Any]:
             adjusted_spools.append((sid, sname, adj_start, adj_encs))
         all_spools.extend(_build_spools_list(adjusted_spools, start_idx=len(all_spools)))
 
-        for arc_num in range(1, 13):
+        for arc_num in range(1, 14):
             arc_path = HERE / f"book{book_num}" / f"arc_{arc_num:02d}.py"
             specs = load_arc_specs(arc_path)
             for sp in specs:
@@ -205,8 +239,17 @@ def compile_unified_quartet() -> OrderedDict[str, Any]:
                         fallback_id=fb_id,
                     )
                 )
+            elif arc_num == 13:
+                all_encounters.append(
+                    build_charter_reckoning_router(
+                        book_num=book_num,
+                        creation_index=len(all_encounters),
+                        biases=BOOK_ENDING_BIASES.get(book_num, {}),
+                    )
+                )
 
         bridge_spec = None
+        alt_bridge_spec = None
         if book_num < 4:
             next_entry = f"b{book_num + 1}_a01_e01"
             next_sp = {
@@ -216,6 +259,8 @@ def compile_unified_quartet() -> OrderedDict[str, Any]:
             }[book_num]
             # Options 0 & 1 route to epilogue indices [0,1,2,3,6,7], which bridge seamlessly into Book B+1!
             bridge_spec = ([0, 1, 2, 3, 6, 7], next_entry, next_sp)
+            # In unified mode, 3 of the 6 AI-legislation charters also bridge cleanly forward into Book B+1!
+            alt_bridge_spec = ([0, 2, 4], next_entry, next_sp)
 
         all_encounters.extend(
             build_book_endings(
@@ -225,21 +270,28 @@ def compile_unified_quartet() -> OrderedDict[str, Any]:
                 bridge_indices_to_next=bridge_spec,
             )
         )
+        all_encounters.extend(
+            build_book_alt_endings(
+                book_num,
+                start_index=len(all_encounters),
+                bridge_indices_to_next=alt_bridge_spec,
+            )
+        )
 
-    assert len(all_encounters) == 1200, f"Expected 1200 quartet encounters, got {len(all_encounters)}"
+    assert len(all_encounters) == 1272, f"Expected 1272 quartet encounters, got {len(all_encounters)}"
 
     sw = OrderedDict()
-    sw["IFID"] = "SW-DUNE-GOLDEN-PATH-QUARTET-1200"
-    sw["storyworld_title"] = "The Golden Path: Chronicles of Dune (1,200-Encounter Quartet)"
-    sw["title"] = "The Golden Path: Chronicles of Dune (1,200-Encounter Quartet)"
+    sw["IFID"] = "SW-DUNE-GOLDEN-PATH-QUARTET-1272"
+    sw["storyworld_title"] = "The Golden Path: Chronicles of Dune (1,272-Encounter Governance Quartet)"
+    sw["title"] = "The Golden Path: Chronicles of Dune (1,272-Encounter Governance Quartet)"
     sw["about_text"] = (
-        "Complete 1,200-encounter SweepWeave 0.1.9 Quartet (300 encounters per book) spanning "
-        "Dune, Dune Messiah, Children of Dune, and God Emperor of Dune. Features explicit L1 metric "
-        "distance modeling, HGW-04 bilinear causal inclination formulas, three-layer epistemic "
-        "beliefs (actual, pValue, p2Value), and options gated by Bene Gesserit Voice, Weirding Way, "
-        "Mentat computation, Prescience, Other Memory, and Sandrider mastery."
+        "Complete 1,272-encounter SweepWeave 0.1.9 Quartet (318 encounters per book: 300 branching "
+        "scenes + 18 endings per Book, including 48 AI-legislation / Butlerian Charter debate scenes "
+        "and 24 Moral-Architecture Alternative Endings) spanning Dune, Dune Messiah, Children of Dune, "
+        "and God Emperor of Dune. Features explicit L1 metric distance modeling, HGW-04 bilinear causal "
+        "inclinations, 54 three-layer epistemic properties, and options gated by 6 Dune Powers."
     )
-    sw["storyworld_author"] = "GPTStoryworld · Dune Quartet 1200 Edition"
+    sw["storyworld_author"] = "GPTStoryworld · Dune Quartet Governance Edition"
     sw["sweepweave_version"] = "0.1.9"
     sw["css_theme"] = "dark"
     sw["debug_mode"] = False
@@ -291,7 +343,7 @@ def main() -> int:
 
     if args.unified:
         q = compile_unified_quartet()
-        q_out = books_dir / "dune_quartet_1200.json"
+        q_out = books_dir / "dune_quartet_1272.json"
         write_storyworld(q, q_out, do_swmd=not args.no_swmd)
     return 0
 

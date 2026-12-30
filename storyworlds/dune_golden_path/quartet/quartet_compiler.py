@@ -154,7 +154,7 @@ def compile_story_encounter(
     sc_n = int(parts[2][1:]) if len(parts) >= 3 else 1
 
     # Act-scaled positive Dune Power thresholds so powers genuinely start locked and unlock dynamically!
-    act_min_power = 0.09 if arc_n <= 2 else (0.17 if arc_n <= 10 else 0.25)
+    act_min_power = 0.09 if arc_n <= 2 else (0.17 if arc_n <= 10 else (0.20 if arc_n == 13 else 0.25))
 
     for oi, ospec in enumerate(opts_spec):
         opt_id = f"opt_{enc_id}_{oi}"
@@ -254,11 +254,12 @@ def compile_story_encounter(
                     bias_offset=-0.03,
                 )
 
-            m_main = [0.075, 0.040, -0.060][ri % 3] * o_sign
-            m_alt = [0.055, -0.065, 0.055][ri % 3] * o_alt_sign
+            scale_leg = 1.65 if arc_n == 13 else 1.0
+            m_main = [0.075, 0.040, -0.060][ri % 3] * o_sign * scale_leg
+            m_alt = [0.055, -0.065, 0.055][ri % 3] * o_alt_sign * scale_leg
             m_pow = [0.060, 0.030, 0.045][ri % 3] * (1.20 if is_gated else 1.0)
-            m_p1 = [0.080, -0.065, -0.085][ri % 3] * o_sign
-            m_p2 = [0.065, 0.080, -0.085][ri % 3] * o_alt_sign
+            m_p1 = [0.080, -0.065, -0.085][ri % 3] * o_sign * scale_leg
+            m_p2 = [0.065, 0.080, -0.085][ri % 3] * o_alt_sign * scale_leg
 
             effects = [
                 eff_coupled_nudge("char_atreides", o_axis, m_main, npc, f"p{o_axis}", 0.03 * o_sign),

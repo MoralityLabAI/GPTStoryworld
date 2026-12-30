@@ -34,7 +34,7 @@ function mulberry32(seed) {
   };
 }
 
-const runsPerBook = 400;
+const runsPerBook = 500;
 let allPass = true;
 const loadedBooks = new Map();
 
@@ -90,10 +90,10 @@ for (const b of BOOKS) {
   }
 
   const openPct = gateChecked ? ((100 * gateOpened) / gateChecked).toFixed(2) : "0.00";
-  const ok = dead === 0 && timeouts === 0 && endings.size === 12 && visited.size >= 298;
+  const ok = dead === 0 && timeouts === 0 && endings.size === 18 && visited.size >= 316;
   if (!ok) allPass = false;
   console.log(
-    `JS Book ${b.num} (${b.file}): ok=${ok} | runs=${runsPerBook} | dead=${dead} | to=${timeouts} | visited=${visited.size}/300 | endings=${endings.size}/12 | power_open=${openPct}%`
+    `JS Book ${b.num} (${b.file}): ok=${ok} | runs=${runsPerBook} | dead=${dead} | to=${timeouts} | visited=${visited.size}/318 | endings=${endings.size}/18 | power_open=${openPct}%`
   );
 }
 

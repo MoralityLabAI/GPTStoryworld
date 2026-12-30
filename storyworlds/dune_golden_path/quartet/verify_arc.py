@@ -43,7 +43,7 @@ def verify_arc_file(book_num: int, arc_num: int, path: pathlib.Path) -> Dict[str
         raise ValueError(f"{path}: mojibake detected")
 
     specs = load_arc_specs(path)
-    expected_count = 23 if arc_num == 12 else 24
+    expected_count = 23 if arc_num == 12 else (11 if arc_num == 13 else 24)
     prefix = f"b{book_num}"
     expected_ids = [f"{prefix}_a{arc_num:02d}_e{i:02d}" for i in range(1, expected_count + 1)]
     actual_ids = [s.get("id") for s in specs]
@@ -105,8 +105,9 @@ def verify_arc_file(book_num: int, arc_num: int, path: pathlib.Path) -> Dict[str
         raise ValueError(f"{path}: duplicate reaction prose detected ({len(rxn_texts) - len(set(rxn_texts))} dups)")
     if len(set(titles)) < len(titles) - 1:
         raise ValueError(f"{path}: duplicate encounter titles detected")
-    if power_gated_opts < 12:
-        raise ValueError(f"{path}: too few power-gated options ({power_gated_opts} < 12); ensure >=12 scenes have a 4th power_gated=True option")
+    min_gated = 8 if arc_num == 13 else 12
+    if power_gated_opts < min_gated:
+        raise ValueError(f"{path}: too few power-gated options ({power_gated_opts} < {min_gated}); ensure >={min_gated} scenes have a 4th power_gated=True option")
 
     avg_pw = round(sum(len(x.split()) for x in proses) / len(proses), 2)
     avg_rw = round(sum(len(x.split()) for x in rxn_texts) / len(rxn_texts), 2)

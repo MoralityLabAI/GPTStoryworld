@@ -108,7 +108,7 @@ function biomePaletteAdjust(biome, tod) {
     base.mid = "#592b1d";
     base.near = "#1b0d0b";
     base.accent = "#f0be64";
-  } else if (biome === "dar_es_balat_vault") {
+  } else if (biome === "dar_es_balat_vault" || biome === "ixian_audit_foundry") {
     base.skyTop = "#060812";
     base.skyMid = "#141e36";
     base.skyLow = "#324966";
@@ -116,6 +116,14 @@ function biomePaletteAdjust(biome, tod) {
     base.mid = "#253447";
     base.near = "#0d121c";
     base.accent = "#74d8ff";
+  } else if (biome === "landsraad_charter_chamber") {
+    base.skyTop = "#0b1120";
+    base.skyMid = "#1f2e47";
+    base.skyLow = "#c89d58";
+    base.far = "#262328";
+    base.mid = "#3d332d";
+    base.near = "#141112";
+    base.accent = "#f2c86e";
   } else if (biome === "cosmic_scattering") {
     base.skyTop = "#03050d";
     base.skyMid = "#0c132b";
@@ -343,7 +351,44 @@ function drawBiomeArchitecture(ctx, w, h, t, pal, spec, rng) {
       ctx.ellipse(w * 0.5, hy + h * 0.22, w * 0.28, h * 0.07, 0, 0, Math.PI * 2);
       ctx.fill();
     }
-  } else if (b === "navigator_sanctum" || b === "dar_es_balat_vault") {
+  } else if (b === "landsraad_charter_chamber") {
+    // Grand circular Landsraad / Intergenerational Moral Parliament amphitheater
+    const wallG = ctx.createLinearGradient(0, 0, 0, h);
+    wallG.addColorStop(0, pal.skyTop);
+    wallG.addColorStop(0.55, pal.skyMid);
+    wallG.addColorStop(1, pal.near);
+    ctx.fillStyle = wallG;
+    ctx.fillRect(0, 0, w, h);
+
+    // Overhead luminous oculus skylight casting a cone onto the council dais
+    const oculus = ctx.createRadialGradient(w * 0.5, 0, 12, w * 0.5, h * 0.45, w * 0.46);
+    oculus.addColorStop(0, "rgba(255, 226, 156, 0.32)");
+    oculus.addColorStop(0.55, "rgba(104, 198, 245, 0.12)");
+    oculus.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = oculus;
+    ctx.fillRect(0, 0, w, h);
+
+    // Tiered curved parliamentary benches rising around the amphitheater
+    for (let tier = 0; tier < 4; tier++) {
+      const ty = hy - 22 + tier * 20;
+      ctx.strokeStyle = tier % 2 === 0 ? "rgba(232, 188, 102, 0.38)" : "rgba(114, 206, 245, 0.24)";
+      ctx.lineWidth = 4 - tier * 0.4;
+      ctx.beginPath();
+      ctx.ellipse(w * 0.5, ty, w * (0.46 - tier * 0.04), h * (0.09 + tier * 0.015), 0, Math.PI, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    // Tall marble judicial pilasters framing the hall
+    for (let i = 0; i <= 6; i++) {
+      const px = w * (0.08 + i * 0.14);
+      ctx.fillStyle = "rgba(18, 15, 16, 0.72)";
+      ctx.fillRect(px - 7, 0, 14, hy + 18);
+      ctx.fillStyle = "rgba(242, 200, 110, 0.22)";
+      ctx.fillRect(px - 7, 0, 2, hy + 18);
+    }
+    ctx.fillStyle = pal.near;
+    ctx.fillRect(0, hy + 18, w, h - hy);
+  } else if (b === "navigator_sanctum" || b === "dar_es_balat_vault" || b === "ixian_audit_foundry") {
     // Dark vaulted chamber with geometric floor grid & glowing archive/navigator focal core
     ctx.fillStyle = pal.skyTop;
     ctx.fillRect(0, 0, w, h);
@@ -778,6 +823,88 @@ function drawFocalProp(ctx, w, h, t, pal, spec, rng) {
     ctx.fillStyle = "#1c130c";
     ctx.fillRect(cx - 22, hy - 38, 44, 44);
     ctx.strokeRect(cx - 22, hy - 38, 44, 44);
+  } else if (prop === "charter_scales") {
+    // Luminous balanced Scales of the Great Butlerian Charter
+    const sx = cx, sy = hy - 24;
+    const tilt = Math.sin(t * 1.1) * 0.08;
+    ctx.strokeStyle = "#f2c86e";
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    ctx.moveTo(sx, sy + 44);
+    ctx.lineTo(sx, sy - 22);
+    ctx.stroke();
+    ctx.save();
+    ctx.translate(sx, sy - 16);
+    ctx.rotate(tilt);
+    ctx.beginPath();
+    ctx.moveTo(-42, 0);
+    ctx.lineTo(42, 0);
+    ctx.stroke();
+    for (const dx of [-38, 38]) {
+      ctx.strokeStyle = "rgba(124, 220, 255, 0.78)";
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(dx, 0);
+      ctx.lineTo(dx - 10, 24);
+      ctx.lineTo(dx + 10, 24);
+      ctx.closePath();
+      ctx.stroke();
+    }
+    ctx.restore();
+  } else if (prop === "compute_ledger_monolith") {
+    // Illuminated Ixian Capability Threshold Monolith with red-team threshold bar
+    const mx = cx, my = hy - 10;
+    ctx.fillStyle = "#101824";
+    ctx.strokeStyle = "#6ed4ff";
+    ctx.lineWidth = 1.8;
+    ctx.fillRect(mx - 22, my - 46, 44, 72);
+    ctx.strokeRect(mx - 22, my - 46, 44, 72);
+    // Horizontal capability ceiling threshold laser
+    ctx.strokeStyle = "#ff6b57";
+    ctx.lineWidth = 2.0;
+    ctx.beginPath();
+    ctx.moveTo(mx - 36, my - 18);
+    ctx.lineTo(mx + 36, my - 18);
+    ctx.stroke();
+    for (let r = 0; r < 5; r++) {
+      ctx.fillStyle = r < 2 ? "rgba(255, 118, 92, 0.65)" : "rgba(110, 212, 255, 0.55)";
+      ctx.fillRect(mx - 14, my - 36 + r * 11, 28, 4);
+    }
+  } else if (prop === "open_sietch_beacon") {
+    // Radiating decentralized broadcast beacon sending open-weights star-charts across worlds
+    const bx = cx, by = hy - 18;
+    for (let r = 0; r < 4; r++) {
+      const ph = ((t * 0.45 + r * 0.25) % 1);
+      ctx.strokeStyle = `rgba(92, 224, 208, ${(1 - ph) * 0.55})`;
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.arc(bx, by, 14 + ph * 64, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    ctx.fillStyle = "#e6faff";
+    ctx.beginPath();
+    ctx.arc(bx, by, 5, 0, Math.PI * 2);
+    ctx.fill();
+  } else if (prop === "moral_parliament_ring") {
+    // Interlocking golden-cyan council rings of intergenerational consent
+    const rx = cx, ry = hy - 18;
+    ctx.save();
+    ctx.translate(rx, ry);
+    for (let i = 0; i < 6; i++) {
+      const ang = (i * Math.PI) / 3 + t * 0.14;
+      const px = Math.cos(ang) * 28;
+      const py = Math.sin(ang) * 14;
+      ctx.fillStyle = i % 2 === 0 ? "rgba(244, 202, 108, 0.78)" : "rgba(104, 216, 255, 0.78)";
+      ctx.beginPath();
+      ctx.arc(px, py, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.strokeStyle = "rgba(244, 202, 108, 0.48)";
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 32, 16, 0, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
   } else if (prop === "d_wolves") {
     // Pair of glowing predatory amber eyes peering from dark cedar trees
     for (const wx of [cx - 54, cx + 44, cx + 10]) {

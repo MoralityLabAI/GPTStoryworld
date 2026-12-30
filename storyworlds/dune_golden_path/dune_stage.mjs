@@ -106,6 +106,10 @@ export function computeEpistemicMetrics(telemetry) {
     "Bene_Gesserit_Autonomy",
     "Ecology_Spice",
     "Tyranny_Scattering",
+    "Governance_Centralization",
+    "Cognitive_Rights",
+    "Butlerian_Synthesis",
+    "Deliberative_Consent",
   ];
   let l1FromCenter = 0;
   for (const ax of coreAxes) l1FromCenter += Math.abs(Number(props[ax] ?? 0));

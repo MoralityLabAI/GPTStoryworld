@@ -90,6 +90,7 @@ def simulate_world(
     enc_by = {e["id"]: e for e in encs}
     all_endings = [e["id"] for e in encs if not (e.get("options") or [])]
     secret_endings = [eid for eid in all_endings if eid.startswith("page_secret_")]
+    alt_gov_endings = [eid for eid in all_endings if eid.startswith("page_alt_")]
 
     end_full: Counter[str] = Counter()
     end_mcr: Counter[str] = Counter()
@@ -180,6 +181,7 @@ def simulate_world(
     entropy = -sum(p * math.log2(p) for p in probs) if probs else 0.0
     max_ent = math.log2(len(all_endings)) if all_endings else 1.0
     sec_total = sum(end_full[s] for s in secret_endings)
+    alt_gov_total = sum(end_full[s] for s in alt_gov_endings)
     max_eid, max_cnt = end_full.most_common(1)[0] if end_full else ("none", 0)
 
     v_opts = len(rxn_wins)
@@ -209,6 +211,7 @@ def simulate_world(
         "unreached_endings": unreached_end,
         "max_ending": {"id": max_eid, "pct": round(100.0 * max_cnt / runs, 2)},
         "secret_total_pct": round(100.0 * sec_total / runs, 2),
+        "alt_governance_total_pct": round(100.0 * alt_gov_total / runs, 2),
         "shannon_entropy_bits": round(entropy, 3),
         "normalized_entropy": round(entropy / max_ent, 4),
         "ending_distribution_pct": {
@@ -294,13 +297,13 @@ def main() -> int:
         print(f"  val={res['validator_errors']} | seg={res['secret_endings_gates_summary']} | qg={res['quality_gate_pass']} ({res['quality_gate_failures']}) | pf={res['preflight_ok']}/{len(res['preflight_warnings'])}")
         print(f"  prose: {res['prose']['encounters']} enc ({res['prose']['avg_enc_words']}w), {res['prose']['options']} opt, {res['prose']['reactions']} rxn ({res['prose']['avg_rxn_words']}w), dups={res['prose']['dup_encounters']}/{res['prose']['dup_reactions']}")
         print(f"  powers gated: {res['prose']['power_gated_badges']} | open_rate={mc['power_gate_open_pct']}%")
-        print(f"  MC ({mc['runs']}): dead={mc['dead_ends']} to={mc['timeouts']} mismatch={mc['acc_mismatch']} visited={mc['encounters_visited']}/{mc['encounters_total']} ends={mc['endings_reached']}/{mc['endings_total']} H={mc['shannon_entropy_bits']} ({mc['normalized_entropy']}) sec={mc['secret_total_pct']}% flip={mc['reaction_sensitivity']['multi_winner_pct']}%")
+        print(f"  MC ({mc['runs']}): dead={mc['dead_ends']} to={mc['timeouts']} mismatch={mc['acc_mismatch']} visited={mc['encounters_visited']}/{mc['encounters_total']} ends={mc['endings_reached']}/{mc['endings_total']} H={mc['shannon_entropy_bits']} ({mc['normalized_entropy']}) sec={mc['secret_total_pct']}% alt_gov={mc['alt_governance_total_pct']}% flip={mc['reaction_sensitivity']['multi_winner_pct']}%")
         for eid, pct in mc["ending_distribution_pct"].items():
             print(f"    {eid:40s} {pct:5.2f}%")
 
     if args.unified:
-        qp = books_dir / "dune_quartet_1200.json"
-        res = audit_one_json(qp, start_id="b1_a01_e01", runs=max(2000, args.runs // 2), reckoning_id="b4_a12_e24")
+        qp = books_dir / "dune_quartet_1272.json"
+        res = audit_one_json(qp, start_id="b1_a01_e01", runs=max(2500, args.runs // 2), reckoning_id="b4_a12_e24")
         results.append(res)
         mc = res["monte_carlo"]
         print(f"\n=== UNIFIED QUARTET: {qp.name} ({res['size_mb']} MB) | OK={res['ok']} ===")

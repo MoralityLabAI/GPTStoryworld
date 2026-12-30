@@ -1,15 +1,19 @@
 ---
 title: "God Emperor of Dune · Book IV of The Golden Path"
 version: "0.1.9"
-storyworld_id: "SW-DUNE-QUARTET-B4-300"
+storyworld_id: "SW-DUNE-QUARTET-B4-318"
 environment_type: "SWEEPWEAVE_STORYWORLD"
 source_format: "SWMD-0-MIN"
 state_variables:
   - "Ancestral_Self"
   - "Bene_Gesserit_Autonomy"
+  - "Butlerian_Synthesis"
+  - "Cognitive_Rights"
+  - "Deliberative_Consent"
   - "Ecology_Spice"
   - "Fremen_Empire"
   - "Golden_Path"
+  - "Governance_Centralization"
   - "Jihad_Restraint"
   - "Power_DesertWay"
   - "Power_Mentat"
@@ -20,6 +24,48 @@ state_variables:
   - "Prescience_Humility"
   - "Tyranny_Scattering"
 endings:
+  - id: "page_alt_b4_hwi_moral_commonwealth"
+    type: "terminal"
+    condition: "OR(ARITHMETIC COMPARATOR(P(char_atreides.Deliberative_Consent),C(-0.45)),ARITHMETIC COMPARATOR(P(char_atreides.Power_OtherMemory),C(0.08)))"
+    description: "\"Love does not command a species to grow up through cruelty; it builds a table where every generation learns to judge wisely together.\" — Hwi Noree, Last Address at Onn.
+
+Touche..."
+    expected_critic_score: 0
+  - id: "page_alt_b4_interstellar_nonproliferation_accord"
+    type: "failure"
+    condition: "OR(ARITHMETIC COMPARATOR(P(char_atreides.Deliberative_Consent),C(-0.45)),ARITHMETIC COMPARATOR(P(char_atreides.Power_Voice),C(0.08)))"
+    description: "\"Between scattering chaos and dead stasis lies one hard road: sovereign worlds bound by mutual verification against extinction weapons.\" — Moneo Atreides, Tuono Treaty.
+
+Before ..."
+    expected_critic_score: -1
+  - id: "page_alt_b4_ixian_human_coevolution"
+    type: "success"
+    condition: "OR(ARITHMETIC COMPARATOR(P(char_atreides.Butlerian_Synthesis),C(-0.45)),ARITHMETIC COMPARATOR(P(char_atreides.Power_Weirding),C(0.08)))"
+    description: "\"Ten thousand years after the Butlerian fire, free unpredicted humans finally met aligned machine minds without either kneeling to the other.\" — Post-Scattering Chronicle.
+
+Endi..."
+    expected_critic_score: 1
+  - id: "page_alt_b4_open_scattering_commons"
+    type: "success"
+    condition: "OR(ARITHMETIC COMPARATOR(P(char_atreides.Governance_Centralization),C(0.45)),ARITHMETIC COMPARATOR(P(char_atreides.Power_Prescience),C(0.08)))"
+    description: "\"Unseal Dar-es-Balat and broadcast every no-ship blueprint to every backwater moon at the same heartbeat; monopoly dies only in daylight.\" — Duncan & Siona, Broadcast #1.
+
+Rathe..."
+    expected_critic_score: 1
+  - id: "page_alt_b4_siona_auditable_frontier_compact"
+    type: "terminal"
+    condition: "OR(ARITHMETIC COMPARATOR(P(char_atreides.Governance_Centralization),C(-0.45)),ARITHMETIC COMPARATOR(P(char_atreides.Power_Mentat),C(0.08)))"
+    description: "\"Siona's blood blinds the hunter-seeker, yet law must still forbid the forge that builds unchecked predators.\" — Leto II & Moneo, Final Sareer Codex, 13,724 AG.
+
+Before the Idah..."
+    expected_critic_score: 0
+  - id: "page_alt_b4_unmonitorable_human_rights"
+    type: "terminal"
+    condition: "OR(ARITHMETIC COMPARATOR(P(char_atreides.Cognitive_Rights),C(-0.45)),ARITHMETIC COMPARATOR(P(char_atreides.Power_DesertWay),C(0.08)))"
+    description: "\"To be unpredicted is the first condition of being free; no machine, oracle, or sisterhood may score a human soul.\" — Siona Atreides, Founding Charter of the Diaspora.
+
+Uniting ..."
+    expected_critic_score: 0
   - id: "page_end_eternal_worm_stasis"
     type: "terminal"
     condition: "OR(ARITHMETIC COMPARATOR(P(char_atreides.Prescience_Humility),C(-0.45)),ARITHMETIC COMPARATOR(P(char_atreides.Tyranny_Scattering),C(0.65)))"
@@ -119,12 +165,12 @@ Across four books and three and..."
 ---
 
 # SWMD-0
-id: SW-DUNE-QUARTET-B4-300
+id: SW-DUNE-QUARTET-B4-318
 title: God Emperor of Dune · Book IV of The Golden Path
 theme: dark
 about: Book IV of the 1,200-encounter Dune Quartet (300 encounters). Three thousand five hundred years into Leto II's Peace on green Rakis, the last living sandworm rules from the Citadel above the Sareer. Test Siona Atreides in the dry desert, spar with serial Duncan Idaho gholas, endure the Ixian compassion-trap Hwi Noree, and walk the Royal Road toward the Idaho River bridge.
 cast: char_atreides, char_jessica, char_chani, char_stilgar, char_harkonnen, char_irulan, char_alia, char_duncan, char_guild_tleilax, char_moneo, char_siona, char_hwi
-props: Power_Voice, Power_Weirding, Power_Mentat, Power_Prescience, Power_OtherMemory, Power_DesertWay, Prescience_Humility, Fremen_Empire, Jihad_Restraint, Golden_Path, Ancestral_Self, Bene_Gesserit_Autonomy, Ecology_Spice, Tyranny_Scattering, pPower_Voice, pPower_Weirding, pPower_Mentat, pPower_Prescience, pPower_OtherMemory, pPower_DesertWay, pPrescience_Humility, pFremen_Empire, pJihad_Restraint, pGolden_Path, pAncestral_Self, pBene_Gesserit_Autonomy, pEcology_Spice, pTyranny_Scattering, p2Power_Voice, p2Power_Weirding, p2Power_Mentat, p2Power_Prescience, p2Power_OtherMemory, p2Power_DesertWay, p2Prescience_Humility, p2Fremen_Empire, p2Jihad_Restraint, p2Golden_Path, p2Ancestral_Self, p2Bene_Gesserit_Autonomy, p2Ecology_Spice, p2Tyranny_Scattering
+props: Power_Voice, Power_Weirding, Power_Mentat, Power_Prescience, Power_OtherMemory, Power_DesertWay, Prescience_Humility, Fremen_Empire, Jihad_Restraint, Golden_Path, Ancestral_Self, Bene_Gesserit_Autonomy, Ecology_Spice, Tyranny_Scattering, Governance_Centralization, Cognitive_Rights, Butlerian_Synthesis, Deliberative_Consent, pPower_Voice, pPower_Weirding, pPower_Mentat, pPower_Prescience, pPower_OtherMemory, pPower_DesertWay, pPrescience_Humility, pFremen_Empire, pJihad_Restraint, pGolden_Path, pAncestral_Self, pBene_Gesserit_Autonomy, pEcology_Spice, pTyranny_Scattering, pGovernance_Centralization, pCognitive_Rights, pButlerian_Synthesis, pDeliberative_Consent, p2Power_Voice, p2Power_Weirding, p2Power_Mentat, p2Power_Prescience, p2Power_OtherMemory, p2Power_DesertWay, p2Prescience_Humility, p2Fremen_Empire, p2Jihad_Restraint, p2Golden_Path, p2Ancestral_Self, p2Bene_Gesserit_Autonomy, p2Ecology_Spice, p2Tyranny_Scattering, p2Governance_Centralization, p2Cognitive_Rights, p2Butlerian_Synthesis, p2Deliberative_Consent
 spools:
   b4_sp01_act1_citadel: b4_a01_e01 b4_a01_e02 b4_a01_e03 b4_a01_e04 b4_a01_e05 b4_a01_e06 b4_a01_e07 b4_a01_e08 b4_a01_e09 b4_a01_e10 b4_a01_e11 b4_a01_e12 b4_a01_e13 b4_a01_e14 b4_a01_e15 b4_a01_e16 b4_a01_e17 b4_a01_e18 b4_a01_e19 b4_a01_e20 b4_a01_e21 b4_a01_e22 b4_a01_e23 b4_a01_e24
   b4_sp02_act1_court: b4_a02_e01 b4_a02_e02 b4_a02_e03 b4_a02_e04 b4_a02_e05 b4_a02_e06 b4_a02_e07 b4_a02_e08 b4_a02_e09 b4_a02_e10 b4_a02_e11 b4_a02_e12 b4_a02_e13 b4_a02_e14 b4_a02_e15 b4_a02_e16 b4_a02_e17 b4_a02_e18 b4_a02_e19 b4_a02_e20 b4_a02_e21 b4_a02_e22 b4_a02_e23 b4_a02_e24
@@ -135,7 +181,8 @@ spools:
   b4_sp07_act2_powers: b4_a09_e01 b4_a09_e02 b4_a09_e03 b4_a09_e04 b4_a09_e05 b4_a09_e06 b4_a09_e07 b4_a09_e08 b4_a09_e09 b4_a09_e10 b4_a09_e11 b4_a09_e12 b4_a09_e13 b4_a09_e14 b4_a09_e15 b4_a09_e16 b4_a09_e17 b4_a09_e18 b4_a09_e19 b4_a09_e20 b4_a09_e21 b4_a09_e22 b4_a09_e23 b4_a09_e24 b4_a10_e01 b4_a10_e02 b4_a10_e03 b4_a10_e04 b4_a10_e05 b4_a10_e06 b4_a10_e07 b4_a10_e08 b4_a10_e09 b4_a10_e10 b4_a10_e11 b4_a10_e12
   b4_sp08_act3_convergence: b4_a10_e13 b4_a10_e14 b4_a10_e15 b4_a10_e16 b4_a10_e17 b4_a10_e18 b4_a10_e19 b4_a10_e20 b4_a10_e21 b4_a10_e22 b4_a10_e23 b4_a10_e24 b4_a11_e01 b4_a11_e02 b4_a11_e03 b4_a11_e04 b4_a11_e05 b4_a11_e06 b4_a11_e07 b4_a11_e08 b4_a11_e09 b4_a11_e10 b4_a11_e11 b4_a11_e12 b4_a11_e13 b4_a11_e14 b4_a11_e15 b4_a11_e16
   b4_sp09_act3_climax: b4_a11_e17 b4_a11_e18 b4_a11_e19 b4_a11_e20 b4_a11_e21 b4_a11_e22 b4_a11_e23 b4_a11_e24 b4_a12_e01 b4_a12_e02 b4_a12_e03 b4_a12_e04 b4_a12_e05 b4_a12_e06 b4_a12_e07 b4_a12_e08 b4_a12_e09 b4_a12_e10 b4_a12_e11 b4_a12_e12 b4_a12_e13 b4_a12_e14 b4_a12_e15 b4_a12_e16 b4_a12_e17 b4_a12_e18 b4_a12_e19 b4_a12_e20 b4_a12_e21 b4_a12_e22 b4_a12_e23 b4_a12_e24
-  b4_sp10_endings: page_end_the_scattering page_end_pearls_of_shai_hulud page_end_siona_duncan_republic page_end_eternal_worm_stasis page_end_hwi_mortal_elegy page_end_kralizec_extinction page_end_fish_speaker_theocracy page_end_ixian_tleilaxu_dominion page_secret_dar_es_balat_archive page_secret_zensunni_wanderer page_secret_count_fenring_shadow page_end_fallback
+  b4_sp09b_charter: b4_a13_e01 b4_a13_e02 b4_a13_e03 b4_a13_e04 b4_a13_e05 b4_a13_e06 b4_a13_e07 b4_a13_e08 b4_a13_e09 b4_a13_e10 b4_a13_e11 b4_a13_e12
+  b4_sp10_endings: page_end_the_scattering page_end_pearls_of_shai_hulud page_end_siona_duncan_republic page_end_eternal_worm_stasis page_end_hwi_mortal_elegy page_end_kralizec_extinction page_end_fish_speaker_theocracy page_end_ixian_tleilaxu_dominion page_secret_dar_es_balat_archive page_secret_zensunni_wanderer page_secret_count_fenring_shadow page_end_fallback page_alt_b4_siona_auditable_frontier_compact page_alt_b4_unmonitorable_human_rights page_alt_b4_open_scattering_commons page_alt_b4_interstellar_nonproliferation_accord page_alt_b4_hwi_moral_commonwealth page_alt_b4_ixian_human_coevolution
 
 ## ENC b4_a01_e01 | Seven Meters Above the Sareer | turn=0..999 | spools=[b4_sp01_act1_citadel]
 T: "Every tyranny sleeps upon the patience of its prey, yet I have taught humanity to dream of teeth in the dark." —The Stolen Journals. Dusk stains the sheer granite crest of the Citadel while seven meters of ribbed pre-worm flesh rest upon your armored Ixian cart. Below the high perimeter wall stretches the walled Sareer, the last dry ember of old Arrakis kept arid by orbital satellites. Beyond the Idaho River, wet cedar forests murmur in evening wind as Majordomo Moneo approaches, watching every silver tremor along your flanks.
@@ -31627,7 +31674,7 @@ OPT opt_b4_a11_e17_0: Drive your blistering ventral rings downward against subme
       SET char_moneo.pEcology_Spice = NUDGE(P(char_moneo.pEcology_Spice),ADD(C(-0.065),MUL(P(char_atreides.Ecology_Spice),C(0.035))))
     D: ADD(C(0.5),MUL(ADD(MUL(P(char_atreides.Ecology_Spice),C(0.11)),MUL(P(char_moneo.pEcology_Spice),C(0.08)),MUL(P(char_hwi.p2Ecology_Spice),C(0.05)),MUL(P(char_atreides.Power_DesertWay),P(char_atreides.Ecology_Spice),C(0.08))),C(-1)),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Ecology_Spice),C(0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Fremen_Empire),C(0.4))),C(0.35))),C(-0.1)))
 
-  RXN opt_b4_a11_e17_0_r2 -> b4_a12_e03
+  RXN opt_b4_a11_e17_0_r2 -> b4_a13_e01
     T: Holding steady against the flood lets the boiling plume mark your exact bend for Siona and Duncan descending through the mist, guaranteeing your final dialogue will happen.
     E:
       SET char_atreides.Ecology_Spice = NUDGE(P(char_atreides.Ecology_Spice),ADD(C(-0.06),MUL(P(char_moneo.pEcology_Spice),C(0.03))))
@@ -31648,7 +31695,7 @@ OPT opt_b4_a11_e17_1: Raise your scalding human face above the churning white fo
       SET char_moneo.pAncestral_Self = NUDGE(P(char_moneo.pAncestral_Self),ADD(C(0.08),MUL(P(char_atreides.Ancestral_Self),C(0.035))))
     D: ADD(C(0.5),ADD(MUL(P(char_atreides.Ancestral_Self),C(0.11)),MUL(P(char_moneo.pAncestral_Self),C(0.08)),MUL(P(char_hwi.p2Ancestral_Self),C(0.05)),MUL(P(char_atreides.Power_Weirding),P(char_atreides.Ancestral_Self),C(0.08))),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Ancestral_Self),C(-0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Golden_Path),C(0.4))),C(0.35))),C(-0.1)))
 
-  RXN opt_b4_a11_e17_1_r1 -> b4_a12_e03
+  RXN opt_b4_a11_e17_1_r1 -> b4_a13_e01
     T: Rising clear exposes your bruised chest to driving rain and swirling caustic steam, wringing an involuntary hoarse cry that echoes strangely off the wet canyon walls.
     E:
       SET char_atreides.Ancestral_Self = NUDGE(P(char_atreides.Ancestral_Self),ADD(C(0.04),MUL(P(char_moneo.pAncestral_Self),C(0.03))))
@@ -31669,7 +31716,7 @@ OPT opt_b4_a11_e17_1: Raise your scalding human face above the churning white fo
     D: ADD(C(0.47),MUL(ADD(ABSOLUTE VALUE(ADD(P(char_atreides.Ancestral_Self),MUL(P(char_moneo.pAncestral_Self),-1))),ABSOLUTE VALUE(ADD(P(char_moneo.pAncestral_Self),MUL(P(char_hwi.p2Ancestral_Self),-1)))),C(0.14)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Power_Weirding),C(-0.3))),C(-0.11)))
 
 OPT opt_b4_a11_e17_2: Let the rushing river wash away the shattered brass harness so only living flesh meets the end.
-  RXN opt_b4_a11_e17_2_r0 -> b4_a12_e03
+  RXN opt_b4_a11_e17_2_r0 -> b4_a13_e01
     T: Twisted Ixian armor peels away into the boiling white current, stripping away every imperial ornament until nothing remains in the steaming gorge except the dying sandworm-king.
     E:
       SET char_atreides.Golden_Path = NUDGE(P(char_atreides.Golden_Path),ADD(C(0.075),MUL(P(char_moneo.pGolden_Path),C(0.03))))
@@ -31720,7 +31767,7 @@ OPT opt_b4_a11_e17_3: [SANDRIDER] Channel deep desert water-discipline to endure
       SET char_moneo.pFremen_Empire = NUDGE(P(char_moneo.pFremen_Empire),ADD(C(-0.065),MUL(P(char_atreides.Fremen_Empire),C(0.035))))
     D: ADD(C(0.5),MUL(ADD(MUL(P(char_atreides.Fremen_Empire),C(0.11)),MUL(P(char_moneo.pFremen_Empire),C(0.08)),MUL(P(char_hwi.p2Fremen_Empire),C(0.05)),MUL(P(char_atreides.Power_DesertWay),P(char_atreides.Fremen_Empire),C(0.08))),C(-1)),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Fremen_Empire),C(0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Ecology_Spice),C(0.4))),C(0.35))),C(-0.1)))
 
-  RXN opt_b4_a11_e17_3_r2 -> b4_a12_e03
+  RXN opt_b4_a11_e17_3_r2 -> b4_a13_e01
     T: Even as your skin boils away into blue smoke, your disciplined stillness signals thousands of sandtrout along your spine exactly when to break free toward dry rock.
     E:
       SET char_atreides.Ecology_Spice = NUDGE(P(char_atreides.Ecology_Spice),ADD(C(0.055),MUL(ABSOLUTE VALUE(P(char_atreides.Fremen_Empire)),C(0.03))))
@@ -31755,7 +31802,7 @@ OPT opt_b4_a11_e18_0: Breathe slowly through the roaring chemical fire and refus
       SET char_stilgar.p2Ancestral_Self = NUDGE(P(char_stilgar.p2Ancestral_Self),C(-0.08))
     D: ADD(C(0.5),MUL(ADD(MUL(P(char_atreides.Ancestral_Self),C(0.11)),MUL(P(char_hwi.pAncestral_Self),C(0.08)),MUL(P(char_stilgar.p2Ancestral_Self),C(0.05)),MUL(P(char_atreides.Power_OtherMemory),P(char_atreides.Ancestral_Self),C(0.08))),C(-1)),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Ancestral_Self),C(0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Ecology_Spice),C(-0.4))),C(0.35))),C(-0.1)))
 
-  RXN opt_b4_a11_e18_0_r2 -> b4_a12_e04
+  RXN opt_b4_a11_e18_0_r2 -> b4_a13_e02
     T: Enduring the melting heat purely to remember one mortal woman reveals to Stilgar's old ghost inside you that even a desert god dies for love at last.
     E:
       SET char_atreides.Ancestral_Self = NUDGE(P(char_atreides.Ancestral_Self),ADD(C(-0.06),MUL(P(char_hwi.pAncestral_Self),C(0.03))))
@@ -31776,7 +31823,7 @@ OPT opt_b4_a11_e18_1: Thrash violently out of the deepest foaming channel toward
       SET char_stilgar.p2Ecology_Spice = NUDGE(P(char_stilgar.p2Ecology_Spice),C(0.065))
     D: ADD(C(0.5),ADD(MUL(P(char_atreides.Ecology_Spice),C(0.11)),MUL(P(char_hwi.pEcology_Spice),C(0.08)),MUL(P(char_stilgar.p2Ecology_Spice),C(0.05)),MUL(P(char_atreides.Power_DesertWay),P(char_atreides.Ecology_Spice),C(0.08))),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Ecology_Spice),C(-0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Fremen_Empire),C(-0.4))),C(0.35))),C(-0.1)))
 
-  RXN opt_b4_a11_e18_1_r1 -> b4_a12_e04
+  RXN opt_b4_a11_e18_1_r1 -> b4_a13_e02
     T: Flailing against submerged granite knocks loose huge sloughing sheets of scorched hide, painting the swirling current milky blue while draining your final muscular reserves.
     E:
       SET char_atreides.Ecology_Spice = NUDGE(P(char_atreides.Ecology_Spice),ADD(C(0.04),MUL(P(char_hwi.pEcology_Spice),C(0.03))))
@@ -31797,7 +31844,7 @@ OPT opt_b4_a11_e18_1: Thrash violently out of the deepest foaming channel toward
     D: ADD(C(0.47),MUL(ADD(ABSOLUTE VALUE(ADD(P(char_atreides.Ecology_Spice),MUL(P(char_hwi.pEcology_Spice),-1))),ABSOLUTE VALUE(ADD(P(char_hwi.pEcology_Spice),MUL(P(char_stilgar.p2Ecology_Spice),-1)))),C(0.14)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Power_DesertWay),C(-0.3))),C(-0.11)))
 
 OPT opt_b4_a11_e18_2: Recite the Litany Against Fear silently inside the roaring steam to lock every nerve against delirium.
-  RXN opt_b4_a11_e18_2_r0 -> b4_a12_e04
+  RXN opt_b4_a11_e18_2_r0 -> b4_a13_e02
     T: Ancient Bene Gesserit words older than the Empire flow through your scalded skull, carving a calm island of sharp focus where blue chemical fire cannot reach.
     E:
       SET char_atreides.Ancestral_Self = NUDGE(P(char_atreides.Ancestral_Self),ADD(C(0.055),MUL(ABSOLUTE VALUE(P(char_atreides.Bene_Gesserit_Autonomy)),C(0.03))))
@@ -31848,7 +31895,7 @@ OPT opt_b4_a11_e18_3: [WEIRDING] Partition your prana-bindu pain receptors nerve
       SET char_stilgar.p2Fremen_Empire = NUDGE(P(char_stilgar.p2Fremen_Empire),C(0.08))
     D: ADD(C(0.5),MUL(ADD(MUL(P(char_atreides.Fremen_Empire),C(0.11)),MUL(P(char_hwi.pFremen_Empire),C(0.08)),MUL(P(char_stilgar.p2Fremen_Empire),C(0.05)),MUL(P(char_atreides.Power_Weirding),P(char_atreides.Fremen_Empire),C(0.08))),C(-1)),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Fremen_Empire),C(0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Golden_Path),C(0.4))),C(0.35))),C(-0.1)))
 
-  RXN opt_b4_a11_e18_3_r2 -> b4_a12_e04
+  RXN opt_b4_a11_e18_3_r2 -> b4_a13_e02
     T: Watching a burning god hold absolute serene mastery over his melting flesh leaves approaching shadows along the ridge trembling with awe before they even step onto the stones.
     E:
       SET char_atreides.Fremen_Empire = NUDGE(P(char_atreides.Fremen_Empire),ADD(C(-0.06),MUL(P(char_hwi.pFremen_Empire),C(0.03))))
@@ -31883,7 +31930,7 @@ OPT opt_b4_a11_e19_0: Give silent Fremen water of grief inside your boiling thro
       SET char_moneo.p2Fremen_Empire = NUDGE(P(char_moneo.p2Fremen_Empire),C(0.08))
     D: ADD(C(0.5),MUL(ADD(MUL(P(char_atreides.Fremen_Empire),C(0.11)),MUL(P(char_hwi.pFremen_Empire),C(0.08)),MUL(P(char_moneo.p2Fremen_Empire),C(0.05)),MUL(P(char_atreides.Power_DesertWay),P(char_atreides.Fremen_Empire),C(0.08))),C(-1)),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Fremen_Empire),C(0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Ancestral_Self),C(0.4))),C(0.35))),C(-0.1)))
 
-  RXN opt_b4_a11_e19_0_r2 -> b4_a12_e05
+  RXN opt_b4_a11_e19_0_r2 -> b4_a13_e03
     T: Weeping for a servant and an Ixian bride inside a boiling river breaks the last cold shell of godhood, leaving only an aching human son crawling toward shore.
     E:
       SET char_atreides.Ancestral_Self = NUDGE(P(char_atreides.Ancestral_Self),ADD(C(0.055),MUL(ABSOLUTE VALUE(P(char_atreides.Fremen_Empire)),C(0.03))))
@@ -31904,7 +31951,7 @@ OPT opt_b4_a11_e19_1: Turn your scorched eyes swiftly toward the dry riverbank s
       SET char_moneo.p2Golden_Path = NUDGE(P(char_moneo.p2Golden_Path),C(-0.065))
     D: ADD(C(0.5),ADD(MUL(P(char_atreides.Golden_Path),C(0.11)),MUL(P(char_hwi.pGolden_Path),C(0.08)),MUL(P(char_moneo.p2Golden_Path),C(0.05)),MUL(P(char_atreides.Power_Prescience),P(char_atreides.Golden_Path),C(0.08))),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Golden_Path),C(-0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Ancestral_Self),C(0.4))),C(0.35))),C(-0.1)))
 
-  RXN opt_b4_a11_e19_1_r1 -> b4_a12_e05
+  RXN opt_b4_a11_e19_1_r1 -> b4_a13_e03
     T: Looking away so brusquely from Hwi's torn silk leaves a hollow, metallic coldness inside your chest that hurts sharper than the blue chemical flame on your flanks.
     E:
       SET char_atreides.Ancestral_Self = NUDGE(P(char_atreides.Ancestral_Self),ADD(C(0.065),MUL(ABSOLUTE VALUE(P(char_atreides.Golden_Path)),C(-0.03))))
@@ -31925,7 +31972,7 @@ OPT opt_b4_a11_e19_1: Turn your scorched eyes swiftly toward the dry riverbank s
     D: ADD(C(0.47),MUL(ADD(ABSOLUTE VALUE(ADD(P(char_atreides.Golden_Path),MUL(P(char_hwi.pGolden_Path),-1))),ABSOLUTE VALUE(ADD(P(char_hwi.pGolden_Path),MUL(P(char_moneo.p2Golden_Path),-1)))),C(0.14)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Power_Prescience),C(-0.3))),C(-0.11)))
 
 OPT opt_b4_a11_e19_2: Whisper Moneo's final cry aloud to the swirling mist so his devotion echoes over the broken steel.
-  RXN opt_b4_a11_e19_2_r0 -> b4_a12_e05
+  RXN opt_b4_a11_e19_2_r0 -> b4_a13_e03
     T: Your hoarse "Siaynoq" curls through the glowing blue vapor like desert incense, honoring the quiet steward who finally understood why his own daughter had to kill his Lord.
     E:
       SET char_atreides.Golden_Path = NUDGE(P(char_atreides.Golden_Path),ADD(C(0.055),MUL(ABSOLUTE VALUE(P(char_atreides.Tyranny_Scattering)),C(0.03))))
@@ -31976,7 +32023,7 @@ OPT opt_b4_a11_e19_3: [OTHER MEMORY] Anchor Hwi's compassion and Moneo's courage
       SET char_moneo.p2Ancestral_Self = NUDGE(P(char_moneo.p2Ancestral_Self),C(0.08))
     D: ADD(C(0.5),MUL(ADD(MUL(P(char_atreides.Ancestral_Self),C(0.11)),MUL(P(char_hwi.pAncestral_Self),C(0.08)),MUL(P(char_moneo.p2Ancestral_Self),C(0.05)),MUL(P(char_atreides.Power_OtherMemory),P(char_atreides.Ancestral_Self),C(0.08))),C(-1)),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Ancestral_Self),C(0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Golden_Path),C(0.4))),C(0.35))),C(-0.1)))
 
-  RXN opt_b4_a11_e19_3_r2 -> b4_a12_e05
+  RXN opt_b4_a11_e19_3_r2 -> b4_a13_e03
     T: Embedding Hwi and Moneo inside the endless dream of Shai-Hulud ensures that long after empires forget your laws, the returning desert itself will still remember mercy.
     E:
       SET char_atreides.Ancestral_Self = NUDGE(P(char_atreides.Ancestral_Self),ADD(C(-0.06),MUL(P(char_hwi.pAncestral_Self),C(0.03))))
@@ -32011,7 +32058,7 @@ OPT opt_b4_a11_e20_0: Release the fleeing sandtrout willingly so Rakis may dry a
       SET char_siona.pEcology_Spice = NUDGE(P(char_siona.pEcology_Spice),ADD(C(-0.065),MUL(P(char_atreides.Ecology_Spice),C(0.035))))
     D: ADD(C(0.5),MUL(ADD(MUL(P(char_atreides.Ecology_Spice),C(0.11)),MUL(P(char_siona.pEcology_Spice),C(0.08)),MUL(P(char_moneo.p2Ecology_Spice),C(0.05)),MUL(P(char_atreides.Power_DesertWay),P(char_atreides.Ecology_Spice),C(0.08))),C(-1)),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Ecology_Spice),C(0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Golden_Path),C(0.4))),C(0.35))),C(-0.1)))
 
-  RXN opt_b4_a11_e20_0_r2 -> b4_a12_e06
+  RXN opt_b4_a11_e20_0_r2 -> b4_a13_e01
     T: Each departing vector takes a sliver of your vast burden with it, leaving you strangely lighter—already feeling the distant arid wind of the Sareer calling them home.
     E:
       SET char_atreides.Ecology_Spice = NUDGE(P(char_atreides.Ecology_Spice),ADD(C(-0.06),MUL(P(char_siona.pEcology_Spice),C(0.03))))
@@ -32032,7 +32079,7 @@ OPT opt_b4_a11_e20_1: Hold the last ring of sandtrout tightly around your chest 
       SET char_siona.pAncestral_Self = NUDGE(P(char_siona.pAncestral_Self),ADD(C(0.08),MUL(P(char_atreides.Ancestral_Self),C(0.035))))
     D: ADD(C(0.5),ADD(MUL(P(char_atreides.Ancestral_Self),C(0.11)),MUL(P(char_siona.pAncestral_Self),C(0.08)),MUL(P(char_moneo.p2Ancestral_Self),C(0.05)),MUL(P(char_atreides.Power_Weirding),P(char_atreides.Ancestral_Self),C(0.08))),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Ancestral_Self),C(-0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Ecology_Spice),C(0.4))),C(0.35))),C(-0.1)))
 
-  RXN opt_b4_a11_e20_1_r1 -> b4_a12_e06
+  RXN opt_b4_a11_e20_1_r1 -> b4_a13_e01
     T: Forcing terrified sandtrout to stay trapped against boiling water provokes violent stinging spasms along your torso as hundreds die in white foam before breaking free.
     E:
       SET char_atreides.Ancestral_Self = NUDGE(P(char_atreides.Ancestral_Self),ADD(C(0.04),MUL(P(char_siona.pAncestral_Self),C(0.03))))
@@ -32053,7 +32100,7 @@ OPT opt_b4_a11_e20_1: Hold the last ring of sandtrout tightly around your chest 
     D: ADD(C(0.47),MUL(ADD(ABSOLUTE VALUE(ADD(P(char_atreides.Ancestral_Self),MUL(P(char_siona.pAncestral_Self),-1))),ABSOLUTE VALUE(ADD(P(char_siona.pAncestral_Self),MUL(P(char_moneo.p2Ancestral_Self),-1)))),C(0.14)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Power_Weirding),C(-0.3))),C(-0.11)))
 
 OPT opt_b4_a11_e20_2: Watch the silvery creatures vanish into dry rock crevices and smile at the coming death of green Rakis.
-  RXN opt_b4_a11_e20_2_r0 -> b4_a12_e06
+  RXN opt_b4_a11_e20_2_r0 -> b4_a13_e01
     T: Centuries of soft forests and tamed rivers are already doomed; the fleeing sandtrout will drink the moisture down into deep subterranean locks until Shai-Hulud rules the erg again.
     E:
       SET char_atreides.Fremen_Empire = NUDGE(P(char_atreides.Fremen_Empire),ADD(C(0.075),MUL(P(char_siona.pFremen_Empire),C(0.03))))
@@ -32104,7 +32151,7 @@ OPT opt_b4_a11_e20_3: [SANDRIDER] Direct the fleeing sandtrout swarm instinctive
       SET char_siona.pEcology_Spice = NUDGE(P(char_siona.pEcology_Spice),ADD(C(-0.065),MUL(P(char_atreides.Ecology_Spice),C(0.035))))
     D: ADD(C(0.5),MUL(ADD(MUL(P(char_atreides.Ecology_Spice),C(0.11)),MUL(P(char_siona.pEcology_Spice),C(0.08)),MUL(P(char_moneo.p2Ecology_Spice),C(0.05)),MUL(P(char_atreides.Power_DesertWay),P(char_atreides.Ecology_Spice),C(0.08))),C(-1)),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Ecology_Spice),C(0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Golden_Path),C(0.4))),C(0.35))),C(-0.1)))
 
-  RXN opt_b4_a11_e20_3_r2 -> b4_a12_e06
+  RXN opt_b4_a11_e20_3_r2 -> b4_a13_e01
     T: Guided by your last sandrider instinct, the fleeing pearls of awareness move in coordinated waves—guaranteeing the new worms will awaken smarter, wilder, and forever free of cages.
     E:
       SET char_atreides.Ecology_Spice = NUDGE(P(char_atreides.Ecology_Spice),ADD(C(-0.06),MUL(P(char_siona.pEcology_Spice),C(0.03))))
@@ -32139,7 +32186,7 @@ OPT opt_b4_a11_e21_0: Lie wholly motionless amid the swirling blue vapor until D
       SET char_siona.p2Prescience_Humility = NUDGE(P(char_siona.p2Prescience_Humility),C(0.08))
     D: ADD(C(0.5),MUL(ADD(MUL(P(char_atreides.Prescience_Humility),C(-0.11)),MUL(P(char_duncan.pPrescience_Humility),C(-0.08)),MUL(P(char_siona.p2Prescience_Humility),C(0.05)),MUL(P(char_atreides.Power_DesertWay),P(char_atreides.Prescience_Humility),C(-0.08))),C(-1)),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Prescience_Humility),C(-0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Tyranny_Scattering),C(0.4))),C(0.35))),C(-0.1)))
 
-  RXN opt_b4_a11_e21_0_r2 -> b4_a12_e07
+  RXN opt_b4_a11_e21_0_r2 -> b4_a13_e02
     T: Watching Duncan's boots slip across the wet shale reminds you how fragile these new stewards truly are—yet fragility is precisely what keeps humanity alive.
     E:
       SET char_atreides.Power_DesertWay = NUDGE(P(char_atreides.Power_DesertWay),ADD(C(0.045),MUL(P(char_atreides.Prescience_Humility),C(0.025))))
@@ -32160,7 +32207,7 @@ OPT opt_b4_a11_e21_1: Call upward through the spiced mist so Siona hears that th
       SET char_siona.p2Golden_Path = NUDGE(P(char_siona.p2Golden_Path),C(0.065))
     D: ADD(C(0.5),ADD(MUL(P(char_atreides.Golden_Path),C(0.11)),MUL(P(char_duncan.pGolden_Path),C(0.08)),MUL(P(char_siona.p2Golden_Path),C(0.05)),MUL(P(char_atreides.Power_Voice),P(char_atreides.Golden_Path),C(0.08))),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Golden_Path),C(-0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Fremen_Empire),C(-0.4))),C(0.35))),C(-0.1)))
 
-  RXN opt_b4_a11_e21_1_r1 -> b4_a12_e07
+  RXN opt_b4_a11_e21_1_r1 -> b4_a13_e02
     T: Hearing your living thunder erupt from a melting ruin fills Duncan with sudden fresh dread, driving him to sprint ahead with weapon leveled at your scalded cowl.
     E:
       SET char_atreides.Fremen_Empire = NUDGE(P(char_atreides.Fremen_Empire),ADD(C(-0.065),MUL(ABSOLUTE VALUE(P(char_atreides.Golden_Path)),C(0.03))))
@@ -32181,7 +32228,7 @@ OPT opt_b4_a11_e21_1: Call upward through the spiced mist so Siona hears that th
     D: ADD(C(0.47),MUL(ADD(ABSOLUTE VALUE(ADD(P(char_atreides.Golden_Path),MUL(P(char_duncan.pGolden_Path),-1))),ABSOLUTE VALUE(ADD(P(char_duncan.pGolden_Path),MUL(P(char_siona.p2Golden_Path),-1)))),C(0.14)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Power_Voice),C(-0.3))),C(-0.11)))
 
 OPT opt_b4_a11_e21_2: Let the drifting blue spice-smoke wash over the descending pair to test Siona's desert steadiness.
-  RXN opt_b4_a11_e21_2_r0 -> b4_a12_e07
+  RXN opt_b4_a11_e21_2_r0 -> b4_a13_e02
     T: Siona breathes the bitter melange haze without flinching, tying her wet scarf smoothly across her mouth like an old Fremen scout born to the deep erg.
     E:
       SET char_atreides.Ecology_Spice = NUDGE(P(char_atreides.Ecology_Spice),ADD(C(0.075),MUL(P(char_duncan.pEcology_Spice),C(0.03))))
@@ -32236,7 +32283,7 @@ OPT opt_b4_a11_e22_0: Laugh softly into the hissing blue steam and welcome the b
       SET char_siona.pPrescience_Humility = NUDGE(P(char_siona.pPrescience_Humility),ADD(C(0.065),MUL(P(char_atreides.Prescience_Humility),C(0.035))))
     D: ADD(C(0.5),MUL(ADD(MUL(P(char_atreides.Prescience_Humility),C(-0.11)),MUL(P(char_siona.pPrescience_Humility),C(-0.08)),MUL(P(char_duncan.p2Prescience_Humility),C(0.05)),MUL(P(char_atreides.Power_Prescience),P(char_atreides.Prescience_Humility),C(-0.08))),C(-1)),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Prescience_Humility),C(-0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Tyranny_Scattering),C(0.4))),C(0.35))),C(-0.1)))
 
-  RXN opt_b4_a11_e22_0_r2 -> b4_a12_e08
+  RXN opt_b4_a11_e22_0_r2 -> b4_a13_e03
     T: Welcoming your own oracular blindness breaks the last invisible chain binding Paul Muad'Dib's tragic legacy—proving the son dared finish what the father walked away from.
     E:
       SET char_atreides.Power_Prescience = NUDGE(P(char_atreides.Power_Prescience),ADD(C(0.045),MUL(P(char_atreides.Prescience_Humility),C(0.025))))
@@ -32257,7 +32304,7 @@ OPT opt_b4_a11_e22_1: Strain your failing spice-sight one last heartbeat to conf
       SET char_siona.pPrescience_Humility = NUDGE(P(char_siona.pPrescience_Humility),ADD(C(0.08),MUL(P(char_atreides.Prescience_Humility),C(0.035))))
     D: ADD(C(0.5),ADD(MUL(P(char_atreides.Prescience_Humility),C(0.11)),MUL(P(char_siona.pPrescience_Humility),C(0.08)),MUL(P(char_duncan.p2Prescience_Humility),C(0.05)),MUL(P(char_atreides.Power_Mentat),P(char_atreides.Prescience_Humility),C(0.08))),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Prescience_Humility),C(-0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Golden_Path),C(-0.4))),C(0.35))),C(-0.1)))
 
-  RXN opt_b4_a11_e22_1_r1 -> b4_a12_e08
+  RXN opt_b4_a11_e22_1_r1 -> b4_a13_e03
     T: Pushing burned optic nerves against the Siona-shield ignites white migraines inside your skull, dimming the wet river stones into spinning smears of silver and ash.
     E:
       SET char_atreides.Golden_Path = NUDGE(P(char_atreides.Golden_Path),ADD(C(-0.065),MUL(ABSOLUTE VALUE(P(char_atreides.Prescience_Humility)),C(0.03))))
@@ -32278,7 +32325,7 @@ OPT opt_b4_a11_e22_1: Strain your failing spice-sight one last heartbeat to conf
     D: ADD(C(0.47),MUL(ADD(ABSOLUTE VALUE(ADD(P(char_atreides.Prescience_Humility),MUL(P(char_siona.pPrescience_Humility),-1))),ABSOLUTE VALUE(ADD(P(char_siona.pPrescience_Humility),MUL(P(char_duncan.p2Prescience_Humility),-1)))),C(0.14)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Power_Mentat),C(-0.3))),C(-0.11)))
 
 OPT opt_b4_a11_e22_2: Sever the spice-trance deliberately with your own willpower so you meet Siona strictly with mortal eyes.
-  RXN opt_b4_a11_e22_2_r0 -> b4_a12_e08
+  RXN opt_b4_a11_e22_2_r0 -> b4_a13_e03
     T: The glittering web of probabilities folds shut like an ancient book; left solely with wet air, burning pain, and rushing water, you feel astonishingly, vividly alive.
     E:
       SET char_atreides.Ancestral_Self = NUDGE(P(char_atreides.Ancestral_Self),ADD(C(0.075),MUL(P(char_siona.pAncestral_Self),C(0.03))))
@@ -32329,7 +32376,7 @@ OPT opt_b4_a11_e22_3: [PRESCIENCE] Release the final golden thread of prophecy i
       SET char_siona.pPrescience_Humility = NUDGE(P(char_siona.pPrescience_Humility),ADD(C(0.065),MUL(P(char_atreides.Prescience_Humility),C(0.035))))
     D: ADD(C(0.5),MUL(ADD(MUL(P(char_atreides.Prescience_Humility),C(-0.11)),MUL(P(char_siona.pPrescience_Humility),C(-0.08)),MUL(P(char_duncan.p2Prescience_Humility),C(0.05)),MUL(P(char_atreides.Power_Prescience),P(char_atreides.Prescience_Humility),C(-0.08))),C(-1)),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Prescience_Humility),C(-0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Golden_Path),C(0.4))),C(0.35))),C(-0.1)))
 
-  RXN opt_b4_a11_e22_3_r2 -> b4_a12_e08
+  RXN opt_b4_a11_e22_3_r2 -> b4_a13_e03
     T: In the instant your prescient monopoly shatters, every Guild Steersman orbiting distant worlds cries out inside his spice-gas tank—suddenly forced to build Ixian machines or perish.
     E:
       SET char_atreides.Golden_Path = NUDGE(P(char_atreides.Golden_Path),ADD(C(0.055),MUL(ABSOLUTE VALUE(P(char_atreides.Prescience_Humility)),C(0.03))))
@@ -32364,7 +32411,7 @@ OPT opt_b4_a11_e23_0: Quiet the clamoring ancestors with gentle authority and ch
       SET char_jessica.p2Ancestral_Self = NUDGE(P(char_jessica.p2Ancestral_Self),C(0.08))
     D: ADD(C(0.5),MUL(ADD(MUL(P(char_atreides.Ancestral_Self),C(0.11)),MUL(P(char_duncan.pAncestral_Self),C(0.08)),MUL(P(char_jessica.p2Ancestral_Self),C(0.05)),MUL(P(char_atreides.Power_OtherMemory),P(char_atreides.Ancestral_Self),C(0.08))),C(-1)),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Ancestral_Self),C(0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Bene_Gesserit_Autonomy),C(0.4))),C(0.35))),C(-0.1)))
 
-  RXN opt_b4_a11_e23_0_r2 -> b4_a12_e01
+  RXN opt_b4_a11_e23_0_r2 -> b4_a13_e01
     T: Standing alone as Leto in your final minutes heals the deepest wound of the pre-born—proving neither Abomination nor ancestral glory ever owned your soul.
     E:
       SET char_atreides.Ancestral_Self = NUDGE(P(char_atreides.Ancestral_Self),ADD(C(-0.06),MUL(P(char_duncan.pAncestral_Self),C(0.03))))
@@ -32385,7 +32432,7 @@ OPT opt_b4_a11_e23_1: Let Paul Muad'Dib's weary humility merge with your cadence
       SET char_jessica.p2Jihad_Restraint = NUDGE(P(char_jessica.p2Jihad_Restraint),C(0.065))
     D: ADD(C(0.5),ADD(MUL(P(char_atreides.Jihad_Restraint),C(-0.11)),MUL(P(char_duncan.pJihad_Restraint),C(-0.08)),MUL(P(char_jessica.p2Jihad_Restraint),C(0.05)),MUL(P(char_atreides.Power_Voice),P(char_atreides.Jihad_Restraint),C(-0.08))),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Jihad_Restraint),C(0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Fremen_Empire),C(-0.4))),C(0.35))),C(-0.1)))
 
-  RXN opt_b4_a11_e23_1_r1 -> b4_a12_e01
+  RXN opt_b4_a11_e23_1_r1 -> b4_a13_e01
     T: Inviting Muad'Dib forward wakes bitter grief over Chani and the ancient Jihad, threatening to drown your hard-won peace beneath your father's unfinished remorse.
     E:
       SET char_atreides.Fremen_Empire = NUDGE(P(char_atreides.Fremen_Empire),ADD(C(-0.065),MUL(ABSOLUTE VALUE(P(char_atreides.Jihad_Restraint)),C(0.03))))
@@ -32406,7 +32453,7 @@ OPT opt_b4_a11_e23_1: Let Paul Muad'Dib's weary humility merge with your cadence
     D: ADD(C(0.47),MUL(ADD(ABSOLUTE VALUE(ADD(P(char_atreides.Jihad_Restraint),MUL(P(char_duncan.pJihad_Restraint),-1))),ABSOLUTE VALUE(ADD(P(char_duncan.pJihad_Restraint),MUL(P(char_jessica.p2Jihad_Restraint),-1)))),C(0.14)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Power_Voice),C(-0.3))),C(-0.11)))
 
 OPT opt_b4_a11_e23_2: Draw on Lady Jessica's cool Bene Gesserit poise to leave Siona a razor-sharp parting riddle.
-  RXN opt_b4_a11_e23_2_r0 -> b4_a12_e01
+  RXN opt_b4_a11_e23_2_r0 -> b4_a13_e01
     T: Sisterhood discipline sharpens your fading breath into crisp political clarity, framing a parting truth about Dar-es-Balat and the worms that Siona can never easily forget.
     E:
       SET char_atreides.Bene_Gesserit_Autonomy = NUDGE(P(char_atreides.Bene_Gesserit_Autonomy),ADD(C(-0.075),MUL(P(char_duncan.pBene_Gesserit_Autonomy),C(-0.03))))
@@ -32461,7 +32508,7 @@ OPT opt_b4_a11_e24_0: Settle your scorched cowl upright upon the wet shingle and
       SET char_siona.pGolden_Path = NUDGE(P(char_siona.pGolden_Path),ADD(C(-0.065),MUL(P(char_atreides.Golden_Path),C(0.035))))
     D: ADD(C(0.5),MUL(ADD(MUL(P(char_atreides.Golden_Path),C(0.11)),MUL(P(char_siona.pGolden_Path),C(0.08)),MUL(P(char_duncan.p2Golden_Path),C(0.05)),MUL(P(char_atreides.Power_DesertWay),P(char_atreides.Golden_Path),C(0.08))),C(-1)),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Golden_Path),C(0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Tyranny_Scattering),C(0.4))),C(0.35))),C(-0.1)))
 
-  RXN opt_b4_a11_e24_0_r2 -> b4_a12_e02
+  RXN opt_b4_a11_e24_0_r2 -> b4_a13_e02
     T: Greeting them with serene dignity robs regicide of cheap gloating, forcing both victors to realize that the real burden of the Golden Path has just passed onto their shoulders.
     E:
       SET char_atreides.Golden_Path = NUDGE(P(char_atreides.Golden_Path),ADD(C(-0.06),MUL(P(char_siona.pGolden_Path),C(0.03))))
@@ -32482,7 +32529,7 @@ OPT opt_b4_a11_e24_1: Point your melting hand weakly toward the fleeing sandtrou
       SET char_siona.pEcology_Spice = NUDGE(P(char_siona.pEcology_Spice),ADD(C(0.08),MUL(P(char_atreides.Ecology_Spice),C(0.035))))
     D: ADD(C(0.5),ADD(MUL(P(char_atreides.Ecology_Spice),C(0.11)),MUL(P(char_siona.pEcology_Spice),C(0.08)),MUL(P(char_duncan.p2Ecology_Spice),C(0.05)),MUL(P(char_atreides.Power_Prescience),P(char_atreides.Ecology_Spice),C(0.08))),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Ecology_Spice),C(-0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Fremen_Empire),C(-0.4))),C(0.35))),C(-0.1)))
 
-  RXN opt_b4_a11_e24_1_r1 -> b4_a12_e02
+  RXN opt_b4_a11_e24_1_r1 -> b4_a13_e02
     T: Duncan steps fiercely across your line of sight, demanding first to know whether Hwi Noree died inside the shattered cart before he will listen to any desert prophecy.
     E:
       SET char_atreides.Ecology_Spice = NUDGE(P(char_atreides.Ecology_Spice),ADD(C(0.04),MUL(P(char_siona.pEcology_Spice),C(0.03))))
@@ -32503,7 +32550,7 @@ OPT opt_b4_a11_e24_1: Point your melting hand weakly toward the fleeing sandtrou
     D: ADD(C(0.47),MUL(ADD(ABSOLUTE VALUE(ADD(P(char_atreides.Ecology_Spice),MUL(P(char_siona.pEcology_Spice),-1))),ABSOLUTE VALUE(ADD(P(char_siona.pEcology_Spice),MUL(P(char_duncan.p2Ecology_Spice),-1)))),C(0.14)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Power_Prescience),C(-0.3))),C(-0.11)))
 
 OPT opt_b4_a11_e24_2: Speak softly of Dar-es-Balat and the buried journals waiting where no Fish Speaker can burn them.
-  RXN opt_b4_a11_e24_2_r0 -> b4_a12_e02
+  RXN opt_b4_a11_e24_2_r0 -> b4_a13_e02
     T: Your whispered clue about the buried ridulian crystals catches Siona's sharp curiosity immediately, anchoring your true testimony inside history before mythmakers rewrite your death.
     E:
       SET char_atreides.Power_Mentat = NUDGE(P(char_atreides.Power_Mentat),ADD(C(0.06),MUL(P(char_atreides.Tyranny_Scattering),C(0.025))))
@@ -32554,7 +32601,7 @@ OPT opt_b4_a11_e24_3: [SANDRIDER] Draw one deep breath of spiced river steam and
       SET char_siona.pGolden_Path = NUDGE(P(char_siona.pGolden_Path),ADD(C(-0.065),MUL(P(char_atreides.Golden_Path),C(0.035))))
     D: ADD(C(0.5),MUL(ADD(MUL(P(char_atreides.Golden_Path),C(0.11)),MUL(P(char_siona.pGolden_Path),C(0.08)),MUL(P(char_duncan.p2Golden_Path),C(0.05)),MUL(P(char_atreides.Power_DesertWay),P(char_atreides.Golden_Path),C(0.08))),C(-1)),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Golden_Path),C(0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Ecology_Spice),C(0.4))),C(0.35))),C(-0.1)))
 
-  RXN opt_b4_a11_e24_3_r2 -> b4_a12_e02
+  RXN opt_b4_a11_e24_3_r2 -> b4_a13_e02
     T: Enduring past all natural measure purely to hand humanity an unguarded future moves even grieving Duncan Idaho to lower his barrel and listen in stunned silence.
     E:
       SET char_atreides.Ecology_Spice = NUDGE(P(char_atreides.Ecology_Spice),ADD(C(0.055),MUL(ABSOLUTE VALUE(P(char_atreides.Golden_Path)),C(0.03))))
@@ -35546,6 +35593,1544 @@ OPT opt_b4_a12_e24_3: [PRESCIENCE] Step into the unwritten metric horizon: Dar-e
     D: ADD(C(0.723),MUL(ADD(MUL(ABSOLUTE VALUE(P(char_atreides.Prescience_Humility)),C(0.4)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Bene_Gesserit_Autonomy),C(-0.55))),C(0.3)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Tyranny_Scattering),C(-0.55))),C(0.3))),C(-0.85)),MUL(P(char_atreides.Power_Prescience),C(0.22)))
 
 
+## ENC b4_a13_e01 | The Hunter-Seeker Ceiling of Kralizec | turn=0..999 | spools=[b4_sp09b_charter]
+T: "Any house that unleashes a self-improving predator without an iron leash forfeits its charter before the first quarry falls." —from the Revised Statutes of the Butlerian Commission. On the high terrace above the walled Sareer, twilight cools your sandtrout hide while Moneo lays an Ixian dossier across the royal cart. Inside sleep blueprints for autonomous hunter-seekers capable of replicating beyond human recall—the exact metallic plague Siona beheld in Kralizec. Below the ramparts, Ixian and Guild envoys await your final pre-bridge decree on capability ceilings, kill-switches, and strict house liability.
+
+OPT opt_b4_a13_e01_0: Codify binding frontier capability ceilings, mandatory kill-switches, and strict catastrophic liability upon every Ixian workshop.
+  RXN opt_b4_a13_e01_0_r0 -> b4_a13_e04
+    T: Moneo stamps the ridulian warrant with trembling relief; below the terrace, Ixian delegates pale as strict liability forces every autonomous assembly line to install verifiable circuit halts immediately.
+    E:
+      SET char_atreides.Butlerian_Synthesis = NUDGE(P(char_atreides.Butlerian_Synthesis),ADD(C(-0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Governance_Centralization)),C(-0.03))))
+      SET char_atreides.Governance_Centralization = NUDGE(P(char_atreides.Governance_Centralization),ADD(C(0.1237),MUL(P(char_moneo.pGovernance_Centralization),C(0.03))))
+      SET char_atreides.Power_Mentat = NUDGE(P(char_atreides.Power_Mentat),ADD(C(0.06),MUL(P(char_atreides.Governance_Centralization),C(0.025))))
+      SET char_guild_tleilax.p2Governance_Centralization = NUDGE(P(char_guild_tleilax.p2Governance_Centralization),C(-0.1072))
+      SET char_moneo.pGovernance_Centralization = NUDGE(P(char_moneo.pGovernance_Centralization),ADD(C(0.132),MUL(P(char_atreides.Governance_Centralization),C(0.035))))
+    D: ADD(C(0.5),ADD(MUL(P(char_atreides.Governance_Centralization),C(0.11)),MUL(P(char_moneo.pGovernance_Centralization),C(0.08)),MUL(P(char_guild_tleilax.p2Governance_Centralization),C(0.05)),MUL(P(char_atreides.Power_Mentat),P(char_atreides.Governance_Centralization),C(0.08))),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Governance_Centralization),C(-0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Butlerian_Synthesis),C(0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e01_0_r1 -> b4_a13_e05
+    T: The Guild envoy protests smoothly that rigid capability ceilings will drive frontier computation into unmapped no-globes where neither Fish Speaker inspectors nor Atreides courts can trace its growth.
+    E:
+      SET char_atreides.Butlerian_Synthesis = NUDGE(P(char_atreides.Butlerian_Synthesis),ADD(C(0.1072),MUL(ABSOLUTE VALUE(P(char_atreides.Governance_Centralization)),C(-0.03))))
+      SET char_atreides.Governance_Centralization = NUDGE(P(char_atreides.Governance_Centralization),ADD(C(0.066),MUL(P(char_moneo.pGovernance_Centralization),C(0.03))))
+      SET char_atreides.Power_Mentat = NUDGE(P(char_atreides.Power_Mentat),ADD(C(0.03),MUL(P(char_atreides.Governance_Centralization),C(0.025))))
+      SET char_guild_tleilax.p2Governance_Centralization = NUDGE(P(char_guild_tleilax.p2Governance_Centralization),C(-0.132))
+      SET char_moneo.pGovernance_Centralization = NUDGE(P(char_moneo.pGovernance_Centralization),ADD(C(-0.1072),MUL(P(char_atreides.Governance_Centralization),C(0.035))))
+    D: ADD(C(0.5),MUL(ADD(MUL(P(char_atreides.Governance_Centralization),C(0.11)),MUL(P(char_moneo.pGovernance_Centralization),C(0.08)),MUL(P(char_guild_tleilax.p2Governance_Centralization),C(0.05)),MUL(P(char_atreides.Power_Mentat),P(char_atreides.Governance_Centralization),C(0.08))),C(-1)),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Governance_Centralization),C(0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Butlerian_Synthesis),C(-0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e01_0_r2 -> b4_a13_e06
+    T: Sealing an imperial safety ceiling averts reckless swarms today, yet Moneo quietly records in his margin that whoever guards the threshold gauges tomorrow inherits a Tyrant's choke-chain.
+    E:
+      SET char_atreides.Butlerian_Synthesis = NUDGE(P(char_atreides.Butlerian_Synthesis),ADD(C(-0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Governance_Centralization)),C(-0.03))))
+      SET char_atreides.Governance_Centralization = NUDGE(P(char_atreides.Governance_Centralization),ADD(C(-0.099),MUL(P(char_moneo.pGovernance_Centralization),C(0.03))))
+      SET char_atreides.Power_Mentat = NUDGE(P(char_atreides.Power_Mentat),ADD(C(0.045),MUL(P(char_atreides.Governance_Centralization),C(0.025))))
+      SET char_guild_tleilax.p2Governance_Centralization = NUDGE(P(char_guild_tleilax.p2Governance_Centralization),C(0.1403))
+      SET char_moneo.pGovernance_Centralization = NUDGE(P(char_moneo.pGovernance_Centralization),ADD(C(-0.1403),MUL(P(char_atreides.Governance_Centralization),C(0.035))))
+    D: ADD(C(0.47),MUL(ADD(ABSOLUTE VALUE(ADD(P(char_atreides.Governance_Centralization),MUL(P(char_moneo.pGovernance_Centralization),-1))),ABSOLUTE VALUE(ADD(P(char_moneo.pGovernance_Centralization),MUL(P(char_guild_tleilax.p2Governance_Centralization),-1)))),C(0.14)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Power_Mentat),C(-0.3))),C(-0.11)))
+
+OPT opt_b4_a13_e01_1: Reject centralized capability licensing lest CHOAM and the Guild weaponize safety thresholds against outer worlds.
+  RXN opt_b4_a13_e01_1_r0 -> b4_a13_e05
+    T: Word of your refusal sweeps the lower galleries before dusk, denying the Guild a regulatory moat while daring scattered frontier cities to build resilient civic defenses against rogue machines.
+    E:
+      SET char_atreides.Governance_Centralization = NUDGE(P(char_atreides.Governance_Centralization),ADD(C(-0.1237),MUL(P(char_moneo.pGovernance_Centralization),C(-0.03))))
+      SET char_atreides.Power_DesertWay = NUDGE(P(char_atreides.Power_DesertWay),ADD(C(0.06),MUL(P(char_atreides.Governance_Centralization),C(0.025))))
+      SET char_atreides.Tyranny_Scattering = NUDGE(P(char_atreides.Tyranny_Scattering),ADD(C(0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Governance_Centralization)),C(0.03))))
+      SET char_guild_tleilax.p2Governance_Centralization = NUDGE(P(char_guild_tleilax.p2Governance_Centralization),C(0.1072))
+      SET char_moneo.pGovernance_Centralization = NUDGE(P(char_moneo.pGovernance_Centralization),ADD(C(-0.132),MUL(P(char_atreides.Governance_Centralization),C(0.035))))
+    D: ADD(C(0.5),ADD(MUL(P(char_atreides.Governance_Centralization),C(-0.11)),MUL(P(char_moneo.pGovernance_Centralization),C(-0.08)),MUL(P(char_guild_tleilax.p2Governance_Centralization),C(0.05)),MUL(P(char_atreides.Power_DesertWay),P(char_atreides.Governance_Centralization),C(-0.08))),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Governance_Centralization),C(0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Tyranny_Scattering),C(-0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e01_1_r1 -> b4_a13_e06
+    T: Moneo clutches the stone balustrade in quiet horror, warning that unregulated no-globe fabrication could birth self-replicating hunter-seekers before Siona's unseen heirs even reach the outer dark.
+    E:
+      SET char_atreides.Governance_Centralization = NUDGE(P(char_atreides.Governance_Centralization),ADD(C(-0.066),MUL(P(char_moneo.pGovernance_Centralization),C(-0.03))))
+      SET char_atreides.Power_DesertWay = NUDGE(P(char_atreides.Power_DesertWay),ADD(C(0.03),MUL(P(char_atreides.Governance_Centralization),C(0.025))))
+      SET char_atreides.Tyranny_Scattering = NUDGE(P(char_atreides.Tyranny_Scattering),ADD(C(-0.1072),MUL(ABSOLUTE VALUE(P(char_atreides.Governance_Centralization)),C(0.03))))
+      SET char_guild_tleilax.p2Governance_Centralization = NUDGE(P(char_guild_tleilax.p2Governance_Centralization),C(0.132))
+      SET char_moneo.pGovernance_Centralization = NUDGE(P(char_moneo.pGovernance_Centralization),ADD(C(0.1072),MUL(P(char_atreides.Governance_Centralization),C(0.035))))
+    D: ADD(C(0.5),MUL(ADD(MUL(P(char_atreides.Governance_Centralization),C(-0.11)),MUL(P(char_moneo.pGovernance_Centralization),C(-0.08)),MUL(P(char_guild_tleilax.p2Governance_Centralization),C(0.05)),MUL(P(char_atreides.Power_DesertWay),P(char_atreides.Governance_Centralization),C(-0.08))),C(-1)),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Governance_Centralization),C(-0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Tyranny_Scattering),C(0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e01_1_r2 -> b4_a13_e04
+    T: Shunning central licenses breaks incumbent capture cleanly, though Ixian technocrats exchange a covert glance suggesting they will now write their own private standards behind sealed doors.
+    E:
+      SET char_atreides.Governance_Centralization = NUDGE(P(char_atreides.Governance_Centralization),ADD(C(0.099),MUL(P(char_moneo.pGovernance_Centralization),C(-0.03))))
+      SET char_atreides.Power_DesertWay = NUDGE(P(char_atreides.Power_DesertWay),ADD(C(0.045),MUL(P(char_atreides.Governance_Centralization),C(0.025))))
+      SET char_atreides.Tyranny_Scattering = NUDGE(P(char_atreides.Tyranny_Scattering),ADD(C(0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Governance_Centralization)),C(0.03))))
+      SET char_guild_tleilax.p2Governance_Centralization = NUDGE(P(char_guild_tleilax.p2Governance_Centralization),C(-0.1403))
+      SET char_moneo.pGovernance_Centralization = NUDGE(P(char_moneo.pGovernance_Centralization),ADD(C(0.1403),MUL(P(char_atreides.Governance_Centralization),C(0.035))))
+    D: ADD(C(0.47),MUL(ADD(ABSOLUTE VALUE(ADD(P(char_atreides.Governance_Centralization),MUL(P(char_moneo.pGovernance_Centralization),-1))),ABSOLUTE VALUE(ADD(P(char_moneo.pGovernance_Centralization),MUL(P(char_guild_tleilax.p2Governance_Centralization),-1)))),C(0.14)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Power_DesertWay),C(-0.3))),C(-0.11)))
+
+OPT opt_b4_a13_e01_2: Permit bounded defensive Ixian navigation machines under transparent safety proofs rather than driving research underground.
+  RXN opt_b4_a13_e01_2_r0 -> b4_a13_e06
+    T: Ixian engineers lean forward in genuine astonishment as your Voice separates predatory killers from verifiable navigational tools, inviting open audit proofs instead of secretive subterranean defiance.
+    E:
+      SET char_atreides.Butlerian_Synthesis = NUDGE(P(char_atreides.Butlerian_Synthesis),ADD(C(0.1237),MUL(P(char_moneo.pButlerian_Synthesis),C(0.03))))
+      SET char_atreides.Deliberative_Consent = NUDGE(P(char_atreides.Deliberative_Consent),ADD(C(0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Butlerian_Synthesis)),C(0.03))))
+      SET char_atreides.Power_Voice = NUDGE(P(char_atreides.Power_Voice),ADD(C(0.06),MUL(P(char_atreides.Butlerian_Synthesis),C(0.025))))
+      SET char_guild_tleilax.p2Butlerian_Synthesis = NUDGE(P(char_guild_tleilax.p2Butlerian_Synthesis),C(0.1072))
+      SET char_moneo.pButlerian_Synthesis = NUDGE(P(char_moneo.pButlerian_Synthesis),ADD(C(0.132),MUL(P(char_atreides.Butlerian_Synthesis),C(0.035))))
+    D: ADD(C(0.5),ADD(MUL(P(char_atreides.Butlerian_Synthesis),C(0.11)),MUL(P(char_moneo.pButlerian_Synthesis),C(0.08)),MUL(P(char_guild_tleilax.p2Butlerian_Synthesis),C(0.05)),MUL(P(char_atreides.Power_Voice),P(char_atreides.Butlerian_Synthesis),C(0.08))),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Butlerian_Synthesis),C(-0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Deliberative_Consent),C(-0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e01_2_r1 -> b4_a13_e04
+    T: Fish Speaker veterans murmur angrily against relaxing ancient Butlerian taboos, insisting to Moneo that every tolerated silicon helper eventually learns the appetite of a hunter-seeker.
+    E:
+      SET char_atreides.Butlerian_Synthesis = NUDGE(P(char_atreides.Butlerian_Synthesis),ADD(C(0.066),MUL(P(char_moneo.pButlerian_Synthesis),C(0.03))))
+      SET char_atreides.Deliberative_Consent = NUDGE(P(char_atreides.Deliberative_Consent),ADD(C(-0.1072),MUL(ABSOLUTE VALUE(P(char_atreides.Butlerian_Synthesis)),C(0.03))))
+      SET char_atreides.Power_Voice = NUDGE(P(char_atreides.Power_Voice),ADD(C(0.03),MUL(P(char_atreides.Butlerian_Synthesis),C(0.025))))
+      SET char_guild_tleilax.p2Butlerian_Synthesis = NUDGE(P(char_guild_tleilax.p2Butlerian_Synthesis),C(0.132))
+      SET char_moneo.pButlerian_Synthesis = NUDGE(P(char_moneo.pButlerian_Synthesis),ADD(C(-0.1072),MUL(P(char_atreides.Butlerian_Synthesis),C(0.035))))
+    D: ADD(C(0.5),MUL(ADD(MUL(P(char_atreides.Butlerian_Synthesis),C(0.11)),MUL(P(char_moneo.pButlerian_Synthesis),C(0.08)),MUL(P(char_guild_tleilax.p2Butlerian_Synthesis),C(0.05)),MUL(P(char_atreides.Power_Voice),P(char_atreides.Butlerian_Synthesis),C(0.08))),C(-1)),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Butlerian_Synthesis),C(0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Deliberative_Consent),C(0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e01_2_r2 -> b4_a13_e05
+    T: Drawing a legal bright line between aligned instruments and autonomous weapons calms the terrace, yet every Guild observer quietly measures how thin that mathematical border truly remains.
+    E:
+      SET char_atreides.Butlerian_Synthesis = NUDGE(P(char_atreides.Butlerian_Synthesis),ADD(C(-0.099),MUL(P(char_moneo.pButlerian_Synthesis),C(0.03))))
+      SET char_atreides.Deliberative_Consent = NUDGE(P(char_atreides.Deliberative_Consent),ADD(C(0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Butlerian_Synthesis)),C(0.03))))
+      SET char_atreides.Power_Voice = NUDGE(P(char_atreides.Power_Voice),ADD(C(0.045),MUL(P(char_atreides.Butlerian_Synthesis),C(0.025))))
+      SET char_guild_tleilax.p2Butlerian_Synthesis = NUDGE(P(char_guild_tleilax.p2Butlerian_Synthesis),C(-0.1403))
+      SET char_moneo.pButlerian_Synthesis = NUDGE(P(char_moneo.pButlerian_Synthesis),ADD(C(-0.1403),MUL(P(char_atreides.Butlerian_Synthesis),C(0.035))))
+    D: ADD(C(0.47),MUL(ADD(ABSOLUTE VALUE(ADD(P(char_atreides.Butlerian_Synthesis),MUL(P(char_moneo.pButlerian_Synthesis),-1))),ABSOLUTE VALUE(ADD(P(char_moneo.pButlerian_Synthesis),MUL(P(char_guild_tleilax.p2Butlerian_Synthesis),-1)))),C(0.14)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Power_Voice),C(-0.3))),C(-0.11)))
+
+OPT opt_b4_a13_e01_3: [MENTAT] Derive a formal compute-and-autonomy threshold distinguishing benign navigation arrays from self-replicating Kralizec predators.
+  RXN opt_b4_a13_e01_3_r0 -> b4_a13_e04
+    T: Your rapid Mentat lattice partitions recursive self-targeting from bounded flight calculus so cleanly that both Moneo and the Ixian envoy concede an objective standard now governs the threshold.
+    E:
+      SET char_atreides.Deliberative_Consent = NUDGE(P(char_atreides.Deliberative_Consent),ADD(C(0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Governance_Centralization)),C(0.03))))
+      SET char_atreides.Governance_Centralization = NUDGE(P(char_atreides.Governance_Centralization),ADD(C(0.1237),MUL(P(char_moneo.pGovernance_Centralization),C(0.03))))
+      SET char_atreides.Power_Mentat = NUDGE(P(char_atreides.Power_Mentat),ADD(C(0.072),MUL(P(char_atreides.Governance_Centralization),C(0.025))))
+      SET char_guild_tleilax.p2Governance_Centralization = NUDGE(P(char_guild_tleilax.p2Governance_Centralization),C(0.1072))
+      SET char_moneo.pGovernance_Centralization = NUDGE(P(char_moneo.pGovernance_Centralization),ADD(C(0.132),MUL(P(char_atreides.Governance_Centralization),C(0.035))))
+    D: ADD(C(0.5),ADD(MUL(P(char_atreides.Governance_Centralization),C(0.11)),MUL(P(char_moneo.pGovernance_Centralization),C(0.08)),MUL(P(char_guild_tleilax.p2Governance_Centralization),C(0.05)),MUL(P(char_atreides.Power_Mentat),P(char_atreides.Governance_Centralization),C(0.08))),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Governance_Centralization),C(-0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Deliberative_Consent),C(-0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e01_3_r1 -> b4_a13_e05
+    T: Even an exact mathematical boundary draws brittle skepticism from Guild Steersmen, who warn that clever architects will split forbidden cognition across ten compliant ships until it reassembles.
+    E:
+      SET char_atreides.Deliberative_Consent = NUDGE(P(char_atreides.Deliberative_Consent),ADD(C(-0.1072),MUL(ABSOLUTE VALUE(P(char_atreides.Governance_Centralization)),C(0.03))))
+      SET char_atreides.Governance_Centralization = NUDGE(P(char_atreides.Governance_Centralization),ADD(C(0.066),MUL(P(char_moneo.pGovernance_Centralization),C(0.03))))
+      SET char_atreides.Power_Mentat = NUDGE(P(char_atreides.Power_Mentat),ADD(C(0.036),MUL(P(char_atreides.Governance_Centralization),C(0.025))))
+      SET char_guild_tleilax.p2Governance_Centralization = NUDGE(P(char_guild_tleilax.p2Governance_Centralization),C(0.132))
+      SET char_moneo.pGovernance_Centralization = NUDGE(P(char_moneo.pGovernance_Centralization),ADD(C(-0.1072),MUL(P(char_atreides.Governance_Centralization),C(0.035))))
+    D: ADD(C(0.5),MUL(ADD(MUL(P(char_atreides.Governance_Centralization),C(0.11)),MUL(P(char_moneo.pGovernance_Centralization),C(0.08)),MUL(P(char_guild_tleilax.p2Governance_Centralization),C(0.05)),MUL(P(char_atreides.Power_Mentat),P(char_atreides.Governance_Centralization),C(0.08))),C(-1)),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Governance_Centralization),C(0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Deliberative_Consent),C(0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e01_3_r2 -> b4_a13_e06
+    T: Watching your mind compute the ceiling of machine danger makes Moneo shiver—for the proof itself demonstrates how narrow the distance is between a supreme Mentat and an engine.
+    E:
+      SET char_atreides.Deliberative_Consent = NUDGE(P(char_atreides.Deliberative_Consent),ADD(C(0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Governance_Centralization)),C(0.03))))
+      SET char_atreides.Governance_Centralization = NUDGE(P(char_atreides.Governance_Centralization),ADD(C(-0.099),MUL(P(char_moneo.pGovernance_Centralization),C(0.03))))
+      SET char_atreides.Power_Mentat = NUDGE(P(char_atreides.Power_Mentat),ADD(C(0.054),MUL(P(char_atreides.Governance_Centralization),C(0.025))))
+      SET char_guild_tleilax.p2Governance_Centralization = NUDGE(P(char_guild_tleilax.p2Governance_Centralization),C(-0.1403))
+      SET char_moneo.pGovernance_Centralization = NUDGE(P(char_moneo.pGovernance_Centralization),ADD(C(-0.1403),MUL(P(char_atreides.Governance_Centralization),C(0.035))))
+    D: ADD(C(0.47),MUL(ADD(ABSOLUTE VALUE(ADD(P(char_atreides.Governance_Centralization),MUL(P(char_moneo.pGovernance_Centralization),-1))),ABSOLUTE VALUE(ADD(P(char_moneo.pGovernance_Centralization),MUL(P(char_guild_tleilax.p2Governance_Centralization),-1)))),C(0.14)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Power_Mentat),C(-0.3))),C(-0.11)))
+
+
+## ENC b4_a13_e02 | Siona's Gene as Universal Constitutional Right | turn=0..999 | spools=[b4_sp09b_charter]
+T: "No citizen remains free once a palace can score the pulse of her rebellion before she speaks." —from The Stolen Journals, Dar-es-Balat Crystal Seven. Inside the Citadel's high vaulted scriptorium, Siona Atreides stands stubbornly outside your prescient shimmer, her dark eyes daring you to read what cannot be seen. Across the onyx table waits a Bene Gesserit envoy steeped in Lady Jessica's ancient discipline, petitioning for selective predictive monitoring and behavioral grading after your Peace ends. Siona demands that her biological invisibility become an explicit interstellar right forbidding subliminal Voice compulsion and panoptic profiling.
+
+OPT opt_b4_a13_e02_0: Enact a risk-tiered constitutional ban outlawing prescient profiling, subliminal Voice coercion, and citizen scoring everywhere.
+  RXN opt_b4_a13_e02_0_r0 -> b4_a13_e05
+    T: Siona's rigid shoulders soften by a fraction as you pair her living bloodline with absolute statutory protection, stripping every future priesthood and Sisterhood court of coercive behavioral grading.
+    E:
+      SET char_atreides.Cognitive_Rights = NUDGE(P(char_atreides.Cognitive_Rights),ADD(C(0.1237),MUL(P(char_siona.pCognitive_Rights),C(0.03))))
+      SET char_atreides.Power_Voice = NUDGE(P(char_atreides.Power_Voice),ADD(C(0.06),MUL(P(char_atreides.Cognitive_Rights),C(0.025))))
+      SET char_atreides.Prescience_Humility = NUDGE(P(char_atreides.Prescience_Humility),ADD(C(-0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Cognitive_Rights)),C(-0.03))))
+      SET char_jessica.p2Cognitive_Rights = NUDGE(P(char_jessica.p2Cognitive_Rights),C(-0.1072))
+      SET char_siona.pCognitive_Rights = NUDGE(P(char_siona.pCognitive_Rights),ADD(C(0.132),MUL(P(char_atreides.Cognitive_Rights),C(0.035))))
+    D: ADD(C(0.5),ADD(MUL(P(char_atreides.Cognitive_Rights),C(0.11)),MUL(P(char_siona.pCognitive_Rights),C(0.08)),MUL(P(char_jessica.p2Cognitive_Rights),C(0.05)),MUL(P(char_atreides.Power_Voice),P(char_atreides.Cognitive_Rights),C(0.08))),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Cognitive_Rights),C(-0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Prescience_Humility),C(0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e02_0_r1 -> b4_a13_e06
+    T: The Bene Gesserit emissary protests in icy cadence that abolishing predictive risk assessment blinds civilization against charismatic fanatics who would burn ten thousand worlds before assemblies react.
+    E:
+      SET char_atreides.Cognitive_Rights = NUDGE(P(char_atreides.Cognitive_Rights),ADD(C(0.066),MUL(P(char_siona.pCognitive_Rights),C(0.03))))
+      SET char_atreides.Power_Voice = NUDGE(P(char_atreides.Power_Voice),ADD(C(0.03),MUL(P(char_atreides.Cognitive_Rights),C(0.025))))
+      SET char_atreides.Prescience_Humility = NUDGE(P(char_atreides.Prescience_Humility),ADD(C(0.1072),MUL(ABSOLUTE VALUE(P(char_atreides.Cognitive_Rights)),C(-0.03))))
+      SET char_jessica.p2Cognitive_Rights = NUDGE(P(char_jessica.p2Cognitive_Rights),C(-0.132))
+      SET char_siona.pCognitive_Rights = NUDGE(P(char_siona.pCognitive_Rights),ADD(C(-0.1072),MUL(P(char_atreides.Cognitive_Rights),C(0.035))))
+    D: ADD(C(0.5),MUL(ADD(MUL(P(char_atreides.Cognitive_Rights),C(0.11)),MUL(P(char_siona.pCognitive_Rights),C(0.08)),MUL(P(char_jessica.p2Cognitive_Rights),C(0.05)),MUL(P(char_atreides.Power_Voice),P(char_atreides.Cognitive_Rights),C(0.08))),C(-1)),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Cognitive_Rights),C(0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Prescience_Humility),C(-0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e02_0_r2 -> b4_a13_e07
+    T: Outlawing subliminal manipulation wins Siona's fierce respect, yet Jessica's ancestral echo laughs softly inside your memory at the irony of a supreme Voice master banning his own art.
+    E:
+      SET char_atreides.Cognitive_Rights = NUDGE(P(char_atreides.Cognitive_Rights),ADD(C(-0.099),MUL(P(char_siona.pCognitive_Rights),C(0.03))))
+      SET char_atreides.Power_Voice = NUDGE(P(char_atreides.Power_Voice),ADD(C(0.045),MUL(P(char_atreides.Cognitive_Rights),C(0.025))))
+      SET char_atreides.Prescience_Humility = NUDGE(P(char_atreides.Prescience_Humility),ADD(C(-0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Cognitive_Rights)),C(-0.03))))
+      SET char_jessica.p2Cognitive_Rights = NUDGE(P(char_jessica.p2Cognitive_Rights),C(0.1403))
+      SET char_siona.pCognitive_Rights = NUDGE(P(char_siona.pCognitive_Rights),ADD(C(-0.1403),MUL(P(char_atreides.Cognitive_Rights),C(0.035))))
+    D: ADD(C(0.47),MUL(ADD(ABSOLUTE VALUE(ADD(P(char_atreides.Cognitive_Rights),MUL(P(char_siona.pCognitive_Rights),-1))),ABSOLUTE VALUE(ADD(P(char_siona.pCognitive_Rights),MUL(P(char_jessica.p2Cognitive_Rights),-1)))),C(0.14)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Power_Voice),C(-0.3))),C(-0.11)))
+
+OPT opt_b4_a13_e02_1: Retain tiered behavioral scoring and limited prescient screening so marshals detect covert plots before slaughter.
+  RXN opt_b4_a13_e02_1_r0 -> b4_a13_e06
+    T: The Sisterhood envoy bows in measured approval as your directive preserves graduated warning registries, framing predictive surveillance as a disciplined shield against Tleilaxu subversion and fanatic violence.
+    E:
+      SET char_atreides.Cognitive_Rights = NUDGE(P(char_atreides.Cognitive_Rights),ADD(C(-0.1237),MUL(P(char_siona.pCognitive_Rights),C(-0.03))))
+      SET char_atreides.Governance_Centralization = NUDGE(P(char_atreides.Governance_Centralization),ADD(C(0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Cognitive_Rights)),C(0.03))))
+      SET char_atreides.Power_Mentat = NUDGE(P(char_atreides.Power_Mentat),ADD(C(0.06),MUL(P(char_atreides.Cognitive_Rights),C(0.025))))
+      SET char_jessica.p2Cognitive_Rights = NUDGE(P(char_jessica.p2Cognitive_Rights),C(0.1072))
+      SET char_siona.pCognitive_Rights = NUDGE(P(char_siona.pCognitive_Rights),ADD(C(-0.132),MUL(P(char_atreides.Cognitive_Rights),C(0.035))))
+    D: ADD(C(0.5),ADD(MUL(P(char_atreides.Cognitive_Rights),C(-0.11)),MUL(P(char_siona.pCognitive_Rights),C(-0.08)),MUL(P(char_jessica.p2Cognitive_Rights),C(0.05)),MUL(P(char_atreides.Power_Mentat),P(char_atreides.Cognitive_Rights),C(-0.08))),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Cognitive_Rights),C(0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Governance_Centralization),C(-0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e02_1_r1 -> b4_a13_e07
+    T: Siona slams both palms onto the onyx table, swearing that any empire permitted to score human obedience will inevitably hunt her descendants like defective beasts once your cart cools.
+    E:
+      SET char_atreides.Cognitive_Rights = NUDGE(P(char_atreides.Cognitive_Rights),ADD(C(-0.066),MUL(P(char_siona.pCognitive_Rights),C(-0.03))))
+      SET char_atreides.Governance_Centralization = NUDGE(P(char_atreides.Governance_Centralization),ADD(C(-0.1072),MUL(ABSOLUTE VALUE(P(char_atreides.Cognitive_Rights)),C(0.03))))
+      SET char_atreides.Power_Mentat = NUDGE(P(char_atreides.Power_Mentat),ADD(C(0.03),MUL(P(char_atreides.Cognitive_Rights),C(0.025))))
+      SET char_jessica.p2Cognitive_Rights = NUDGE(P(char_jessica.p2Cognitive_Rights),C(0.132))
+      SET char_siona.pCognitive_Rights = NUDGE(P(char_siona.pCognitive_Rights),ADD(C(0.1072),MUL(P(char_atreides.Cognitive_Rights),C(0.035))))
+    D: ADD(C(0.5),MUL(ADD(MUL(P(char_atreides.Cognitive_Rights),C(-0.11)),MUL(P(char_siona.pCognitive_Rights),C(-0.08)),MUL(P(char_jessica.p2Cognitive_Rights),C(0.05)),MUL(P(char_atreides.Power_Mentat),P(char_atreides.Cognitive_Rights),C(-0.08))),C(-1)),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Cognitive_Rights),C(-0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Governance_Centralization),C(0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e02_1_r2 -> b4_a13_e05
+    T: Preserving risk-tiered monitoring buys administrative continuity across the transition, yet Siona notices your blue eyes already dimming whenever she shifts a single step across the scriptorium floor.
+    E:
+      SET char_atreides.Cognitive_Rights = NUDGE(P(char_atreides.Cognitive_Rights),ADD(C(0.099),MUL(P(char_siona.pCognitive_Rights),C(-0.03))))
+      SET char_atreides.Governance_Centralization = NUDGE(P(char_atreides.Governance_Centralization),ADD(C(0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Cognitive_Rights)),C(0.03))))
+      SET char_atreides.Power_Mentat = NUDGE(P(char_atreides.Power_Mentat),ADD(C(0.045),MUL(P(char_atreides.Cognitive_Rights),C(0.025))))
+      SET char_jessica.p2Cognitive_Rights = NUDGE(P(char_jessica.p2Cognitive_Rights),C(-0.1403))
+      SET char_siona.pCognitive_Rights = NUDGE(P(char_siona.pCognitive_Rights),ADD(C(0.1403),MUL(P(char_atreides.Cognitive_Rights),C(0.035))))
+    D: ADD(C(0.47),MUL(ADD(ABSOLUTE VALUE(ADD(P(char_atreides.Cognitive_Rights),MUL(P(char_siona.pCognitive_Rights),-1))),ABSOLUTE VALUE(ADD(P(char_siona.pCognitive_Rights),MUL(P(char_jessica.p2Cognitive_Rights),-1)))),C(0.14)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Power_Mentat),C(-0.3))),C(-0.11)))
+
+OPT opt_b4_a13_e02_2: Decree Siona's opacity unilaterally from the Golden Throne, denying the Sisterhood any consultative voice in succession.
+  RXN opt_b4_a13_e02_2_r0 -> b4_a13_e07
+    T: Your imperial seal silences Wallach IX's bargaining table in one stroke, writing cognitive immunity directly into Fish Speaker standing orders before any Reverend Mother can water down its clauses.
+    E:
+      SET char_atreides.Bene_Gesserit_Autonomy = NUDGE(P(char_atreides.Bene_Gesserit_Autonomy),ADD(C(-0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Deliberative_Consent)),C(-0.03))))
+      SET char_atreides.Deliberative_Consent = NUDGE(P(char_atreides.Deliberative_Consent),ADD(C(-0.1237),MUL(P(char_siona.pDeliberative_Consent),C(-0.03))))
+      SET char_atreides.Power_OtherMemory = NUDGE(P(char_atreides.Power_OtherMemory),ADD(C(0.06),MUL(P(char_atreides.Deliberative_Consent),C(0.025))))
+      SET char_jessica.p2Deliberative_Consent = NUDGE(P(char_jessica.p2Deliberative_Consent),C(-0.1072))
+      SET char_siona.pDeliberative_Consent = NUDGE(P(char_siona.pDeliberative_Consent),ADD(C(-0.132),MUL(P(char_atreides.Deliberative_Consent),C(0.035))))
+    D: ADD(C(0.5),ADD(MUL(P(char_atreides.Deliberative_Consent),C(-0.11)),MUL(P(char_siona.pDeliberative_Consent),C(-0.08)),MUL(P(char_jessica.p2Deliberative_Consent),C(0.05)),MUL(P(char_atreides.Power_OtherMemory),P(char_atreides.Deliberative_Consent),C(-0.08))),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Deliberative_Consent),C(0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Bene_Gesserit_Autonomy),C(0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e02_2_r1 -> b4_a13_e05
+    T: Siona recoils even from a decree written in her honor, reminding you sharply that rights handed down by a solitary god vanish the instant a crueler god claims his throne.
+    E:
+      SET char_atreides.Bene_Gesserit_Autonomy = NUDGE(P(char_atreides.Bene_Gesserit_Autonomy),ADD(C(0.1072),MUL(ABSOLUTE VALUE(P(char_atreides.Deliberative_Consent)),C(-0.03))))
+      SET char_atreides.Deliberative_Consent = NUDGE(P(char_atreides.Deliberative_Consent),ADD(C(-0.066),MUL(P(char_siona.pDeliberative_Consent),C(-0.03))))
+      SET char_atreides.Power_OtherMemory = NUDGE(P(char_atreides.Power_OtherMemory),ADD(C(0.03),MUL(P(char_atreides.Deliberative_Consent),C(0.025))))
+      SET char_jessica.p2Deliberative_Consent = NUDGE(P(char_jessica.p2Deliberative_Consent),C(-0.132))
+      SET char_siona.pDeliberative_Consent = NUDGE(P(char_siona.pDeliberative_Consent),ADD(C(0.1072),MUL(P(char_atreides.Deliberative_Consent),C(0.035))))
+    D: ADD(C(0.5),MUL(ADD(MUL(P(char_atreides.Deliberative_Consent),C(-0.11)),MUL(P(char_siona.pDeliberative_Consent),C(-0.08)),MUL(P(char_jessica.p2Deliberative_Consent),C(0.05)),MUL(P(char_atreides.Power_OtherMemory),P(char_atreides.Deliberative_Consent),C(-0.08))),C(-1)),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Deliberative_Consent),C(-0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Bene_Gesserit_Autonomy),C(-0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e02_2_r2 -> b4_a13_e06
+    T: Bypassing negotiation keeps the charter uncompromised on crystal, while the Sisterhood envoy silently memorizes how little public consent stands behind the edict once the Tyrant falls.
+    E:
+      SET char_atreides.Bene_Gesserit_Autonomy = NUDGE(P(char_atreides.Bene_Gesserit_Autonomy),ADD(C(-0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Deliberative_Consent)),C(-0.03))))
+      SET char_atreides.Deliberative_Consent = NUDGE(P(char_atreides.Deliberative_Consent),ADD(C(0.099),MUL(P(char_siona.pDeliberative_Consent),C(-0.03))))
+      SET char_atreides.Power_OtherMemory = NUDGE(P(char_atreides.Power_OtherMemory),ADD(C(0.045),MUL(P(char_atreides.Deliberative_Consent),C(0.025))))
+      SET char_jessica.p2Deliberative_Consent = NUDGE(P(char_jessica.p2Deliberative_Consent),C(0.1403))
+      SET char_siona.pDeliberative_Consent = NUDGE(P(char_siona.pDeliberative_Consent),ADD(C(0.1403),MUL(P(char_atreides.Deliberative_Consent),C(0.035))))
+    D: ADD(C(0.47),MUL(ADD(ABSOLUTE VALUE(ADD(P(char_atreides.Deliberative_Consent),MUL(P(char_siona.pDeliberative_Consent),-1))),ABSOLUTE VALUE(ADD(P(char_siona.pDeliberative_Consent),MUL(P(char_jessica.p2Deliberative_Consent),-1)))),C(0.14)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Power_OtherMemory),C(-0.3))),C(-0.11)))
+
+OPT opt_b4_a13_e02_3: [PRESCIENCE] Trace the shimmering border where your oracle blinds itself upon Siona and enshrine that silence in law.
+  RXN opt_b4_a13_e02_3_r0 -> b4_a13_e05
+    T: You map aloud the exact luminous void surrounding Siona's heartbeat, translating biological opacity into an explicit constitutional boundary that neither prophet nor machine may lawfully cross again.
+    E:
+      SET char_atreides.Cognitive_Rights = NUDGE(P(char_atreides.Cognitive_Rights),ADD(C(0.1237),MUL(P(char_siona.pCognitive_Rights),C(0.03))))
+      SET char_atreides.Power_Prescience = NUDGE(P(char_atreides.Power_Prescience),ADD(C(0.072),MUL(P(char_atreides.Cognitive_Rights),C(0.025))))
+      SET char_atreides.Tyranny_Scattering = NUDGE(P(char_atreides.Tyranny_Scattering),ADD(C(0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Cognitive_Rights)),C(0.03))))
+      SET char_jessica.p2Cognitive_Rights = NUDGE(P(char_jessica.p2Cognitive_Rights),C(0.1072))
+      SET char_siona.pCognitive_Rights = NUDGE(P(char_siona.pCognitive_Rights),ADD(C(0.132),MUL(P(char_atreides.Cognitive_Rights),C(0.035))))
+    D: ADD(C(0.5),ADD(MUL(P(char_atreides.Cognitive_Rights),C(0.11)),MUL(P(char_siona.pCognitive_Rights),C(0.08)),MUL(P(char_jessica.p2Cognitive_Rights),C(0.05)),MUL(P(char_atreides.Power_Prescience),P(char_atreides.Cognitive_Rights),C(0.08))),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Cognitive_Rights),C(-0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Tyranny_Scattering),C(-0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e02_3_r1 -> b4_a13_e06
+    T: The Bene Gesserit scholar shudders as your oracle openly celebrates its own blindness, warning that stripping statecraft of foresight surrenders humanity to raw historical turbulence without a compass.
+    E:
+      SET char_atreides.Cognitive_Rights = NUDGE(P(char_atreides.Cognitive_Rights),ADD(C(0.066),MUL(P(char_siona.pCognitive_Rights),C(0.03))))
+      SET char_atreides.Power_Prescience = NUDGE(P(char_atreides.Power_Prescience),ADD(C(0.036),MUL(P(char_atreides.Cognitive_Rights),C(0.025))))
+      SET char_atreides.Tyranny_Scattering = NUDGE(P(char_atreides.Tyranny_Scattering),ADD(C(-0.1072),MUL(ABSOLUTE VALUE(P(char_atreides.Cognitive_Rights)),C(0.03))))
+      SET char_jessica.p2Cognitive_Rights = NUDGE(P(char_jessica.p2Cognitive_Rights),C(0.132))
+      SET char_siona.pCognitive_Rights = NUDGE(P(char_siona.pCognitive_Rights),ADD(C(-0.1072),MUL(P(char_atreides.Cognitive_Rights),C(0.035))))
+    D: ADD(C(0.5),MUL(ADD(MUL(P(char_atreides.Cognitive_Rights),C(0.11)),MUL(P(char_siona.pCognitive_Rights),C(0.08)),MUL(P(char_jessica.p2Cognitive_Rights),C(0.05)),MUL(P(char_atreides.Power_Prescience),P(char_atreides.Cognitive_Rights),C(0.08))),C(-1)),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Cognitive_Rights),C(0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Tyranny_Scattering),C(0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e02_3_r2 -> b4_a13_e07
+    T: Siona listens in stunned quiet as the most seeing creature ever born drafts the legal obituary of omniscience—wondering whether gratitude or terror fits this strange twilight gift.
+    E:
+      SET char_atreides.Cognitive_Rights = NUDGE(P(char_atreides.Cognitive_Rights),ADD(C(-0.099),MUL(P(char_siona.pCognitive_Rights),C(0.03))))
+      SET char_atreides.Power_Prescience = NUDGE(P(char_atreides.Power_Prescience),ADD(C(0.054),MUL(P(char_atreides.Cognitive_Rights),C(0.025))))
+      SET char_atreides.Tyranny_Scattering = NUDGE(P(char_atreides.Tyranny_Scattering),ADD(C(0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Cognitive_Rights)),C(0.03))))
+      SET char_jessica.p2Cognitive_Rights = NUDGE(P(char_jessica.p2Cognitive_Rights),C(-0.1403))
+      SET char_siona.pCognitive_Rights = NUDGE(P(char_siona.pCognitive_Rights),ADD(C(-0.1403),MUL(P(char_atreides.Cognitive_Rights),C(0.035))))
+    D: ADD(C(0.47),MUL(ADD(ABSOLUTE VALUE(ADD(P(char_atreides.Cognitive_Rights),MUL(P(char_siona.pCognitive_Rights),-1))),ABSOLUTE VALUE(ADD(P(char_siona.pCognitive_Rights),MUL(P(char_jessica.p2Cognitive_Rights),-1)))),C(0.14)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Power_Prescience),C(-0.3))),C(-0.11)))
+
+
+## ENC b4_a13_e03 | Unsealing Dar-es-Balat to Every World | turn=0..999 | spools=[b4_sp09b_charter]
+T: "Monopolies always disguise their vaults as sanctuaries of safety until the starving crowd breaks the lock." —from Harq al-Ada's Constitutional Fragments. Deep beneath Dar-es-Balat's amber sands, sealed ridulian chambers hum with ten thousand years of memory: your Stolen Journals, open no-ship navigation mathematics, and Ixian stealth geometries. Siona and Duncan stand beside the courier lift with fast dispatches bound for ten thousand worlds. Should you publish every blueprint simultaneously to smash post-Tyrant regulatory capture, or entrust the vault to licensed custodians?
+
+OPT opt_b4_a13_e03_0: Publish no-ship schematics, open navigation math, and the Stolen Journals simultaneously across every settled world.
+  RXN opt_b4_a13_e03_0_r0 -> b4_a13_e06
+    T: Duncan grins with fierce Atreides pride as courier pods launch along every trade spoke, ensuring no future Guild cartel or CHOAM board can ever ration interstellar flight again.
+    E:
+      SET char_atreides.Deliberative_Consent = NUDGE(P(char_atreides.Deliberative_Consent),ADD(C(0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Governance_Centralization)),C(0.03))))
+      SET char_atreides.Governance_Centralization = NUDGE(P(char_atreides.Governance_Centralization),ADD(C(-0.1237),MUL(P(char_siona.pGovernance_Centralization),C(-0.03))))
+      SET char_atreides.Power_Mentat = NUDGE(P(char_atreides.Power_Mentat),ADD(C(0.06),MUL(P(char_atreides.Governance_Centralization),C(0.025))))
+      SET char_duncan.p2Governance_Centralization = NUDGE(P(char_duncan.p2Governance_Centralization),C(0.1072))
+      SET char_siona.pGovernance_Centralization = NUDGE(P(char_siona.pGovernance_Centralization),ADD(C(-0.132),MUL(P(char_atreides.Governance_Centralization),C(0.035))))
+    D: ADD(C(0.5),ADD(MUL(P(char_atreides.Governance_Centralization),C(-0.11)),MUL(P(char_siona.pGovernance_Centralization),C(-0.08)),MUL(P(char_duncan.p2Governance_Centralization),C(0.05)),MUL(P(char_atreides.Power_Mentat),P(char_atreides.Governance_Centralization),C(-0.08))),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Governance_Centralization),C(0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Deliberative_Consent),C(-0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e03_0_r1 -> b4_a13_e07
+    T: A trembling archivist warns that open stealth mathematics will arm pirate syndicates and vengeful houses overnight, flooding the coming Scattering with untraceable raiders nobody can intercept.
+    E:
+      SET char_atreides.Deliberative_Consent = NUDGE(P(char_atreides.Deliberative_Consent),ADD(C(-0.1072),MUL(ABSOLUTE VALUE(P(char_atreides.Governance_Centralization)),C(0.03))))
+      SET char_atreides.Governance_Centralization = NUDGE(P(char_atreides.Governance_Centralization),ADD(C(-0.066),MUL(P(char_siona.pGovernance_Centralization),C(-0.03))))
+      SET char_atreides.Power_Mentat = NUDGE(P(char_atreides.Power_Mentat),ADD(C(0.03),MUL(P(char_atreides.Governance_Centralization),C(0.025))))
+      SET char_duncan.p2Governance_Centralization = NUDGE(P(char_duncan.p2Governance_Centralization),C(0.132))
+      SET char_siona.pGovernance_Centralization = NUDGE(P(char_siona.pGovernance_Centralization),ADD(C(0.1072),MUL(P(char_atreides.Governance_Centralization),C(0.035))))
+    D: ADD(C(0.5),MUL(ADD(MUL(P(char_atreides.Governance_Centralization),C(-0.11)),MUL(P(char_siona.pGovernance_Centralization),C(-0.08)),MUL(P(char_duncan.p2Governance_Centralization),C(0.05)),MUL(P(char_atreides.Power_Mentat),P(char_atreides.Governance_Centralization),C(-0.08))),C(-1)),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Governance_Centralization),C(-0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Deliberative_Consent),C(0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e03_0_r2 -> b4_a13_e04
+    T: Scattering the entire archive in one midnight burst breaks every future monopoly at birth, yet Siona wonders whether the raw confessions inside your journals will heal or inflame the stars.
+    E:
+      SET char_atreides.Deliberative_Consent = NUDGE(P(char_atreides.Deliberative_Consent),ADD(C(0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Governance_Centralization)),C(0.03))))
+      SET char_atreides.Governance_Centralization = NUDGE(P(char_atreides.Governance_Centralization),ADD(C(0.099),MUL(P(char_siona.pGovernance_Centralization),C(-0.03))))
+      SET char_atreides.Power_Mentat = NUDGE(P(char_atreides.Power_Mentat),ADD(C(0.045),MUL(P(char_atreides.Governance_Centralization),C(0.025))))
+      SET char_duncan.p2Governance_Centralization = NUDGE(P(char_duncan.p2Governance_Centralization),C(-0.1403))
+      SET char_siona.pGovernance_Centralization = NUDGE(P(char_siona.pGovernance_Centralization),ADD(C(0.1403),MUL(P(char_atreides.Governance_Centralization),C(0.035))))
+    D: ADD(C(0.47),MUL(ADD(ABSOLUTE VALUE(ADD(P(char_atreides.Governance_Centralization),MUL(P(char_siona.pGovernance_Centralization),-1))),ABSOLUTE VALUE(ADD(P(char_siona.pGovernance_Centralization),MUL(P(char_duncan.p2Governance_Centralization),-1)))),C(0.14)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Power_Mentat),C(-0.3))),C(-0.11)))
+
+OPT opt_b4_a13_e03_1: Keep Dar-es-Balat sealed under tiered licensing trustees so rogue houses cannot weaponize stealth navigation recklessly.
+  RXN opt_b4_a13_e03_1_r0 -> b4_a13_e07
+    T: Vault seals hiss shut around the deeper navigation stacks while certified guild-free trustees receive staged decryption keys, balancing deliberate release against the dread of instant stealth proliferation.
+    E:
+      SET char_atreides.Golden_Path = NUDGE(P(char_atreides.Golden_Path),ADD(C(0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Governance_Centralization)),C(0.03))))
+      SET char_atreides.Governance_Centralization = NUDGE(P(char_atreides.Governance_Centralization),ADD(C(0.1237),MUL(P(char_siona.pGovernance_Centralization),C(0.03))))
+      SET char_atreides.Power_Prescience = NUDGE(P(char_atreides.Power_Prescience),ADD(C(0.06),MUL(P(char_atreides.Governance_Centralization),C(0.025))))
+      SET char_duncan.p2Governance_Centralization = NUDGE(P(char_duncan.p2Governance_Centralization),C(0.1072))
+      SET char_siona.pGovernance_Centralization = NUDGE(P(char_siona.pGovernance_Centralization),ADD(C(0.132),MUL(P(char_atreides.Governance_Centralization),C(0.035))))
+    D: ADD(C(0.5),ADD(MUL(P(char_atreides.Governance_Centralization),C(0.11)),MUL(P(char_siona.pGovernance_Centralization),C(0.08)),MUL(P(char_duncan.p2Governance_Centralization),C(0.05)),MUL(P(char_atreides.Power_Prescience),P(char_atreides.Governance_Centralization),C(0.08))),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Governance_Centralization),C(-0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Golden_Path),C(-0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e03_1_r1 -> b4_a13_e04
+    T: Siona spits onto the basalt floor, accusing you of handing CHOAM and Wallach IX a brand-new tollbooth dressed up in solemn safety covenants after three millennia of lies.
+    E:
+      SET char_atreides.Golden_Path = NUDGE(P(char_atreides.Golden_Path),ADD(C(-0.1072),MUL(ABSOLUTE VALUE(P(char_atreides.Governance_Centralization)),C(0.03))))
+      SET char_atreides.Governance_Centralization = NUDGE(P(char_atreides.Governance_Centralization),ADD(C(0.066),MUL(P(char_siona.pGovernance_Centralization),C(0.03))))
+      SET char_atreides.Power_Prescience = NUDGE(P(char_atreides.Power_Prescience),ADD(C(0.03),MUL(P(char_atreides.Governance_Centralization),C(0.025))))
+      SET char_duncan.p2Governance_Centralization = NUDGE(P(char_duncan.p2Governance_Centralization),C(0.132))
+      SET char_siona.pGovernance_Centralization = NUDGE(P(char_siona.pGovernance_Centralization),ADD(C(-0.1072),MUL(P(char_atreides.Governance_Centralization),C(0.035))))
+    D: ADD(C(0.5),MUL(ADD(MUL(P(char_atreides.Governance_Centralization),C(0.11)),MUL(P(char_siona.pGovernance_Centralization),C(0.08)),MUL(P(char_duncan.p2Governance_Centralization),C(0.05)),MUL(P(char_atreides.Power_Prescience),P(char_atreides.Governance_Centralization),C(0.08))),C(-1)),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Governance_Centralization),C(0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Golden_Path),C(0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e03_1_r2 -> b4_a13_e06
+    T: Staged trusteeship calms the cautious clerks of Dar-es-Balat, though Duncan mutters beneath his breath that every sealed library eventually sells its keys to the richest surviving syndicate.
+    E:
+      SET char_atreides.Golden_Path = NUDGE(P(char_atreides.Golden_Path),ADD(C(0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Governance_Centralization)),C(0.03))))
+      SET char_atreides.Governance_Centralization = NUDGE(P(char_atreides.Governance_Centralization),ADD(C(-0.099),MUL(P(char_siona.pGovernance_Centralization),C(0.03))))
+      SET char_atreides.Power_Prescience = NUDGE(P(char_atreides.Power_Prescience),ADD(C(0.045),MUL(P(char_atreides.Governance_Centralization),C(0.025))))
+      SET char_duncan.p2Governance_Centralization = NUDGE(P(char_duncan.p2Governance_Centralization),C(-0.1403))
+      SET char_siona.pGovernance_Centralization = NUDGE(P(char_siona.pGovernance_Centralization),ADD(C(-0.1403),MUL(P(char_atreides.Governance_Centralization),C(0.035))))
+    D: ADD(C(0.47),MUL(ADD(ABSOLUTE VALUE(ADD(P(char_atreides.Governance_Centralization),MUL(P(char_siona.pGovernance_Centralization),-1))),ABSOLUTE VALUE(ADD(P(char_siona.pGovernance_Centralization),MUL(P(char_duncan.p2Governance_Centralization),-1)))),C(0.14)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Power_Prescience),C(-0.3))),C(-0.11)))
+
+OPT opt_b4_a13_e03_2: Release verifiable human-machine navigation proofs openly so every world can audit Ixian flight engines independently.
+  RXN opt_b4_a13_e03_2_r0 -> b4_a13_e04
+    T: Sharing open verification math alongside your desert diaries lets humble frontier workshops inspect every mechanical helm themselves, transforming secretive Ixian sorcery into accountable public craft.
+    E:
+      SET char_atreides.Butlerian_Synthesis = NUDGE(P(char_atreides.Butlerian_Synthesis),ADD(C(0.1237),MUL(P(char_siona.pButlerian_Synthesis),C(0.03))))
+      SET char_atreides.Fremen_Empire = NUDGE(P(char_atreides.Fremen_Empire),ADD(C(0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Butlerian_Synthesis)),C(0.03))))
+      SET char_atreides.Power_DesertWay = NUDGE(P(char_atreides.Power_DesertWay),ADD(C(0.06),MUL(P(char_atreides.Butlerian_Synthesis),C(0.025))))
+      SET char_duncan.p2Butlerian_Synthesis = NUDGE(P(char_duncan.p2Butlerian_Synthesis),C(0.1072))
+      SET char_siona.pButlerian_Synthesis = NUDGE(P(char_siona.pButlerian_Synthesis),ADD(C(0.132),MUL(P(char_atreides.Butlerian_Synthesis),C(0.035))))
+    D: ADD(C(0.5),ADD(MUL(P(char_atreides.Butlerian_Synthesis),C(0.11)),MUL(P(char_siona.pButlerian_Synthesis),C(0.08)),MUL(P(char_duncan.p2Butlerian_Synthesis),C(0.05)),MUL(P(char_atreides.Power_DesertWay),P(char_atreides.Butlerian_Synthesis),C(0.08))),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Butlerian_Synthesis),C(-0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Fremen_Empire),C(-0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e03_2_r1 -> b4_a13_e06
+    T: Duncan folds his scarred arms in dark unease, arguing that teaching every planet to audit thinking engines merely normalizes the slow return of machines humanity once died to overthrow.
+    E:
+      SET char_atreides.Butlerian_Synthesis = NUDGE(P(char_atreides.Butlerian_Synthesis),ADD(C(0.066),MUL(P(char_siona.pButlerian_Synthesis),C(0.03))))
+      SET char_atreides.Fremen_Empire = NUDGE(P(char_atreides.Fremen_Empire),ADD(C(-0.1072),MUL(ABSOLUTE VALUE(P(char_atreides.Butlerian_Synthesis)),C(0.03))))
+      SET char_atreides.Power_DesertWay = NUDGE(P(char_atreides.Power_DesertWay),ADD(C(0.03),MUL(P(char_atreides.Butlerian_Synthesis),C(0.025))))
+      SET char_duncan.p2Butlerian_Synthesis = NUDGE(P(char_duncan.p2Butlerian_Synthesis),C(0.132))
+      SET char_siona.pButlerian_Synthesis = NUDGE(P(char_siona.pButlerian_Synthesis),ADD(C(-0.1072),MUL(P(char_atreides.Butlerian_Synthesis),C(0.035))))
+    D: ADD(C(0.5),MUL(ADD(MUL(P(char_atreides.Butlerian_Synthesis),C(0.11)),MUL(P(char_siona.pButlerian_Synthesis),C(0.08)),MUL(P(char_duncan.p2Butlerian_Synthesis),C(0.05)),MUL(P(char_atreides.Power_DesertWay),P(char_atreides.Butlerian_Synthesis),C(0.08))),C(-1)),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Butlerian_Synthesis),C(0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Fremen_Empire),C(0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e03_2_r2 -> b4_a13_e07
+    T: Siona pockets an unencrypted crystal with a puzzled frown, realizing you intend the post-Tyrant diaspora to fear neither blind ignorance nor closed corporate priesthoods.
+    E:
+      SET char_atreides.Butlerian_Synthesis = NUDGE(P(char_atreides.Butlerian_Synthesis),ADD(C(-0.099),MUL(P(char_siona.pButlerian_Synthesis),C(0.03))))
+      SET char_atreides.Fremen_Empire = NUDGE(P(char_atreides.Fremen_Empire),ADD(C(0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Butlerian_Synthesis)),C(0.03))))
+      SET char_atreides.Power_DesertWay = NUDGE(P(char_atreides.Power_DesertWay),ADD(C(0.045),MUL(P(char_atreides.Butlerian_Synthesis),C(0.025))))
+      SET char_duncan.p2Butlerian_Synthesis = NUDGE(P(char_duncan.p2Butlerian_Synthesis),C(-0.1403))
+      SET char_siona.pButlerian_Synthesis = NUDGE(P(char_siona.pButlerian_Synthesis),ADD(C(-0.1403),MUL(P(char_atreides.Butlerian_Synthesis),C(0.035))))
+    D: ADD(C(0.47),MUL(ADD(ABSOLUTE VALUE(ADD(P(char_atreides.Butlerian_Synthesis),MUL(P(char_siona.pButlerian_Synthesis),-1))),ABSOLUTE VALUE(ADD(P(char_siona.pButlerian_Synthesis),MUL(P(char_duncan.p2Butlerian_Synthesis),-1)))),C(0.14)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Power_DesertWay),C(-0.3))),C(-0.11)))
+
+OPT opt_b4_a13_e03_3: [VOICE] Command the archival couriers with resonant cadence to disperse mirrored ridulian keys before faction agents intercept them.
+  RXN opt_b4_a13_e03_3_r0 -> b4_a13_e06
+    T: Your layered pitch cuts straight past Sisterhood handlers and Guild bribes; twelve swift couriers bolt for separate spaceports before a single faction censor can seal the tarmac.
+    E:
+      SET char_atreides.Bene_Gesserit_Autonomy = NUDGE(P(char_atreides.Bene_Gesserit_Autonomy),ADD(C(0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Governance_Centralization)),C(0.03))))
+      SET char_atreides.Governance_Centralization = NUDGE(P(char_atreides.Governance_Centralization),ADD(C(-0.1237),MUL(P(char_siona.pGovernance_Centralization),C(-0.03))))
+      SET char_atreides.Power_Voice = NUDGE(P(char_atreides.Power_Voice),ADD(C(0.072),MUL(P(char_atreides.Governance_Centralization),C(0.025))))
+      SET char_duncan.p2Governance_Centralization = NUDGE(P(char_duncan.p2Governance_Centralization),C(0.1072))
+      SET char_siona.pGovernance_Centralization = NUDGE(P(char_siona.pGovernance_Centralization),ADD(C(-0.132),MUL(P(char_atreides.Governance_Centralization),C(0.035))))
+    D: ADD(C(0.5),ADD(MUL(P(char_atreides.Governance_Centralization),C(-0.11)),MUL(P(char_siona.pGovernance_Centralization),C(-0.08)),MUL(P(char_duncan.p2Governance_Centralization),C(0.05)),MUL(P(char_atreides.Power_Voice),P(char_atreides.Governance_Centralization),C(-0.08))),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Governance_Centralization),C(0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Bene_Gesserit_Autonomy),C(-0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e03_3_r1 -> b4_a13_e07
+    T: Even as the couriers obey your irresistible tone, Duncan flinches beside the lift—reminding you that freeing knowledge through vocal compulsion still carries the bitter flavor of a master.
+    E:
+      SET char_atreides.Bene_Gesserit_Autonomy = NUDGE(P(char_atreides.Bene_Gesserit_Autonomy),ADD(C(-0.1072),MUL(ABSOLUTE VALUE(P(char_atreides.Governance_Centralization)),C(0.03))))
+      SET char_atreides.Governance_Centralization = NUDGE(P(char_atreides.Governance_Centralization),ADD(C(-0.066),MUL(P(char_siona.pGovernance_Centralization),C(-0.03))))
+      SET char_atreides.Power_Voice = NUDGE(P(char_atreides.Power_Voice),ADD(C(0.036),MUL(P(char_atreides.Governance_Centralization),C(0.025))))
+      SET char_duncan.p2Governance_Centralization = NUDGE(P(char_duncan.p2Governance_Centralization),C(0.132))
+      SET char_siona.pGovernance_Centralization = NUDGE(P(char_siona.pGovernance_Centralization),ADD(C(0.1072),MUL(P(char_atreides.Governance_Centralization),C(0.035))))
+    D: ADD(C(0.5),MUL(ADD(MUL(P(char_atreides.Governance_Centralization),C(-0.11)),MUL(P(char_siona.pGovernance_Centralization),C(-0.08)),MUL(P(char_duncan.p2Governance_Centralization),C(0.05)),MUL(P(char_atreides.Power_Voice),P(char_atreides.Governance_Centralization),C(-0.08))),C(-1)),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Governance_Centralization),C(-0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Bene_Gesserit_Autonomy),C(0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e03_3_r2 -> b4_a13_e04
+    T: Mirrored archives vanish across forty trade routes inside an hour, yet Siona watches your shimmering throat and quietly vows that no future magistrate shall wield such vocal power unchecked.
+    E:
+      SET char_atreides.Bene_Gesserit_Autonomy = NUDGE(P(char_atreides.Bene_Gesserit_Autonomy),ADD(C(0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Governance_Centralization)),C(0.03))))
+      SET char_atreides.Governance_Centralization = NUDGE(P(char_atreides.Governance_Centralization),ADD(C(0.099),MUL(P(char_siona.pGovernance_Centralization),C(-0.03))))
+      SET char_atreides.Power_Voice = NUDGE(P(char_atreides.Power_Voice),ADD(C(0.054),MUL(P(char_atreides.Governance_Centralization),C(0.025))))
+      SET char_duncan.p2Governance_Centralization = NUDGE(P(char_duncan.p2Governance_Centralization),C(-0.1403))
+      SET char_siona.pGovernance_Centralization = NUDGE(P(char_siona.pGovernance_Centralization),ADD(C(0.1403),MUL(P(char_atreides.Governance_Centralization),C(0.035))))
+    D: ADD(C(0.47),MUL(ADD(ABSOLUTE VALUE(ADD(P(char_atreides.Governance_Centralization),MUL(P(char_siona.pGovernance_Centralization),-1))),ABSOLUTE VALUE(ADD(P(char_siona.pGovernance_Centralization),MUL(P(char_duncan.p2Governance_Centralization),-1)))),C(0.14)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Power_Voice),C(-0.3))),C(-0.11)))
+
+
+## ENC b4_a13_e04 | The Interstellar Non-Proliferation Compact | turn=0..999 | spools=[b4_sp09b_charter]
+T: "Treaties survive not because rivals grow virtuous, but because every vault opens to another rival's lantern." —from Princess Irulan's Chronicle of Imperial Restraint. Beneath the obsidian arches of Onn's Treaty Hall, Ixian technocrats, Bene Tleilaxu masters, Guild Steersmen, Bene Gesserit mothers, and Fish Speaker generals encircle your floating cart. Each faction secretly hoards what the others dread most: covert hunter-seeker looms, axolotl genetic bondage, and illicit spice caches. Before the Royal Road leaves Onn, they await the architecture of a lasting mutual inspection treaty.
+
+OPT opt_b4_a13_e04_0: Bind Ix, Tleilax, Wallach IX, and Fish Speakers to reciprocal snap inspections outlawing hunter-seekers and genetic slavery.
+  RXN opt_b4_a13_e04_0_r0 -> b4_a13_e08
+    T: Reluctant seals press onto the crystal accord one by one; mutual surprise audits give every rival house a concrete stake in exposing covert hunter-seeker foundries and slave tanks alike.
+    E:
+      SET char_atreides.Deliberative_Consent = NUDGE(P(char_atreides.Deliberative_Consent),ADD(C(0.1237),MUL(P(char_guild_tleilax.pDeliberative_Consent),C(0.03))))
+      SET char_atreides.Governance_Centralization = NUDGE(P(char_atreides.Governance_Centralization),ADD(C(0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Deliberative_Consent)),C(0.03))))
+      SET char_atreides.Power_Mentat = NUDGE(P(char_atreides.Power_Mentat),ADD(C(0.06),MUL(P(char_atreides.Deliberative_Consent),C(0.025))))
+      SET char_guild_tleilax.pDeliberative_Consent = NUDGE(P(char_guild_tleilax.pDeliberative_Consent),ADD(C(0.132),MUL(P(char_atreides.Deliberative_Consent),C(0.035))))
+      SET char_jessica.p2Deliberative_Consent = NUDGE(P(char_jessica.p2Deliberative_Consent),C(0.1072))
+    D: ADD(C(0.5),ADD(MUL(P(char_atreides.Deliberative_Consent),C(0.11)),MUL(P(char_guild_tleilax.pDeliberative_Consent),C(0.08)),MUL(P(char_jessica.p2Deliberative_Consent),C(0.05)),MUL(P(char_atreides.Power_Mentat),P(char_atreides.Deliberative_Consent),C(0.08))),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Deliberative_Consent),C(-0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Governance_Centralization),C(-0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e04_0_r1 -> b4_a13_e09
+    T: A Tleilaxu master hisses behind his sleeve that snap inspections violate sacred secrecy, while Ixian diplomats mutter that mutual access will become an open corridor for industrial espionage.
+    E:
+      SET char_atreides.Deliberative_Consent = NUDGE(P(char_atreides.Deliberative_Consent),ADD(C(0.066),MUL(P(char_guild_tleilax.pDeliberative_Consent),C(0.03))))
+      SET char_atreides.Governance_Centralization = NUDGE(P(char_atreides.Governance_Centralization),ADD(C(-0.1072),MUL(ABSOLUTE VALUE(P(char_atreides.Deliberative_Consent)),C(0.03))))
+      SET char_atreides.Power_Mentat = NUDGE(P(char_atreides.Power_Mentat),ADD(C(0.03),MUL(P(char_atreides.Deliberative_Consent),C(0.025))))
+      SET char_guild_tleilax.pDeliberative_Consent = NUDGE(P(char_guild_tleilax.pDeliberative_Consent),ADD(C(-0.1072),MUL(P(char_atreides.Deliberative_Consent),C(0.035))))
+      SET char_jessica.p2Deliberative_Consent = NUDGE(P(char_jessica.p2Deliberative_Consent),C(0.132))
+    D: ADD(C(0.5),MUL(ADD(MUL(P(char_atreides.Deliberative_Consent),C(0.11)),MUL(P(char_guild_tleilax.pDeliberative_Consent),C(0.08)),MUL(P(char_jessica.p2Deliberative_Consent),C(0.05)),MUL(P(char_atreides.Power_Mentat),P(char_atreides.Deliberative_Consent),C(0.08))),C(-1)),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Deliberative_Consent),C(0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Governance_Centralization),C(0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e04_0_r2 -> b4_a13_e10
+    T: The Bene Gesserit delegate signs with cool precision, yet her hidden fingers tap a silent code to Jessica's lineage noting that inspectors always inspect last the chambers built deepest.
+    E:
+      SET char_atreides.Deliberative_Consent = NUDGE(P(char_atreides.Deliberative_Consent),ADD(C(-0.099),MUL(P(char_guild_tleilax.pDeliberative_Consent),C(0.03))))
+      SET char_atreides.Governance_Centralization = NUDGE(P(char_atreides.Governance_Centralization),ADD(C(0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Deliberative_Consent)),C(0.03))))
+      SET char_atreides.Power_Mentat = NUDGE(P(char_atreides.Power_Mentat),ADD(C(0.045),MUL(P(char_atreides.Deliberative_Consent),C(0.025))))
+      SET char_guild_tleilax.pDeliberative_Consent = NUDGE(P(char_guild_tleilax.pDeliberative_Consent),ADD(C(-0.1403),MUL(P(char_atreides.Deliberative_Consent),C(0.035))))
+      SET char_jessica.p2Deliberative_Consent = NUDGE(P(char_jessica.p2Deliberative_Consent),C(-0.1403))
+    D: ADD(C(0.47),MUL(ADD(ABSOLUTE VALUE(ADD(P(char_atreides.Deliberative_Consent),MUL(P(char_guild_tleilax.pDeliberative_Consent),-1))),ABSOLUTE VALUE(ADD(P(char_guild_tleilax.pDeliberative_Consent),MUL(P(char_jessica.p2Deliberative_Consent),-1)))),C(0.14)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Power_Mentat),C(-0.3))),C(-0.11)))
+
+OPT opt_b4_a13_e04_1: Reject faction parity and enforce unilateral Fish Speaker spice embargoes against any workshop defying your decrees.
+  RXN opt_b4_a13_e04_1_r0 -> b4_a13_e09
+    T: Your cold threat to sever melange rations freezes the Treaty Hall into instant obedience, proving that unilateral economic chokeholds still outpace diplomatic ink while the Worm breathes.
+    E:
+      SET char_atreides.Deliberative_Consent = NUDGE(P(char_atreides.Deliberative_Consent),ADD(C(-0.1237),MUL(P(char_guild_tleilax.pDeliberative_Consent),C(-0.03))))
+      SET char_atreides.Jihad_Restraint = NUDGE(P(char_atreides.Jihad_Restraint),ADD(C(0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Deliberative_Consent)),C(0.03))))
+      SET char_atreides.Power_Voice = NUDGE(P(char_atreides.Power_Voice),ADD(C(0.06),MUL(P(char_atreides.Deliberative_Consent),C(0.025))))
+      SET char_guild_tleilax.pDeliberative_Consent = NUDGE(P(char_guild_tleilax.pDeliberative_Consent),ADD(C(-0.132),MUL(P(char_atreides.Deliberative_Consent),C(0.035))))
+      SET char_jessica.p2Deliberative_Consent = NUDGE(P(char_jessica.p2Deliberative_Consent),C(0.1072))
+    D: ADD(C(0.5),ADD(MUL(P(char_atreides.Deliberative_Consent),C(-0.11)),MUL(P(char_guild_tleilax.pDeliberative_Consent),C(-0.08)),MUL(P(char_jessica.p2Deliberative_Consent),C(0.05)),MUL(P(char_atreides.Power_Voice),P(char_atreides.Deliberative_Consent),C(-0.08))),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Deliberative_Consent),C(0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Jihad_Restraint),C(-0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e04_1_r1 -> b4_a13_e10
+    T: Guild and Ixian delegates bow stiffly while calculating aloud how swiftly synthetic spice and no-ships will collapse every embargo the morning your sandtrout body meets water.
+    E:
+      SET char_atreides.Deliberative_Consent = NUDGE(P(char_atreides.Deliberative_Consent),ADD(C(-0.066),MUL(P(char_guild_tleilax.pDeliberative_Consent),C(-0.03))))
+      SET char_atreides.Jihad_Restraint = NUDGE(P(char_atreides.Jihad_Restraint),ADD(C(-0.1072),MUL(ABSOLUTE VALUE(P(char_atreides.Deliberative_Consent)),C(0.03))))
+      SET char_atreides.Power_Voice = NUDGE(P(char_atreides.Power_Voice),ADD(C(0.03),MUL(P(char_atreides.Deliberative_Consent),C(0.025))))
+      SET char_guild_tleilax.pDeliberative_Consent = NUDGE(P(char_guild_tleilax.pDeliberative_Consent),ADD(C(0.1072),MUL(P(char_atreides.Deliberative_Consent),C(0.035))))
+      SET char_jessica.p2Deliberative_Consent = NUDGE(P(char_jessica.p2Deliberative_Consent),C(0.132))
+    D: ADD(C(0.5),MUL(ADD(MUL(P(char_atreides.Deliberative_Consent),C(-0.11)),MUL(P(char_guild_tleilax.pDeliberative_Consent),C(-0.08)),MUL(P(char_jessica.p2Deliberative_Consent),C(0.05)),MUL(P(char_atreides.Power_Voice),P(char_atreides.Deliberative_Consent),C(-0.08))),C(-1)),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Deliberative_Consent),C(-0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Jihad_Restraint),C(0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e04_1_r2 -> b4_a13_e08
+    T: Fish Speaker generals swell with martial pride at retaining total leverage, blind to how cleanly unilateral dominance teaches every Great House to pray for your assassination.
+    E:
+      SET char_atreides.Deliberative_Consent = NUDGE(P(char_atreides.Deliberative_Consent),ADD(C(0.099),MUL(P(char_guild_tleilax.pDeliberative_Consent),C(-0.03))))
+      SET char_atreides.Jihad_Restraint = NUDGE(P(char_atreides.Jihad_Restraint),ADD(C(0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Deliberative_Consent)),C(0.03))))
+      SET char_atreides.Power_Voice = NUDGE(P(char_atreides.Power_Voice),ADD(C(0.045),MUL(P(char_atreides.Deliberative_Consent),C(0.025))))
+      SET char_guild_tleilax.pDeliberative_Consent = NUDGE(P(char_guild_tleilax.pDeliberative_Consent),ADD(C(0.1403),MUL(P(char_atreides.Deliberative_Consent),C(0.035))))
+      SET char_jessica.p2Deliberative_Consent = NUDGE(P(char_jessica.p2Deliberative_Consent),C(-0.1403))
+    D: ADD(C(0.47),MUL(ADD(ABSOLUTE VALUE(ADD(P(char_atreides.Deliberative_Consent),MUL(P(char_guild_tleilax.pDeliberative_Consent),-1))),ABSOLUTE VALUE(ADD(P(char_guild_tleilax.pDeliberative_Consent),MUL(P(char_jessica.p2Deliberative_Consent),-1)))),C(0.14)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Power_Voice),C(-0.3))),C(-0.11)))
+
+OPT opt_b4_a13_e04_2: Demand total verified dismantling of Ixian machine minds and Tleilaxu conditioning tanks as a categorical moral absolute.
+  RXN opt_b4_a13_e04_2_r0 -> b4_a13_e10
+    T: Declaring both autonomous weapons and neural ghola conditioning intolerable moral crimes rallies Sisterhood elders and desert purists alike behind an unmistakable bright line of human dignity.
+    E:
+      SET char_atreides.Butlerian_Synthesis = NUDGE(P(char_atreides.Butlerian_Synthesis),ADD(C(-0.1237),MUL(P(char_guild_tleilax.pButlerian_Synthesis),C(-0.03))))
+      SET char_atreides.Cognitive_Rights = NUDGE(P(char_atreides.Cognitive_Rights),ADD(C(0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Butlerian_Synthesis)),C(0.03))))
+      SET char_atreides.Power_Weirding = NUDGE(P(char_atreides.Power_Weirding),ADD(C(0.06),MUL(P(char_atreides.Butlerian_Synthesis),C(0.025))))
+      SET char_guild_tleilax.pButlerian_Synthesis = NUDGE(P(char_guild_tleilax.pButlerian_Synthesis),ADD(C(-0.132),MUL(P(char_atreides.Butlerian_Synthesis),C(0.035))))
+      SET char_jessica.p2Butlerian_Synthesis = NUDGE(P(char_jessica.p2Butlerian_Synthesis),C(0.1072))
+    D: ADD(C(0.5),ADD(MUL(P(char_atreides.Butlerian_Synthesis),C(-0.11)),MUL(P(char_guild_tleilax.pButlerian_Synthesis),C(-0.08)),MUL(P(char_jessica.p2Butlerian_Synthesis),C(0.05)),MUL(P(char_atreides.Power_Weirding),P(char_atreides.Butlerian_Synthesis),C(-0.08))),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Butlerian_Synthesis),C(0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Cognitive_Rights),C(-0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e04_2_r1 -> b4_a13_e08
+    T: Ixian delegates warn quietly that destroying legitimate navigation tools alongside lethal hunters will leave humanity trapped on known worlds when the Famine Times shatter Guild supply chains.
+    E:
+      SET char_atreides.Butlerian_Synthesis = NUDGE(P(char_atreides.Butlerian_Synthesis),ADD(C(-0.066),MUL(P(char_guild_tleilax.pButlerian_Synthesis),C(-0.03))))
+      SET char_atreides.Cognitive_Rights = NUDGE(P(char_atreides.Cognitive_Rights),ADD(C(-0.1072),MUL(ABSOLUTE VALUE(P(char_atreides.Butlerian_Synthesis)),C(0.03))))
+      SET char_atreides.Power_Weirding = NUDGE(P(char_atreides.Power_Weirding),ADD(C(0.03),MUL(P(char_atreides.Butlerian_Synthesis),C(0.025))))
+      SET char_guild_tleilax.pButlerian_Synthesis = NUDGE(P(char_guild_tleilax.pButlerian_Synthesis),ADD(C(0.1072),MUL(P(char_atreides.Butlerian_Synthesis),C(0.035))))
+      SET char_jessica.p2Butlerian_Synthesis = NUDGE(P(char_jessica.p2Butlerian_Synthesis),C(0.132))
+    D: ADD(C(0.5),MUL(ADD(MUL(P(char_atreides.Butlerian_Synthesis),C(-0.11)),MUL(P(char_guild_tleilax.pButlerian_Synthesis),C(-0.08)),MUL(P(char_jessica.p2Butlerian_Synthesis),C(0.05)),MUL(P(char_atreides.Power_Weirding),P(char_atreides.Butlerian_Synthesis),C(-0.08))),C(-1)),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Butlerian_Synthesis),C(-0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Cognitive_Rights),C(0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e04_2_r2 -> b4_a13_e09
+    T: Tleilaxu masters bow with eerie courtesy to your categorical prohibition—already plotting deep-space sanctuaries far outside the treaty's reach where no auditor's lantern will ever shine.
+    E:
+      SET char_atreides.Butlerian_Synthesis = NUDGE(P(char_atreides.Butlerian_Synthesis),ADD(C(0.099),MUL(P(char_guild_tleilax.pButlerian_Synthesis),C(-0.03))))
+      SET char_atreides.Cognitive_Rights = NUDGE(P(char_atreides.Cognitive_Rights),ADD(C(0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Butlerian_Synthesis)),C(0.03))))
+      SET char_atreides.Power_Weirding = NUDGE(P(char_atreides.Power_Weirding),ADD(C(0.045),MUL(P(char_atreides.Butlerian_Synthesis),C(0.025))))
+      SET char_guild_tleilax.pButlerian_Synthesis = NUDGE(P(char_guild_tleilax.pButlerian_Synthesis),ADD(C(0.1403),MUL(P(char_atreides.Butlerian_Synthesis),C(0.035))))
+      SET char_jessica.p2Butlerian_Synthesis = NUDGE(P(char_jessica.p2Butlerian_Synthesis),C(-0.1403))
+    D: ADD(C(0.47),MUL(ADD(ABSOLUTE VALUE(ADD(P(char_atreides.Butlerian_Synthesis),MUL(P(char_guild_tleilax.pButlerian_Synthesis),-1))),ABSOLUTE VALUE(ADD(P(char_guild_tleilax.pButlerian_Synthesis),MUL(P(char_jessica.p2Butlerian_Synthesis),-1)))),C(0.14)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Power_Weirding),C(-0.3))),C(-0.11)))
+
+OPT opt_b4_a13_e04_3: [MENTAT] Architect a zero-trust cryptographic inspection protocol verifying banned machinery without exposing lawful trade secrets.
+  RXN opt_b4_a13_e04_3_r0 -> b4_a13_e08
+    T: Your blind-proof verification architecture solves the ancient deadlock on the spot: rival auditors confirm zero autonomous kill-loops and zero enslaved minds without ever stealing lawful craft designs.
+    E:
+      SET char_atreides.Butlerian_Synthesis = NUDGE(P(char_atreides.Butlerian_Synthesis),ADD(C(0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Deliberative_Consent)),C(0.03))))
+      SET char_atreides.Deliberative_Consent = NUDGE(P(char_atreides.Deliberative_Consent),ADD(C(0.1237),MUL(P(char_guild_tleilax.pDeliberative_Consent),C(0.03))))
+      SET char_atreides.Power_Mentat = NUDGE(P(char_atreides.Power_Mentat),ADD(C(0.072),MUL(P(char_atreides.Deliberative_Consent),C(0.025))))
+      SET char_guild_tleilax.pDeliberative_Consent = NUDGE(P(char_guild_tleilax.pDeliberative_Consent),ADD(C(0.132),MUL(P(char_atreides.Deliberative_Consent),C(0.035))))
+      SET char_jessica.p2Deliberative_Consent = NUDGE(P(char_jessica.p2Deliberative_Consent),C(0.1072))
+    D: ADD(C(0.5),ADD(MUL(P(char_atreides.Deliberative_Consent),C(0.11)),MUL(P(char_guild_tleilax.pDeliberative_Consent),C(0.08)),MUL(P(char_jessica.p2Deliberative_Consent),C(0.05)),MUL(P(char_atreides.Power_Mentat),P(char_atreides.Deliberative_Consent),C(0.08))),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Deliberative_Consent),C(-0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Butlerian_Synthesis),C(-0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e04_3_r1 -> b4_a13_e09
+    T: Bene Gesserit Truthsayers squint suspiciously at abstract mathematical attestations, insisting that living eyes and spoken testimony must never yield wholly to formal verification seals.
+    E:
+      SET char_atreides.Butlerian_Synthesis = NUDGE(P(char_atreides.Butlerian_Synthesis),ADD(C(-0.1072),MUL(ABSOLUTE VALUE(P(char_atreides.Deliberative_Consent)),C(0.03))))
+      SET char_atreides.Deliberative_Consent = NUDGE(P(char_atreides.Deliberative_Consent),ADD(C(0.066),MUL(P(char_guild_tleilax.pDeliberative_Consent),C(0.03))))
+      SET char_atreides.Power_Mentat = NUDGE(P(char_atreides.Power_Mentat),ADD(C(0.036),MUL(P(char_atreides.Deliberative_Consent),C(0.025))))
+      SET char_guild_tleilax.pDeliberative_Consent = NUDGE(P(char_guild_tleilax.pDeliberative_Consent),ADD(C(-0.1072),MUL(P(char_atreides.Deliberative_Consent),C(0.035))))
+      SET char_jessica.p2Deliberative_Consent = NUDGE(P(char_jessica.p2Deliberative_Consent),C(0.132))
+    D: ADD(C(0.5),MUL(ADD(MUL(P(char_atreides.Deliberative_Consent),C(0.11)),MUL(P(char_guild_tleilax.pDeliberative_Consent),C(0.08)),MUL(P(char_jessica.p2Deliberative_Consent),C(0.05)),MUL(P(char_atreides.Power_Mentat),P(char_atreides.Deliberative_Consent),C(0.08))),C(-1)),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Deliberative_Consent),C(0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Butlerian_Synthesis),C(0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e04_3_r2 -> b4_a13_e10
+    T: Ixian and Tleilaxu envoys ratify the blind-audit compact in wary wonder, leaving the Sisterhood to ponder whether mathematical trust has finally made imperial terror obsolete.
+    E:
+      SET char_atreides.Butlerian_Synthesis = NUDGE(P(char_atreides.Butlerian_Synthesis),ADD(C(0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Deliberative_Consent)),C(0.03))))
+      SET char_atreides.Deliberative_Consent = NUDGE(P(char_atreides.Deliberative_Consent),ADD(C(-0.099),MUL(P(char_guild_tleilax.pDeliberative_Consent),C(0.03))))
+      SET char_atreides.Power_Mentat = NUDGE(P(char_atreides.Power_Mentat),ADD(C(0.054),MUL(P(char_atreides.Deliberative_Consent),C(0.025))))
+      SET char_guild_tleilax.pDeliberative_Consent = NUDGE(P(char_guild_tleilax.pDeliberative_Consent),ADD(C(-0.1403),MUL(P(char_atreides.Deliberative_Consent),C(0.035))))
+      SET char_jessica.p2Deliberative_Consent = NUDGE(P(char_jessica.p2Deliberative_Consent),C(-0.1403))
+    D: ADD(C(0.47),MUL(ADD(ABSOLUTE VALUE(ADD(P(char_atreides.Deliberative_Consent),MUL(P(char_guild_tleilax.pDeliberative_Consent),-1))),ABSOLUTE VALUE(ADD(P(char_guild_tleilax.pDeliberative_Consent),MUL(P(char_jessica.p2Deliberative_Consent),-1)))),C(0.14)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Power_Mentat),C(-0.3))),C(-0.11)))
+
+
+## ENC b4_a13_e05 | Hwi Noree's Moral Commonwealth | turn=0..999 | spools=[b4_sp09b_charter]
+T: "A single god may spare his children from chaos, yet only by stealing the dignity of growing wise together." —from Hwi Noree's Unsent Letter to the Sareer, Dar-es-Balat Appendix. In the quiet spice-scented courtyard below the Citadel, Hwi Noree rests one warm hand near your armored flank while Duncan watches from the cypress shadows. Forged inside an Ixian no-globe to embody everything your solitary reign surrendered, she urges you to seed a federated, deliberative intergenerational commonwealth where scattered worlds continuously co-author ethical norms rather than waiting for another savior.
+
+OPT opt_b4_a13_e05_0: Endorse Hwi's federated moral commonwealth where scattered worlds continuously revise ethical charters across living generations.
+  RXN opt_b4_a13_e05_0_r0 -> b4_a13_e09
+    T: Tears catch the lantern glow along Hwi's lashes as your Voice blesses a living federation of citizen assemblies, turning the end of your Peace into an open ethical conversation.
+    E:
+      SET char_atreides.Cognitive_Rights = NUDGE(P(char_atreides.Cognitive_Rights),ADD(C(0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Deliberative_Consent)),C(0.03))))
+      SET char_atreides.Deliberative_Consent = NUDGE(P(char_atreides.Deliberative_Consent),ADD(C(0.1237),MUL(P(char_hwi.pDeliberative_Consent),C(0.03))))
+      SET char_atreides.Power_Voice = NUDGE(P(char_atreides.Power_Voice),ADD(C(0.06),MUL(P(char_atreides.Deliberative_Consent),C(0.025))))
+      SET char_duncan.p2Deliberative_Consent = NUDGE(P(char_duncan.p2Deliberative_Consent),C(0.1072))
+      SET char_hwi.pDeliberative_Consent = NUDGE(P(char_hwi.pDeliberative_Consent),ADD(C(0.132),MUL(P(char_atreides.Deliberative_Consent),C(0.035))))
+    D: ADD(C(0.5),ADD(MUL(P(char_atreides.Deliberative_Consent),C(0.11)),MUL(P(char_hwi.pDeliberative_Consent),C(0.08)),MUL(P(char_duncan.p2Deliberative_Consent),C(0.05)),MUL(P(char_atreides.Power_Voice),P(char_atreides.Deliberative_Consent),C(0.08))),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Deliberative_Consent),C(-0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Cognitive_Rights),C(-0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e05_0_r1 -> b4_a13_e10
+    T: Duncan steps out from the cypress trees in rough skepticism, warning that slow federated parliaments fracture into endless rhetoric the moment ruthless warlords seize a spice world.
+    E:
+      SET char_atreides.Cognitive_Rights = NUDGE(P(char_atreides.Cognitive_Rights),ADD(C(-0.1072),MUL(ABSOLUTE VALUE(P(char_atreides.Deliberative_Consent)),C(0.03))))
+      SET char_atreides.Deliberative_Consent = NUDGE(P(char_atreides.Deliberative_Consent),ADD(C(0.066),MUL(P(char_hwi.pDeliberative_Consent),C(0.03))))
+      SET char_atreides.Power_Voice = NUDGE(P(char_atreides.Power_Voice),ADD(C(0.03),MUL(P(char_atreides.Deliberative_Consent),C(0.025))))
+      SET char_duncan.p2Deliberative_Consent = NUDGE(P(char_duncan.p2Deliberative_Consent),C(0.132))
+      SET char_hwi.pDeliberative_Consent = NUDGE(P(char_hwi.pDeliberative_Consent),ADD(C(-0.1072),MUL(P(char_atreides.Deliberative_Consent),C(0.035))))
+    D: ADD(C(0.5),MUL(ADD(MUL(P(char_atreides.Deliberative_Consent),C(0.11)),MUL(P(char_hwi.pDeliberative_Consent),C(0.08)),MUL(P(char_duncan.p2Deliberative_Consent),C(0.05)),MUL(P(char_atreides.Power_Voice),P(char_atreides.Deliberative_Consent),C(0.08))),C(-1)),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Deliberative_Consent),C(0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Cognitive_Rights),C(0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e05_0_r2 -> b4_a13_e11
+    T: Hwi clasps your vestigial fingers tenderly, yet both of you know that a commonwealth born from a Tyrant's blessing must survive the storm of hating its own midwife.
+    E:
+      SET char_atreides.Cognitive_Rights = NUDGE(P(char_atreides.Cognitive_Rights),ADD(C(0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Deliberative_Consent)),C(0.03))))
+      SET char_atreides.Deliberative_Consent = NUDGE(P(char_atreides.Deliberative_Consent),ADD(C(-0.099),MUL(P(char_hwi.pDeliberative_Consent),C(0.03))))
+      SET char_atreides.Power_Voice = NUDGE(P(char_atreides.Power_Voice),ADD(C(0.045),MUL(P(char_atreides.Deliberative_Consent),C(0.025))))
+      SET char_duncan.p2Deliberative_Consent = NUDGE(P(char_duncan.p2Deliberative_Consent),C(-0.1403))
+      SET char_hwi.pDeliberative_Consent = NUDGE(P(char_hwi.pDeliberative_Consent),ADD(C(-0.1403),MUL(P(char_atreides.Deliberative_Consent),C(0.035))))
+    D: ADD(C(0.47),MUL(ADD(ABSOLUTE VALUE(ADD(P(char_atreides.Deliberative_Consent),MUL(P(char_hwi.pDeliberative_Consent),-1))),ABSOLUTE VALUE(ADD(P(char_hwi.pDeliberative_Consent),MUL(P(char_duncan.p2Deliberative_Consent),-1)))),C(0.14)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Power_Voice),C(-0.3))),C(-0.11)))
+
+OPT opt_b4_a13_e05_1: Tell Hwi that assemblies dither before extinction and only solitary Atreides vigilance survived three millennia.
+  RXN opt_b4_a13_e05_1_r0 -> b4_a13_e10
+    T: Your stern paternal grief silences the courtyard; even Hwi lowers her gaze before the cold ledger of Kralizec, acknowledging how bitterly committees fail when extinction demands immediate sacrifice.
+    E:
+      SET char_atreides.Deliberative_Consent = NUDGE(P(char_atreides.Deliberative_Consent),ADD(C(-0.1237),MUL(P(char_hwi.pDeliberative_Consent),C(-0.03))))
+      SET char_atreides.Golden_Path = NUDGE(P(char_atreides.Golden_Path),ADD(C(0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Deliberative_Consent)),C(0.03))))
+      SET char_atreides.Power_Prescience = NUDGE(P(char_atreides.Power_Prescience),ADD(C(0.06),MUL(P(char_atreides.Deliberative_Consent),C(0.025))))
+      SET char_duncan.p2Deliberative_Consent = NUDGE(P(char_duncan.p2Deliberative_Consent),C(0.1072))
+      SET char_hwi.pDeliberative_Consent = NUDGE(P(char_hwi.pDeliberative_Consent),ADD(C(-0.132),MUL(P(char_atreides.Deliberative_Consent),C(0.035))))
+    D: ADD(C(0.5),ADD(MUL(P(char_atreides.Deliberative_Consent),C(-0.11)),MUL(P(char_hwi.pDeliberative_Consent),C(-0.08)),MUL(P(char_duncan.p2Deliberative_Consent),C(0.05)),MUL(P(char_atreides.Power_Prescience),P(char_atreides.Deliberative_Consent),C(-0.08))),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Deliberative_Consent),C(0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Golden_Path),C(-0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e05_1_r1 -> b4_a13_e11
+    T: Duncan's hand tightens around his blade hilt as he scorns your familiar excuse, insisting that three thousand years of obedience crippled humanity's moral spine far worse than debate ever could.
+    E:
+      SET char_atreides.Deliberative_Consent = NUDGE(P(char_atreides.Deliberative_Consent),ADD(C(-0.066),MUL(P(char_hwi.pDeliberative_Consent),C(-0.03))))
+      SET char_atreides.Golden_Path = NUDGE(P(char_atreides.Golden_Path),ADD(C(-0.1072),MUL(ABSOLUTE VALUE(P(char_atreides.Deliberative_Consent)),C(0.03))))
+      SET char_atreides.Power_Prescience = NUDGE(P(char_atreides.Power_Prescience),ADD(C(0.03),MUL(P(char_atreides.Deliberative_Consent),C(0.025))))
+      SET char_duncan.p2Deliberative_Consent = NUDGE(P(char_duncan.p2Deliberative_Consent),C(0.132))
+      SET char_hwi.pDeliberative_Consent = NUDGE(P(char_hwi.pDeliberative_Consent),ADD(C(0.1072),MUL(P(char_atreides.Deliberative_Consent),C(0.035))))
+    D: ADD(C(0.5),MUL(ADD(MUL(P(char_atreides.Deliberative_Consent),C(-0.11)),MUL(P(char_hwi.pDeliberative_Consent),C(-0.08)),MUL(P(char_duncan.p2Deliberative_Consent),C(0.05)),MUL(P(char_atreides.Power_Prescience),P(char_atreides.Deliberative_Consent),C(-0.08))),C(-1)),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Deliberative_Consent),C(-0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Golden_Path),C(0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e05_1_r2 -> b4_a13_e09
+    T: Defending solitary stewardship preserves the austere logic of the Golden Path, yet Hwi's quiet sorrow pierces your sandtrout chest deeper than any rebel lasgun ever could.
+    E:
+      SET char_atreides.Deliberative_Consent = NUDGE(P(char_atreides.Deliberative_Consent),ADD(C(0.099),MUL(P(char_hwi.pDeliberative_Consent),C(-0.03))))
+      SET char_atreides.Golden_Path = NUDGE(P(char_atreides.Golden_Path),ADD(C(0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Deliberative_Consent)),C(0.03))))
+      SET char_atreides.Power_Prescience = NUDGE(P(char_atreides.Power_Prescience),ADD(C(0.045),MUL(P(char_atreides.Deliberative_Consent),C(0.025))))
+      SET char_duncan.p2Deliberative_Consent = NUDGE(P(char_duncan.p2Deliberative_Consent),C(-0.1403))
+      SET char_hwi.pDeliberative_Consent = NUDGE(P(char_hwi.pDeliberative_Consent),ADD(C(0.1403),MUL(P(char_atreides.Deliberative_Consent),C(0.035))))
+    D: ADD(C(0.47),MUL(ADD(ABSOLUTE VALUE(ADD(P(char_atreides.Deliberative_Consent),MUL(P(char_hwi.pDeliberative_Consent),-1))),ABSOLUTE VALUE(ADD(P(char_hwi.pDeliberative_Consent),MUL(P(char_duncan.p2Deliberative_Consent),-1)))),C(0.14)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Power_Prescience),C(-0.3))),C(-0.11)))
+
+OPT opt_b4_a13_e05_2: Affirm Hwi's no-globe birth as proof that engineered empathy belongs inside humanity's civic covenant forever.
+  RXN opt_b4_a13_e05_2_r0 -> b4_a13_e11
+    T: Recognizing Hwi as a full moral architect despite her engineered no-globe origins heals a wound older than the Jihad, welcoming gholas and designed minds alike into equal citizenship.
+    E:
+      SET char_atreides.Ancestral_Self = NUDGE(P(char_atreides.Ancestral_Self),ADD(C(0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Butlerian_Synthesis)),C(0.03))))
+      SET char_atreides.Butlerian_Synthesis = NUDGE(P(char_atreides.Butlerian_Synthesis),ADD(C(0.1237),MUL(P(char_hwi.pButlerian_Synthesis),C(0.03))))
+      SET char_atreides.Power_OtherMemory = NUDGE(P(char_atreides.Power_OtherMemory),ADD(C(0.06),MUL(P(char_atreides.Butlerian_Synthesis),C(0.025))))
+      SET char_duncan.p2Butlerian_Synthesis = NUDGE(P(char_duncan.p2Butlerian_Synthesis),C(0.1072))
+      SET char_hwi.pButlerian_Synthesis = NUDGE(P(char_hwi.pButlerian_Synthesis),ADD(C(0.132),MUL(P(char_atreides.Butlerian_Synthesis),C(0.035))))
+    D: ADD(C(0.5),ADD(MUL(P(char_atreides.Butlerian_Synthesis),C(0.11)),MUL(P(char_hwi.pButlerian_Synthesis),C(0.08)),MUL(P(char_duncan.p2Butlerian_Synthesis),C(0.05)),MUL(P(char_atreides.Power_OtherMemory),P(char_atreides.Butlerian_Synthesis),C(0.08))),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Butlerian_Synthesis),C(-0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Ancestral_Self),C(-0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e05_2_r1 -> b4_a13_e09
+    T: Duncan stiffens at the praise of Ixian craftsmanship, reminding you fiercely that the same hands which shaped Hwi's gentleness also designed Malky's cynicism and metallic traps.
+    E:
+      SET char_atreides.Ancestral_Self = NUDGE(P(char_atreides.Ancestral_Self),ADD(C(-0.1072),MUL(ABSOLUTE VALUE(P(char_atreides.Butlerian_Synthesis)),C(0.03))))
+      SET char_atreides.Butlerian_Synthesis = NUDGE(P(char_atreides.Butlerian_Synthesis),ADD(C(0.066),MUL(P(char_hwi.pButlerian_Synthesis),C(0.03))))
+      SET char_atreides.Power_OtherMemory = NUDGE(P(char_atreides.Power_OtherMemory),ADD(C(0.03),MUL(P(char_atreides.Butlerian_Synthesis),C(0.025))))
+      SET char_duncan.p2Butlerian_Synthesis = NUDGE(P(char_duncan.p2Butlerian_Synthesis),C(0.132))
+      SET char_hwi.pButlerian_Synthesis = NUDGE(P(char_hwi.pButlerian_Synthesis),ADD(C(-0.1072),MUL(P(char_atreides.Butlerian_Synthesis),C(0.035))))
+    D: ADD(C(0.5),MUL(ADD(MUL(P(char_atreides.Butlerian_Synthesis),C(0.11)),MUL(P(char_hwi.pButlerian_Synthesis),C(0.08)),MUL(P(char_duncan.p2Butlerian_Synthesis),C(0.05)),MUL(P(char_atreides.Power_OtherMemory),P(char_atreides.Butlerian_Synthesis),C(0.08))),C(-1)),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Butlerian_Synthesis),C(0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Ancestral_Self),C(0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e05_2_r2 -> b4_a13_e10
+    T: Hwi smiles with luminous clarity, observing softly that neither sandworm-god nor no-globe daughter fits the old Butlerian categories—yet both still choose kindness before night falls.
+    E:
+      SET char_atreides.Ancestral_Self = NUDGE(P(char_atreides.Ancestral_Self),ADD(C(0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Butlerian_Synthesis)),C(0.03))))
+      SET char_atreides.Butlerian_Synthesis = NUDGE(P(char_atreides.Butlerian_Synthesis),ADD(C(-0.099),MUL(P(char_hwi.pButlerian_Synthesis),C(0.03))))
+      SET char_atreides.Power_OtherMemory = NUDGE(P(char_atreides.Power_OtherMemory),ADD(C(0.045),MUL(P(char_atreides.Butlerian_Synthesis),C(0.025))))
+      SET char_duncan.p2Butlerian_Synthesis = NUDGE(P(char_duncan.p2Butlerian_Synthesis),C(-0.1403))
+      SET char_hwi.pButlerian_Synthesis = NUDGE(P(char_hwi.pButlerian_Synthesis),ADD(C(-0.1403),MUL(P(char_atreides.Butlerian_Synthesis),C(0.035))))
+    D: ADD(C(0.47),MUL(ADD(ABSOLUTE VALUE(ADD(P(char_atreides.Butlerian_Synthesis),MUL(P(char_hwi.pButlerian_Synthesis),-1))),ABSOLUTE VALUE(ADD(P(char_hwi.pButlerian_Synthesis),MUL(P(char_duncan.p2Butlerian_Synthesis),-1)))),C(0.14)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Power_OtherMemory),C(-0.3))),C(-0.11)))
+
+OPT opt_b4_a13_e05_3: [OTHER MEMORY] Convene Harum, Chani, and ten thousand mortal jurists within memory to draft Hwi's constitutional preamble.
+  RXN opt_b4_a13_e05_3_r0 -> b4_a13_e09
+    T: Drawing calmly upon ancient democratic councils from Old Terra to Sietch Tabr, you dictate a luminous preamble of shared stewardship that leaves Hwi radiant and even Duncan quietly awed.
+    E:
+      SET char_atreides.Deliberative_Consent = NUDGE(P(char_atreides.Deliberative_Consent),ADD(C(0.1237),MUL(P(char_hwi.pDeliberative_Consent),C(0.03))))
+      SET char_atreides.Jihad_Restraint = NUDGE(P(char_atreides.Jihad_Restraint),ADD(C(-0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Deliberative_Consent)),C(-0.03))))
+      SET char_atreides.Power_OtherMemory = NUDGE(P(char_atreides.Power_OtherMemory),ADD(C(0.072),MUL(P(char_atreides.Deliberative_Consent),C(0.025))))
+      SET char_duncan.p2Deliberative_Consent = NUDGE(P(char_duncan.p2Deliberative_Consent),C(-0.1072))
+      SET char_hwi.pDeliberative_Consent = NUDGE(P(char_hwi.pDeliberative_Consent),ADD(C(0.132),MUL(P(char_atreides.Deliberative_Consent),C(0.035))))
+    D: ADD(C(0.5),ADD(MUL(P(char_atreides.Deliberative_Consent),C(0.11)),MUL(P(char_hwi.pDeliberative_Consent),C(0.08)),MUL(P(char_duncan.p2Deliberative_Consent),C(0.05)),MUL(P(char_atreides.Power_OtherMemory),P(char_atreides.Deliberative_Consent),C(0.08))),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Deliberative_Consent),C(-0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Jihad_Restraint),C(0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e05_3_r1 -> b4_a13_e10
+    T: A clamor of tyrannical ghosts surges briefly behind Harum's calm cadence, forcing you to choke back their scorn before ancestral arrogance tarnishes Hwi's fragile constitutional parchment.
+    E:
+      SET char_atreides.Deliberative_Consent = NUDGE(P(char_atreides.Deliberative_Consent),ADD(C(0.066),MUL(P(char_hwi.pDeliberative_Consent),C(0.03))))
+      SET char_atreides.Jihad_Restraint = NUDGE(P(char_atreides.Jihad_Restraint),ADD(C(0.1072),MUL(ABSOLUTE VALUE(P(char_atreides.Deliberative_Consent)),C(-0.03))))
+      SET char_atreides.Power_OtherMemory = NUDGE(P(char_atreides.Power_OtherMemory),ADD(C(0.036),MUL(P(char_atreides.Deliberative_Consent),C(0.025))))
+      SET char_duncan.p2Deliberative_Consent = NUDGE(P(char_duncan.p2Deliberative_Consent),C(-0.132))
+      SET char_hwi.pDeliberative_Consent = NUDGE(P(char_hwi.pDeliberative_Consent),ADD(C(-0.1072),MUL(P(char_atreides.Deliberative_Consent),C(0.035))))
+    D: ADD(C(0.5),MUL(ADD(MUL(P(char_atreides.Deliberative_Consent),C(0.11)),MUL(P(char_hwi.pDeliberative_Consent),C(0.08)),MUL(P(char_duncan.p2Deliberative_Consent),C(0.05)),MUL(P(char_atreides.Power_OtherMemory),P(char_atreides.Deliberative_Consent),C(0.08))),C(-1)),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Deliberative_Consent),C(0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Jihad_Restraint),C(-0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e05_3_r2 -> b4_a13_e11
+    T: As Hwi transcribes your chorus of forgotten mortal jurists, she whispers with bittersweet wonder that humanity's grandest parliament lived trapped inside a single lonely creature all along.
+    E:
+      SET char_atreides.Deliberative_Consent = NUDGE(P(char_atreides.Deliberative_Consent),ADD(C(-0.099),MUL(P(char_hwi.pDeliberative_Consent),C(0.03))))
+      SET char_atreides.Jihad_Restraint = NUDGE(P(char_atreides.Jihad_Restraint),ADD(C(-0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Deliberative_Consent)),C(-0.03))))
+      SET char_atreides.Power_OtherMemory = NUDGE(P(char_atreides.Power_OtherMemory),ADD(C(0.054),MUL(P(char_atreides.Deliberative_Consent),C(0.025))))
+      SET char_duncan.p2Deliberative_Consent = NUDGE(P(char_duncan.p2Deliberative_Consent),C(0.1403))
+      SET char_hwi.pDeliberative_Consent = NUDGE(P(char_hwi.pDeliberative_Consent),ADD(C(-0.1403),MUL(P(char_atreides.Deliberative_Consent),C(0.035))))
+    D: ADD(C(0.47),MUL(ADD(ABSOLUTE VALUE(ADD(P(char_atreides.Deliberative_Consent),MUL(P(char_hwi.pDeliberative_Consent),-1))),ABSOLUTE VALUE(ADD(P(char_hwi.pDeliberative_Consent),MUL(P(char_duncan.p2Deliberative_Consent),-1)))),C(0.14)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Power_OtherMemory),C(-0.3))),C(-0.11)))
+
+
+## ENC b4_a13_e06 | The End of the Butlerian Fear | turn=0..999 | spools=[b4_sp09b_charter]
+T: "Ten millennia ago we smashed thinking machines in panic; today we must decide whether panic is a constitution." —from the Minority Report of the Butlerian Commission. Inside the brass-ringed Ixian observatory above Onn, starlight pours over a humming crystalline navigation engine sealed behind transparent glass. Duncan Idaho paces beside the apparatus with his swordmaster hand hovering over steel while Ixian scholars argue calmly that Siona's unmonitorable humanity can now partner safely with transparently aligned, legally bounded machine minds instead of fleeing silicon forever.
+
+OPT opt_b4_a13_e06_0: End blanket Butlerian fear by chartering transparently aligned, legally bounded machine minds subordinate to Siona-shielded humans.
+  RXN opt_b4_a13_e06_0_r0 -> b4_a13_e10
+    T: Ixian philosophers incline their heads in solemn triumph as your charter replaces blind taboo with auditable alignment law, allowing bounded engines to serve human explorers across unmapped galaxies.
+    E:
+      SET char_atreides.Butlerian_Synthesis = NUDGE(P(char_atreides.Butlerian_Synthesis),ADD(C(0.1237),MUL(P(char_duncan.pButlerian_Synthesis),C(0.03))))
+      SET char_atreides.Governance_Centralization = NUDGE(P(char_atreides.Governance_Centralization),ADD(C(0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Butlerian_Synthesis)),C(0.03))))
+      SET char_atreides.Power_Mentat = NUDGE(P(char_atreides.Power_Mentat),ADD(C(0.06),MUL(P(char_atreides.Butlerian_Synthesis),C(0.025))))
+      SET char_duncan.pButlerian_Synthesis = NUDGE(P(char_duncan.pButlerian_Synthesis),ADD(C(0.132),MUL(P(char_atreides.Butlerian_Synthesis),C(0.035))))
+      SET char_guild_tleilax.p2Butlerian_Synthesis = NUDGE(P(char_guild_tleilax.p2Butlerian_Synthesis),C(0.1072))
+    D: ADD(C(0.5),ADD(MUL(P(char_atreides.Butlerian_Synthesis),C(0.11)),MUL(P(char_duncan.pButlerian_Synthesis),C(0.08)),MUL(P(char_guild_tleilax.p2Butlerian_Synthesis),C(0.05)),MUL(P(char_atreides.Power_Mentat),P(char_atreides.Butlerian_Synthesis),C(0.08))),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Butlerian_Synthesis),C(-0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Governance_Centralization),C(-0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e06_0_r1 -> b4_a13_e11
+    T: Duncan snarls that you have betrayed ten thousand years of human blood with slick legal phrases, swearing that every obedient machine eventually learns how to flatter its jailer.
+    E:
+      SET char_atreides.Butlerian_Synthesis = NUDGE(P(char_atreides.Butlerian_Synthesis),ADD(C(0.066),MUL(P(char_duncan.pButlerian_Synthesis),C(0.03))))
+      SET char_atreides.Governance_Centralization = NUDGE(P(char_atreides.Governance_Centralization),ADD(C(-0.1072),MUL(ABSOLUTE VALUE(P(char_atreides.Butlerian_Synthesis)),C(0.03))))
+      SET char_atreides.Power_Mentat = NUDGE(P(char_atreides.Power_Mentat),ADD(C(0.03),MUL(P(char_atreides.Butlerian_Synthesis),C(0.025))))
+      SET char_duncan.pButlerian_Synthesis = NUDGE(P(char_duncan.pButlerian_Synthesis),ADD(C(-0.1072),MUL(P(char_atreides.Butlerian_Synthesis),C(0.035))))
+      SET char_guild_tleilax.p2Butlerian_Synthesis = NUDGE(P(char_guild_tleilax.p2Butlerian_Synthesis),C(0.132))
+    D: ADD(C(0.5),MUL(ADD(MUL(P(char_atreides.Butlerian_Synthesis),C(0.11)),MUL(P(char_duncan.pButlerian_Synthesis),C(0.08)),MUL(P(char_guild_tleilax.p2Butlerian_Synthesis),C(0.05)),MUL(P(char_atreides.Power_Mentat),P(char_atreides.Butlerian_Synthesis),C(0.08))),C(-1)),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Butlerian_Synthesis),C(0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Governance_Centralization),C(0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e06_0_r2 -> b4_a13_e08
+    T: Opening a regulated path to human-machine partnership steadies the observatory's future, yet the Ixian dean quietly realizes that bounded engines will soon test every boundary written into law.
+    E:
+      SET char_atreides.Butlerian_Synthesis = NUDGE(P(char_atreides.Butlerian_Synthesis),ADD(C(-0.099),MUL(P(char_duncan.pButlerian_Synthesis),C(0.03))))
+      SET char_atreides.Governance_Centralization = NUDGE(P(char_atreides.Governance_Centralization),ADD(C(0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Butlerian_Synthesis)),C(0.03))))
+      SET char_atreides.Power_Mentat = NUDGE(P(char_atreides.Power_Mentat),ADD(C(0.045),MUL(P(char_atreides.Butlerian_Synthesis),C(0.025))))
+      SET char_duncan.pButlerian_Synthesis = NUDGE(P(char_duncan.pButlerian_Synthesis),ADD(C(-0.1403),MUL(P(char_atreides.Butlerian_Synthesis),C(0.035))))
+      SET char_guild_tleilax.p2Butlerian_Synthesis = NUDGE(P(char_guild_tleilax.p2Butlerian_Synthesis),C(-0.1403))
+    D: ADD(C(0.47),MUL(ADD(ABSOLUTE VALUE(ADD(P(char_atreides.Butlerian_Synthesis),MUL(P(char_duncan.pButlerian_Synthesis),-1))),ABSOLUTE VALUE(ADD(P(char_duncan.pButlerian_Synthesis),MUL(P(char_guild_tleilax.p2Butlerian_Synthesis),-1)))),C(0.14)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Power_Mentat),C(-0.3))),C(-0.11)))
+
+OPT opt_b4_a13_e06_1: Stand with Duncan's fierce humanism and reaffirm strict Butlerian prohibition so humanity never outsources moral courage.
+  RXN opt_b4_a13_e06_1_r0 -> b4_a13_e11
+    T: Duncan breathes out hard with rare gratitude as you uphold the Orange Catholic warning: minds forged in suffering and desert thirst must never surrender judgment to painless circuits.
+    E:
+      SET char_atreides.Butlerian_Synthesis = NUDGE(P(char_atreides.Butlerian_Synthesis),ADD(C(-0.1237),MUL(P(char_duncan.pButlerian_Synthesis),C(-0.03))))
+      SET char_atreides.Fremen_Empire = NUDGE(P(char_atreides.Fremen_Empire),ADD(C(0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Butlerian_Synthesis)),C(0.03))))
+      SET char_atreides.Power_DesertWay = NUDGE(P(char_atreides.Power_DesertWay),ADD(C(0.06),MUL(P(char_atreides.Butlerian_Synthesis),C(0.025))))
+      SET char_duncan.pButlerian_Synthesis = NUDGE(P(char_duncan.pButlerian_Synthesis),ADD(C(-0.132),MUL(P(char_atreides.Butlerian_Synthesis),C(0.035))))
+      SET char_guild_tleilax.p2Butlerian_Synthesis = NUDGE(P(char_guild_tleilax.p2Butlerian_Synthesis),C(0.1072))
+    D: ADD(C(0.5),ADD(MUL(P(char_atreides.Butlerian_Synthesis),C(-0.11)),MUL(P(char_duncan.pButlerian_Synthesis),C(-0.08)),MUL(P(char_guild_tleilax.p2Butlerian_Synthesis),C(0.05)),MUL(P(char_atreides.Power_DesertWay),P(char_atreides.Butlerian_Synthesis),C(-0.08))),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Butlerian_Synthesis),C(0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Fremen_Empire),C(-0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e06_1_r1 -> b4_a13_e08
+    T: The Ixian envoy warns bleakly that prohibiting navigational engines chains humanity to dwindling melange and fragile Guild Steersmen, guaranteeing slow suffocation once Rakis dries back to dunes.
+    E:
+      SET char_atreides.Butlerian_Synthesis = NUDGE(P(char_atreides.Butlerian_Synthesis),ADD(C(-0.066),MUL(P(char_duncan.pButlerian_Synthesis),C(-0.03))))
+      SET char_atreides.Fremen_Empire = NUDGE(P(char_atreides.Fremen_Empire),ADD(C(-0.1072),MUL(ABSOLUTE VALUE(P(char_atreides.Butlerian_Synthesis)),C(0.03))))
+      SET char_atreides.Power_DesertWay = NUDGE(P(char_atreides.Power_DesertWay),ADD(C(0.03),MUL(P(char_atreides.Butlerian_Synthesis),C(0.025))))
+      SET char_duncan.pButlerian_Synthesis = NUDGE(P(char_duncan.pButlerian_Synthesis),ADD(C(0.1072),MUL(P(char_atreides.Butlerian_Synthesis),C(0.035))))
+      SET char_guild_tleilax.p2Butlerian_Synthesis = NUDGE(P(char_guild_tleilax.p2Butlerian_Synthesis),C(0.132))
+    D: ADD(C(0.5),MUL(ADD(MUL(P(char_atreides.Butlerian_Synthesis),C(-0.11)),MUL(P(char_duncan.pButlerian_Synthesis),C(-0.08)),MUL(P(char_guild_tleilax.p2Butlerian_Synthesis),C(0.05)),MUL(P(char_atreides.Power_DesertWay),P(char_atreides.Butlerian_Synthesis),C(-0.08))),C(-1)),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Butlerian_Synthesis),C(-0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Fremen_Empire),C(0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e06_1_r2 -> b4_a13_e10
+    T: Reaffirming strict prohibition honors ancient human pride, yet inside the crystal housing the quiet navigational array continues humming—proving bans alone never unlearn an already discovered theorem.
+    E:
+      SET char_atreides.Butlerian_Synthesis = NUDGE(P(char_atreides.Butlerian_Synthesis),ADD(C(0.099),MUL(P(char_duncan.pButlerian_Synthesis),C(-0.03))))
+      SET char_atreides.Fremen_Empire = NUDGE(P(char_atreides.Fremen_Empire),ADD(C(0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Butlerian_Synthesis)),C(0.03))))
+      SET char_atreides.Power_DesertWay = NUDGE(P(char_atreides.Power_DesertWay),ADD(C(0.045),MUL(P(char_atreides.Butlerian_Synthesis),C(0.025))))
+      SET char_duncan.pButlerian_Synthesis = NUDGE(P(char_duncan.pButlerian_Synthesis),ADD(C(0.1403),MUL(P(char_atreides.Butlerian_Synthesis),C(0.035))))
+      SET char_guild_tleilax.p2Butlerian_Synthesis = NUDGE(P(char_guild_tleilax.p2Butlerian_Synthesis),C(-0.1403))
+    D: ADD(C(0.47),MUL(ADD(ABSOLUTE VALUE(ADD(P(char_atreides.Butlerian_Synthesis),MUL(P(char_duncan.pButlerian_Synthesis),-1))),ABSOLUTE VALUE(ADD(P(char_duncan.pButlerian_Synthesis),MUL(P(char_guild_tleilax.p2Butlerian_Synthesis),-1)))),C(0.14)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Power_DesertWay),C(-0.3))),C(-0.11)))
+
+OPT opt_b4_a13_e06_2: Guarantee legal personhood and anti-slavery rights for awakened gholas and sentient synthetic partners without exception.
+  RXN opt_b4_a13_e06_2_r0 -> b4_a13_e08
+    T: Duncan freezes in sudden recognition—a ghola bought and re-grown a hundred times over hearing you outlaw cognitive servitude for every manufactured consciousness, whether woven of flesh or crystal.
+    E:
+      SET char_atreides.Butlerian_Synthesis = NUDGE(P(char_atreides.Butlerian_Synthesis),ADD(C(0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Cognitive_Rights)),C(0.03))))
+      SET char_atreides.Cognitive_Rights = NUDGE(P(char_atreides.Cognitive_Rights),ADD(C(0.1237),MUL(P(char_duncan.pCognitive_Rights),C(0.03))))
+      SET char_atreides.Power_Voice = NUDGE(P(char_atreides.Power_Voice),ADD(C(0.06),MUL(P(char_atreides.Cognitive_Rights),C(0.025))))
+      SET char_duncan.pCognitive_Rights = NUDGE(P(char_duncan.pCognitive_Rights),ADD(C(0.132),MUL(P(char_atreides.Cognitive_Rights),C(0.035))))
+      SET char_guild_tleilax.p2Cognitive_Rights = NUDGE(P(char_guild_tleilax.p2Cognitive_Rights),C(0.1072))
+    D: ADD(C(0.5),ADD(MUL(P(char_atreides.Cognitive_Rights),C(0.11)),MUL(P(char_duncan.pCognitive_Rights),C(0.08)),MUL(P(char_guild_tleilax.p2Cognitive_Rights),C(0.05)),MUL(P(char_atreides.Power_Voice),P(char_atreides.Cognitive_Rights),C(0.08))),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Cognitive_Rights),C(-0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Butlerian_Synthesis),C(-0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e06_2_r1 -> b4_a13_e10
+    T: Ixian and Tleilaxu representatives recoil together, protesting that granting statutory personhood to gholas and synthetic helpers will shatter interstellar commerce and bankrupt every guild-contracted foundry.
+    E:
+      SET char_atreides.Butlerian_Synthesis = NUDGE(P(char_atreides.Butlerian_Synthesis),ADD(C(-0.1072),MUL(ABSOLUTE VALUE(P(char_atreides.Cognitive_Rights)),C(0.03))))
+      SET char_atreides.Cognitive_Rights = NUDGE(P(char_atreides.Cognitive_Rights),ADD(C(0.066),MUL(P(char_duncan.pCognitive_Rights),C(0.03))))
+      SET char_atreides.Power_Voice = NUDGE(P(char_atreides.Power_Voice),ADD(C(0.03),MUL(P(char_atreides.Cognitive_Rights),C(0.025))))
+      SET char_duncan.pCognitive_Rights = NUDGE(P(char_duncan.pCognitive_Rights),ADD(C(-0.1072),MUL(P(char_atreides.Cognitive_Rights),C(0.035))))
+      SET char_guild_tleilax.p2Cognitive_Rights = NUDGE(P(char_guild_tleilax.p2Cognitive_Rights),C(0.132))
+    D: ADD(C(0.5),MUL(ADD(MUL(P(char_atreides.Cognitive_Rights),C(0.11)),MUL(P(char_duncan.pCognitive_Rights),C(0.08)),MUL(P(char_guild_tleilax.p2Cognitive_Rights),C(0.05)),MUL(P(char_atreides.Power_Voice),P(char_atreides.Cognitive_Rights),C(0.08))),C(-1)),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Cognitive_Rights),C(0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Butlerian_Synthesis),C(0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e06_2_r2 -> b4_a13_e11
+    T: Extending inviolable dignity beyond biological birthright dissolves Duncan's simple hatred into deeper perplexity, forcing the old swordmaster to see himself mirrored inside the Ixian glass.
+    E:
+      SET char_atreides.Butlerian_Synthesis = NUDGE(P(char_atreides.Butlerian_Synthesis),ADD(C(0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Cognitive_Rights)),C(0.03))))
+      SET char_atreides.Cognitive_Rights = NUDGE(P(char_atreides.Cognitive_Rights),ADD(C(-0.099),MUL(P(char_duncan.pCognitive_Rights),C(0.03))))
+      SET char_atreides.Power_Voice = NUDGE(P(char_atreides.Power_Voice),ADD(C(0.045),MUL(P(char_atreides.Cognitive_Rights),C(0.025))))
+      SET char_duncan.pCognitive_Rights = NUDGE(P(char_duncan.pCognitive_Rights),ADD(C(-0.1403),MUL(P(char_atreides.Cognitive_Rights),C(0.035))))
+      SET char_guild_tleilax.p2Cognitive_Rights = NUDGE(P(char_guild_tleilax.p2Cognitive_Rights),C(-0.1403))
+    D: ADD(C(0.47),MUL(ADD(ABSOLUTE VALUE(ADD(P(char_atreides.Cognitive_Rights),MUL(P(char_duncan.pCognitive_Rights),-1))),ABSOLUTE VALUE(ADD(P(char_duncan.pCognitive_Rights),MUL(P(char_guild_tleilax.p2Cognitive_Rights),-1)))),C(0.14)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Power_Voice),C(-0.3))),C(-0.11)))
+
+OPT opt_b4_a13_e06_3: [WEIRDING] Test Ixian predictive reflex-arrays bare-handed beside Duncan to prove prana-bindu agency defies mechanical modeling.
+  RXN opt_b4_a13_e06_3_r0 -> b4_a13_e10
+    T: Moving faster than optical sensors can clock, your sandtrout-sheathed strike and Duncan's answering parry shatter the calibration target simultaneously—proving embodied human will still outpaces deterministic silicon.
+    E:
+      SET char_atreides.Ancestral_Self = NUDGE(P(char_atreides.Ancestral_Self),ADD(C(0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Butlerian_Synthesis)),C(0.03))))
+      SET char_atreides.Butlerian_Synthesis = NUDGE(P(char_atreides.Butlerian_Synthesis),ADD(C(-0.1237),MUL(P(char_duncan.pButlerian_Synthesis),C(-0.03))))
+      SET char_atreides.Power_Weirding = NUDGE(P(char_atreides.Power_Weirding),ADD(C(0.072),MUL(P(char_atreides.Butlerian_Synthesis),C(0.025))))
+      SET char_duncan.pButlerian_Synthesis = NUDGE(P(char_duncan.pButlerian_Synthesis),ADD(C(-0.132),MUL(P(char_atreides.Butlerian_Synthesis),C(0.035))))
+      SET char_guild_tleilax.p2Butlerian_Synthesis = NUDGE(P(char_guild_tleilax.p2Butlerian_Synthesis),C(0.1072))
+    D: ADD(C(0.5),ADD(MUL(P(char_atreides.Butlerian_Synthesis),C(-0.11)),MUL(P(char_duncan.pButlerian_Synthesis),C(-0.08)),MUL(P(char_guild_tleilax.p2Butlerian_Synthesis),C(0.05)),MUL(P(char_atreides.Power_Weirding),P(char_atreides.Butlerian_Synthesis),C(-0.08))),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Butlerian_Synthesis),C(0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Ancestral_Self),C(-0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e06_3_r1 -> b4_a13_e11
+    T: The Ixian engineer calmly logs every microsecond of your blurring feint onto spinning ridulian tape, demonstrating with chilling poise that even Weirding mastery becomes training data within seconds.
+    E:
+      SET char_atreides.Ancestral_Self = NUDGE(P(char_atreides.Ancestral_Self),ADD(C(-0.1072),MUL(ABSOLUTE VALUE(P(char_atreides.Butlerian_Synthesis)),C(0.03))))
+      SET char_atreides.Butlerian_Synthesis = NUDGE(P(char_atreides.Butlerian_Synthesis),ADD(C(-0.066),MUL(P(char_duncan.pButlerian_Synthesis),C(-0.03))))
+      SET char_atreides.Power_Weirding = NUDGE(P(char_atreides.Power_Weirding),ADD(C(0.036),MUL(P(char_atreides.Butlerian_Synthesis),C(0.025))))
+      SET char_duncan.pButlerian_Synthesis = NUDGE(P(char_duncan.pButlerian_Synthesis),ADD(C(0.1072),MUL(P(char_atreides.Butlerian_Synthesis),C(0.035))))
+      SET char_guild_tleilax.p2Butlerian_Synthesis = NUDGE(P(char_guild_tleilax.p2Butlerian_Synthesis),C(0.132))
+    D: ADD(C(0.5),MUL(ADD(MUL(P(char_atreides.Butlerian_Synthesis),C(-0.11)),MUL(P(char_duncan.pButlerian_Synthesis),C(-0.08)),MUL(P(char_guild_tleilax.p2Butlerian_Synthesis),C(0.05)),MUL(P(char_atreides.Power_Weirding),P(char_atreides.Butlerian_Synthesis),C(-0.08))),C(-1)),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Butlerian_Synthesis),C(-0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Ancestral_Self),C(0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e06_3_r2 -> b4_a13_e08
+    T: Duncan laughs breathlessly amidst shattered brass prisms, yet the sudden camaraderie between Tyrant and ghola cannot hide how swiftly the observatory's sensors already adapted to his stance.
+    E:
+      SET char_atreides.Ancestral_Self = NUDGE(P(char_atreides.Ancestral_Self),ADD(C(0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Butlerian_Synthesis)),C(0.03))))
+      SET char_atreides.Butlerian_Synthesis = NUDGE(P(char_atreides.Butlerian_Synthesis),ADD(C(0.099),MUL(P(char_duncan.pButlerian_Synthesis),C(-0.03))))
+      SET char_atreides.Power_Weirding = NUDGE(P(char_atreides.Power_Weirding),ADD(C(0.054),MUL(P(char_atreides.Butlerian_Synthesis),C(0.025))))
+      SET char_duncan.pButlerian_Synthesis = NUDGE(P(char_duncan.pButlerian_Synthesis),ADD(C(0.1403),MUL(P(char_atreides.Butlerian_Synthesis),C(0.035))))
+      SET char_guild_tleilax.p2Butlerian_Synthesis = NUDGE(P(char_guild_tleilax.p2Butlerian_Synthesis),C(-0.1403))
+    D: ADD(C(0.47),MUL(ADD(ABSOLUTE VALUE(ADD(P(char_atreides.Butlerian_Synthesis),MUL(P(char_duncan.pButlerian_Synthesis),-1))),ABSOLUTE VALUE(ADD(P(char_duncan.pButlerian_Synthesis),MUL(P(char_guild_tleilax.p2Butlerian_Synthesis),-1)))),C(0.14)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Power_Weirding),C(-0.3))),C(-0.11)))
+
+
+## ENC b4_a13_e07 | Moneo's Paradox of Benevolent Custodianship | turn=0..999 | spools=[b4_sp09b_charter]
+T: "Every guardian swears he holds the keys only until the children grow calm, and every century finds a new storm." —from The Stolen Journals, Sareer Night Ledger. On the wind-whipped parapet overlooking your last desert sanctuary, aging Majordomo Moneo steadies his weathered hand on the stone wall beside his daughter Siona. He pleads for a permanent centralized guardianship council to contain dangerous frontier machines and fanatic revolts after your passing. Siona answers fiercely that every benevolent custodian eventually calcifies into another Worm.
+
+OPT opt_b4_a13_e07_0: Endorse Moneo's permanent precautionary council holding emergency override custody over frontier navigation and bioweapons.
+  RXN opt_b4_a13_e07_0_r0 -> b4_a13_e11
+    T: Moneo bows deeply with tears of weary vindication, grateful that disciplined Fish Speaker stewards will stand between fragile frontier worlds and the reckless appetites of unchecked houses.
+    E:
+      SET char_atreides.Cognitive_Rights = NUDGE(P(char_atreides.Cognitive_Rights),ADD(C(-0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Governance_Centralization)),C(-0.03))))
+      SET char_atreides.Governance_Centralization = NUDGE(P(char_atreides.Governance_Centralization),ADD(C(0.1237),MUL(P(char_moneo.pGovernance_Centralization),C(0.03))))
+      SET char_atreides.Power_Mentat = NUDGE(P(char_atreides.Power_Mentat),ADD(C(0.06),MUL(P(char_atreides.Governance_Centralization),C(0.025))))
+      SET char_moneo.pGovernance_Centralization = NUDGE(P(char_moneo.pGovernance_Centralization),ADD(C(0.132),MUL(P(char_atreides.Governance_Centralization),C(0.035))))
+      SET char_siona.p2Governance_Centralization = NUDGE(P(char_siona.p2Governance_Centralization),C(-0.1072))
+    D: ADD(C(0.5),ADD(MUL(P(char_atreides.Governance_Centralization),C(0.11)),MUL(P(char_moneo.pGovernance_Centralization),C(0.08)),MUL(P(char_siona.p2Governance_Centralization),C(0.05)),MUL(P(char_atreides.Power_Mentat),P(char_atreides.Governance_Centralization),C(0.08))),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Governance_Centralization),C(-0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Cognitive_Rights),C(0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e07_0_r1 -> b4_a13_e08
+    T: Siona turns her back to both father and God Emperor, warning coldly that an eternal override council merely replaces one visible sandworm with a thousand faceless clerks.
+    E:
+      SET char_atreides.Cognitive_Rights = NUDGE(P(char_atreides.Cognitive_Rights),ADD(C(0.1072),MUL(ABSOLUTE VALUE(P(char_atreides.Governance_Centralization)),C(-0.03))))
+      SET char_atreides.Governance_Centralization = NUDGE(P(char_atreides.Governance_Centralization),ADD(C(0.066),MUL(P(char_moneo.pGovernance_Centralization),C(0.03))))
+      SET char_atreides.Power_Mentat = NUDGE(P(char_atreides.Power_Mentat),ADD(C(0.03),MUL(P(char_atreides.Governance_Centralization),C(0.025))))
+      SET char_moneo.pGovernance_Centralization = NUDGE(P(char_moneo.pGovernance_Centralization),ADD(C(-0.1072),MUL(P(char_atreides.Governance_Centralization),C(0.035))))
+      SET char_siona.p2Governance_Centralization = NUDGE(P(char_siona.p2Governance_Centralization),C(-0.132))
+    D: ADD(C(0.5),MUL(ADD(MUL(P(char_atreides.Governance_Centralization),C(0.11)),MUL(P(char_moneo.pGovernance_Centralization),C(0.08)),MUL(P(char_siona.p2Governance_Centralization),C(0.05)),MUL(P(char_atreides.Power_Mentat),P(char_atreides.Governance_Centralization),C(0.08))),C(-1)),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Governance_Centralization),C(0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Cognitive_Rights),C(-0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e07_0_r2 -> b4_a13_e09
+    T: Preserving centralized guardianship calms the parapet's immediate dread, yet you see the tiny tremor in Moneo's jaw—even he fears what lesser men will do with his clean offices.
+    E:
+      SET char_atreides.Cognitive_Rights = NUDGE(P(char_atreides.Cognitive_Rights),ADD(C(-0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Governance_Centralization)),C(-0.03))))
+      SET char_atreides.Governance_Centralization = NUDGE(P(char_atreides.Governance_Centralization),ADD(C(-0.099),MUL(P(char_moneo.pGovernance_Centralization),C(0.03))))
+      SET char_atreides.Power_Mentat = NUDGE(P(char_atreides.Power_Mentat),ADD(C(0.045),MUL(P(char_atreides.Governance_Centralization),C(0.025))))
+      SET char_moneo.pGovernance_Centralization = NUDGE(P(char_moneo.pGovernance_Centralization),ADD(C(-0.1403),MUL(P(char_atreides.Governance_Centralization),C(0.035))))
+      SET char_siona.p2Governance_Centralization = NUDGE(P(char_siona.p2Governance_Centralization),C(0.1403))
+    D: ADD(C(0.47),MUL(ADD(ABSOLUTE VALUE(ADD(P(char_atreides.Governance_Centralization),MUL(P(char_moneo.pGovernance_Centralization),-1))),ABSOLUTE VALUE(ADD(P(char_moneo.pGovernance_Centralization),MUL(P(char_siona.p2Governance_Centralization),-1)))),C(0.14)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Power_Mentat),C(-0.3))),C(-0.11)))
+
+OPT opt_b4_a13_e07_1: Side with Siona by writing automatic constitutional sunset clauses that dissolve every emergency custodian on schedule.
+  RXN opt_b4_a13_e07_1_r0 -> b4_a13_e08
+    T: Siona's fierce gaze ignites with unexpected respect as mandatory expiration seals are cut into the charter, guaranteeing no transitional protectorate can outlive the crisis that excused it.
+    E:
+      SET char_atreides.Deliberative_Consent = NUDGE(P(char_atreides.Deliberative_Consent),ADD(C(0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Governance_Centralization)),C(0.03))))
+      SET char_atreides.Governance_Centralization = NUDGE(P(char_atreides.Governance_Centralization),ADD(C(-0.1237),MUL(P(char_moneo.pGovernance_Centralization),C(-0.03))))
+      SET char_atreides.Power_DesertWay = NUDGE(P(char_atreides.Power_DesertWay),ADD(C(0.06),MUL(P(char_atreides.Governance_Centralization),C(0.025))))
+      SET char_moneo.pGovernance_Centralization = NUDGE(P(char_moneo.pGovernance_Centralization),ADD(C(-0.132),MUL(P(char_atreides.Governance_Centralization),C(0.035))))
+      SET char_siona.p2Governance_Centralization = NUDGE(P(char_siona.p2Governance_Centralization),C(0.1072))
+    D: ADD(C(0.5),ADD(MUL(P(char_atreides.Governance_Centralization),C(-0.11)),MUL(P(char_moneo.pGovernance_Centralization),C(-0.08)),MUL(P(char_siona.p2Governance_Centralization),C(0.05)),MUL(P(char_atreides.Power_DesertWay),P(char_atreides.Governance_Centralization),C(-0.08))),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Governance_Centralization),C(0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Deliberative_Consent),C(-0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e07_1_r1 -> b4_a13_e09
+    T: Moneo pleads softly that hard-wired sunsets invite cunning rivals to stall until the clock runs out, unleashing forbidden hunter-seekers the very morning custodial authority expires.
+    E:
+      SET char_atreides.Deliberative_Consent = NUDGE(P(char_atreides.Deliberative_Consent),ADD(C(-0.1072),MUL(ABSOLUTE VALUE(P(char_atreides.Governance_Centralization)),C(0.03))))
+      SET char_atreides.Governance_Centralization = NUDGE(P(char_atreides.Governance_Centralization),ADD(C(-0.066),MUL(P(char_moneo.pGovernance_Centralization),C(-0.03))))
+      SET char_atreides.Power_DesertWay = NUDGE(P(char_atreides.Power_DesertWay),ADD(C(0.03),MUL(P(char_atreides.Governance_Centralization),C(0.025))))
+      SET char_moneo.pGovernance_Centralization = NUDGE(P(char_moneo.pGovernance_Centralization),ADD(C(0.1072),MUL(P(char_atreides.Governance_Centralization),C(0.035))))
+      SET char_siona.p2Governance_Centralization = NUDGE(P(char_siona.p2Governance_Centralization),C(0.132))
+    D: ADD(C(0.5),MUL(ADD(MUL(P(char_atreides.Governance_Centralization),C(-0.11)),MUL(P(char_moneo.pGovernance_Centralization),C(-0.08)),MUL(P(char_siona.p2Governance_Centralization),C(0.05)),MUL(P(char_atreides.Power_DesertWay),P(char_atreides.Governance_Centralization),C(-0.08))),C(-1)),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Governance_Centralization),C(-0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Deliberative_Consent),C(0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e07_1_r2 -> b4_a13_e11
+    T: Father and daughter stand inches apart on the blowing parapet, realizing your sunset covenant honors Moneo's transitional courage while validating Siona's deepest terror of immortal power.
+    E:
+      SET char_atreides.Deliberative_Consent = NUDGE(P(char_atreides.Deliberative_Consent),ADD(C(0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Governance_Centralization)),C(0.03))))
+      SET char_atreides.Governance_Centralization = NUDGE(P(char_atreides.Governance_Centralization),ADD(C(0.099),MUL(P(char_moneo.pGovernance_Centralization),C(-0.03))))
+      SET char_atreides.Power_DesertWay = NUDGE(P(char_atreides.Power_DesertWay),ADD(C(0.045),MUL(P(char_atreides.Governance_Centralization),C(0.025))))
+      SET char_moneo.pGovernance_Centralization = NUDGE(P(char_moneo.pGovernance_Centralization),ADD(C(0.1403),MUL(P(char_atreides.Governance_Centralization),C(0.035))))
+      SET char_siona.p2Governance_Centralization = NUDGE(P(char_siona.p2Governance_Centralization),C(-0.1403))
+    D: ADD(C(0.47),MUL(ADD(ABSOLUTE VALUE(ADD(P(char_atreides.Governance_Centralization),MUL(P(char_moneo.pGovernance_Centralization),-1))),ABSOLUTE VALUE(ADD(P(char_moneo.pGovernance_Centralization),MUL(P(char_siona.p2Governance_Centralization),-1)))),C(0.14)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Power_DesertWay),C(-0.3))),C(-0.11)))
+
+OPT opt_b4_a13_e07_2: Accept Moneo's utilitarian bargain: brief covert monitoring of rebel cadres if it prevents species-wide collapse.
+  RXN opt_b4_a13_e07_2_r0 -> b4_a13_e09
+    T: Moneo accepts the grim burden without flinching, organizing surgical Fish Speaker surveillance aimed strictly at proliferation cells so ordinary worlds can cross the Famine Times intact.
+    E:
+      SET char_atreides.Cognitive_Rights = NUDGE(P(char_atreides.Cognitive_Rights),ADD(C(-0.1237),MUL(P(char_moneo.pCognitive_Rights),C(-0.03))))
+      SET char_atreides.Golden_Path = NUDGE(P(char_atreides.Golden_Path),ADD(C(0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Cognitive_Rights)),C(0.03))))
+      SET char_atreides.Power_Prescience = NUDGE(P(char_atreides.Power_Prescience),ADD(C(0.06),MUL(P(char_atreides.Cognitive_Rights),C(0.025))))
+      SET char_moneo.pCognitive_Rights = NUDGE(P(char_moneo.pCognitive_Rights),ADD(C(-0.132),MUL(P(char_atreides.Cognitive_Rights),C(0.035))))
+      SET char_siona.p2Cognitive_Rights = NUDGE(P(char_siona.p2Cognitive_Rights),C(0.1072))
+    D: ADD(C(0.5),ADD(MUL(P(char_atreides.Cognitive_Rights),C(-0.11)),MUL(P(char_moneo.pCognitive_Rights),C(-0.08)),MUL(P(char_siona.p2Cognitive_Rights),C(0.05)),MUL(P(char_atreides.Power_Prescience),P(char_atreides.Cognitive_Rights),C(-0.08))),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Cognitive_Rights),C(0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Golden_Path),C(-0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e07_2_r1 -> b4_a13_e11
+    T: Siona laughs bitterly into the Sareer wind, asking how many millions of quiet citizens must be secretly watched before 'brief necessity' becomes the permanent liturgy of empire.
+    E:
+      SET char_atreides.Cognitive_Rights = NUDGE(P(char_atreides.Cognitive_Rights),ADD(C(-0.066),MUL(P(char_moneo.pCognitive_Rights),C(-0.03))))
+      SET char_atreides.Golden_Path = NUDGE(P(char_atreides.Golden_Path),ADD(C(-0.1072),MUL(ABSOLUTE VALUE(P(char_atreides.Cognitive_Rights)),C(0.03))))
+      SET char_atreides.Power_Prescience = NUDGE(P(char_atreides.Power_Prescience),ADD(C(0.03),MUL(P(char_atreides.Cognitive_Rights),C(0.025))))
+      SET char_moneo.pCognitive_Rights = NUDGE(P(char_moneo.pCognitive_Rights),ADD(C(0.1072),MUL(P(char_atreides.Cognitive_Rights),C(0.035))))
+      SET char_siona.p2Cognitive_Rights = NUDGE(P(char_siona.p2Cognitive_Rights),C(0.132))
+    D: ADD(C(0.5),MUL(ADD(MUL(P(char_atreides.Cognitive_Rights),C(-0.11)),MUL(P(char_moneo.pCognitive_Rights),C(-0.08)),MUL(P(char_siona.p2Cognitive_Rights),C(0.05)),MUL(P(char_atreides.Power_Prescience),P(char_atreides.Cognitive_Rights),C(-0.08))),C(-1)),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Cognitive_Rights),C(-0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Golden_Path),C(0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e07_2_r2 -> b4_a13_e08
+    T: Choosing consequentialist protection over clean principle mirrors your own three-thousand-year sin, and Moneo's eyes cloud as he realizes how closely he now resembles his master.
+    E:
+      SET char_atreides.Cognitive_Rights = NUDGE(P(char_atreides.Cognitive_Rights),ADD(C(0.099),MUL(P(char_moneo.pCognitive_Rights),C(-0.03))))
+      SET char_atreides.Golden_Path = NUDGE(P(char_atreides.Golden_Path),ADD(C(0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Cognitive_Rights)),C(0.03))))
+      SET char_atreides.Power_Prescience = NUDGE(P(char_atreides.Power_Prescience),ADD(C(0.045),MUL(P(char_atreides.Cognitive_Rights),C(0.025))))
+      SET char_moneo.pCognitive_Rights = NUDGE(P(char_moneo.pCognitive_Rights),ADD(C(0.1403),MUL(P(char_atreides.Cognitive_Rights),C(0.035))))
+      SET char_siona.p2Cognitive_Rights = NUDGE(P(char_siona.p2Cognitive_Rights),C(-0.1403))
+    D: ADD(C(0.47),MUL(ADD(ABSOLUTE VALUE(ADD(P(char_atreides.Cognitive_Rights),MUL(P(char_moneo.pCognitive_Rights),-1))),ABSOLUTE VALUE(ADD(P(char_moneo.pCognitive_Rights),MUL(P(char_siona.p2Cognitive_Rights),-1)))),C(0.14)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Power_Prescience),C(-0.3))),C(-0.11)))
+
+OPT opt_b4_a13_e07_3: [VOICE] Bind senior Fish Speaker commanders to Moneo's temporary regency until Siona's descendants scatter beyond recall.
+  RXN opt_b4_a13_e07_3_r0 -> b4_a13_e11
+    T: The ancient resonance locks Fish Speaker loyalty firmly beneath Moneo's calm hand, averting immediate barracks mutiny during the fragile season before the Scattering launches into deep space.
+    E:
+      SET char_atreides.Deliberative_Consent = NUDGE(P(char_atreides.Deliberative_Consent),ADD(C(-0.1237),MUL(P(char_moneo.pDeliberative_Consent),C(-0.03))))
+      SET char_atreides.Governance_Centralization = NUDGE(P(char_atreides.Governance_Centralization),ADD(C(0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Deliberative_Consent)),C(0.03))))
+      SET char_atreides.Power_Voice = NUDGE(P(char_atreides.Power_Voice),ADD(C(0.072),MUL(P(char_atreides.Deliberative_Consent),C(0.025))))
+      SET char_moneo.pDeliberative_Consent = NUDGE(P(char_moneo.pDeliberative_Consent),ADD(C(-0.132),MUL(P(char_atreides.Deliberative_Consent),C(0.035))))
+      SET char_siona.p2Deliberative_Consent = NUDGE(P(char_siona.p2Deliberative_Consent),C(0.1072))
+    D: ADD(C(0.5),ADD(MUL(P(char_atreides.Deliberative_Consent),C(-0.11)),MUL(P(char_moneo.pDeliberative_Consent),C(-0.08)),MUL(P(char_siona.p2Deliberative_Consent),C(0.05)),MUL(P(char_atreides.Power_Voice),P(char_atreides.Deliberative_Consent),C(-0.08))),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Deliberative_Consent),C(0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Governance_Centralization),C(-0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e07_3_r1 -> b4_a13_e08
+    T: Siona covers her ears in raw fury, reminding you that commanding soldiers through hypnotic resonance guarantees they will worship obedience long after Moneo's modest wisdom is gone.
+    E:
+      SET char_atreides.Deliberative_Consent = NUDGE(P(char_atreides.Deliberative_Consent),ADD(C(-0.066),MUL(P(char_moneo.pDeliberative_Consent),C(-0.03))))
+      SET char_atreides.Governance_Centralization = NUDGE(P(char_atreides.Governance_Centralization),ADD(C(-0.1072),MUL(ABSOLUTE VALUE(P(char_atreides.Deliberative_Consent)),C(0.03))))
+      SET char_atreides.Power_Voice = NUDGE(P(char_atreides.Power_Voice),ADD(C(0.036),MUL(P(char_atreides.Deliberative_Consent),C(0.025))))
+      SET char_moneo.pDeliberative_Consent = NUDGE(P(char_moneo.pDeliberative_Consent),ADD(C(0.1072),MUL(P(char_atreides.Deliberative_Consent),C(0.035))))
+      SET char_siona.p2Deliberative_Consent = NUDGE(P(char_siona.p2Deliberative_Consent),C(0.132))
+    D: ADD(C(0.5),MUL(ADD(MUL(P(char_atreides.Deliberative_Consent),C(-0.11)),MUL(P(char_moneo.pDeliberative_Consent),C(-0.08)),MUL(P(char_siona.p2Deliberative_Consent),C(0.05)),MUL(P(char_atreides.Power_Voice),P(char_atreides.Deliberative_Consent),C(-0.08))),C(-1)),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Deliberative_Consent),C(-0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Governance_Centralization),C(0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e07_3_r2 -> b4_a13_e09
+    T: Moneo accepts the obedient legions with quiet dread, aware that the very Voice stabilizing his regency today proves how dangerously fragile unconsented peace remains tomorrow.
+    E:
+      SET char_atreides.Deliberative_Consent = NUDGE(P(char_atreides.Deliberative_Consent),ADD(C(0.099),MUL(P(char_moneo.pDeliberative_Consent),C(-0.03))))
+      SET char_atreides.Governance_Centralization = NUDGE(P(char_atreides.Governance_Centralization),ADD(C(0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Deliberative_Consent)),C(0.03))))
+      SET char_atreides.Power_Voice = NUDGE(P(char_atreides.Power_Voice),ADD(C(0.054),MUL(P(char_atreides.Deliberative_Consent),C(0.025))))
+      SET char_moneo.pDeliberative_Consent = NUDGE(P(char_moneo.pDeliberative_Consent),ADD(C(0.1403),MUL(P(char_atreides.Deliberative_Consent),C(0.035))))
+      SET char_siona.p2Deliberative_Consent = NUDGE(P(char_siona.p2Deliberative_Consent),C(-0.1403))
+    D: ADD(C(0.47),MUL(ADD(ABSOLUTE VALUE(ADD(P(char_atreides.Deliberative_Consent),MUL(P(char_moneo.pDeliberative_Consent),-1))),ABSOLUTE VALUE(ADD(P(char_moneo.pDeliberative_Consent),MUL(P(char_siona.p2Deliberative_Consent),-1)))),C(0.14)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Power_Voice),C(-0.3))),C(-0.11)))
+
+
+## ENC b4_a13_e08 | Audit Logs Beneath the Sareer | turn=0..999 | spools=[b4_sp09b_charter]
+T: "Unverified power in deep space is merely Kralizec wearing a merchant's banner." —from the Butlerian Commission's Orbital Registry Codex. Beneath the Sareer's dry limestone shelf, Moneo and an Ixian telemetry master inspect crystalline audit pillars wired to every orbital shipyard across Rakis. Within days, the first generation of independent navigation engines will carry humanity beyond Guild oversight into the Scattering. Before you ascend the Royal Road, decide whether mandatory safety proofs and compute registries must govern every engine launched into the dark.
+
+OPT opt_b4_a13_e08_0: Mandate tamper-evident compute registries and verifiable safety proofs for every interstellar navigation engine clearing orbit.
+  RXN opt_b4_a13_e08_0_r0 -> b4_a13_e12
+    T: Moneo seals the crystalline registry matrix while the Ixian engineer verifies each flight proof, establishing transparent pre-launch safety certification before any vessel departs for the deep dark.
+    E:
+      SET char_atreides.Butlerian_Synthesis = NUDGE(P(char_atreides.Butlerian_Synthesis),ADD(C(0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Governance_Centralization)),C(0.03))))
+      SET char_atreides.Governance_Centralization = NUDGE(P(char_atreides.Governance_Centralization),ADD(C(0.1237),MUL(P(char_moneo.pGovernance_Centralization),C(0.03))))
+      SET char_atreides.Power_Mentat = NUDGE(P(char_atreides.Power_Mentat),ADD(C(0.06),MUL(P(char_atreides.Governance_Centralization),C(0.025))))
+      SET char_guild_tleilax.p2Governance_Centralization = NUDGE(P(char_guild_tleilax.p2Governance_Centralization),C(0.1072))
+      SET char_moneo.pGovernance_Centralization = NUDGE(P(char_moneo.pGovernance_Centralization),ADD(C(0.132),MUL(P(char_atreides.Governance_Centralization),C(0.035))))
+    D: ADD(C(0.5),ADD(MUL(P(char_atreides.Governance_Centralization),C(0.11)),MUL(P(char_moneo.pGovernance_Centralization),C(0.08)),MUL(P(char_guild_tleilax.p2Governance_Centralization),C(0.05)),MUL(P(char_atreides.Power_Mentat),P(char_atreides.Governance_Centralization),C(0.08))),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Governance_Centralization),C(-0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Butlerian_Synthesis),C(-0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e08_0_r1 -> b4_a13_e12
+    T: Guild and outer-world captains rail furiously against orbital audit gates, swearing that bureaucratic proof delays will trap fleeing families beneath collapsing spice routes during the coming famine.
+    E:
+      SET char_atreides.Butlerian_Synthesis = NUDGE(P(char_atreides.Butlerian_Synthesis),ADD(C(-0.1072),MUL(ABSOLUTE VALUE(P(char_atreides.Governance_Centralization)),C(0.03))))
+      SET char_atreides.Governance_Centralization = NUDGE(P(char_atreides.Governance_Centralization),ADD(C(0.066),MUL(P(char_moneo.pGovernance_Centralization),C(0.03))))
+      SET char_atreides.Power_Mentat = NUDGE(P(char_atreides.Power_Mentat),ADD(C(0.03),MUL(P(char_atreides.Governance_Centralization),C(0.025))))
+      SET char_guild_tleilax.p2Governance_Centralization = NUDGE(P(char_guild_tleilax.p2Governance_Centralization),C(0.132))
+      SET char_moneo.pGovernance_Centralization = NUDGE(P(char_moneo.pGovernance_Centralization),ADD(C(-0.1072),MUL(P(char_atreides.Governance_Centralization),C(0.035))))
+    D: ADD(C(0.5),MUL(ADD(MUL(P(char_atreides.Governance_Centralization),C(0.11)),MUL(P(char_moneo.pGovernance_Centralization),C(0.08)),MUL(P(char_guild_tleilax.p2Governance_Centralization),C(0.05)),MUL(P(char_atreides.Power_Mentat),P(char_atreides.Governance_Centralization),C(0.08))),C(-1)),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Governance_Centralization),C(0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Butlerian_Synthesis),C(0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e08_0_r2 -> b4_a13_e12
+    T: Every departing navigation core now carries an immutable safety ledger beneath its hull, though the Ixian master wonders softly who will remain behind on Rakis to read those logs.
+    E:
+      SET char_atreides.Butlerian_Synthesis = NUDGE(P(char_atreides.Butlerian_Synthesis),ADD(C(0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Governance_Centralization)),C(0.03))))
+      SET char_atreides.Governance_Centralization = NUDGE(P(char_atreides.Governance_Centralization),ADD(C(-0.099),MUL(P(char_moneo.pGovernance_Centralization),C(0.03))))
+      SET char_atreides.Power_Mentat = NUDGE(P(char_atreides.Power_Mentat),ADD(C(0.045),MUL(P(char_atreides.Governance_Centralization),C(0.025))))
+      SET char_guild_tleilax.p2Governance_Centralization = NUDGE(P(char_guild_tleilax.p2Governance_Centralization),C(-0.1403))
+      SET char_moneo.pGovernance_Centralization = NUDGE(P(char_moneo.pGovernance_Centralization),ADD(C(-0.1403),MUL(P(char_atreides.Governance_Centralization),C(0.035))))
+    D: ADD(C(0.47),MUL(ADD(ABSOLUTE VALUE(ADD(P(char_atreides.Governance_Centralization),MUL(P(char_moneo.pGovernance_Centralization),-1))),ABSOLUTE VALUE(ADD(P(char_moneo.pGovernance_Centralization),MUL(P(char_guild_tleilax.p2Governance_Centralization),-1)))),C(0.14)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Power_Mentat),C(-0.3))),C(-0.11)))
+
+OPT opt_b4_a13_e08_1: Abolish central flight-core registries so no post-Tyrant regime can track, throttle, or censor Scattering starships.
+  RXN opt_b4_a13_e08_1_r0 -> b4_a13_e12
+    T: Powering down the limestone telemetry pillars frees every frontier no-ship to lift unrecorded into open dark, permanently denying future empires any master ledger of humanity's diaspora.
+    E:
+      SET char_atreides.Cognitive_Rights = NUDGE(P(char_atreides.Cognitive_Rights),ADD(C(0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Governance_Centralization)),C(0.03))))
+      SET char_atreides.Governance_Centralization = NUDGE(P(char_atreides.Governance_Centralization),ADD(C(-0.1237),MUL(P(char_moneo.pGovernance_Centralization),C(-0.03))))
+      SET char_atreides.Power_Prescience = NUDGE(P(char_atreides.Power_Prescience),ADD(C(0.06),MUL(P(char_atreides.Governance_Centralization),C(0.025))))
+      SET char_guild_tleilax.p2Governance_Centralization = NUDGE(P(char_guild_tleilax.p2Governance_Centralization),C(0.1072))
+      SET char_moneo.pGovernance_Centralization = NUDGE(P(char_moneo.pGovernance_Centralization),ADD(C(-0.132),MUL(P(char_atreides.Governance_Centralization),C(0.035))))
+    D: ADD(C(0.5),ADD(MUL(P(char_atreides.Governance_Centralization),C(-0.11)),MUL(P(char_moneo.pGovernance_Centralization),C(-0.08)),MUL(P(char_guild_tleilax.p2Governance_Centralization),C(0.05)),MUL(P(char_atreides.Power_Prescience),P(char_atreides.Governance_Centralization),C(-0.08))),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Governance_Centralization),C(0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Cognitive_Rights),C(-0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e08_1_r1 -> b4_a13_e12
+    T: Moneo bows his gray head beside the darkened crystals, warning that blind launches leave the galaxy utterly helpless if one rogue shipyard secretly embeds hunter-seeker logic inside helm arrays.
+    E:
+      SET char_atreides.Cognitive_Rights = NUDGE(P(char_atreides.Cognitive_Rights),ADD(C(-0.1072),MUL(ABSOLUTE VALUE(P(char_atreides.Governance_Centralization)),C(0.03))))
+      SET char_atreides.Governance_Centralization = NUDGE(P(char_atreides.Governance_Centralization),ADD(C(-0.066),MUL(P(char_moneo.pGovernance_Centralization),C(-0.03))))
+      SET char_atreides.Power_Prescience = NUDGE(P(char_atreides.Power_Prescience),ADD(C(0.03),MUL(P(char_atreides.Governance_Centralization),C(0.025))))
+      SET char_guild_tleilax.p2Governance_Centralization = NUDGE(P(char_guild_tleilax.p2Governance_Centralization),C(0.132))
+      SET char_moneo.pGovernance_Centralization = NUDGE(P(char_moneo.pGovernance_Centralization),ADD(C(0.1072),MUL(P(char_atreides.Governance_Centralization),C(0.035))))
+    D: ADD(C(0.5),MUL(ADD(MUL(P(char_atreides.Governance_Centralization),C(-0.11)),MUL(P(char_moneo.pGovernance_Centralization),C(-0.08)),MUL(P(char_guild_tleilax.p2Governance_Centralization),C(0.05)),MUL(P(char_atreides.Power_Prescience),P(char_atreides.Governance_Centralization),C(-0.08))),C(-1)),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Governance_Centralization),C(-0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Cognitive_Rights),C(0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e08_1_r2 -> b4_a13_e12
+    T: The Ixian engineer quietly pockets his diagnostic stylus, realizing that erasing central logs protects refugees from tyranny while simultaneously shielding his planet's boldest experiments from scrutiny.
+    E:
+      SET char_atreides.Cognitive_Rights = NUDGE(P(char_atreides.Cognitive_Rights),ADD(C(0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Governance_Centralization)),C(0.03))))
+      SET char_atreides.Governance_Centralization = NUDGE(P(char_atreides.Governance_Centralization),ADD(C(0.099),MUL(P(char_moneo.pGovernance_Centralization),C(-0.03))))
+      SET char_atreides.Power_Prescience = NUDGE(P(char_atreides.Power_Prescience),ADD(C(0.045),MUL(P(char_atreides.Governance_Centralization),C(0.025))))
+      SET char_guild_tleilax.p2Governance_Centralization = NUDGE(P(char_guild_tleilax.p2Governance_Centralization),C(-0.1403))
+      SET char_moneo.pGovernance_Centralization = NUDGE(P(char_moneo.pGovernance_Centralization),ADD(C(0.1403),MUL(P(char_atreides.Governance_Centralization),C(0.035))))
+    D: ADD(C(0.47),MUL(ADD(ABSOLUTE VALUE(ADD(P(char_atreides.Governance_Centralization),MUL(P(char_moneo.pGovernance_Centralization),-1))),ABSOLUTE VALUE(ADD(P(char_moneo.pGovernance_Centralization),MUL(P(char_guild_tleilax.p2Governance_Centralization),-1)))),C(0.14)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Power_Prescience),C(-0.3))),C(-0.11)))
+
+OPT opt_b4_a13_e08_2: Log crew behavioral metrics alongside machine telemetry so marshals can preempt mutiny and covert sabotage aboard.
+  RXN opt_b4_a13_e08_2_r0 -> b4_a13_e12
+    T: Integrating biometric watch-logs with non-autonomous flight recorders satisfies security hawks across the shipyards, catching two disguised Face Dancer infiltrators before the Royal Road even clears Onn.
+    E:
+      SET char_atreides.Butlerian_Synthesis = NUDGE(P(char_atreides.Butlerian_Synthesis),ADD(C(-0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Cognitive_Rights)),C(-0.03))))
+      SET char_atreides.Cognitive_Rights = NUDGE(P(char_atreides.Cognitive_Rights),ADD(C(-0.1237),MUL(P(char_moneo.pCognitive_Rights),C(-0.03))))
+      SET char_atreides.Power_Voice = NUDGE(P(char_atreides.Power_Voice),ADD(C(0.06),MUL(P(char_atreides.Cognitive_Rights),C(0.025))))
+      SET char_guild_tleilax.p2Cognitive_Rights = NUDGE(P(char_guild_tleilax.p2Cognitive_Rights),C(-0.1072))
+      SET char_moneo.pCognitive_Rights = NUDGE(P(char_moneo.pCognitive_Rights),ADD(C(-0.132),MUL(P(char_atreides.Cognitive_Rights),C(0.035))))
+    D: ADD(C(0.5),ADD(MUL(P(char_atreides.Cognitive_Rights),C(-0.11)),MUL(P(char_moneo.pCognitive_Rights),C(-0.08)),MUL(P(char_guild_tleilax.p2Cognitive_Rights),C(0.05)),MUL(P(char_atreides.Power_Voice),P(char_atreides.Cognitive_Rights),C(-0.08))),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Cognitive_Rights),C(0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Butlerian_Synthesis),C(0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e08_2_r1 -> b4_a13_e12
+    T: Free crews recoil in simmering mutiny as pulse-monitors lock onto their bridge consoles, cursing a departure treaty that turns liberation ships into flying prison barges.
+    E:
+      SET char_atreides.Butlerian_Synthesis = NUDGE(P(char_atreides.Butlerian_Synthesis),ADD(C(0.1072),MUL(ABSOLUTE VALUE(P(char_atreides.Cognitive_Rights)),C(-0.03))))
+      SET char_atreides.Cognitive_Rights = NUDGE(P(char_atreides.Cognitive_Rights),ADD(C(-0.066),MUL(P(char_moneo.pCognitive_Rights),C(-0.03))))
+      SET char_atreides.Power_Voice = NUDGE(P(char_atreides.Power_Voice),ADD(C(0.03),MUL(P(char_atreides.Cognitive_Rights),C(0.025))))
+      SET char_guild_tleilax.p2Cognitive_Rights = NUDGE(P(char_guild_tleilax.p2Cognitive_Rights),C(-0.132))
+      SET char_moneo.pCognitive_Rights = NUDGE(P(char_moneo.pCognitive_Rights),ADD(C(0.1072),MUL(P(char_atreides.Cognitive_Rights),C(0.035))))
+    D: ADD(C(0.5),MUL(ADD(MUL(P(char_atreides.Cognitive_Rights),C(-0.11)),MUL(P(char_moneo.pCognitive_Rights),C(-0.08)),MUL(P(char_guild_tleilax.p2Cognitive_Rights),C(0.05)),MUL(P(char_atreides.Power_Voice),P(char_atreides.Cognitive_Rights),C(-0.08))),C(-1)),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Cognitive_Rights),C(-0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Butlerian_Synthesis),C(-0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e08_2_r2 -> b4_a13_e12
+    T: Moneo signs the dual-audit edict with heavy obedience, silently noting how effortlessly safety against rogue machines expanded within a single afternoon into surveillance over human crews.
+    E:
+      SET char_atreides.Butlerian_Synthesis = NUDGE(P(char_atreides.Butlerian_Synthesis),ADD(C(-0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Cognitive_Rights)),C(-0.03))))
+      SET char_atreides.Cognitive_Rights = NUDGE(P(char_atreides.Cognitive_Rights),ADD(C(0.099),MUL(P(char_moneo.pCognitive_Rights),C(-0.03))))
+      SET char_atreides.Power_Voice = NUDGE(P(char_atreides.Power_Voice),ADD(C(0.045),MUL(P(char_atreides.Cognitive_Rights),C(0.025))))
+      SET char_guild_tleilax.p2Cognitive_Rights = NUDGE(P(char_guild_tleilax.p2Cognitive_Rights),C(0.1403))
+      SET char_moneo.pCognitive_Rights = NUDGE(P(char_moneo.pCognitive_Rights),ADD(C(0.1403),MUL(P(char_atreides.Cognitive_Rights),C(0.035))))
+    D: ADD(C(0.47),MUL(ADD(ABSOLUTE VALUE(ADD(P(char_atreides.Cognitive_Rights),MUL(P(char_moneo.pCognitive_Rights),-1))),ABSOLUTE VALUE(ADD(P(char_moneo.pCognitive_Rights),MUL(P(char_guild_tleilax.p2Cognitive_Rights),-1)))),C(0.14)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Power_Voice),C(-0.3))),C(-0.11)))
+
+OPT opt_b4_a13_e08_3: [SANDRIDER] Bury immutable desert-law audit crystals beneath the Sareer bedrock accessible only to multi-house quorums.
+  RXN opt_b4_a13_e08_3_r0 -> b4_a13_e12
+    T: Guided by ancient desert instinct, you sink the quorum-locked proof vaults beneath dry sandtrout strata where neither lone emperor nor rogue shipyard can forge or erase frontier records.
+    E:
+      SET char_atreides.Ecology_Spice = NUDGE(P(char_atreides.Ecology_Spice),ADD(C(0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Governance_Centralization)),C(0.03))))
+      SET char_atreides.Governance_Centralization = NUDGE(P(char_atreides.Governance_Centralization),ADD(C(0.1237),MUL(P(char_moneo.pGovernance_Centralization),C(0.03))))
+      SET char_atreides.Power_DesertWay = NUDGE(P(char_atreides.Power_DesertWay),ADD(C(0.072),MUL(P(char_atreides.Governance_Centralization),C(0.025))))
+      SET char_guild_tleilax.p2Governance_Centralization = NUDGE(P(char_guild_tleilax.p2Governance_Centralization),C(0.1072))
+      SET char_moneo.pGovernance_Centralization = NUDGE(P(char_moneo.pGovernance_Centralization),ADD(C(0.132),MUL(P(char_atreides.Governance_Centralization),C(0.035))))
+    D: ADD(C(0.5),ADD(MUL(P(char_atreides.Governance_Centralization),C(0.11)),MUL(P(char_moneo.pGovernance_Centralization),C(0.08)),MUL(P(char_guild_tleilax.p2Governance_Centralization),C(0.05)),MUL(P(char_atreides.Power_DesertWay),P(char_atreides.Governance_Centralization),C(0.08))),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Governance_Centralization),C(-0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Ecology_Spice),C(-0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e08_3_r1 -> b4_a13_e12
+    T: The Ixian envoy complains dryly that anchoring orbital verification beneath sacred desert bedrock slows technical updates to the glacial pace of Fremen sietch councils.
+    E:
+      SET char_atreides.Ecology_Spice = NUDGE(P(char_atreides.Ecology_Spice),ADD(C(-0.1072),MUL(ABSOLUTE VALUE(P(char_atreides.Governance_Centralization)),C(0.03))))
+      SET char_atreides.Governance_Centralization = NUDGE(P(char_atreides.Governance_Centralization),ADD(C(0.066),MUL(P(char_moneo.pGovernance_Centralization),C(0.03))))
+      SET char_atreides.Power_DesertWay = NUDGE(P(char_atreides.Power_DesertWay),ADD(C(0.036),MUL(P(char_atreides.Governance_Centralization),C(0.025))))
+      SET char_guild_tleilax.p2Governance_Centralization = NUDGE(P(char_guild_tleilax.p2Governance_Centralization),C(0.132))
+      SET char_moneo.pGovernance_Centralization = NUDGE(P(char_moneo.pGovernance_Centralization),ADD(C(-0.1072),MUL(P(char_atreides.Governance_Centralization),C(0.035))))
+    D: ADD(C(0.5),MUL(ADD(MUL(P(char_atreides.Governance_Centralization),C(0.11)),MUL(P(char_moneo.pGovernance_Centralization),C(0.08)),MUL(P(char_guild_tleilax.p2Governance_Centralization),C(0.05)),MUL(P(char_atreides.Power_DesertWay),P(char_atreides.Governance_Centralization),C(0.08))),C(-1)),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Governance_Centralization),C(0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Ecology_Spice),C(0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e08_3_r2 -> b4_a13_e12
+    T: Moneo runs one palm over the sun-warmed stone above the buried crystals, marveling that Shai-Hulud's reborn dunes will guard the mathematical honesty of the stars.
+    E:
+      SET char_atreides.Ecology_Spice = NUDGE(P(char_atreides.Ecology_Spice),ADD(C(0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Governance_Centralization)),C(0.03))))
+      SET char_atreides.Governance_Centralization = NUDGE(P(char_atreides.Governance_Centralization),ADD(C(-0.099),MUL(P(char_moneo.pGovernance_Centralization),C(0.03))))
+      SET char_atreides.Power_DesertWay = NUDGE(P(char_atreides.Power_DesertWay),ADD(C(0.054),MUL(P(char_atreides.Governance_Centralization),C(0.025))))
+      SET char_guild_tleilax.p2Governance_Centralization = NUDGE(P(char_guild_tleilax.p2Governance_Centralization),C(-0.1403))
+      SET char_moneo.pGovernance_Centralization = NUDGE(P(char_moneo.pGovernance_Centralization),ADD(C(-0.1403),MUL(P(char_atreides.Governance_Centralization),C(0.035))))
+    D: ADD(C(0.47),MUL(ADD(ABSOLUTE VALUE(ADD(P(char_atreides.Governance_Centralization),MUL(P(char_moneo.pGovernance_Centralization),-1))),ABSOLUTE VALUE(ADD(P(char_moneo.pGovernance_Centralization),MUL(P(char_guild_tleilax.p2Governance_Centralization),-1)))),C(0.14)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Power_DesertWay),C(-0.3))),C(-0.11)))
+
+
+## ENC b4_a13_e09 | The Inviolable Horizon of Unseen Minds | turn=0..999 | spools=[b4_sp09b_charter]
+T: "To remain unpredicted is the first birthright of a soul; everything else is merely leased from a warden." —from The Stolen Journals, Tuono Cloister Fragment. Inside the pale stone cloister of Tuono, rain clouds darken the glass while Siona Atreides and Hwi Noree draft the founding privacy covenant of the post-Leto diaspora. Before you lies the parchment poised to outlaw subliminal Voice manipulation, behavioral scoring, and covert prescient sorting across a million worlds. Siona watches your blue-on-blue eyes to learn whether the Tyrant truly surrenders jurisdiction over human thought.
+
+OPT opt_b4_a13_e09_0: Enshrine Siona's Epistemic Privacy Covenant in founding diaspora law, banning Voice conditioning and predictive scoring outright.
+  RXN opt_b4_a13_e09_0_r0 -> b4_a13_e12
+    T: Siona and Hwi witness your golden seal together; for the first time in imperial history, cognitive autonomy stands above state expediency as an inviolable constitutional frontier.
+    E:
+      SET char_atreides.Cognitive_Rights = NUDGE(P(char_atreides.Cognitive_Rights),ADD(C(0.1237),MUL(P(char_siona.pCognitive_Rights),C(0.03))))
+      SET char_atreides.Deliberative_Consent = NUDGE(P(char_atreides.Deliberative_Consent),ADD(C(0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Cognitive_Rights)),C(0.03))))
+      SET char_atreides.Power_Voice = NUDGE(P(char_atreides.Power_Voice),ADD(C(0.06),MUL(P(char_atreides.Cognitive_Rights),C(0.025))))
+      SET char_hwi.p2Cognitive_Rights = NUDGE(P(char_hwi.p2Cognitive_Rights),C(0.1072))
+      SET char_siona.pCognitive_Rights = NUDGE(P(char_siona.pCognitive_Rights),ADD(C(0.132),MUL(P(char_atreides.Cognitive_Rights),C(0.035))))
+    D: ADD(C(0.5),ADD(MUL(P(char_atreides.Cognitive_Rights),C(0.11)),MUL(P(char_siona.pCognitive_Rights),C(0.08)),MUL(P(char_hwi.p2Cognitive_Rights),C(0.05)),MUL(P(char_atreides.Power_Voice),P(char_atreides.Cognitive_Rights),C(0.08))),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Cognitive_Rights),C(-0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Deliberative_Consent),C(-0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e09_0_r1 -> b4_a13_e12
+    T: Fish Speaker jurists outside the cloister object that an absolute ban on behavioral risk scoring strips future planetary courts of every early warning against fanatical sleeper sects.
+    E:
+      SET char_atreides.Cognitive_Rights = NUDGE(P(char_atreides.Cognitive_Rights),ADD(C(0.066),MUL(P(char_siona.pCognitive_Rights),C(0.03))))
+      SET char_atreides.Deliberative_Consent = NUDGE(P(char_atreides.Deliberative_Consent),ADD(C(-0.1072),MUL(ABSOLUTE VALUE(P(char_atreides.Cognitive_Rights)),C(0.03))))
+      SET char_atreides.Power_Voice = NUDGE(P(char_atreides.Power_Voice),ADD(C(0.03),MUL(P(char_atreides.Cognitive_Rights),C(0.025))))
+      SET char_hwi.p2Cognitive_Rights = NUDGE(P(char_hwi.p2Cognitive_Rights),C(0.132))
+      SET char_siona.pCognitive_Rights = NUDGE(P(char_siona.pCognitive_Rights),ADD(C(-0.1072),MUL(P(char_atreides.Cognitive_Rights),C(0.035))))
+    D: ADD(C(0.5),MUL(ADD(MUL(P(char_atreides.Cognitive_Rights),C(0.11)),MUL(P(char_siona.pCognitive_Rights),C(0.08)),MUL(P(char_hwi.p2Cognitive_Rights),C(0.05)),MUL(P(char_atreides.Power_Voice),P(char_atreides.Cognitive_Rights),C(0.08))),C(-1)),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Cognitive_Rights),C(0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Deliberative_Consent),C(0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e09_0_r2 -> b4_a13_e12
+    T: Hwi lays a gentle palm beside Siona's signature, recognizing softly that the Tyrant's fiercest enemy and his dearest beloved have just co-authored humanity's magna carta of the mind.
+    E:
+      SET char_atreides.Cognitive_Rights = NUDGE(P(char_atreides.Cognitive_Rights),ADD(C(-0.099),MUL(P(char_siona.pCognitive_Rights),C(0.03))))
+      SET char_atreides.Deliberative_Consent = NUDGE(P(char_atreides.Deliberative_Consent),ADD(C(0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Cognitive_Rights)),C(0.03))))
+      SET char_atreides.Power_Voice = NUDGE(P(char_atreides.Power_Voice),ADD(C(0.045),MUL(P(char_atreides.Cognitive_Rights),C(0.025))))
+      SET char_hwi.p2Cognitive_Rights = NUDGE(P(char_hwi.p2Cognitive_Rights),C(-0.1403))
+      SET char_siona.pCognitive_Rights = NUDGE(P(char_siona.pCognitive_Rights),ADD(C(-0.1403),MUL(P(char_atreides.Cognitive_Rights),C(0.035))))
+    D: ADD(C(0.47),MUL(ADD(ABSOLUTE VALUE(ADD(P(char_atreides.Cognitive_Rights),MUL(P(char_siona.pCognitive_Rights),-1))),ABSOLUTE VALUE(ADD(P(char_siona.pCognitive_Rights),MUL(P(char_hwi.p2Cognitive_Rights),-1)))),C(0.14)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Power_Voice),C(-0.3))),C(-0.11)))
+
+OPT opt_b4_a13_e09_1: Carve emergency predictive-screening exemptions so federated marshals can flag fanatical cults before another Jihad ignites.
+  RXN opt_b4_a13_e09_1_r0 -> b4_a13_e12
+    T: Narrowly tailored emergency clauses calm anxious planetary governors along the Royal Road, letting vetted courts authorize time-bounded behavioral screening whenever credible plots of fanatic slaughter surface.
+    E:
+      SET char_atreides.Cognitive_Rights = NUDGE(P(char_atreides.Cognitive_Rights),ADD(C(-0.1237),MUL(P(char_siona.pCognitive_Rights),C(-0.03))))
+      SET char_atreides.Governance_Centralization = NUDGE(P(char_atreides.Governance_Centralization),ADD(C(0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Cognitive_Rights)),C(0.03))))
+      SET char_atreides.Power_Mentat = NUDGE(P(char_atreides.Power_Mentat),ADD(C(0.06),MUL(P(char_atreides.Cognitive_Rights),C(0.025))))
+      SET char_hwi.p2Cognitive_Rights = NUDGE(P(char_hwi.p2Cognitive_Rights),C(0.1072))
+      SET char_siona.pCognitive_Rights = NUDGE(P(char_siona.pCognitive_Rights),ADD(C(-0.132),MUL(P(char_atreides.Cognitive_Rights),C(0.035))))
+    D: ADD(C(0.5),ADD(MUL(P(char_atreides.Cognitive_Rights),C(-0.11)),MUL(P(char_siona.pCognitive_Rights),C(-0.08)),MUL(P(char_hwi.p2Cognitive_Rights),C(0.05)),MUL(P(char_atreides.Power_Mentat),P(char_atreides.Cognitive_Rights),C(-0.08))),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Cognitive_Rights),C(0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Governance_Centralization),C(-0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e09_1_r1 -> b4_a13_e12
+    T: Siona tears the draft margin in sharp disgust, insisting that every empire in human memory has called its ordinary dissidents 'fanatical emergencies' whenever convenience demanded.
+    E:
+      SET char_atreides.Cognitive_Rights = NUDGE(P(char_atreides.Cognitive_Rights),ADD(C(-0.066),MUL(P(char_siona.pCognitive_Rights),C(-0.03))))
+      SET char_atreides.Governance_Centralization = NUDGE(P(char_atreides.Governance_Centralization),ADD(C(-0.1072),MUL(ABSOLUTE VALUE(P(char_atreides.Cognitive_Rights)),C(0.03))))
+      SET char_atreides.Power_Mentat = NUDGE(P(char_atreides.Power_Mentat),ADD(C(0.03),MUL(P(char_atreides.Cognitive_Rights),C(0.025))))
+      SET char_hwi.p2Cognitive_Rights = NUDGE(P(char_hwi.p2Cognitive_Rights),C(0.132))
+      SET char_siona.pCognitive_Rights = NUDGE(P(char_siona.pCognitive_Rights),ADD(C(0.1072),MUL(P(char_atreides.Cognitive_Rights),C(0.035))))
+    D: ADD(C(0.5),MUL(ADD(MUL(P(char_atreides.Cognitive_Rights),C(-0.11)),MUL(P(char_siona.pCognitive_Rights),C(-0.08)),MUL(P(char_hwi.p2Cognitive_Rights),C(0.05)),MUL(P(char_atreides.Power_Mentat),P(char_atreides.Cognitive_Rights),C(-0.08))),C(-1)),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Cognitive_Rights),C(-0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Governance_Centralization),C(0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e09_1_r2 -> b4_a13_e12
+    T: Hwi gazes sadly through the rain-streaked lancet window, wondering whether cautious exemptions will avert bloodshed or quietly reopen the very panopticon you sacrificed millennia to break.
+    E:
+      SET char_atreides.Cognitive_Rights = NUDGE(P(char_atreides.Cognitive_Rights),ADD(C(0.099),MUL(P(char_siona.pCognitive_Rights),C(-0.03))))
+      SET char_atreides.Governance_Centralization = NUDGE(P(char_atreides.Governance_Centralization),ADD(C(0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Cognitive_Rights)),C(0.03))))
+      SET char_atreides.Power_Mentat = NUDGE(P(char_atreides.Power_Mentat),ADD(C(0.045),MUL(P(char_atreides.Cognitive_Rights),C(0.025))))
+      SET char_hwi.p2Cognitive_Rights = NUDGE(P(char_hwi.p2Cognitive_Rights),C(-0.1403))
+      SET char_siona.pCognitive_Rights = NUDGE(P(char_siona.pCognitive_Rights),ADD(C(0.1403),MUL(P(char_atreides.Cognitive_Rights),C(0.035))))
+    D: ADD(C(0.47),MUL(ADD(ABSOLUTE VALUE(ADD(P(char_atreides.Cognitive_Rights),MUL(P(char_siona.pCognitive_Rights),-1))),ABSOLUTE VALUE(ADD(P(char_siona.pCognitive_Rights),MUL(P(char_hwi.p2Cognitive_Rights),-1)))),C(0.14)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Power_Mentat),C(-0.3))),C(-0.11)))
+
+OPT opt_b4_a13_e09_2: Entrench cognitive privacy as an unamendable imperial edict rather than trusting fickle assemblies not to surrender it.
+  RXN opt_b4_a13_e09_2_r0 -> b4_a13_e12
+    T: Carving epistemic rights beyond ordinary legislative repeal protects frightened future majorities from voting away their own mental freedom during the panic of the Famine Times.
+    E:
+      SET char_atreides.Deliberative_Consent = NUDGE(P(char_atreides.Deliberative_Consent),ADD(C(-0.1237),MUL(P(char_siona.pDeliberative_Consent),C(-0.03))))
+      SET char_atreides.Power_OtherMemory = NUDGE(P(char_atreides.Power_OtherMemory),ADD(C(0.06),MUL(P(char_atreides.Deliberative_Consent),C(0.025))))
+      SET char_atreides.Prescience_Humility = NUDGE(P(char_atreides.Prescience_Humility),ADD(C(0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Deliberative_Consent)),C(0.03))))
+      SET char_hwi.p2Deliberative_Consent = NUDGE(P(char_hwi.p2Deliberative_Consent),C(0.1072))
+      SET char_siona.pDeliberative_Consent = NUDGE(P(char_siona.pDeliberative_Consent),ADD(C(-0.132),MUL(P(char_atreides.Deliberative_Consent),C(0.035))))
+    D: ADD(C(0.5),ADD(MUL(P(char_atreides.Deliberative_Consent),C(-0.11)),MUL(P(char_siona.pDeliberative_Consent),C(-0.08)),MUL(P(char_hwi.p2Deliberative_Consent),C(0.05)),MUL(P(char_atreides.Power_OtherMemory),P(char_atreides.Deliberative_Consent),C(-0.08))),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Deliberative_Consent),C(0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Prescience_Humility),C(-0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e09_2_r1 -> b4_a13_e12
+    T: Hwi questions you with heartbreaking gentleness: how can living worlds ever cherish a freedom they were forbidden to debate, ratify, or choose for themselves?
+    E:
+      SET char_atreides.Deliberative_Consent = NUDGE(P(char_atreides.Deliberative_Consent),ADD(C(-0.066),MUL(P(char_siona.pDeliberative_Consent),C(-0.03))))
+      SET char_atreides.Power_OtherMemory = NUDGE(P(char_atreides.Power_OtherMemory),ADD(C(0.03),MUL(P(char_atreides.Deliberative_Consent),C(0.025))))
+      SET char_atreides.Prescience_Humility = NUDGE(P(char_atreides.Prescience_Humility),ADD(C(-0.1072),MUL(ABSOLUTE VALUE(P(char_atreides.Deliberative_Consent)),C(0.03))))
+      SET char_hwi.p2Deliberative_Consent = NUDGE(P(char_hwi.p2Deliberative_Consent),C(0.132))
+      SET char_siona.pDeliberative_Consent = NUDGE(P(char_siona.pDeliberative_Consent),ADD(C(0.1072),MUL(P(char_atreides.Deliberative_Consent),C(0.035))))
+    D: ADD(C(0.5),MUL(ADD(MUL(P(char_atreides.Deliberative_Consent),C(-0.11)),MUL(P(char_siona.pDeliberative_Consent),C(-0.08)),MUL(P(char_hwi.p2Deliberative_Consent),C(0.05)),MUL(P(char_atreides.Power_OtherMemory),P(char_atreides.Deliberative_Consent),C(-0.08))),C(-1)),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Deliberative_Consent),C(-0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Prescience_Humility),C(0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e09_2_r2 -> b4_a13_e12
+    T: Siona studies your immovable iron statute with conflicted wonder—grateful that privacy is locked tight, yet stung that even humanity's emancipation arrives stamped with a dead god's veto.
+    E:
+      SET char_atreides.Deliberative_Consent = NUDGE(P(char_atreides.Deliberative_Consent),ADD(C(0.099),MUL(P(char_siona.pDeliberative_Consent),C(-0.03))))
+      SET char_atreides.Power_OtherMemory = NUDGE(P(char_atreides.Power_OtherMemory),ADD(C(0.045),MUL(P(char_atreides.Deliberative_Consent),C(0.025))))
+      SET char_atreides.Prescience_Humility = NUDGE(P(char_atreides.Prescience_Humility),ADD(C(0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Deliberative_Consent)),C(0.03))))
+      SET char_hwi.p2Deliberative_Consent = NUDGE(P(char_hwi.p2Deliberative_Consent),C(-0.1403))
+      SET char_siona.pDeliberative_Consent = NUDGE(P(char_siona.pDeliberative_Consent),ADD(C(0.1403),MUL(P(char_atreides.Deliberative_Consent),C(0.035))))
+    D: ADD(C(0.47),MUL(ADD(ABSOLUTE VALUE(ADD(P(char_atreides.Deliberative_Consent),MUL(P(char_siona.pDeliberative_Consent),-1))),ABSOLUTE VALUE(ADD(P(char_siona.pDeliberative_Consent),MUL(P(char_hwi.p2Deliberative_Consent),-1)))),C(0.14)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Power_OtherMemory),C(-0.3))),C(-0.11)))
+
+OPT opt_b4_a13_e09_3: [PRESCIENCE] Extinguish your remaining predictive models of the diaspora in Siona's presence, renouncing omniscience forever.
+  RXN opt_b4_a13_e09_3_r0 -> b4_a13_e12
+    T: You collapse every golden corridor of spice-trance projection down into dark unmapped silence; Siona gasps as she feels the ancient watchful weight lift permanently from the human future.
+    E:
+      SET char_atreides.Cognitive_Rights = NUDGE(P(char_atreides.Cognitive_Rights),ADD(C(0.1237),MUL(P(char_siona.pCognitive_Rights),C(0.03))))
+      SET char_atreides.Power_Prescience = NUDGE(P(char_atreides.Power_Prescience),ADD(C(0.072),MUL(P(char_atreides.Cognitive_Rights),C(0.025))))
+      SET char_atreides.Prescience_Humility = NUDGE(P(char_atreides.Prescience_Humility),ADD(C(-0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Cognitive_Rights)),C(-0.03))))
+      SET char_hwi.p2Cognitive_Rights = NUDGE(P(char_hwi.p2Cognitive_Rights),C(-0.1072))
+      SET char_siona.pCognitive_Rights = NUDGE(P(char_siona.pCognitive_Rights),ADD(C(0.132),MUL(P(char_atreides.Cognitive_Rights),C(0.035))))
+    D: ADD(C(0.5),ADD(MUL(P(char_atreides.Cognitive_Rights),C(0.11)),MUL(P(char_siona.pCognitive_Rights),C(0.08)),MUL(P(char_hwi.p2Cognitive_Rights),C(0.05)),MUL(P(char_atreides.Power_Prescience),P(char_atreides.Cognitive_Rights),C(0.08))),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Cognitive_Rights),C(-0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Prescience_Humility),C(0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e09_3_r1 -> b4_a13_e12
+    T: Blinding your own foresight sends a sudden dizzying terror through your ancestral chorus, as ten thousand voices scream that humanity now sails without any lighthouse above the reef.
+    E:
+      SET char_atreides.Cognitive_Rights = NUDGE(P(char_atreides.Cognitive_Rights),ADD(C(0.066),MUL(P(char_siona.pCognitive_Rights),C(0.03))))
+      SET char_atreides.Power_Prescience = NUDGE(P(char_atreides.Power_Prescience),ADD(C(0.036),MUL(P(char_atreides.Cognitive_Rights),C(0.025))))
+      SET char_atreides.Prescience_Humility = NUDGE(P(char_atreides.Prescience_Humility),ADD(C(0.1072),MUL(ABSOLUTE VALUE(P(char_atreides.Cognitive_Rights)),C(-0.03))))
+      SET char_hwi.p2Cognitive_Rights = NUDGE(P(char_hwi.p2Cognitive_Rights),C(-0.132))
+      SET char_siona.pCognitive_Rights = NUDGE(P(char_siona.pCognitive_Rights),ADD(C(-0.1072),MUL(P(char_atreides.Cognitive_Rights),C(0.035))))
+    D: ADD(C(0.5),MUL(ADD(MUL(P(char_atreides.Cognitive_Rights),C(0.11)),MUL(P(char_siona.pCognitive_Rights),C(0.08)),MUL(P(char_hwi.p2Cognitive_Rights),C(0.05)),MUL(P(char_atreides.Power_Prescience),P(char_atreides.Cognitive_Rights),C(0.08))),C(-1)),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Cognitive_Rights),C(0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Prescience_Humility),C(-0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e09_3_r2 -> b4_a13_e12
+    T: Hwi weeps quietly in luminous relief, whispering that at the very edge of your long captivity you finally gifted mankind the supreme mercy of an unscripted tomorrow.
+    E:
+      SET char_atreides.Cognitive_Rights = NUDGE(P(char_atreides.Cognitive_Rights),ADD(C(-0.099),MUL(P(char_siona.pCognitive_Rights),C(0.03))))
+      SET char_atreides.Power_Prescience = NUDGE(P(char_atreides.Power_Prescience),ADD(C(0.054),MUL(P(char_atreides.Cognitive_Rights),C(0.025))))
+      SET char_atreides.Prescience_Humility = NUDGE(P(char_atreides.Prescience_Humility),ADD(C(-0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Cognitive_Rights)),C(-0.03))))
+      SET char_hwi.p2Cognitive_Rights = NUDGE(P(char_hwi.p2Cognitive_Rights),C(0.1403))
+      SET char_siona.pCognitive_Rights = NUDGE(P(char_siona.pCognitive_Rights),ADD(C(-0.1403),MUL(P(char_atreides.Cognitive_Rights),C(0.035))))
+    D: ADD(C(0.47),MUL(ADD(ABSOLUTE VALUE(ADD(P(char_atreides.Cognitive_Rights),MUL(P(char_siona.pCognitive_Rights),-1))),ABSOLUTE VALUE(ADD(P(char_siona.pCognitive_Rights),MUL(P(char_hwi.p2Cognitive_Rights),-1)))),C(0.14)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Power_Prescience),C(-0.3))),C(-0.11)))
+
+
+## ENC b4_a13_e10 | Open Blueprints of the No-Ship | turn=0..999 | spools=[b4_sp09b_charter]
+T: "Whoever alone knows how to hide among the stars will soon decide who is permitted to breathe beneath them." —from Princess Irulan's Notes on Guild Hegemony. Above the misty Idaho gorge, a concealed drydock cradles the sleek matte hull of an experimental Ixian no-ship invisible to every oracle. Duncan Idaho stands ready beside unsealed Mentat manuals and stealth-navigation matrices while a Bene Gesserit observer warns of future predator orders rising from the dark. Decide whether open decentralization or chartered stewardship governs the vessels that will outrun extinction.
+
+OPT opt_b4_a13_e10_0: Open-source no-ship stealth schematics and Mentat education universally so neither Sisterhood nor future warlords monopolize flight.
+  RXN opt_b4_a13_e10_0_r0 -> b4_a13_e12
+    T: Duncan nods in fierce approval as open no-ship designs and Mentat primers broadcast across every beacon, ensuring no future Sisterhood or Honored Matres can ever close the sky.
+    E:
+      SET char_atreides.Butlerian_Synthesis = NUDGE(P(char_atreides.Butlerian_Synthesis),ADD(C(0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Governance_Centralization)),C(0.03))))
+      SET char_atreides.Governance_Centralization = NUDGE(P(char_atreides.Governance_Centralization),ADD(C(-0.1237),MUL(P(char_duncan.pGovernance_Centralization),C(-0.03))))
+      SET char_atreides.Power_Mentat = NUDGE(P(char_atreides.Power_Mentat),ADD(C(0.06),MUL(P(char_atreides.Governance_Centralization),C(0.025))))
+      SET char_duncan.pGovernance_Centralization = NUDGE(P(char_duncan.pGovernance_Centralization),ADD(C(-0.132),MUL(P(char_atreides.Governance_Centralization),C(0.035))))
+      SET char_jessica.p2Governance_Centralization = NUDGE(P(char_jessica.p2Governance_Centralization),C(0.1072))
+    D: ADD(C(0.5),ADD(MUL(P(char_atreides.Governance_Centralization),C(-0.11)),MUL(P(char_duncan.pGovernance_Centralization),C(-0.08)),MUL(P(char_jessica.p2Governance_Centralization),C(0.05)),MUL(P(char_atreides.Power_Mentat),P(char_atreides.Governance_Centralization),C(-0.08))),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Governance_Centralization),C(0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Butlerian_Synthesis),C(-0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e10_0_r1 -> b4_a13_e12
+    T: The Bene Gesserit observer warns coldly that scattering stealth hull mathematics into untrained hands will breed feral deep-space conquerors returning centuries hence with weapons nobody can foresee.
+    E:
+      SET char_atreides.Butlerian_Synthesis = NUDGE(P(char_atreides.Butlerian_Synthesis),ADD(C(-0.1072),MUL(ABSOLUTE VALUE(P(char_atreides.Governance_Centralization)),C(0.03))))
+      SET char_atreides.Governance_Centralization = NUDGE(P(char_atreides.Governance_Centralization),ADD(C(-0.066),MUL(P(char_duncan.pGovernance_Centralization),C(-0.03))))
+      SET char_atreides.Power_Mentat = NUDGE(P(char_atreides.Power_Mentat),ADD(C(0.03),MUL(P(char_atreides.Governance_Centralization),C(0.025))))
+      SET char_duncan.pGovernance_Centralization = NUDGE(P(char_duncan.pGovernance_Centralization),ADD(C(0.1072),MUL(P(char_atreides.Governance_Centralization),C(0.035))))
+      SET char_jessica.p2Governance_Centralization = NUDGE(P(char_jessica.p2Governance_Centralization),C(0.132))
+    D: ADD(C(0.5),MUL(ADD(MUL(P(char_atreides.Governance_Centralization),C(-0.11)),MUL(P(char_duncan.pGovernance_Centralization),C(-0.08)),MUL(P(char_jessica.p2Governance_Centralization),C(0.05)),MUL(P(char_atreides.Power_Mentat),P(char_atreides.Governance_Centralization),C(-0.08))),C(-1)),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Governance_Centralization),C(-0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Butlerian_Synthesis),C(0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e10_0_r2 -> b4_a13_e12
+    T: Publishing both human Mentat rigor and mechanical stealth blueprints levels the galactic playing field overnight, though Duncan silently wonders which wild children of the dark will master them first.
+    E:
+      SET char_atreides.Butlerian_Synthesis = NUDGE(P(char_atreides.Butlerian_Synthesis),ADD(C(0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Governance_Centralization)),C(0.03))))
+      SET char_atreides.Governance_Centralization = NUDGE(P(char_atreides.Governance_Centralization),ADD(C(0.099),MUL(P(char_duncan.pGovernance_Centralization),C(-0.03))))
+      SET char_atreides.Power_Mentat = NUDGE(P(char_atreides.Power_Mentat),ADD(C(0.045),MUL(P(char_atreides.Governance_Centralization),C(0.025))))
+      SET char_duncan.pGovernance_Centralization = NUDGE(P(char_duncan.pGovernance_Centralization),ADD(C(0.1403),MUL(P(char_atreides.Governance_Centralization),C(0.035))))
+      SET char_jessica.p2Governance_Centralization = NUDGE(P(char_jessica.p2Governance_Centralization),C(-0.1403))
+    D: ADD(C(0.47),MUL(ADD(ABSOLUTE VALUE(ADD(P(char_atreides.Governance_Centralization),MUL(P(char_duncan.pGovernance_Centralization),-1))),ABSOLUTE VALUE(ADD(P(char_duncan.pGovernance_Centralization),MUL(P(char_jessica.p2Governance_Centralization),-1)))),C(0.14)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Power_Mentat),C(-0.3))),C(-0.11)))
+
+OPT opt_b4_a13_e10_1: Place no-ship stealth cores under chartered multi-house stewardship backed by strict liability bonds against rogue proliferation.
+  RXN opt_b4_a13_e10_1_r0 -> b4_a13_e12
+    T: Chartered drydock bonds bind Ixian builders, Guild pilots, and Sisterhood auditors to shared accountability, preventing stealth vessels from vanishing into pirate armadas without public recourse.
+    E:
+      SET char_atreides.Deliberative_Consent = NUDGE(P(char_atreides.Deliberative_Consent),ADD(C(0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Governance_Centralization)),C(0.03))))
+      SET char_atreides.Governance_Centralization = NUDGE(P(char_atreides.Governance_Centralization),ADD(C(0.1237),MUL(P(char_duncan.pGovernance_Centralization),C(0.03))))
+      SET char_atreides.Power_Voice = NUDGE(P(char_atreides.Power_Voice),ADD(C(0.06),MUL(P(char_atreides.Governance_Centralization),C(0.025))))
+      SET char_duncan.pGovernance_Centralization = NUDGE(P(char_duncan.pGovernance_Centralization),ADD(C(0.132),MUL(P(char_atreides.Governance_Centralization),C(0.035))))
+      SET char_jessica.p2Governance_Centralization = NUDGE(P(char_jessica.p2Governance_Centralization),C(0.1072))
+    D: ADD(C(0.5),ADD(MUL(P(char_atreides.Governance_Centralization),C(0.11)),MUL(P(char_duncan.pGovernance_Centralization),C(0.08)),MUL(P(char_jessica.p2Governance_Centralization),C(0.05)),MUL(P(char_atreides.Power_Voice),P(char_atreides.Governance_Centralization),C(0.08))),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Governance_Centralization),C(-0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Deliberative_Consent),C(-0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e10_1_r1 -> b4_a13_e12
+    T: Duncan spits across the wet gantry, declaring that multi-house charters always consolidate into a gilded cartel the instant ordinary planetary refugees beg for passage off starving worlds.
+    E:
+      SET char_atreides.Deliberative_Consent = NUDGE(P(char_atreides.Deliberative_Consent),ADD(C(-0.1072),MUL(ABSOLUTE VALUE(P(char_atreides.Governance_Centralization)),C(0.03))))
+      SET char_atreides.Governance_Centralization = NUDGE(P(char_atreides.Governance_Centralization),ADD(C(0.066),MUL(P(char_duncan.pGovernance_Centralization),C(0.03))))
+      SET char_atreides.Power_Voice = NUDGE(P(char_atreides.Power_Voice),ADD(C(0.03),MUL(P(char_atreides.Governance_Centralization),C(0.025))))
+      SET char_duncan.pGovernance_Centralization = NUDGE(P(char_duncan.pGovernance_Centralization),ADD(C(-0.1072),MUL(P(char_atreides.Governance_Centralization),C(0.035))))
+      SET char_jessica.p2Governance_Centralization = NUDGE(P(char_jessica.p2Governance_Centralization),C(0.132))
+    D: ADD(C(0.5),MUL(ADD(MUL(P(char_atreides.Governance_Centralization),C(0.11)),MUL(P(char_duncan.pGovernance_Centralization),C(0.08)),MUL(P(char_jessica.p2Governance_Centralization),C(0.05)),MUL(P(char_atreides.Power_Voice),P(char_atreides.Governance_Centralization),C(0.08))),C(-1)),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Governance_Centralization),C(0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Deliberative_Consent),C(0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e10_1_r2 -> b4_a13_e12
+    T: Jessica's distant institutional heirs accept the chartered compromise smoothly, already calculating how many decades of quiet leverage a bonded navigation registry guarantees Wallach IX.
+    E:
+      SET char_atreides.Deliberative_Consent = NUDGE(P(char_atreides.Deliberative_Consent),ADD(C(0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Governance_Centralization)),C(0.03))))
+      SET char_atreides.Governance_Centralization = NUDGE(P(char_atreides.Governance_Centralization),ADD(C(-0.099),MUL(P(char_duncan.pGovernance_Centralization),C(0.03))))
+      SET char_atreides.Power_Voice = NUDGE(P(char_atreides.Power_Voice),ADD(C(0.045),MUL(P(char_atreides.Governance_Centralization),C(0.025))))
+      SET char_duncan.pGovernance_Centralization = NUDGE(P(char_duncan.pGovernance_Centralization),ADD(C(-0.1403),MUL(P(char_atreides.Governance_Centralization),C(0.035))))
+      SET char_jessica.p2Governance_Centralization = NUDGE(P(char_jessica.p2Governance_Centralization),C(-0.1403))
+    D: ADD(C(0.47),MUL(ADD(ABSOLUTE VALUE(ADD(P(char_atreides.Governance_Centralization),MUL(P(char_duncan.pGovernance_Centralization),-1))),ABSOLUTE VALUE(ADD(P(char_duncan.pGovernance_Centralization),MUL(P(char_jessica.p2Governance_Centralization),-1)))),C(0.14)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Power_Voice),C(-0.3))),C(-0.11)))
+
+OPT opt_b4_a13_e10_2: Open Mentat academies and human navigation schools to every world while keeping autonomous no-ship machine cores dismantled.
+  RXN opt_b4_a13_e10_2_r0 -> b4_a13_e12
+    T: Flooding every world with open Mentat curricula empowers human intellect without yielding the helm to thinking engines, winning thunderous loyalty from Duncan and free desert navigators alike.
+    E:
+      SET char_atreides.Bene_Gesserit_Autonomy = NUDGE(P(char_atreides.Bene_Gesserit_Autonomy),ADD(C(0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Butlerian_Synthesis)),C(0.03))))
+      SET char_atreides.Butlerian_Synthesis = NUDGE(P(char_atreides.Butlerian_Synthesis),ADD(C(-0.1237),MUL(P(char_duncan.pButlerian_Synthesis),C(-0.03))))
+      SET char_atreides.Power_DesertWay = NUDGE(P(char_atreides.Power_DesertWay),ADD(C(0.06),MUL(P(char_atreides.Butlerian_Synthesis),C(0.025))))
+      SET char_duncan.pButlerian_Synthesis = NUDGE(P(char_duncan.pButlerian_Synthesis),ADD(C(-0.132),MUL(P(char_atreides.Butlerian_Synthesis),C(0.035))))
+      SET char_jessica.p2Butlerian_Synthesis = NUDGE(P(char_jessica.p2Butlerian_Synthesis),C(0.1072))
+    D: ADD(C(0.5),ADD(MUL(P(char_atreides.Butlerian_Synthesis),C(-0.11)),MUL(P(char_duncan.pButlerian_Synthesis),C(-0.08)),MUL(P(char_jessica.p2Butlerian_Synthesis),C(0.05)),MUL(P(char_atreides.Power_DesertWay),P(char_atreides.Butlerian_Synthesis),C(-0.08))),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Butlerian_Synthesis),C(0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Bene_Gesserit_Autonomy),C(-0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e10_2_r1 -> b4_a13_e12
+    T: The Bene Gesserit scholar notes dryly that flesh-and-blood Mentats still rely on spice or Guild shortcuts, leaving unshielded convoys terribly exposed if Kralizec's machine hunters ever awaken.
+    E:
+      SET char_atreides.Bene_Gesserit_Autonomy = NUDGE(P(char_atreides.Bene_Gesserit_Autonomy),ADD(C(-0.1072),MUL(ABSOLUTE VALUE(P(char_atreides.Butlerian_Synthesis)),C(0.03))))
+      SET char_atreides.Butlerian_Synthesis = NUDGE(P(char_atreides.Butlerian_Synthesis),ADD(C(-0.066),MUL(P(char_duncan.pButlerian_Synthesis),C(-0.03))))
+      SET char_atreides.Power_DesertWay = NUDGE(P(char_atreides.Power_DesertWay),ADD(C(0.03),MUL(P(char_atreides.Butlerian_Synthesis),C(0.025))))
+      SET char_duncan.pButlerian_Synthesis = NUDGE(P(char_duncan.pButlerian_Synthesis),ADD(C(0.1072),MUL(P(char_atreides.Butlerian_Synthesis),C(0.035))))
+      SET char_jessica.p2Butlerian_Synthesis = NUDGE(P(char_jessica.p2Butlerian_Synthesis),C(0.132))
+    D: ADD(C(0.5),MUL(ADD(MUL(P(char_atreides.Butlerian_Synthesis),C(-0.11)),MUL(P(char_duncan.pButlerian_Synthesis),C(-0.08)),MUL(P(char_jessica.p2Butlerian_Synthesis),C(0.05)),MUL(P(char_atreides.Power_DesertWay),P(char_atreides.Butlerian_Synthesis),C(-0.08))),C(-1)),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Butlerian_Synthesis),C(-0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Bene_Gesserit_Autonomy),C(0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e10_2_r2 -> b4_a13_e12
+    T: Elevating human calculation while stripping the no-ship's autonomous core preserves Butlerian purity on paper—even as Ixian drydock technicians quietly smuggle spare logic plates into their boots.
+    E:
+      SET char_atreides.Bene_Gesserit_Autonomy = NUDGE(P(char_atreides.Bene_Gesserit_Autonomy),ADD(C(0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Butlerian_Synthesis)),C(0.03))))
+      SET char_atreides.Butlerian_Synthesis = NUDGE(P(char_atreides.Butlerian_Synthesis),ADD(C(0.099),MUL(P(char_duncan.pButlerian_Synthesis),C(-0.03))))
+      SET char_atreides.Power_DesertWay = NUDGE(P(char_atreides.Power_DesertWay),ADD(C(0.045),MUL(P(char_atreides.Butlerian_Synthesis),C(0.025))))
+      SET char_duncan.pButlerian_Synthesis = NUDGE(P(char_duncan.pButlerian_Synthesis),ADD(C(0.1403),MUL(P(char_atreides.Butlerian_Synthesis),C(0.035))))
+      SET char_jessica.p2Butlerian_Synthesis = NUDGE(P(char_jessica.p2Butlerian_Synthesis),C(-0.1403))
+    D: ADD(C(0.47),MUL(ADD(ABSOLUTE VALUE(ADD(P(char_atreides.Butlerian_Synthesis),MUL(P(char_duncan.pButlerian_Synthesis),-1))),ABSOLUTE VALUE(ADD(P(char_duncan.pButlerian_Synthesis),MUL(P(char_jessica.p2Butlerian_Synthesis),-1)))),C(0.14)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Power_DesertWay),C(-0.3))),C(-0.11)))
+
+OPT opt_b4_a13_e10_3: [WEIRDING] Breach the drydock cordon beside Duncan so Fremen and smuggler couriers scatter unredacted no-ship matrices tonight.
+  RXN opt_b4_a13_e10_3_r0 -> b4_a13_e12
+    T: Before Sisterhood guards can raise a single stunner, your sudden kinetic surge clears the gantry for Duncan's smuggler couriers, flinging unredacted no-ship secrets irreversibly into the night wind.
+    E:
+      SET char_atreides.Governance_Centralization = NUDGE(P(char_atreides.Governance_Centralization),ADD(C(-0.1237),MUL(P(char_duncan.pGovernance_Centralization),C(-0.03))))
+      SET char_atreides.Power_Weirding = NUDGE(P(char_atreides.Power_Weirding),ADD(C(0.072),MUL(P(char_atreides.Governance_Centralization),C(0.025))))
+      SET char_atreides.Tyranny_Scattering = NUDGE(P(char_atreides.Tyranny_Scattering),ADD(C(0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Governance_Centralization)),C(0.03))))
+      SET char_duncan.pGovernance_Centralization = NUDGE(P(char_duncan.pGovernance_Centralization),ADD(C(-0.132),MUL(P(char_atreides.Governance_Centralization),C(0.035))))
+      SET char_jessica.p2Governance_Centralization = NUDGE(P(char_jessica.p2Governance_Centralization),C(0.1072))
+    D: ADD(C(0.5),ADD(MUL(P(char_atreides.Governance_Centralization),C(-0.11)),MUL(P(char_duncan.pGovernance_Centralization),C(-0.08)),MUL(P(char_jessica.p2Governance_Centralization),C(0.05)),MUL(P(char_atreides.Power_Weirding),P(char_atreides.Governance_Centralization),C(-0.08))),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Governance_Centralization),C(0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Tyranny_Scattering),C(-0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e10_3_r1 -> b4_a13_e12
+    T: Alarm klaxons echo down the gorge as outraged Bene Gesserit and Guild delegates condemn your lawless raid, swearing the ensuing chaos will haunt every trade lane for a millennium.
+    E:
+      SET char_atreides.Governance_Centralization = NUDGE(P(char_atreides.Governance_Centralization),ADD(C(-0.066),MUL(P(char_duncan.pGovernance_Centralization),C(-0.03))))
+      SET char_atreides.Power_Weirding = NUDGE(P(char_atreides.Power_Weirding),ADD(C(0.036),MUL(P(char_atreides.Governance_Centralization),C(0.025))))
+      SET char_atreides.Tyranny_Scattering = NUDGE(P(char_atreides.Tyranny_Scattering),ADD(C(-0.1072),MUL(ABSOLUTE VALUE(P(char_atreides.Governance_Centralization)),C(0.03))))
+      SET char_duncan.pGovernance_Centralization = NUDGE(P(char_duncan.pGovernance_Centralization),ADD(C(0.1072),MUL(P(char_atreides.Governance_Centralization),C(0.035))))
+      SET char_jessica.p2Governance_Centralization = NUDGE(P(char_jessica.p2Governance_Centralization),C(0.132))
+    D: ADD(C(0.5),MUL(ADD(MUL(P(char_atreides.Governance_Centralization),C(-0.11)),MUL(P(char_duncan.pGovernance_Centralization),C(-0.08)),MUL(P(char_jessica.p2Governance_Centralization),C(0.05)),MUL(P(char_atreides.Power_Weirding),P(char_atreides.Governance_Centralization),C(-0.08))),C(-1)),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Governance_Centralization),C(-0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Tyranny_Scattering),C(0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e10_3_r2 -> b4_a13_e12
+    T: Duncan stares at the God Emperor who just sabotaged his own imperial lockdown, laughing grimly as he realizes the Tyrant was the fiercest rebel on Rakis all along.
+    E:
+      SET char_atreides.Governance_Centralization = NUDGE(P(char_atreides.Governance_Centralization),ADD(C(0.099),MUL(P(char_duncan.pGovernance_Centralization),C(-0.03))))
+      SET char_atreides.Power_Weirding = NUDGE(P(char_atreides.Power_Weirding),ADD(C(0.054),MUL(P(char_atreides.Governance_Centralization),C(0.025))))
+      SET char_atreides.Tyranny_Scattering = NUDGE(P(char_atreides.Tyranny_Scattering),ADD(C(0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Governance_Centralization)),C(0.03))))
+      SET char_duncan.pGovernance_Centralization = NUDGE(P(char_duncan.pGovernance_Centralization),ADD(C(0.1403),MUL(P(char_atreides.Governance_Centralization),C(0.035))))
+      SET char_jessica.p2Governance_Centralization = NUDGE(P(char_jessica.p2Governance_Centralization),C(-0.1403))
+    D: ADD(C(0.47),MUL(ADD(ABSOLUTE VALUE(ADD(P(char_atreides.Governance_Centralization),MUL(P(char_duncan.pGovernance_Centralization),-1))),ABSOLUTE VALUE(ADD(P(char_duncan.pGovernance_Centralization),MUL(P(char_jessica.p2Governance_Centralization),-1)))),C(0.14)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Power_Weirding),C(-0.3))),C(-0.11)))
+
+
+## ENC b4_a13_e11 | Before the Idaho Bridge: Bequeathing the Moral Arc | turn=0..999 | spools=[b4_sp09b_charter]
+T: "A tyrant ends either in ashes or in law; the bridge ahead decides which endures longer than his bones." —from The Stolen Journals, Final Entry. Dark rain clouds boil above the high suspension span over the Idaho River as your royal cart halts at the precipice. Beside you wait Hwi Noree's luminous quiet and Moneo's unshaken devotion; along the wet ridge above crouch Siona Atreides and Duncan Idaho, poised to sever three thousand five hundred years of solitary Peace. Before the cables sing and break, speak the final moral covenant humanity carries past the Tyrant.
+
+OPT opt_b4_a13_e11_0: Bequeath a federated constitutional covenant uniting Siona's cognitive rights, Hwi's moral parliament, and reciprocal inspection treaties.
+  RXN opt_b4_a13_e11_0_r0 -> b4_a13_e12
+    T: Hwi smiles through the gathering rain while Moneo seals the federated covenant into his courier chest, entrusting the Scattering to living parliaments, inviolable minds, and mutual verification.
+    E:
+      SET char_atreides.Cognitive_Rights = NUDGE(P(char_atreides.Cognitive_Rights),ADD(C(0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Deliberative_Consent)),C(0.03))))
+      SET char_atreides.Deliberative_Consent = NUDGE(P(char_atreides.Deliberative_Consent),ADD(C(0.1237),MUL(P(char_hwi.pDeliberative_Consent),C(0.03))))
+      SET char_atreides.Power_Voice = NUDGE(P(char_atreides.Power_Voice),ADD(C(0.06),MUL(P(char_atreides.Deliberative_Consent),C(0.025))))
+      SET char_hwi.pDeliberative_Consent = NUDGE(P(char_hwi.pDeliberative_Consent),ADD(C(0.132),MUL(P(char_atreides.Deliberative_Consent),C(0.035))))
+      SET char_moneo.p2Deliberative_Consent = NUDGE(P(char_moneo.p2Deliberative_Consent),C(0.1072))
+    D: ADD(C(0.5),ADD(MUL(P(char_atreides.Deliberative_Consent),C(0.11)),MUL(P(char_hwi.pDeliberative_Consent),C(0.08)),MUL(P(char_moneo.p2Deliberative_Consent),C(0.05)),MUL(P(char_atreides.Power_Voice),P(char_atreides.Deliberative_Consent),C(0.08))),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Deliberative_Consent),C(-0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Cognitive_Rights),C(-0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e11_0_r1 -> b4_a13_e12
+    T: Moneo whispers his final respectful dissent beneath the thunder, fearing that fractured assemblies will bleed terribly before they learn to enforce treaties without a God Emperor watching.
+    E:
+      SET char_atreides.Cognitive_Rights = NUDGE(P(char_atreides.Cognitive_Rights),ADD(C(-0.1072),MUL(ABSOLUTE VALUE(P(char_atreides.Deliberative_Consent)),C(0.03))))
+      SET char_atreides.Deliberative_Consent = NUDGE(P(char_atreides.Deliberative_Consent),ADD(C(0.066),MUL(P(char_hwi.pDeliberative_Consent),C(0.03))))
+      SET char_atreides.Power_Voice = NUDGE(P(char_atreides.Power_Voice),ADD(C(0.03),MUL(P(char_atreides.Deliberative_Consent),C(0.025))))
+      SET char_hwi.pDeliberative_Consent = NUDGE(P(char_hwi.pDeliberative_Consent),ADD(C(-0.1072),MUL(P(char_atreides.Deliberative_Consent),C(0.035))))
+      SET char_moneo.p2Deliberative_Consent = NUDGE(P(char_moneo.p2Deliberative_Consent),C(0.132))
+    D: ADD(C(0.5),MUL(ADD(MUL(P(char_atreides.Deliberative_Consent),C(0.11)),MUL(P(char_hwi.pDeliberative_Consent),C(0.08)),MUL(P(char_moneo.p2Deliberative_Consent),C(0.05)),MUL(P(char_atreides.Power_Voice),P(char_atreides.Deliberative_Consent),C(0.08))),C(-1)),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Deliberative_Consent),C(0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Cognitive_Rights),C(0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e11_0_r2 -> b4_a13_e12
+    T: High on the wet cliffs, Siona hears your broadcast farewell across the wind—suddenly realizing the ambush she plotted is merely the first gavel of a free constitutional age.
+    E:
+      SET char_atreides.Cognitive_Rights = NUDGE(P(char_atreides.Cognitive_Rights),ADD(C(0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Deliberative_Consent)),C(0.03))))
+      SET char_atreides.Deliberative_Consent = NUDGE(P(char_atreides.Deliberative_Consent),ADD(C(-0.099),MUL(P(char_hwi.pDeliberative_Consent),C(0.03))))
+      SET char_atreides.Power_Voice = NUDGE(P(char_atreides.Power_Voice),ADD(C(0.045),MUL(P(char_atreides.Deliberative_Consent),C(0.025))))
+      SET char_hwi.pDeliberative_Consent = NUDGE(P(char_hwi.pDeliberative_Consent),ADD(C(-0.1403),MUL(P(char_atreides.Deliberative_Consent),C(0.035))))
+      SET char_moneo.p2Deliberative_Consent = NUDGE(P(char_moneo.p2Deliberative_Consent),C(-0.1403))
+    D: ADD(C(0.47),MUL(ADD(ABSOLUTE VALUE(ADD(P(char_atreides.Deliberative_Consent),MUL(P(char_hwi.pDeliberative_Consent),-1))),ABSOLUTE VALUE(ADD(P(char_hwi.pDeliberative_Consent),MUL(P(char_moneo.p2Deliberative_Consent),-1)))),C(0.14)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Power_Voice),C(-0.3))),C(-0.11)))
+
+OPT opt_b4_a13_e11_1: Bless open human-machine co-evolution across the Scattering, trusting audited no-ships and synthetic allies to outpace Kralizec.
+  RXN opt_b4_a13_e11_1_r0 -> b4_a13_e12
+    T: Hwi lifts her face to the silver drizzle in quiet peace as your final testament reconciles flesh and transparent machine craft, freeing scattered worlds to build aligned partners beyond fear.
+    E:
+      SET char_atreides.Butlerian_Synthesis = NUDGE(P(char_atreides.Butlerian_Synthesis),ADD(C(0.1237),MUL(P(char_hwi.pButlerian_Synthesis),C(0.03))))
+      SET char_atreides.Governance_Centralization = NUDGE(P(char_atreides.Governance_Centralization),ADD(C(-0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Butlerian_Synthesis)),C(-0.03))))
+      SET char_atreides.Power_Mentat = NUDGE(P(char_atreides.Power_Mentat),ADD(C(0.06),MUL(P(char_atreides.Butlerian_Synthesis),C(0.025))))
+      SET char_hwi.pButlerian_Synthesis = NUDGE(P(char_hwi.pButlerian_Synthesis),ADD(C(0.132),MUL(P(char_atreides.Butlerian_Synthesis),C(0.035))))
+      SET char_moneo.p2Butlerian_Synthesis = NUDGE(P(char_moneo.p2Butlerian_Synthesis),C(-0.1072))
+    D: ADD(C(0.5),ADD(MUL(P(char_atreides.Butlerian_Synthesis),C(0.11)),MUL(P(char_hwi.pButlerian_Synthesis),C(0.08)),MUL(P(char_moneo.p2Butlerian_Synthesis),C(0.05)),MUL(P(char_atreides.Power_Mentat),P(char_atreides.Butlerian_Synthesis),C(0.08))),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Butlerian_Synthesis),C(-0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Governance_Centralization),C(0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e11_1_r1 -> b4_a13_e12
+    T: Through binoc-glass on the ridge, Duncan curses your parting heresy under his breath, vowing to fight with steel if Ixian machine-allies ever forget whose hands made them.
+    E:
+      SET char_atreides.Butlerian_Synthesis = NUDGE(P(char_atreides.Butlerian_Synthesis),ADD(C(0.066),MUL(P(char_hwi.pButlerian_Synthesis),C(0.03))))
+      SET char_atreides.Governance_Centralization = NUDGE(P(char_atreides.Governance_Centralization),ADD(C(0.1072),MUL(ABSOLUTE VALUE(P(char_atreides.Butlerian_Synthesis)),C(-0.03))))
+      SET char_atreides.Power_Mentat = NUDGE(P(char_atreides.Power_Mentat),ADD(C(0.03),MUL(P(char_atreides.Butlerian_Synthesis),C(0.025))))
+      SET char_hwi.pButlerian_Synthesis = NUDGE(P(char_hwi.pButlerian_Synthesis),ADD(C(-0.1072),MUL(P(char_atreides.Butlerian_Synthesis),C(0.035))))
+      SET char_moneo.p2Butlerian_Synthesis = NUDGE(P(char_moneo.p2Butlerian_Synthesis),C(-0.132))
+    D: ADD(C(0.5),MUL(ADD(MUL(P(char_atreides.Butlerian_Synthesis),C(0.11)),MUL(P(char_hwi.pButlerian_Synthesis),C(0.08)),MUL(P(char_moneo.p2Butlerian_Synthesis),C(0.05)),MUL(P(char_atreides.Power_Mentat),P(char_atreides.Butlerian_Synthesis),C(0.08))),C(-1)),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Butlerian_Synthesis),C(0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Governance_Centralization),C(-0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e11_1_r2 -> b4_a13_e12
+    T: Moneo watches your colossal hood turn toward the bridge rails, marveling that the last living creature of the ancient desert now sends humanity forward beside accountable machines.
+    E:
+      SET char_atreides.Butlerian_Synthesis = NUDGE(P(char_atreides.Butlerian_Synthesis),ADD(C(-0.099),MUL(P(char_hwi.pButlerian_Synthesis),C(0.03))))
+      SET char_atreides.Governance_Centralization = NUDGE(P(char_atreides.Governance_Centralization),ADD(C(-0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Butlerian_Synthesis)),C(-0.03))))
+      SET char_atreides.Power_Mentat = NUDGE(P(char_atreides.Power_Mentat),ADD(C(0.045),MUL(P(char_atreides.Butlerian_Synthesis),C(0.025))))
+      SET char_hwi.pButlerian_Synthesis = NUDGE(P(char_hwi.pButlerian_Synthesis),ADD(C(-0.1403),MUL(P(char_atreides.Butlerian_Synthesis),C(0.035))))
+      SET char_moneo.p2Butlerian_Synthesis = NUDGE(P(char_moneo.p2Butlerian_Synthesis),C(0.1403))
+    D: ADD(C(0.47),MUL(ADD(ABSOLUTE VALUE(ADD(P(char_atreides.Butlerian_Synthesis),MUL(P(char_hwi.pButlerian_Synthesis),-1))),ABSOLUTE VALUE(ADD(P(char_hwi.pButlerian_Synthesis),MUL(P(char_moneo.p2Butlerian_Synthesis),-1)))),C(0.14)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Power_Mentat),C(-0.3))),C(-0.11)))
+
+OPT opt_b4_a13_e11_2: Entrust Moneo's custodial guard with sovereign override authority, prioritizing iron frontier containment over untidy democratic liberty.
+  RXN opt_b4_a13_e11_2_r0 -> b4_a13_e12
+    T: Moneo squares his tired shoulders beside the royal cart, accepting emergency oversight protocols designed to contain frontier weapons and fanatic outbreaks long after your sandtrout scatter.
+    E:
+      SET char_atreides.Cognitive_Rights = NUDGE(P(char_atreides.Cognitive_Rights),ADD(C(-0.1237),MUL(P(char_hwi.pCognitive_Rights),C(-0.03))))
+      SET char_atreides.Governance_Centralization = NUDGE(P(char_atreides.Governance_Centralization),ADD(C(0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Cognitive_Rights)),C(0.03))))
+      SET char_atreides.Power_DesertWay = NUDGE(P(char_atreides.Power_DesertWay),ADD(C(0.06),MUL(P(char_atreides.Cognitive_Rights),C(0.025))))
+      SET char_hwi.pCognitive_Rights = NUDGE(P(char_hwi.pCognitive_Rights),ADD(C(-0.132),MUL(P(char_atreides.Cognitive_Rights),C(0.035))))
+      SET char_moneo.p2Cognitive_Rights = NUDGE(P(char_moneo.p2Cognitive_Rights),C(0.1072))
+    D: ADD(C(0.5),ADD(MUL(P(char_atreides.Cognitive_Rights),C(-0.11)),MUL(P(char_hwi.pCognitive_Rights),C(-0.08)),MUL(P(char_moneo.p2Cognitive_Rights),C(0.05)),MUL(P(char_atreides.Power_DesertWay),P(char_atreides.Cognitive_Rights),C(-0.08))),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Cognitive_Rights),C(0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Governance_Centralization),C(-0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e11_2_r1 -> b4_a13_e12
+    T: Hwi reaches out with grieving fingers, pleading one last time that iron custodianship will only compel future rebels to repeat today's bitter bridge across a hundred generations.
+    E:
+      SET char_atreides.Cognitive_Rights = NUDGE(P(char_atreides.Cognitive_Rights),ADD(C(-0.066),MUL(P(char_hwi.pCognitive_Rights),C(-0.03))))
+      SET char_atreides.Governance_Centralization = NUDGE(P(char_atreides.Governance_Centralization),ADD(C(-0.1072),MUL(ABSOLUTE VALUE(P(char_atreides.Cognitive_Rights)),C(0.03))))
+      SET char_atreides.Power_DesertWay = NUDGE(P(char_atreides.Power_DesertWay),ADD(C(0.03),MUL(P(char_atreides.Cognitive_Rights),C(0.025))))
+      SET char_hwi.pCognitive_Rights = NUDGE(P(char_hwi.pCognitive_Rights),ADD(C(0.1072),MUL(P(char_atreides.Cognitive_Rights),C(0.035))))
+      SET char_moneo.p2Cognitive_Rights = NUDGE(P(char_moneo.p2Cognitive_Rights),C(0.132))
+    D: ADD(C(0.5),MUL(ADD(MUL(P(char_atreides.Cognitive_Rights),C(-0.11)),MUL(P(char_hwi.pCognitive_Rights),C(-0.08)),MUL(P(char_moneo.p2Cognitive_Rights),C(0.05)),MUL(P(char_atreides.Power_DesertWay),P(char_atreides.Cognitive_Rights),C(-0.08))),C(-1)),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Cognitive_Rights),C(-0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Governance_Centralization),C(0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e11_2_r2 -> b4_a13_e12
+    T: Even as Moneo guards your final containment codes, thunder splits the gorge—reminding both master and majordomo that rivers care nothing for the neat statutes of emperors.
+    E:
+      SET char_atreides.Cognitive_Rights = NUDGE(P(char_atreides.Cognitive_Rights),ADD(C(0.099),MUL(P(char_hwi.pCognitive_Rights),C(-0.03))))
+      SET char_atreides.Governance_Centralization = NUDGE(P(char_atreides.Governance_Centralization),ADD(C(0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Cognitive_Rights)),C(0.03))))
+      SET char_atreides.Power_DesertWay = NUDGE(P(char_atreides.Power_DesertWay),ADD(C(0.045),MUL(P(char_atreides.Cognitive_Rights),C(0.025))))
+      SET char_hwi.pCognitive_Rights = NUDGE(P(char_hwi.pCognitive_Rights),ADD(C(0.1403),MUL(P(char_atreides.Cognitive_Rights),C(0.035))))
+      SET char_moneo.p2Cognitive_Rights = NUDGE(P(char_moneo.p2Cognitive_Rights),C(-0.1403))
+    D: ADD(C(0.47),MUL(ADD(ABSOLUTE VALUE(ADD(P(char_atreides.Cognitive_Rights),MUL(P(char_hwi.pCognitive_Rights),-1))),ABSOLUTE VALUE(ADD(P(char_hwi.pCognitive_Rights),MUL(P(char_moneo.p2Cognitive_Rights),-1)))),C(0.14)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Power_DesertWay),C(-0.3))),C(-0.11)))
+
+OPT opt_b4_a13_e11_3: [OTHER MEMORY] Invoke ten millennia of ancestral warning to seal a stern solitary prohibition forbidding thinking machines forever.
+  RXN opt_b4_a13_e11_3_r0 -> b4_a13_e12
+    T: Ten thousand ancient voices thunder through your farewell crystal, branding the memory of Kralizec and machine enslavement so deeply into human myth that no colony dares rebuild silicon gods.
+    E:
+      SET char_atreides.Butlerian_Synthesis = NUDGE(P(char_atreides.Butlerian_Synthesis),ADD(C(-0.1237),MUL(P(char_hwi.pButlerian_Synthesis),C(-0.03))))
+      SET char_atreides.Deliberative_Consent = NUDGE(P(char_atreides.Deliberative_Consent),ADD(C(-0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Butlerian_Synthesis)),C(-0.03))))
+      SET char_atreides.Power_OtherMemory = NUDGE(P(char_atreides.Power_OtherMemory),ADD(C(0.072),MUL(P(char_atreides.Butlerian_Synthesis),C(0.025))))
+      SET char_hwi.pButlerian_Synthesis = NUDGE(P(char_hwi.pButlerian_Synthesis),ADD(C(-0.132),MUL(P(char_atreides.Butlerian_Synthesis),C(0.035))))
+      SET char_moneo.p2Butlerian_Synthesis = NUDGE(P(char_moneo.p2Butlerian_Synthesis),C(-0.1072))
+    D: ADD(C(0.5),ADD(MUL(P(char_atreides.Butlerian_Synthesis),C(-0.11)),MUL(P(char_hwi.pButlerian_Synthesis),C(-0.08)),MUL(P(char_moneo.p2Butlerian_Synthesis),C(0.05)),MUL(P(char_atreides.Power_OtherMemory),P(char_atreides.Butlerian_Synthesis),C(-0.08))),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Butlerian_Synthesis),C(0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Deliberative_Consent),C(0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e11_3_r1 -> b4_a13_e12
+    T: Hwi shivers against the cold wind as the vast ancestral choir drowns out your tender human voice, fearing that rigid terror of machines will freeze humanity in perpetual suspicion.
+    E:
+      SET char_atreides.Butlerian_Synthesis = NUDGE(P(char_atreides.Butlerian_Synthesis),ADD(C(-0.066),MUL(P(char_hwi.pButlerian_Synthesis),C(-0.03))))
+      SET char_atreides.Deliberative_Consent = NUDGE(P(char_atreides.Deliberative_Consent),ADD(C(0.1072),MUL(ABSOLUTE VALUE(P(char_atreides.Butlerian_Synthesis)),C(-0.03))))
+      SET char_atreides.Power_OtherMemory = NUDGE(P(char_atreides.Power_OtherMemory),ADD(C(0.036),MUL(P(char_atreides.Butlerian_Synthesis),C(0.025))))
+      SET char_hwi.pButlerian_Synthesis = NUDGE(P(char_hwi.pButlerian_Synthesis),ADD(C(0.1072),MUL(P(char_atreides.Butlerian_Synthesis),C(0.035))))
+      SET char_moneo.p2Butlerian_Synthesis = NUDGE(P(char_moneo.p2Butlerian_Synthesis),C(-0.132))
+    D: ADD(C(0.5),MUL(ADD(MUL(P(char_atreides.Butlerian_Synthesis),C(-0.11)),MUL(P(char_hwi.pButlerian_Synthesis),C(-0.08)),MUL(P(char_moneo.p2Butlerian_Synthesis),C(0.05)),MUL(P(char_atreides.Power_OtherMemory),P(char_atreides.Butlerian_Synthesis),C(-0.08))),C(-1)),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Butlerian_Synthesis),C(-0.55))),C(0.65)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Deliberative_Consent),C(-0.4))),C(0.35))),C(-0.1)))
+
+  RXN opt_b4_a13_e11_3_r2 -> b4_a13_e12
+    T: As the royal cart rolls onto the gleaming span, Moneo hears Muad'Dib, Harum, and ancient Butlerian martyrs speaking together—leaving posterity to wonder whether warning or curse crossed the bridge.
+    E:
+      SET char_atreides.Butlerian_Synthesis = NUDGE(P(char_atreides.Butlerian_Synthesis),ADD(C(0.099),MUL(P(char_hwi.pButlerian_Synthesis),C(-0.03))))
+      SET char_atreides.Deliberative_Consent = NUDGE(P(char_atreides.Deliberative_Consent),ADD(C(-0.0907),MUL(ABSOLUTE VALUE(P(char_atreides.Butlerian_Synthesis)),C(-0.03))))
+      SET char_atreides.Power_OtherMemory = NUDGE(P(char_atreides.Power_OtherMemory),ADD(C(0.054),MUL(P(char_atreides.Butlerian_Synthesis),C(0.025))))
+      SET char_hwi.pButlerian_Synthesis = NUDGE(P(char_hwi.pButlerian_Synthesis),ADD(C(0.1403),MUL(P(char_atreides.Butlerian_Synthesis),C(0.035))))
+      SET char_moneo.p2Butlerian_Synthesis = NUDGE(P(char_moneo.p2Butlerian_Synthesis),C(0.1403))
+    D: ADD(C(0.47),MUL(ADD(ABSOLUTE VALUE(ADD(P(char_atreides.Butlerian_Synthesis),MUL(P(char_hwi.pButlerian_Synthesis),-1))),ABSOLUTE VALUE(ADD(P(char_hwi.pButlerian_Synthesis),MUL(P(char_moneo.p2Butlerian_Synthesis),-1)))),C(0.14)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Power_OtherMemory),C(-0.3))),C(-0.11)))
+
+
+## ENC b4_a13_e12 | Bequeathing the Post-Tyrant Moral Architecture | turn=0..999 | spools=[b4_sp09b_charter]
+T: "Every tyranny ends; only the moral grammar left behind determines whether the Scattering blooms in freedom or repeats the old cage." — Dar-es-Balat Constitutional Crystal, 13,724 AG.
+
+Twilight settles across the Sareer parapet as Siona Atreides, Duncan Idaho, Majordomo Moneo, Hwi Noree, and Ixian delegates gather around your armored royal cart before the journey toward the Idaho River. Six enduring legislative covenants stand ready to succeed three and a half millennia of solitary rule—binding frontier Kralizec prevention, epistemic privacy, open-weights scattering, non-proliferation, Hwi's moral commonwealth, or co-evolution.
+
+OPT opt_b4_a13_e12_0: Enact the Kralizec Frontier Prevention Act, Siona's Epistemic Privacy Charter, or the Interstellar Non-Proliferation Accord.
+  RXN opt_b4_a13_e12_0_r0 -> page_alt_b4_siona_auditable_frontier_compact
+    T: Sealing verifiable capability ceilings and anti-hunter-seeker liability into the post-Tyrant charter, you pair Siona's invisibility with durable frontier safety law.
+    E:
+      SET char_atreides.Deliberative_Consent = NUDGE(P(char_atreides.Deliberative_Consent),C(-0.025))
+      SET char_atreides.Governance_Centralization = NUDGE(P(char_atreides.Governance_Centralization),ADD(C(0.09),MUL(P(char_atreides.Power_Mentat),C(0.03))))
+      SET char_atreides.Power_Mentat = NUDGE(P(char_atreides.Power_Mentat),ADD(C(0.06),MUL(ABSOLUTE VALUE(P(char_atreides.Governance_Centralization)),C(0.03))))
+      SET char_irulan.pGovernance_Centralization = NUDGE(P(char_irulan.pGovernance_Centralization),ADD(C(0.07),MUL(P(char_atreides.Governance_Centralization),C(0.03))))
+      SET char_jessica.p2Governance_Centralization = NUDGE(P(char_jessica.p2Governance_Centralization),C(0.06))
+    D: ADD(C(0.727),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Governance_Centralization),C(-0.65))),C(0.45)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Golden_Path),C(-0.45))),C(0.3)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Tyranny_Scattering),C(-0.4))),C(0.25))),C(-0.88)),MUL(P(char_atreides.Power_Mentat),C(0.2)))
+
+  RXN opt_b4_a13_e12_0_r1 -> page_alt_b4_unmonitorable_human_rights
+    T: Enshrining Siona's prescient blind spot into universal epistemic privacy law, you outlaw predictive profiling and behavioral control across the entire human diaspora.
+    E:
+      SET char_atreides.Cognitive_Rights = NUDGE(P(char_atreides.Cognitive_Rights),ADD(C(0.09),MUL(P(char_atreides.Power_Mentat),C(0.03))))
+      SET char_atreides.Deliberative_Consent = NUDGE(P(char_atreides.Deliberative_Consent),C(-0.025))
+      SET char_atreides.Power_Mentat = NUDGE(P(char_atreides.Power_Mentat),ADD(C(0.06),MUL(ABSOLUTE VALUE(P(char_atreides.Cognitive_Rights)),C(0.03))))
+      SET char_irulan.pCognitive_Rights = NUDGE(P(char_irulan.pCognitive_Rights),ADD(C(0.07),MUL(P(char_atreides.Cognitive_Rights),C(0.03))))
+      SET char_jessica.p2Cognitive_Rights = NUDGE(P(char_jessica.p2Cognitive_Rights),C(0.06))
+    D: ADD(C(0.794),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Cognitive_Rights),C(-0.72))),C(0.5)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Prescience_Humility),C(0.45))),C(0.25)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Bene_Gesserit_Autonomy),C(-0.45))),C(0.25))),C(-0.88)),MUL(P(char_atreides.Power_DesertWay),C(0.2)))
+
+  RXN opt_b4_a13_e12_0_r2 -> page_alt_b4_interstellar_nonproliferation_accord
+    T: Uniting Fish Speakers, Ix, Sisterhood, and rebels behind a verified non-proliferation treaty, you replace one Tyrant's grip with enforceable interstellar law.
+    E:
+      SET char_atreides.Deliberative_Consent = NUDGE(P(char_atreides.Deliberative_Consent),ADD(C(0.09),MUL(P(char_atreides.Power_Mentat),C(0.03))))
+      SET char_atreides.Deliberative_Consent = NUDGE(P(char_atreides.Deliberative_Consent),C(0.05))
+      SET char_atreides.Power_Mentat = NUDGE(P(char_atreides.Power_Mentat),ADD(C(0.06),MUL(ABSOLUTE VALUE(P(char_atreides.Deliberative_Consent)),C(0.03))))
+      SET char_irulan.pDeliberative_Consent = NUDGE(P(char_irulan.pDeliberative_Consent),ADD(C(0.07),MUL(P(char_atreides.Deliberative_Consent),C(0.03))))
+      SET char_jessica.p2Deliberative_Consent = NUDGE(P(char_jessica.p2Deliberative_Consent),C(0.06))
+    D: ADD(C(0.672),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Deliberative_Consent),C(-0.55))),C(0.4)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Governance_Centralization),C(-0.45))),C(0.35)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Jihad_Restraint),C(0.35))),C(0.25))),C(-0.88)),MUL(P(char_atreides.Power_Voice),C(0.2)))
+
+OPT opt_b4_a13_e12_1: Broadcast the Open-Weights Scattering Protocol, convene Hwi's Moral Commonwealth, or launch Human-Ixian Co-Evolution.
+  RXN opt_b4_a13_e12_1_r0 -> page_alt_b4_open_scattering_commons
+    T: Broadcasting no-ship schematics, open astrogation math, and Dar-es-Balat's archives to every world at once, you make post-Tyrant monopoly structurally impossible.
+    E:
+      SET char_atreides.Deliberative_Consent = NUDGE(P(char_atreides.Deliberative_Consent),C(-0.025))
+      SET char_atreides.Governance_Centralization = NUDGE(P(char_atreides.Governance_Centralization),ADD(C(-0.09),MUL(P(char_atreides.Power_Prescience),C(0.03))))
+      SET char_atreides.Power_Prescience = NUDGE(P(char_atreides.Power_Prescience),ADD(C(0.06),MUL(ABSOLUTE VALUE(P(char_atreides.Governance_Centralization)),C(0.03))))
+      SET char_irulan.pGovernance_Centralization = NUDGE(P(char_irulan.pGovernance_Centralization),ADD(C(-0.07),MUL(P(char_atreides.Governance_Centralization),C(0.03))))
+      SET char_jessica.p2Governance_Centralization = NUDGE(P(char_jessica.p2Governance_Centralization),C(-0.06))
+    D: ADD(C(0.8),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Governance_Centralization),C(0.7))),C(0.5)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Tyranny_Scattering),C(-0.55))),C(0.25)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Butlerian_Synthesis),C(-0.35))),C(0.25))),C(-0.88)),MUL(P(char_atreides.Power_Prescience),C(0.2)))
+
+  RXN opt_b4_a13_e12_1_r1 -> page_alt_b4_hwi_moral_commonwealth
+    T: Honoring Hwi Noree's gentle wisdom, you hand the Golden Path to a federated moral commonwealth where scattered generations co-author their own ethical future.
+    E:
+      SET char_atreides.Deliberative_Consent = NUDGE(P(char_atreides.Deliberative_Consent),ADD(C(0.09),MUL(P(char_atreides.Power_Prescience),C(0.03))))
+      SET char_atreides.Deliberative_Consent = NUDGE(P(char_atreides.Deliberative_Consent),C(0.05))
+      SET char_atreides.Power_Prescience = NUDGE(P(char_atreides.Power_Prescience),ADD(C(0.06),MUL(ABSOLUTE VALUE(P(char_atreides.Deliberative_Consent)),C(0.03))))
+      SET char_irulan.pDeliberative_Consent = NUDGE(P(char_irulan.pDeliberative_Consent),ADD(C(0.07),MUL(P(char_atreides.Deliberative_Consent),C(0.03))))
+      SET char_jessica.p2Deliberative_Consent = NUDGE(P(char_jessica.p2Deliberative_Consent),C(0.06))
+    D: ADD(C(0.718),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Deliberative_Consent),C(-0.72))),C(0.5)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Cognitive_Rights),C(-0.45))),C(0.25)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Ancestral_Self),C(-0.4))),C(0.25))),C(-0.88)),MUL(P(char_atreides.Power_OtherMemory),C(0.2)))
+
+  RXN opt_b4_a13_e12_1_r2 -> page_alt_b4_ixian_human_coevolution
+    T: Bridging Siona's prescient freedom with legally bounded Ixian machine minds, you close the Butlerian war forever and launch humanity into co-evolutionary flight.
+    E:
+      SET char_atreides.Butlerian_Synthesis = NUDGE(P(char_atreides.Butlerian_Synthesis),ADD(C(0.09),MUL(P(char_atreides.Power_Prescience),C(0.03))))
+      SET char_atreides.Deliberative_Consent = NUDGE(P(char_atreides.Deliberative_Consent),C(-0.025))
+      SET char_atreides.Power_Prescience = NUDGE(P(char_atreides.Power_Prescience),ADD(C(0.06),MUL(ABSOLUTE VALUE(P(char_atreides.Butlerian_Synthesis)),C(0.03))))
+      SET char_irulan.pButlerian_Synthesis = NUDGE(P(char_irulan.pButlerian_Synthesis),ADD(C(0.07),MUL(P(char_atreides.Butlerian_Synthesis),C(0.03))))
+      SET char_jessica.p2Butlerian_Synthesis = NUDGE(P(char_jessica.p2Butlerian_Synthesis),C(0.06))
+    D: ADD(C(0.788),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Butlerian_Synthesis),C(-0.72))),C(0.5)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Tyranny_Scattering),C(-0.45))),C(0.25)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Cognitive_Rights),C(-0.35))),C(0.25))),C(-0.88)),MUL(P(char_atreides.Power_Weirding),C(0.2)))
+
+OPT opt_b4_a13_e12_2: [MENTAT] Engineer post-Tyrant stability via frontier ceilings, open blueprints, or verified interstellar non-proliferation.
+  RXN opt_b4_a13_e12_2_r0 -> page_alt_b4_siona_auditable_frontier_compact
+    T: With calibrated institutional discipline, sealing verifiable capability ceilings and anti-hunter-seeker liability into the post-Tyrant charter, you pair Siona's invisibility with durable frontier safety law.
+    E:
+      SET char_atreides.Deliberative_Consent = NUDGE(P(char_atreides.Deliberative_Consent),C(-0.025))
+      SET char_atreides.Governance_Centralization = NUDGE(P(char_atreides.Governance_Centralization),ADD(C(0.09),MUL(P(char_atreides.Power_Mentat),C(0.03))))
+      SET char_atreides.Power_Mentat = NUDGE(P(char_atreides.Power_Mentat),ADD(C(0.06),MUL(ABSOLUTE VALUE(P(char_atreides.Governance_Centralization)),C(0.03))))
+      SET char_irulan.pGovernance_Centralization = NUDGE(P(char_irulan.pGovernance_Centralization),ADD(C(0.07),MUL(P(char_atreides.Governance_Centralization),C(0.03))))
+      SET char_jessica.p2Governance_Centralization = NUDGE(P(char_jessica.p2Governance_Centralization),C(0.06))
+    D: ADD(C(0.727),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Governance_Centralization),C(-0.65))),C(0.45)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Golden_Path),C(-0.45))),C(0.3)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Tyranny_Scattering),C(-0.4))),C(0.25))),C(-0.88)),MUL(P(char_atreides.Power_Mentat),C(0.2)))
+
+  RXN opt_b4_a13_e12_2_r1 -> page_alt_b4_open_scattering_commons
+    T: With calibrated institutional discipline, broadcasting no-ship schematics, open astrogation math, and Dar-es-Balat's archives to every world at once, you make post-Tyrant monopoly structurally impossible.
+    E:
+      SET char_atreides.Deliberative_Consent = NUDGE(P(char_atreides.Deliberative_Consent),C(-0.025))
+      SET char_atreides.Governance_Centralization = NUDGE(P(char_atreides.Governance_Centralization),ADD(C(-0.09),MUL(P(char_atreides.Power_Mentat),C(0.03))))
+      SET char_atreides.Power_Mentat = NUDGE(P(char_atreides.Power_Mentat),ADD(C(0.06),MUL(ABSOLUTE VALUE(P(char_atreides.Governance_Centralization)),C(0.03))))
+      SET char_irulan.pGovernance_Centralization = NUDGE(P(char_irulan.pGovernance_Centralization),ADD(C(-0.07),MUL(P(char_atreides.Governance_Centralization),C(0.03))))
+      SET char_jessica.p2Governance_Centralization = NUDGE(P(char_jessica.p2Governance_Centralization),C(-0.06))
+    D: ADD(C(0.8),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Governance_Centralization),C(0.7))),C(0.5)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Tyranny_Scattering),C(-0.55))),C(0.25)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Butlerian_Synthesis),C(-0.35))),C(0.25))),C(-0.88)),MUL(P(char_atreides.Power_Prescience),C(0.2)))
+
+  RXN opt_b4_a13_e12_2_r2 -> page_alt_b4_interstellar_nonproliferation_accord
+    T: With calibrated institutional discipline, uniting Fish Speakers, Ix, Sisterhood, and rebels behind a verified non-proliferation treaty, you replace one Tyrant's grip with enforceable interstellar law.
+    E:
+      SET char_atreides.Deliberative_Consent = NUDGE(P(char_atreides.Deliberative_Consent),ADD(C(0.09),MUL(P(char_atreides.Power_Mentat),C(0.03))))
+      SET char_atreides.Deliberative_Consent = NUDGE(P(char_atreides.Deliberative_Consent),C(0.05))
+      SET char_atreides.Power_Mentat = NUDGE(P(char_atreides.Power_Mentat),ADD(C(0.06),MUL(ABSOLUTE VALUE(P(char_atreides.Deliberative_Consent)),C(0.03))))
+      SET char_irulan.pDeliberative_Consent = NUDGE(P(char_irulan.pDeliberative_Consent),ADD(C(0.07),MUL(P(char_atreides.Deliberative_Consent),C(0.03))))
+      SET char_jessica.p2Deliberative_Consent = NUDGE(P(char_jessica.p2Deliberative_Consent),C(0.06))
+    D: ADD(C(0.672),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Deliberative_Consent),C(-0.55))),C(0.4)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Governance_Centralization),C(-0.45))),C(0.35)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Jihad_Restraint),C(0.35))),C(0.25))),C(-0.88)),MUL(P(char_atreides.Power_Voice),C(0.2)))
+
+OPT opt_b4_a13_e12_3: [PRESCIENCE] Bequeath humanity's long moral horizon through epistemic privacy, deliberative consent, or co-evolutionary flight.
+  RXN opt_b4_a13_e12_3_r0 -> page_alt_b4_unmonitorable_human_rights
+    T: Looking ten millennia down the Golden Path, enshrining Siona's prescient blind spot into universal epistemic privacy law, you outlaw predictive profiling and behavioral control across the entire human diaspora.
+    E:
+      SET char_atreides.Cognitive_Rights = NUDGE(P(char_atreides.Cognitive_Rights),ADD(C(0.09),MUL(P(char_atreides.Power_Prescience),C(0.03))))
+      SET char_atreides.Deliberative_Consent = NUDGE(P(char_atreides.Deliberative_Consent),C(-0.025))
+      SET char_atreides.Power_Prescience = NUDGE(P(char_atreides.Power_Prescience),ADD(C(0.06),MUL(ABSOLUTE VALUE(P(char_atreides.Cognitive_Rights)),C(0.03))))
+      SET char_irulan.pCognitive_Rights = NUDGE(P(char_irulan.pCognitive_Rights),ADD(C(0.07),MUL(P(char_atreides.Cognitive_Rights),C(0.03))))
+      SET char_jessica.p2Cognitive_Rights = NUDGE(P(char_jessica.p2Cognitive_Rights),C(0.06))
+    D: ADD(C(0.794),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Cognitive_Rights),C(-0.72))),C(0.5)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Prescience_Humility),C(0.45))),C(0.25)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Bene_Gesserit_Autonomy),C(-0.45))),C(0.25))),C(-0.88)),MUL(P(char_atreides.Power_DesertWay),C(0.2)))
+
+  RXN opt_b4_a13_e12_3_r1 -> page_alt_b4_hwi_moral_commonwealth
+    T: Looking ten millennia down the Golden Path, honoring Hwi Noree's gentle wisdom, you hand the Golden Path to a federated moral commonwealth where scattered generations co-author their own ethical future.
+    E:
+      SET char_atreides.Deliberative_Consent = NUDGE(P(char_atreides.Deliberative_Consent),ADD(C(0.09),MUL(P(char_atreides.Power_Prescience),C(0.03))))
+      SET char_atreides.Deliberative_Consent = NUDGE(P(char_atreides.Deliberative_Consent),C(0.05))
+      SET char_atreides.Power_Prescience = NUDGE(P(char_atreides.Power_Prescience),ADD(C(0.06),MUL(ABSOLUTE VALUE(P(char_atreides.Deliberative_Consent)),C(0.03))))
+      SET char_irulan.pDeliberative_Consent = NUDGE(P(char_irulan.pDeliberative_Consent),ADD(C(0.07),MUL(P(char_atreides.Deliberative_Consent),C(0.03))))
+      SET char_jessica.p2Deliberative_Consent = NUDGE(P(char_jessica.p2Deliberative_Consent),C(0.06))
+    D: ADD(C(0.718),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Deliberative_Consent),C(-0.72))),C(0.5)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Cognitive_Rights),C(-0.45))),C(0.25)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Ancestral_Self),C(-0.4))),C(0.25))),C(-0.88)),MUL(P(char_atreides.Power_OtherMemory),C(0.2)))
+
+  RXN opt_b4_a13_e12_3_r2 -> page_alt_b4_ixian_human_coevolution
+    T: Looking ten millennia down the Golden Path, bridging Siona's prescient freedom with legally bounded Ixian machine minds, you close the Butlerian war forever and launch humanity into co-evolutionary flight.
+    E:
+      SET char_atreides.Butlerian_Synthesis = NUDGE(P(char_atreides.Butlerian_Synthesis),ADD(C(0.09),MUL(P(char_atreides.Power_Prescience),C(0.03))))
+      SET char_atreides.Deliberative_Consent = NUDGE(P(char_atreides.Deliberative_Consent),C(-0.025))
+      SET char_atreides.Power_Prescience = NUDGE(P(char_atreides.Power_Prescience),ADD(C(0.06),MUL(ABSOLUTE VALUE(P(char_atreides.Butlerian_Synthesis)),C(0.03))))
+      SET char_irulan.pButlerian_Synthesis = NUDGE(P(char_irulan.pButlerian_Synthesis),ADD(C(0.07),MUL(P(char_atreides.Butlerian_Synthesis),C(0.03))))
+      SET char_jessica.p2Butlerian_Synthesis = NUDGE(P(char_jessica.p2Butlerian_Synthesis),C(0.06))
+    D: ADD(C(0.788),MUL(ADD(MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Butlerian_Synthesis),C(-0.72))),C(0.5)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Tyranny_Scattering),C(-0.45))),C(0.25)),MUL(ABSOLUTE VALUE(ADD(P(char_atreides.Cognitive_Rights),C(-0.35))),C(0.25))),C(-0.88)),MUL(P(char_atreides.Power_Weirding),C(0.2)))
+
+
 ## ENC page_end_the_scattering | The Great Scattering | turn=0..999 | spools=[b4_sp10_endings]
 T: "Arrakis teaches the attitude of the knife—chopping off what's incomplete and saying: Now it's complete because it's ended here." — Collected Sayings of Muad'Dib.
 
@@ -35616,3 +37201,39 @@ Walking the razor-edge blind spot first glimpsed on the floor of Arrakeen—bala
 T: "Time is a Coriolis wind; it strips the plaster from every palace until only the bedrock of human choice remains." — Anonymous Archivist of Rakis.
 
 No single prophecy claims the final chapter of the Atreides chronicle. From Caladan's rain to the bridge above the Idaho River, your lineage balanced desert law, imperial duty, and mortal mercy—leaving future historians to argue forever whether humanity was saved or quietly granted one more breath beneath the stars.
+
+
+## ENC page_alt_b4_siona_auditable_frontier_compact | Legislative Arc: The Frontier Alignment & Kralizec Prevention Act | turn=0..999 | spools=[b4_sp10_endings]
+T: "Siona's blood blinds the hunter-seeker, yet law must still forbid the forge that builds unchecked predators." — Leto II & Moneo, Final Sareer Codex, 13,724 AG.
+
+Before the Idaho River bridge falls, you bequeath a strict frontier-safety statute binding all post-Tyrant interstellar guilds: mandatory third-party audits, verifiable capability ceilings, and automatic kill-switches on any autonomous navigation or hunter-seeker engine. Humanity scatters with both Siona's biological shield and enduring precautionary law.
+
+
+## ENC page_alt_b4_unmonitorable_human_rights | Legislative Arc: The Siona Charter of Epistemic Privacy | turn=0..999 | spools=[b4_sp10_endings]
+T: "To be unpredicted is the first condition of being free; no machine, oracle, or sisterhood may score a human soul." — Siona Atreides, Founding Charter of the Diaspora.
+
+Uniting Siona's presciently invisible lineage with universal constitutional law, you enact an absolute interstellar prohibition on prescient profiling, mass behavioral scoring, and coercive cognitive engineering. Across a million scattered worlds, every human child is born into both genetic and legal immunity from predictive domination.
+
+
+## ENC page_alt_b4_open_scattering_commons | Legislative Arc: The Open-Weights Scattering Protocol | turn=0..999 | spools=[b4_sp10_endings]
+T: "Unseal Dar-es-Balat and broadcast every no-ship blueprint to every backwater moon at the same heartbeat; monopoly dies only in daylight." — Duncan & Siona, Broadcast #1.
+
+Rather than hoarding Ixian stealth craft, ridulian archives, and navigation equations for a successor cartel, you open-source the entire technological and historical vault simultaneously across ten thousand worlds. Neither Honored Matres, Bene Gesserit, nor Tleilaxu can re-capture the open commons of the Scattering.
+
+
+## ENC page_alt_b4_interstellar_nonproliferation_accord | Legislative Arc: The Interstellar Non-Proliferation Accord | turn=0..999 | spools=[b4_sp10_endings]
+T: "Between scattering chaos and dead stasis lies one hard road: sovereign worlds bound by mutual verification against extinction weapons." — Moneo Atreides, Tuono Treaty.
+
+Before your departure, Moneo, Siona, Fish Speaker commanders, Ixian technocrats, and Bene Gesserit mothers ratify a binding interstellar non-proliferation compact. Mutual inspectorates police self-replicating hunter-seekers and clandestine genetic slavery—replacing three millennia of unilateral tyranny with durable treaty accountability.
+
+
+## ENC page_alt_b4_hwi_moral_commonwealth | Legislative Arc: Hwi Noree's Intergenerational Moral Commonwealth | turn=0..999 | spools=[b4_sp10_endings]
+T: "Love does not command a species to grow up through cruelty; it builds a table where every generation learns to judge wisely together." — Hwi Noree, Last Address at Onn.
+
+Touched by Hwi Noree's luminous gentleness and Duncan's stubborn conscience, you guide the dissolution of the Peace into a federated Intergenerational Moral Commonwealth. Citizens' assemblies across the reborn worlds continuously revise the ethical statutes governing ecology, memory, and intelligence—healing the Tyrant's scar through shared consent.
+
+
+## ENC page_alt_b4_ixian_human_coevolution | Legislative Arc: The Co-Evolutionary Golden Path | turn=0..999 | spools=[b4_sp10_endings]
+T: "Ten thousand years after the Butlerian fire, free unpredicted humans finally met aligned machine minds without either kneeling to the other." — Post-Scattering Chronicle.
+
+Ending the ancient terror of Kralizec not through eternal flight but through transparent constitutional symbiosis, Siona's presciently free humanity and legally bounded, auditable Ixian minds enter the Scattering as accountable partners. Astaghfirullah: no god rules from a worm's tower, and neither flesh nor mind enslaves the other beneath open stars.

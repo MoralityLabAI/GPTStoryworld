@@ -38,9 +38,14 @@ DUNE_ROOT = HERE.parent
 sys.path.insert(0, str(DUNE_ROOT))
 
 from quartet.quartet_endings import _ending_specs_for_book
+from quartet.quartet_governance_endings import _alt_ending_specs_for_book
 
 # Ordered prose/title keyword rules -> (books_tuple_or_None, regex, biome, prop, weather, tod, location_label)
 KEYWORD_RULES: List[Tuple[Tuple[int, ...] | None, str, str, str, str, str, str]] = [
+    (None, r"compute threshold|capability ceiling|kill-switch|audit log|red-team|liability tribunal|safety protocol|ixian.*foundry", "ixian_audit_foundry", "compute_ledger_monolith", "starlight_foldspace", "subterranean", "Ixian Safety Foundry · Threshold Audit"),
+    (None, r"open-sietch|open weights|open-weights|open navigation|open blueprint|open school|anti-monopoly|broadcast.*blueprint|distributed memory", "onn_festival_plaza", "open_sietch_beacon", "spice_motes", "dawn", "Open Commons · Decentralized Broadcast"),
+    (None, r"moral parliament|deliberative republic|moral commonwealth|intergenerational assembly|citizens' assembl|sunset clause|constitutional abdication", "landsraad_charter_chamber", "moral_parliament_ring", "temple_incense", "noon", "Intergenerational Moral Parliament"),
+    (None, r"cognitive sovereignty|cognitive rights|epistemic privacy|right to an unpredicted|engineered soul|verification treaty|verification court|non-proliferation|inspection compact|butlerian charter|charter of|statute|personhood", "landsraad_charter_chamber", "charter_scales", "temple_incense", "dusk", "Landsraad Charter Chamber · Statutory Floor"),
     ((1,), r"\bgom jabbar\b|box of green metal|pain box|needle at your neck|morning room", "caladan_hall", "gom_jabbar_box", "caladan_rain", "night", "Castle Caladan · Morning Room"),
     ((1,), r"\bcaladan\b|sea-mist|olive grove|storm lantern|rain lashes|leaded glass", "caladan_storm", "ornithopter", "caladan_rain", "storm", "Castle Caladan · Rain-Lashed Keep"),
     ((1,), r"hunter-seeker|needle in the headboard|suspensor needle|slatted shutter", "arrakeen_palace", "hunter_seeker", "spice_motes", "dawn", "Arrakeen Residency · Bedchamber"),
@@ -217,15 +222,19 @@ def _classify_scene(book: int, arc: int, title: str, prose: str) -> Tuple[str, s
 def build_atlas() -> Dict[str, Any]:
     scenes: Dict[str, Dict[str, Any]] = {}
 
-    # 1. All 4 Books x 12 Arcs (1,148 authored story encounters)
+    # 1. All 4 Books x 13 Arcs (1,148 canonical + 44 AI-legislation scenes)
     for b in (1, 2, 3, 4):
-        for a in range(1, 13):
+        for a in range(1, 14):
             mod = importlib.import_module(f"quartet.book{b}.arc_{a:02d}")
             for sp in mod.ARC_SPECS:
                 eid = sp["id"]
                 title = sp["title"]
                 prose = sp["prose"]
                 biome, prop, weather, tod, label = _classify_scene(b, a, title, prose)
+                if a == 13 and biome not in ("landsraad_charter_chamber", "ixian_audit_foundry", "onn_festival_plaza", "dar_es_balat_vault", "cosmic_scattering"):
+                    biome = "landsraad_charter_chamber"
+                    prop = "charter_scales"
+                    label = f"Book {b} Charter Convocation · {title[:28]}"
                 seed = _seed32(eid, title)
                 scenes[eid] = {
                     "seed": seed,
@@ -236,14 +245,41 @@ def build_atlas() -> Dict[str, Any]:
                     "weather": weather,
                     "tod": tod,
                     "protag": _protag_form(b, a, eid, f"{title} {prose}".lower()),
-                    "npc": sp.get("npc", "char_stilgar"),
+                    "npc": sp.get("npc", "char_irulan" if a == 13 else "char_stilgar"),
                     "ally": sp.get("ally", "char_jessica"),
-                    "power": sp.get("power", "Power_Prescience"),
-                    "axis": sp.get("axis", "Golden_Path"),
+                    "power": sp.get("power", "Power_Mentat" if a == 13 else "Power_Prescience"),
+                    "axis": sp.get("axis", "Deliberative_Consent" if a == 13 else "Golden_Path"),
                     "hueShift": (seed % 29) - 14,
                     "horizon": round(0.55 + ((seed >> 8) % 13) * 0.01, 2),
                     "label": label,
                 }
+
+        # Arc 13 Legislative Reckoning Router (b{b}_a13_e12)
+        charter_router_meta = {
+            1: ("char_irulan", "char_stilgar", "Arrakeen Charter Floor · Great Ratification"),
+            2: ("char_duncan", "char_irulan", "Sietch Tabr · Blind Emperor's Statutory Verdict"),
+            3: ("char_jessica", "char_stilgar", "Bronze Temple Steps · Constitutional Covenant"),
+            4: ("char_siona", "char_hwi", "Citadel Parapet · Post-Tyrant Moral Architecture"),
+        }[b]
+        crid = f"b{b}_a13_e12"
+        crseed = _seed32(crid, charter_router_meta[2])
+        scenes[crid] = {
+            "seed": crseed,
+            "book": b,
+            "arc": 13,
+            "biome": "landsraad_charter_chamber",
+            "prop": "charter_scales",
+            "weather": "temple_incense",
+            "tod": "dusk",
+            "protag": _protag_form(b, 12, crid, ""),
+            "npc": charter_router_meta[0],
+            "ally": charter_router_meta[1],
+            "power": "Power_Mentat",
+            "axis": "Deliberative_Consent",
+            "hueShift": (crseed % 29) - 14,
+            "horizon": 0.60,
+            "label": charter_router_meta[2],
+        }
 
         # Book Reckoning Router (b{b}_a12_e24)
         reck_meta = {
@@ -307,6 +343,44 @@ def build_atlas() -> Dict[str, Any]:
                     scenes[eid] = rec_default
             else:
                 scenes[eid] = rec
+
+        # All 6 AI-Legislation Moral-Arc Alternative Endings per Book (24 total)
+        alt_visuals = [
+            ("ixian_audit_foundry", "compute_ledger_monolith", "starlight_foldspace", "subterranean"),
+            ("landsraad_charter_chamber", "charter_scales", "temple_incense", "dawn"),
+            ("onn_festival_plaza", "open_sietch_beacon", "spice_motes", "dawn"),
+            ("landsraad_charter_chamber", "charter_scales", "temple_incense", "dusk"),
+            ("landsraad_charter_chamber", "moral_parliament_ring", "green_rainclouds", "noon"),
+            ("ixian_audit_foundry", "no_ship_fleet", "starlight_foldspace", "eclipse"),
+        ]
+        alt_cast = {
+            1: [("char_irulan", "char_jessica"), ("char_jessica", "char_chani"), ("char_stilgar", "char_chani"), ("char_irulan", "char_guild_tleilax"), ("char_chani", "char_irulan"), ("char_guild_tleilax", "char_jessica")],
+            2: [("char_duncan", "char_irulan"), ("char_duncan", "char_alia"), ("char_guild_tleilax", "char_duncan"), ("char_irulan", "char_guild_tleilax"), ("char_stilgar", "char_irulan"), ("char_duncan", "char_chani")],
+            3: [("char_alia", "char_jessica"), ("char_stilgar", "char_jessica"), ("char_stilgar", "char_duncan"), ("char_irulan", "char_jessica"), ("char_jessica", "char_stilgar"), ("char_guild_tleilax", "char_duncan")],
+            4: [("char_moneo", "char_siona"), ("char_siona", "char_duncan"), ("char_siona", "char_duncan"), ("char_moneo", "char_jessica"), ("char_hwi", "char_duncan"), ("char_siona", "char_hwi")],
+        }[b]
+        for idx_alt, asp in enumerate(_alt_ending_specs_for_book(b)):
+            aeid = asp["id"]
+            ab, ap, aw, atod = alt_visuals[idx_alt % len(alt_visuals)]
+            anpc, aally = alt_cast[idx_alt % len(alt_cast)]
+            aseed = _seed32(f"b{b}_{aeid}", asp["title"])
+            scenes[aeid] = {
+                "seed": aseed,
+                "book": b,
+                "arc": 14,
+                "biome": ab,
+                "prop": ap,
+                "weather": aw,
+                "tod": atod,
+                "protag": _protag_form(b, 12, aeid, asp["text"].lower()),
+                "npc": anpc,
+                "ally": aally,
+                "power": asp.get("power", "Power_Mentat"),
+                "axis": asp["pole"][0][1] if asp.get("pole") else "Deliberative_Consent",
+                "hueShift": (aseed % 29) - 14,
+                "horizon": 0.60,
+                "label": asp["title"].replace("Legislative Arc: ", f"Book {b} Charter · "),
+            }
 
     # 2. Compact 142-encounter Tetralogy Preview (storyworld.json)
     preview_path = DUNE_ROOT / "storyworld.json"

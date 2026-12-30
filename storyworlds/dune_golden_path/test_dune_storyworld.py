@@ -40,13 +40,13 @@ class TestDuneQuartet1200(unittest.TestCase):
             b: json.loads(p.read_text(encoding="utf-8")) for b, p in cls.book_paths.items()
         }
 
-    def test_quartet_topology_all_four_books_acyclic_300(self):
+    def test_quartet_topology_all_four_books_acyclic_318(self):
         for b in (1, 2, 3, 4):
             info = verify_book_topology(b)
-            self.assertEqual(info["total"], 300, f"Book {b} encounter count")
-            self.assertEqual(info["story"], 288, f"Book {b} story count")
-            self.assertEqual(info["endings"], 12, f"Book {b} endings")
-            self.assertEqual(info["reachable"], 300, f"Book {b} reachability")
+            self.assertEqual(info["total"], 318, f"Book {b} encounter count")
+            self.assertEqual(info["story"], 300, f"Book {b} story count")
+            self.assertEqual(info["endings"], 18, f"Book {b} endings")
+            self.assertEqual(info["reachable"], 318, f"Book {b} reachability")
             self.assertEqual(info["acyclic"], 1, f"Book {b} DAG acyclicity")
 
     def test_quartet_sweepweave_validator_and_quality_gate_28(self):
@@ -79,7 +79,7 @@ class TestDuneQuartet1200(unittest.TestCase):
             prose = qaudit.audit_prose(data)
             total_enc += prose["encounters"]
             total_gated += sum(prose["power_gated_badges"].values())
-            self.assertEqual(prose["encounters"], 300)
+            self.assertEqual(prose["encounters"], 318)
             self.assertEqual(prose["dup_encounters"], 0, f"Book {b} duplicate encounters")
             self.assertEqual(prose["dup_reactions"], 0, f"Book {b} duplicate reactions")
             self.assertFalse(prose["mojibake"], f"Book {b} mojibake detected")
@@ -88,20 +88,22 @@ class TestDuneQuartet1200(unittest.TestCase):
             self.assertGreaterEqual(prose["avg_rxn_words"], 25.0)
             for badge in ("[VOICE]", "[WEIRDING]", "[MENTAT]", "[PRESCIENCE]", "[OTHER MEMORY]", "[SANDRIDER]"):
                 self.assertGreaterEqual(prose["power_gated_badges"].get(badge, 0), 20, f"Book {b} missing {badge} gates")
-        self.assertEqual(total_enc, 1200)
-        self.assertGreaterEqual(total_gated, 900)
+        self.assertEqual(total_enc, 1272)
+        self.assertGreaterEqual(total_gated, 960)
 
     def test_quartet_monte_carlo_reachability_and_balance(self):
         for b, data in self.book_data.items():
-            mc = qaudit.simulate_world(data, start_id=f"b{b}_a01_e01", runs=1500, seed=10191)
+            mc = qaudit.simulate_world(data, start_id=f"b{b}_a01_e01", runs=2000, seed=10191)
             self.assertEqual(mc["dead_ends"], 0, f"Book {b} dead ends")
             self.assertEqual(mc["timeouts"], 0, f"Book {b} timeouts")
-            self.assertEqual(mc["encounters_visited"], 300, f"Book {b} unreached: {mc['unreached_encounters']}")
-            self.assertEqual(mc["endings_reached"], 12, f"Book {b} unreached endings: {mc['unreached_endings']}")
-            self.assertLessEqual(mc["max_ending"]["pct"], 20.0, f"Book {b} dominant ending: {mc['max_ending']}")
-            self.assertGreaterEqual(mc["secret_total_pct"], 8.0, f"Book {b} secret band too low")
-            self.assertLessEqual(mc["secret_total_pct"], 24.0, f"Book {b} secret band too high")
-            self.assertGreaterEqual(mc["shannon_entropy_bits"], 3.30, f"Book {b} entropy too low")
+            self.assertEqual(mc["encounters_visited"], 318, f"Book {b} unreached: {mc['unreached_encounters']}")
+            self.assertEqual(mc["endings_reached"], 18, f"Book {b} unreached endings: {mc['unreached_endings']}")
+            self.assertLessEqual(mc["max_ending"]["pct"], 15.0, f"Book {b} dominant ending: {mc['max_ending']}")
+            self.assertGreaterEqual(mc["secret_total_pct"], 5.0, f"Book {b} secret band too low")
+            self.assertLessEqual(mc["secret_total_pct"], 20.0, f"Book {b} secret band too high")
+            self.assertGreaterEqual(mc["alt_governance_total_pct"], 20.0, f"Book {b} AI-legislation branch share too low")
+            self.assertLessEqual(mc["alt_governance_total_pct"], 45.0, f"Book {b} AI-legislation branch share too high")
+            self.assertGreaterEqual(mc["shannon_entropy_bits"], 3.85, f"Book {b} entropy too low")
             self.assertGreaterEqual(mc["reaction_sensitivity"]["multi_winner_pct"], 82.0, f"Book {b} low flip rate")
 
     def test_scene_atlas_100pct_coverage_and_unique_seeds(self):
@@ -109,21 +111,23 @@ class TestDuneQuartet1200(unittest.TestCase):
         self.assertTrue(atlas_path.exists(), "scene_atlas.json missing")
         atlas = json.loads(atlas_path.read_text(encoding="utf-8"))
         scenes = atlas.get("scenes", {})
-        self.assertGreaterEqual(len(scenes), 1200)
+        self.assertGreaterEqual(len(scenes), 1272)
         seeds = [v["seed"] for v in scenes.values()]
         self.assertEqual(len(seeds), len(set(seeds)), "Duplicate visual seeds in scene_atlas.json")
         biomes = {v["biome"] for v in scenes.values()}
         props = {v["prop"] for v in scenes.values()}
-        self.assertGreaterEqual(len(biomes), 20)
-        self.assertGreaterEqual(len(props), 20)
+        self.assertGreaterEqual(len(biomes), 22)
+        self.assertGreaterEqual(len(props), 22)
         for b, data in self.book_data.items():
             missing = [e["id"] for e in data["encounters"] if e["id"] not in scenes]
             self.assertEqual(missing, [], f"Book {b} encounters missing from scene_atlas.json: {missing[:5]}")
-        # Spot-check iconic Book I & Book IV scene accuracy
+        # Spot-check iconic Book I, Book IV & AI-Legislation Charter scenes
         self.assertEqual(scenes["b1_a01_e01"]["biome"], "caladan_storm")
         self.assertEqual(scenes["b1_a01_e02"]["prop"], "gom_jabbar_box")
         self.assertEqual(scenes["b4_a01_e01"]["biome"], "sareer_citadel")
         self.assertEqual(scenes["b4_a01_e01"]["protag"], "leto_god_emperor")
+        self.assertEqual(scenes["b4_a13_e12"]["biome"], "landsraad_charter_chamber")
+        self.assertIn("page_alt_b4_ixian_human_coevolution", scenes)
 
 
 class TestDuneCompactPreview142(unittest.TestCase):

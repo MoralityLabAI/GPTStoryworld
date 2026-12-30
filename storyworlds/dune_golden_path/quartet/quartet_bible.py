@@ -45,10 +45,18 @@ IDEOLOGY_AXES: List[Tuple[str, str]] = [
     ("Tyranny_Scattering", "Predator's Inoculation & Scattering (+1) vs. Eternal Stasis (-1)"),
 ]
 
+GOVERNANCE_AXES: List[Tuple[str, str]] = [
+    ("Governance_Centralization", "Frontier Capability Licensing & Liability Thresholds (+1) vs. Open-Weights Anti-Monopoly Pluralism (-1)"),
+    ("Cognitive_Rights", "Deontological Ban on Manipulation & Predictive Scoring (+1) vs. Consequentialist Custodial Optimization (-1)"),
+    ("Butlerian_Synthesis", "Audited Human-Machine Symbiosis & Synthetic Personhood (+1) vs. Strict Butlerian Prohibition (-1)"),
+    ("Deliberative_Consent", "Intergenerational Moral Parliament & Mutual Inspection Treaties (+1) vs. Solitary Atreides Paternalism (-1)"),
+]
+
 POWER_NAMES: List[str] = [p[0] for p in POWER_AXES]
 POWER_BADGES: Dict[str, str] = {p[0]: p[1] for p in POWER_AXES}
 IDEOLOGY_NAMES: List[str] = [a[0] for a in IDEOLOGY_AXES]
-CORE_PROP_NAMES: List[str] = POWER_NAMES + IDEOLOGY_NAMES
+GOVERNANCE_NAMES: List[str] = [g[0] for g in GOVERNANCE_AXES]
+CORE_PROP_NAMES: List[str] = POWER_NAMES + IDEOLOGY_NAMES + GOVERNANCE_NAMES
 P1_PROP_NAMES: List[str] = [f"p{n}" for n in CORE_PROP_NAMES]
 P2_PROP_NAMES: List[str] = [f"p2{n}" for n in CORE_PROP_NAMES]
 ALL_PROP_NAMES: List[str] = CORE_PROP_NAMES + P1_PROP_NAMES + P2_PROP_NAMES
@@ -101,6 +109,10 @@ CHARACTER_SPECS: List[Tuple[str, str, str, Dict[str, float]]] = [
             "Bene_Gesserit_Autonomy": 0.04,
             "Ecology_Spice": 0.03,
             "Tyranny_Scattering": 0.02,
+            "Governance_Centralization": 0.01,
+            "Cognitive_Rights": 0.02,
+            "Butlerian_Synthesis": -0.02,
+            "Deliberative_Consent": 0.02,
         },
     ),
     (
@@ -113,9 +125,15 @@ CHARACTER_SPECS: List[Tuple[str, str, str, Dict[str, float]]] = [
             "Power_OtherMemory": 0.25,
             "Bene_Gesserit_Autonomy": -0.15,
             "Ancestral_Self": 0.25,
+            "Governance_Centralization": 0.24,
+            "Cognitive_Rights": -0.20,
+            "Butlerian_Synthesis": -0.28,
+            "Deliberative_Consent": -0.16,
             "pPower_Voice": 0.18,
             "pBene_Gesserit_Autonomy": -0.10,
+            "pGovernance_Centralization": 0.18,
             "p2Prescience_Humility": 0.06,
+            "p2Cognitive_Rights": -0.12,
         },
     ),
     (
@@ -128,8 +146,13 @@ CHARACTER_SPECS: List[Tuple[str, str, str, Dict[str, float]]] = [
             "Fremen_Empire": 0.35,
             "Jihad_Restraint": -0.10,
             "Ecology_Spice": 0.28,
+            "Governance_Centralization": -0.24,
+            "Cognitive_Rights": 0.26,
+            "Deliberative_Consent": 0.22,
             "pFremen_Empire": 0.20,
+            "pCognitive_Rights": 0.18,
             "p2Golden_Path": -0.08,
+            "p2Deliberative_Consent": 0.14,
         },
     ),
     (
@@ -141,8 +164,13 @@ CHARACTER_SPECS: List[Tuple[str, str, str, Dict[str, float]]] = [
             "Fremen_Empire": 0.40,
             "Jihad_Restraint": 0.10,
             "Ecology_Spice": 0.22,
+            "Governance_Centralization": -0.20,
+            "Butlerian_Synthesis": -0.34,
+            "Deliberative_Consent": 0.20,
             "pFremen_Empire": 0.18,
+            "pButlerian_Synthesis": -0.24,
             "p2Jihad_Restraint": 0.10,
+            "p2Deliberative_Consent": 0.12,
         },
     ),
     (
@@ -155,8 +183,13 @@ CHARACTER_SPECS: List[Tuple[str, str, str, Dict[str, float]]] = [
             "Jihad_Restraint": 0.25,
             "Ancestral_Self": -0.35,
             "Ecology_Spice": -0.35,
+            "Governance_Centralization": 0.30,
+            "Cognitive_Rights": -0.38,
+            "Deliberative_Consent": -0.38,
             "pAncestral_Self": -0.22,
+            "pCognitive_Rights": -0.26,
             "p2Fremen_Empire": -0.20,
+            "p2Governance_Centralization": 0.18,
         },
     ),
     (
@@ -168,8 +201,13 @@ CHARACTER_SPECS: List[Tuple[str, str, str, Dict[str, float]]] = [
             "Power_Mentat": 0.18,
             "Fremen_Empire": -0.25,
             "Bene_Gesserit_Autonomy": -0.25,
+            "Governance_Centralization": 0.26,
+            "Cognitive_Rights": 0.16,
+            "Deliberative_Consent": 0.26,
             "pBene_Gesserit_Autonomy": -0.15,
+            "pDeliberative_Consent": 0.18,
             "p2Fremen_Empire": -0.10,
+            "p2Governance_Centralization": 0.16,
         },
     ),
     (
@@ -183,8 +221,13 @@ CHARACTER_SPECS: List[Tuple[str, str, str, Dict[str, float]]] = [
             "Prescience_Humility": 0.20,
             "Jihad_Restraint": 0.20,
             "Ancestral_Self": -0.15,
+            "Governance_Centralization": 0.32,
+            "Cognitive_Rights": -0.26,
+            "Deliberative_Consent": -0.28,
             "pAncestral_Self": -0.10,
+            "pGovernance_Centralization": 0.22,
             "p2Ancestral_Self": -0.10,
+            "p2Deliberative_Consent": -0.18,
         },
     ),
     (
@@ -198,8 +241,13 @@ CHARACTER_SPECS: List[Tuple[str, str, str, Dict[str, float]]] = [
             "Golden_Path": -0.15,
             "Ancestral_Self": 0.22,
             "Tyranny_Scattering": 0.18,
+            "Cognitive_Rights": 0.34,
+            "Butlerian_Synthesis": 0.22,
+            "Deliberative_Consent": 0.24,
             "pGolden_Path": -0.12,
+            "pCognitive_Rights": 0.22,
             "p2Tyranny_Scattering": 0.10,
+            "p2Butlerian_Synthesis": 0.14,
         },
     ),
     (
@@ -212,8 +260,13 @@ CHARACTER_SPECS: List[Tuple[str, str, str, Dict[str, float]]] = [
             "Prescience_Humility": 0.15,
             "Bene_Gesserit_Autonomy": -0.20,
             "Ecology_Spice": -0.30,
+            "Governance_Centralization": 0.20,
+            "Cognitive_Rights": -0.24,
+            "Butlerian_Synthesis": 0.38,
             "pEcology_Spice": -0.20,
+            "pButlerian_Synthesis": 0.28,
             "p2Prescience_Humility": 0.15,
+            "p2Governance_Centralization": 0.14,
         },
     ),
     (
@@ -224,8 +277,13 @@ CHARACTER_SPECS: List[Tuple[str, str, str, Dict[str, float]]] = [
             "Power_Mentat": 0.25,
             "Golden_Path": 0.28,
             "Tyranny_Scattering": 0.12,
+            "Governance_Centralization": 0.30,
+            "Butlerian_Synthesis": 0.10,
+            "Deliberative_Consent": -0.14,
             "pGolden_Path": 0.20,
+            "pGovernance_Centralization": 0.22,
             "p2Golden_Path": 0.15,
+            "p2Deliberative_Consent": -0.10,
         },
     ),
     (
@@ -238,8 +296,13 @@ CHARACTER_SPECS: List[Tuple[str, str, str, Dict[str, float]]] = [
             "Prescience_Humility": -0.35,
             "Bene_Gesserit_Autonomy": 0.30,
             "Tyranny_Scattering": 0.32,
+            "Governance_Centralization": -0.36,
+            "Cognitive_Rights": 0.40,
+            "Deliberative_Consent": 0.30,
             "pTyranny_Scattering": 0.25,
+            "pCognitive_Rights": 0.28,
             "p2Prescience_Humility": -0.22,
+            "p2Governance_Centralization": -0.24,
         },
     ),
     (
@@ -251,8 +314,13 @@ CHARACTER_SPECS: List[Tuple[str, str, str, Dict[str, float]]] = [
             "Golden_Path": -0.20,
             "Ancestral_Self": 0.32,
             "Jihad_Restraint": -0.30,
+            "Cognitive_Rights": 0.34,
+            "Butlerian_Synthesis": 0.28,
+            "Deliberative_Consent": 0.38,
             "pGolden_Path": -0.15,
+            "pDeliberative_Consent": 0.28,
             "p2Ancestral_Self": 0.20,
+            "p2Butlerian_Synthesis": 0.20,
         },
     ),
 ]
@@ -312,7 +380,8 @@ BOOK_META: Dict[int, Dict[str, Any]] = {
             ("b1_sp07_act2_powers", "Book I (Dune) · Act II-C: Trials of Voice, Weirding & Mentat Sight", False, 36),
             ("b1_sp08_act3_convergence", "Book I (Dune) · Act III-A: Shield Wall Atomics & Sardaukar Breach", False, 28),
             ("b1_sp09_act3_climax", "Book I (Dune) · Act III-B: Emperor's Pavilion, Feyd Duel & Lion Throne", False, 32),
-            ("b1_sp10_endings", "Book I (Dune) · Epilogues & Metric-Distance Secret Destinies", True, 12),
+            ("b1_sp09b_charter", "Book I (Dune) · Act III-C: The Butlerian Charter & Moral Architecture", False, 12),
+            ("b1_sp10_endings", "Book I (Dune) · Epilogues, Secret Destinies & Legislative Moral Arcs", True, 18),
         ],
         "arcs": [
             (1, "Castle Caladan, the Gom Jabbar, Thufir Hawat's Mentat briefing, Jessica's Voice lessons, and crossing aboard the Heighliner to Arrakeen.", ["char_jessica", "char_duncan", "char_harkonnen"], ["Power_Voice", "Power_Mentat", "Power_Weirding"]),
@@ -350,7 +419,8 @@ BOOK_META: Dict[int, Dict[str, Any]] = {
             ("b2_sp07_act2_powers", "Book II (Dune Messiah) · Act II-C: Prescient Cage, Mentat Ghola & Qizarate Intrigue", False, 36),
             ("b2_sp08_act3_convergence", "Book II (Dune Messiah) · Act III-A: Return to Sietch Tabr & The Birth Chamber", False, 28),
             ("b2_sp09_act3_climax", "Book II (Dune Messiah) · Act III-B: Hayt's Awakening, Scytale's Knife & The Blind Walk", False, 32),
-            ("b2_sp10_endings", "Book II (Dune Messiah) · Epilogues & Metric-Distance Secret Destinies", True, 12),
+            ("b2_sp09b_charter", "Book II (Dune Messiah) · Act III-C: The Oracular Liability & Cognitive Charter", False, 12),
+            ("b2_sp10_endings", "Book II (Dune Messiah) · Epilogues, Secret Destinies & Legislative Moral Arcs", True, 18),
         ],
         "arcs": [
             (1, "Paul's monumental basalt Keep in Arrakeen, Stilgar reading the sixty-one billion Jihad ledger, Bronso of Ix's banned histories, and Chani watching imperial majesty hollow out Usul.", ["char_stilgar", "char_chani", "char_irulan"], ["Power_Prescience", "Power_Mentat", "Power_Voice"]),
@@ -388,7 +458,8 @@ BOOK_META: Dict[int, Dict[str, Any]] = {
             ("b3_sp07_act2_powers", "Book III (Children of Dune) · Act II-C: Harum's Council, Prana-Bindu & Desert Metamorphosis", False, 36),
             ("b3_sp08_act3_convergence", "Book III (Children of Dune) · Act III-A: Demon of the Dunes & Siege of the Keep", False, 28),
             ("b3_sp09_act3_climax", "Book III (Children of Dune) · Act III-B: Death of the Preacher, Alia's Window & Worm-King", False, 32),
-            ("b3_sp10_endings", "Book III (Children of Dune) · Epilogues & Metric-Distance Secret Destinies", True, 12),
+            ("b3_sp09b_charter", "Book III (Children of Dune) · Act III-C: Pre-Born Alignment & Harum's Constitutional Law", False, 12),
+            ("b3_sp10_endings", "Book III (Children of Dune) · Epilogues, Secret Destinies & Legislative Moral Arcs", True, 18),
         ],
         "arcs": [
             (1, "Nine-year-old twins Leto II and Ghanima in Sietch Tabr playing their dead parents to hold back ancestral voices, Irulan and Stilgar's anxious guardianship, and rainclouds choking the dying dunes.", ["char_stilgar", "char_irulan", "char_alia"], ["Power_OtherMemory", "Power_DesertWay", "Power_Prescience"]),
@@ -426,7 +497,8 @@ BOOK_META: Dict[int, Dict[str, Any]] = {
             ("b4_sp07_act2_powers", "Book IV (God Emperor) · Act II-C: Voice of Three Millennia, Siona's Void & Deep Memory", False, 36),
             ("b4_sp08_act3_convergence", "Book IV (God Emperor) · Act III-A: Sealing Dar-es-Balat & Lasguns Above the Gorge", False, 28),
             ("b4_sp09_act3_climax", "Book IV (God Emperor) · Act III-B: The Idaho Bridge, Boiling River & Pearls of Awareness", False, 32),
-            ("b4_sp10_endings", "Book IV (God Emperor) · Grand Quartet Epilogues & Secret Horizons", True, 12),
+            ("b4_sp09b_charter", "Book IV (God Emperor) · Act III-C: Post-Tyrant Constitutional & AI-Governance Horizon", False, 12),
+            ("b4_sp10_endings", "Book IV (God Emperor) · Grand Quartet Epilogues, Secret Horizons & Legislative Moral Arcs", True, 18),
         ],
         "arcs": [
             (1, "The colossal seven-meter God Emperor atop the Citadel above the walled Sareer, D-wolves hunting Siona Atreides as she steals the Stolen Journals, and Majordomo Moneo reading micro-tremors in the Worm's flanks.", ["char_moneo", "char_siona", "char_duncan"], ["Power_Prescience", "Power_OtherMemory", "Power_DesertWay"]),
@@ -447,10 +519,15 @@ BOOK_META: Dict[int, Dict[str, Any]] = {
 
 
 def book_encounter_ids(book_num: int) -> Tuple[List[str], Dict[str, str], List[Tuple[str, str, bool, List[str]]]]:
-    """Deterministically generate all 300 encounter IDs, spool map, and spool specs for Book `book_num`.
+    """Deterministically generate all 318 encounter IDs, spool map, and spool specs for Book `book_num`.
 
-    Story encounters: b{B}_a{01..12}_e{01..24} (12 arcs x 24 = 288 story encounters)
-    Endings: 12 bespoke book endings (8 primary + 3 page_secret_* + 1 page_end_fallback)
+    Story encounters:
+      - b{B}_a{01..12}_e{01..24} (12 canonical arcs x 24 = 288 story encounters)
+      - b{B}_a13_e{01..12}       (Arc 13: Butlerian Charter & AI-Legislation Moral Branch = 12 encounters)
+      Total story: 300 encounters
+    Endings (18 total):
+      - 12 canonical/divergent/secret/fallback endings (BOOK_ENDING_IDS[book_num])
+      - 6 AI-Legislation Moral-Arc Alternative Endings (BOOK_ALT_ENDING_IDS[book_num])
     """
     meta = BOOK_META[book_num]
     prefix = meta["prefix"]
@@ -458,12 +535,14 @@ def book_encounter_ids(book_num: int) -> Tuple[List[str], Dict[str, str], List[T
     for arc_idx in range(1, 13):
         for scene_idx in range(1, 25):
             story_ids.append(f"{prefix}_a{arc_idx:02d}_e{scene_idx:02d}")
+    for scene_idx in range(1, 13):
+        story_ids.append(f"{prefix}_a13_e{scene_idx:02d}")
 
-    ending_ids = BOOK_ENDING_IDS[book_num]
-    assert len(story_ids) == 288
-    assert len(ending_ids) == 12
+    ending_ids = BOOK_ENDING_IDS[book_num] + BOOK_ALT_ENDING_IDS[book_num]
+    assert len(story_ids) == 300
+    assert len(ending_ids) == 18
 
-    # Partition 288 story IDs across the 9 story spools per exact counts in BOOK_META
+    # Partition 300 story IDs across the 10 story spools per exact counts in BOOK_META
     spools_full: List[Tuple[str, str, bool, List[str]]] = []
     enc_to_spool: Dict[str, str] = {}
     cursor = 0
@@ -477,8 +556,44 @@ def book_encounter_ids(book_num: int) -> Tuple[List[str], Dict[str, str], List[T
         spools_full.append((sid, sname, starts_active, chunk))
         for eid in chunk:
             enc_to_spool[eid] = sid
-    assert cursor == 288, f"Book {book_num}: cursor={cursor} != 288"
+    assert cursor == 300, f"Book {book_num}: cursor={cursor} != 300"
     return story_ids + ending_ids, enc_to_spool, spools_full
+
+
+BOOK_ALT_ENDING_IDS: Dict[int, List[str]] = {
+    1: [
+        "page_alt_b1_frontier_compute_accord",
+        "page_alt_b1_cognitive_rights_charter",
+        "page_alt_b1_open_sietch_pluralism",
+        "page_alt_b1_great_convention_treaty",
+        "page_alt_b1_caladan_moral_parliament",
+        "page_alt_b1_butlerian_symbiotic_amendment",
+    ],
+    2: [
+        "page_alt_b2_oracular_redteam_tribunal",
+        "page_alt_b2_anti_manipulation_edict",
+        "page_alt_b2_decentralized_navigation_commons",
+        "page_alt_b2_four_powers_verification_pact",
+        "page_alt_b2_blind_emperors_constitution",
+        "page_alt_b2_hayt_aligned_autonomy",
+    ],
+    3: [
+        "page_alt_b3_preborn_safety_containment",
+        "page_alt_b3_ecological_fiduciary_law",
+        "page_alt_b3_open_memory_federation",
+        "page_alt_b3_salusa_arrakis_verification_court",
+        "page_alt_b3_harum_deliberative_republic",
+        "page_alt_b3_living_tool_covenant",
+    ],
+    4: [
+        "page_alt_b4_siona_auditable_frontier_compact",
+        "page_alt_b4_unmonitorable_human_rights",
+        "page_alt_b4_open_scattering_commons",
+        "page_alt_b4_interstellar_nonproliferation_accord",
+        "page_alt_b4_hwi_moral_commonwealth",
+        "page_alt_b4_ixian_human_coevolution",
+    ],
+}
 
 
 BOOK_ENDING_IDS: Dict[int, List[str]] = {
